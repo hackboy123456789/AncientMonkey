@@ -47,12 +47,12 @@ def S_hook_slap(C):
     sp = hero_setup(C)
     sp.head_rot(0, pitch=6, yaw=-20)
     sp.tail_wag(0, N, 40, 8)
-    cam = Cam(30)
+    cam = Cam(36)
     h = wp(sp.skull, 0)
     # river side, low: the fish leaps out of the water toward camera side and arcs into the snout against the sky
-    cam.at(0, (h.x + 2.5, h.y - 9.0, -0.1), (h.x + 1.6, h.y, h.z - 0.6))
-    cam.at(N, (h.x + 2.5, h.y - 8.4, -0.1), (h.x + 1.6, h.y, h.z - 0.6))
-    slap(sp, 18, cam, side=-1)
+    cam.at(0, (h.x + 2.8, h.y - 9.0, 0.6), (h.x + 1.8, h.y, h.z - 0.9))
+    cam.at(N, (h.x + 2.8, h.y - 8.4, 0.6), (h.x + 1.8, h.y, h.z - 0.9))
+    slap(sp, 18, cam, side=-1, fish_color='#ffa21f', start_off=(1.8, 0, -4.0))
 
 
 def S_hook_q1(C):
@@ -69,8 +69,8 @@ def S_hook_q1(C):
     for i in range(0, N, 5):
         dust_burst(f'd{i}', (-2.5 + i * 0.04, 8, 0.2), i, 3, 0.3, 1.0, '#eadbbd', i, 12)
     cam = Cam(30)
-    cam.at(0, (-1.5, -1.5, 1.0), (-1.6, 8, 1.2))
-    cam.at(N, (-1.0, -0.8, 1.0), (-1.2, 8, 1.2))
+    cam.at(0, (-0.5, -4.5, 1.2), (-0.8, 8, 2.4))
+    cam.at(N, (-0.2, -4.2, 1.1), (-0.6, 8, 2.3))
 
 
 def S_hook_q2(C):
@@ -248,8 +248,10 @@ def S_legs_factory(C):
     key(sp.body_piv, 'location', fl + 11, (0, 0, 0))
     crate = box('crate', (2.2, 2.0, 1.3), (-1.4, 6, 0.65), toon('crate', ('#b5834e', '#9d6f3f'), tex=('planksZ', 1.2)), None, 0.05)
     key(crate, 'location', fl - 1, (-1.4, 6, 0.65))
-    key(crate, 'location', fl + 10, (-1.4, 1.5, 0.65))
-    vis(crate, 0, fl + 10)
+    key(crate, 'location', fl + 6, (-9, -1, 2.5), 'LINEAR')
+    key(crate, 'rotation_euler', fl - 1, (0, 0, 0))
+    key(crate, 'rotation_euler', fl + 6, (R(40), R(-60), R(30)), 'LINEAR')
+    vis(crate, 0, fl + 6)
     sp.head_rot(0, pitch=0, yaw=0)
     sp.head_rot(fl + 8, pitch=-40, yaw=-25)
     sp.head_rot(fl + 34, pitch=-40, yaw=-25)
@@ -302,10 +304,12 @@ def S_legs_run(C):
         vis(d, f, f + 14)
         key(d, 'location', f, tuple(h + Vector((0.2, 0, 0.8))))
         key(d, 'location', f + 14, tuple(h + Vector((0.6 * (1 if i % 2 else -1), -0.5, -0.4))))
-    cam = Cam(30)
+    cam = Cam(26)
     for f in range(0, N + 1, 12):
-        x = (wp(sp.root, f).x + wp(prey.root, f).x) / 2
-        cam.at(f, (x, -12, 2.8), (x, 6, 2.0))
+        a, b = wp(sp.root, f).x, wp(prey.root, f).x
+        x = (a - 8 + b + 2.5) / 2
+        d = max(13, 0.74 * (abs(b - a) + 10.5))
+        cam.at(f, (x, 6 - d, 1.6), (x, 6, 2.5))
 
 
 def S_legs_river(C):
@@ -324,8 +328,8 @@ def S_legs_river(C):
     f2 = C.lines[1]['s']
     cam = Cam(28)
     cam.at(0, (9, 0, 3.0), (0, 4, 3.0))
-    cam.at(f2 - 4, (8, 8, 4.5), (0, -2, 2.5))
-    cam.at(N, (6, 6, 4.2), (0, -6, 2.0))
+    cam.at(f2 - 4, (6, 14, 3.6), (0, -2, 2.8))
+    cam.at(N, (5.5, 12.5, 3.4), (0, -5, 2.4))
 
 
 # ============================================================ #6 SWIM
@@ -368,17 +372,18 @@ def S_swim_zoom(C):
     for i in range(0, N, 3):
         p = wp(sp.root, i)
         dust_burst(f'w{i}', (p.x - 4, -16, -0.3), i, 2, 0.4, 1.4, '#ffffff', i, 14)
-    gz = ground_z(4, -6.2)
-    sci = Person('sci', (4, -6.2, gz), -90, glasses=True, hat='helmet', hair=None)
-    fu = C.word(0, 'closed')
-    sci.arm(0, 0, 10)
-    sci.arm(fu, 0, 10)
-    sci.arm(fu + 6, 0, 0, 160)
+    gz = ground_z(6.0, -7.0)
+    sci = Person('sci', (6.0, -7.0, gz), 120, glasses=True, hat='helmet', hair=None)
+    fu = C.word(0, 'monster') - 6
+    sci.arm(0, 1, 10)
+    sci.arm(fu, 1, 10)
+    sci.arm(fu + 6, 1, -130, 10)
     sci.blinks(0, N)
     cam = Cam(26)
     cam.at(0, (-14, -5, 1.2), (-20, -16, 1.0))
-    cam.at(int(N * .55), (0, -4.5, 1.0), (-1, -16, 1.0))
-    cam.at(N, (8, -4.5, 1.2), (10, -16, 1.2))
+    cam.at(int(N * .5), (0, -4.5, 1.0), (-1, -16, 1.0))
+    cam.at(int(N * .8), (2, -3, 1.4), (8, -16, 1.2))
+    cam.at(N, (2.2, -3.2, 1.4), (8.2, -16, 1.2))
 
 
 def S_swim_tip(C):
@@ -388,8 +393,8 @@ def S_swim_tip(C):
     sp = swimmer()
     fa = C.word(0, 'actually')
     ft = C.word(0, 'tip')
-    base = (2, -16, -2.75)
-    sp.place(0, (-6, -16, -2.75), ip='LINEAR')
+    base = (2, -16, -2.4)
+    sp.place(0, (-6, -16, -2.6), ip='LINEAR')
     sp.place(fa, base)
     sp.tail_wag(0, fa, 14, 25)
     sp.walk(0, fa, period=10, amp=30, bob=0.03)
@@ -400,13 +405,14 @@ def S_swim_tip(C):
     sp.eyes.look(fa + 4, yaw=-50)
     roll_hips(sp, ft - 2, 0, base, 0)
     for k in range(1, 9):
-        roll_hips(sp, ft - 2 + k * 6, 88 * (k / 8) ** 1.6, base, 0, 'LINEAR')
+        roll_hips(sp, ft - 2 + k * 4, 88 * (k / 8) ** 1.6, base, 0, 'LINEAR')
     for k in range(4):
-        roll_hips(sp, ft + 46 + k * 10, 88 + (4 if k % 2 == 0 else -2), base, 0)
+        roll_hips(sp, ft + 32 + k * 10, 88 + (4 if k % 2 == 0 else -2), base, 0)
     cam = Cam(32)
     cam.at(0, (-4, -2, 1.0), (-4, -16, 2.5))
     cam.at(fa, (1.5, -3.5, 1.0), (2.0, -16, 2.6))
-    cam.at(N, (2.5, -4.5, 1.2), (2.5, -16, 1.5))
+    cam.at(ft + 4, (2.0, -4.0, 1.2), (2.3, -16, 2.0))
+    cam.at(N, (1.0, -7.5, 4.6), (1.5, -16, -0.3))
 
 
 def S_swim_float(C):
@@ -414,17 +420,17 @@ def S_swim_float(C):
     riverbank(palms=False)
     sun(az=-150, el=55)
     sp = swimmer()
-    base = (0, -18, -2.75)
+    base = (0, -18, -2.3)
     roll_hips(sp, 0, 88, base, 30)
     for k in range(6):
         roll_hips(sp, 20 + k * 25, 88 + (3 if k % 2 else -2), base, 30 + k * 2)
     sp.walk(0, N, period=10, amp=45, bob=0.0)
     sp.eyes.lidk(0, 40)
     blinks(sp.eyes, 10, N, 9, (40, 60), 40)
-    c = Vector(base) + Vector((0, 2.2, 0))
+    c = Vector(base) + Vector((0.3, -0.6, 0))
     cam = Cam(30)
-    cam.at(0, (c.x - 1.5, c.y - 2.5, 19), (c.x, c.y, 0), roll=0)
-    cam.at(N, (c.x - 1.0, c.y - 1.8, 16), (c.x, c.y, 0), roll=12)
+    cam.at(0, (c.x - 1.5, c.y - 2.5, 23), (c.x, c.y, 0), roll=0)
+    cam.at(N, (c.x - 1.0, c.y - 1.8, 20), (c.x, c.y, 0), roll=12)
 
 
 def S_swim_wade(C):

@@ -13,7 +13,7 @@ R = math.radians
 def S_sink_pals(C):
     N = C.N
     underwater()
-    pg = Penguin('peng', (-2.2, 4, 0.2), -70, 1.4)
+    pg = Penguin('peng', (-3.0, 4, 0.2), -70, 1.4)
     hp = Hippo('hippo', (3.0, 6, 0.1), -120, 1.0)
     fp = C.word(0, 'penguin')
     fh = C.word(0, 'hippo')
@@ -29,8 +29,8 @@ def S_sink_pals(C):
         key(hp.head, 'rotation_euler', f + 7, (0, 0, 0))
     bubbles('pb', (-2, 4, 2.0), 0, N, 10, 6, s=0.15)
     cam = Cam(30)
-    cam.at(0, (0.5, -8, 2.2), (0.5, 4, 1.8))
-    cam.at(N, (0.5, -7, 2.0), (0.5, 4, 1.7))
+    cam.at(0, (0.2, -5, 2.0), (0.2, 4, 1.6))
+    cam.at(N, (0.2, -4, 1.9), (0.2, 4, 1.5))
 
 
 def S_sink_dive(C):
@@ -70,7 +70,7 @@ def S_sink_dive(C):
     cam.at(C.lines[1]['s'], (-3, -10, 7), (-3, 6, 6))
     cam.at(f_land, (0, -11, 3), (0, 6, 2))
     cam.shake(f_land, 0.2, 9)
-    cam.at(N, (0, -9.5, 2.6), (0, 6, 2.2))
+    cam.at(N, (0.5, -12, 3.0), (0.5, 6, 2.4))
 
 
 # ============================================================ #4 SAIL
@@ -273,8 +273,8 @@ def S_hood_rival(C):
     cam.at(0, (-40, -60, 45), (0, 0, 0))
     f_down = max(C.lines[0]['s'] + 50, 40)
     cam.at(f_down, (-6, -18, 6), (3, 6, 3))
-    cam.at(fsh - 6, (2, -16, 4), (4, 6, 4))
-    cam.at(N, (1, -13, 4.2), (2.5, 6, 4.5))
+    cam.at(fsh - 6, (2, -14, 4), (3.5, 6, 4))
+    cam.at(N, (1.5, -10, 4.2), (2, 6, 4.3))
 
 
 def S_hood_queue(C):
@@ -294,6 +294,7 @@ def S_hood_queue(C):
         d.head_rot(0, yaw=rnd.uniform(-10, 10))
         dinos.append(d)
         x -= 8 * s + 1.5
+    x -= 6
     sp = spino(loc=(x - 2, 6, 0), heading=0)
     sp.eyes.lidk(0, 35)
     sp.head_rot(0, yaw=-25)
@@ -611,7 +612,7 @@ def S_bomb_beg(C):
     N = C.N
     m, sk = museum_scene()
     st = stromer((-1.2, -6, 0), 0)
-    di = Person('director', (1.2, -6, 0), 180, coat='#4a4a52', pants='#2a2a30', hair='#2a2a2a', height=1.05, belly=1.15)
+    di = Person('director', (1.2, -6, 0), 180, coat='#6b6e75', pants='#4a4c52', hair='#2a2a2a', height=1.05, belly=1.15)
     st.blinks(0, N)
     di.blinks(0, N, 5)
     # stromer pleads
@@ -623,8 +624,8 @@ def S_bomb_beg(C):
     st.arm(fb + 64, 0, 10)
     st.arm(fb + 64, 1, 10)
     # director: crossed arms
-    di.arm(0, 0, -15, 80)
-    di.arm(0, 1, -15, 80)
+    di.arm(0, 0, 46, 50)
+    di.arm(0, 1, 46, 54)
     fn = C.word(1, 'said no')
     for k in range(5):
         di.head_rot(fn + k * 5, yaw=(18 if k % 2 else -18))
@@ -632,8 +633,8 @@ def S_bomb_beg(C):
     di.head_rot(fn + 26, yaw=0, pitch=-8)
     cam = Cam(32)
     cam.at(0, (0, -14, 2.2), (0, -6, 1.6))
-    cam.cut(C.lines[1]['s'], (3.5, -10.5, 1.9), (1.2, -6, 1.8), 40)
-    cam.at(N, (3.2, -10, 1.9), (1.2, -6, 1.85), 42)
+    cam.cut(C.lines[1]['s'], (-2.4, -10.4, 1.9), (0.9, -6, 1.8), 40)
+    cam.at(N, (-2.2, -10, 1.9), (0.9, -6, 1.85), 42)
     finish_cuts(cam, [C.lines[1]['s']])
 
 
@@ -683,12 +684,12 @@ def S_bomb_dust(C):
     key(spine, 'rotation_euler', ft + 18, (0, R(-84), 0))
     rnd = random.Random(5)
     for i in range(8):
-        p = puff(f'cs{i}', (rnd.uniform(-6, 6), rnd.uniform(-3, 3), rnd.uniform(1, 4)), 2.2, '#8c837a')
-        key(p, 'scale', 0, (2.2,) * 3)
-        key(p, 'scale', 60, (0.001,) * 3)
+        p = puff(f'cs{i}', (rnd.uniform(-6, 6), rnd.uniform(-2, 3), rnd.uniform(1, 4)), 2.2, '#8c837a')
+        key(p, 'scale', 0, (1.0,) * 3)
+        key(p, 'scale', 45, (0.001,) * 3)
     cam = Cam(32)
-    cam.at(0, (5, -14, 3), (0, 0, 1.6))
-    cam.at(N, (3.5, -11, 2.6), (0, 0, 1.4))
+    cam.at(0, (4.5, -12, 2.8), (0, 0, 1.5))
+    cam.at(N, (3, -8.5, 2.3), (0, 0, 1.3))
 
 
 def S_bomb_mop(C):
@@ -707,8 +708,8 @@ def S_bomb_mop(C):
         sphere(f'strand{i}', (math.cos(a) * 0.15, math.sin(a) * 0.15, 0.18), (0.06, 0.06, 0.25), toon('mophead', '#f0ece0'), stick, 0.012, 8)
     pop(mop, 4, 1.0, 8)
     cam = Cam(32)
-    cam.at(0, (5, -12, 2.4), (1.5, 0, 1.3))
-    cam.at(N, (4.5, -9, 2.0), (2.2, -0.6, 1.2))
+    cam.at(0, (4.5, -10.5, 2.3), (1.7, -0.3, 1.3))
+    cam.at(N, (4.3, -8.8, 2.0), (2.2, -0.6, 1.6))
 
 
 # ============================================================ ENDING
@@ -760,14 +761,14 @@ def S_end_montage(C):
 def S_end_stage(C):
     N = C.N
     stage()
-    sp = spino('star', loc=(0, 2, 1.2), heading=-90)
+    sp = spino('star', loc=(0, 2, 1.2), heading=-62)
     fb = 6
     for k in range(3):
         f = fb + k * 30
         sp.body_rot(f, pitch=0)
-        sp.body_rot(f + 8, pitch=-22)
+        sp.body_rot(f + 8, pitch=-16)
         sp.body_rot(f + 20, pitch=0)
-        sp.head_rot(f + 8, pitch=-25)
+        sp.head_rot(f + 8, pitch=-18)
         sp.head_rot(f + 20, pitch=5)
     sp.eyes.lidk(0, 20)
     ft = C.word(0, 'mad') - 30
@@ -783,8 +784,8 @@ def S_end_stage(C):
     sp.head_rot(fh, pitch=5)
     sp.head_rot(fh + 4, pitch=0, roll=10)
     cam = Cam(30)
-    cam.at(0, (0, -18, 3.2), (0, 2, 4.5))
-    cam.at(N, (0, -16, 3.2), (0, 2, 4.6))
+    cam.at(0, (0, -16, 3.2), (0, 2, 4.3))
+    cam.at(N, (0, -14, 3.2), (0, 2, 4.4))
 
 
 def S_end_hero(C):

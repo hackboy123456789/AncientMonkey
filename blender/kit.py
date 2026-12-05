@@ -122,10 +122,19 @@ def number_card(C, digit, bg, burst, peek_expr='half'):
     void(bg, burst, f1=N)
     sun(az=-30, el=50)
     m = toon('num' + digit, '#ffffff', thresh=0.05, shadow_tint=(0.85, 0.85, 0.95, 1))
-    t = text_obj('num', digit, 6.0, 0.8, m, None, (0, 0, 0), 0.12)
+    shm = flat('numshadow', '#000000', alpha=0.25)
+    t = text_obj('num', digit, 8.0, 0.8, m, None, (0, 0, 0), 0.12)
     t.rotation_euler = (R(90), 0, 0)
-    sh = text_obj('numsh', digit, 6.0, 0.8, flat('numshadow', '#000000', alpha=0.25), None, (0.35, 1.2, -0.35), 0)
+    sh = text_obj('numsh', digit, 8.0, 0.8, shm, None, (0.35, 1.2, -0.35), 0)
     sh.rotation_euler = (R(90), 0, 0)
+    if digit == '1':  # the font's 1 is a plain bar: add a flag so it doesn't read as "I"
+        xs = [v.co.x for v in t.data.vertices]
+        ys = [v.co.y for v in t.data.vertices]
+        zs = [v.co.z for v in t.data.vertices]
+        x0, y1, zc = min(xs), max(ys), (min(zs) + max(zs)) / 2
+        w = max(xs) - x0
+        for o, mm, ink in ((t, m, 0.12), (sh, shm, 0)):
+            box(o.name + 'flag', (w * 1.9, w * 0.95, max(zs) - min(zs)), (x0 - w * 0.55, y1 - w * 0.75, zc), mm, o, ink, (0, 0, R(32)))
     fl = 5
     for o in (t, sh):
         key(o, 'scale', 0, (4, 4, 4))
@@ -142,11 +151,11 @@ def number_card(C, digit, bg, burst, peek_expr='half'):
     cam.shake(fl, 0.25, 8)
     # Spino peeking from the right
     sp = spino('peek', loc=(8.5, 3, -6.5), heading=180)
-    sp.place(0, (11, 3, -8))
-    sp.place(fl + 4, (11, 3, -8))
-    sp.place(fl + 14, (8.8, 3, -5.6))
-    sp.place(N, (8.6, 3, -5.5))
-    sp.head_rot(0, pitch=10, yaw=25)
+    sp.place(0, (11, 3, -10))
+    sp.place(fl + 4, (11, 3, -10))
+    sp.place(fl + 14, (9.0, 3, -7.4))
+    sp.place(N, (8.8, 3, -7.3))
+    sp.head_rot(0, pitch=18, yaw=25)
     lid = {'half': 35, 'open': -100, 'det': 15}[peek_expr]
     sp.eyes.lidk(0, lid)
     sp.eyes.look(0, yaw=-60)
