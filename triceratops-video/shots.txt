@@ -1,0 +1,1 @@
+hook_storm hook_trex hook_charge hook_title look_reveal look_horns size_walk size_skull food_graze food_teeth food_forest frill_meet frill_lock frill_show trex_appear trex_standoff trex_charge trex_fossil fact_baby fact_last disc_dig disc_skull disc_museum end_fact end_hero

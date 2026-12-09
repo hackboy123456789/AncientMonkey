@@ -1,0 +1,583 @@
+{
+ "duration": 176.833375,
+ "sr": 24000,
+ "lines": [
+  {
+   "i": 0,
+   "shot": "hook_storm",
+   "text": "Sixty-six million years ago... the most terrifying predator on Earth... was hungry.",
+   "start": 0.5,
+   "speech_end": 6.065,
+   "end": 6.565
+  },
+  {
+   "i": 1,
+   "shot": "hook_trex",
+   "text": "Tyrannosaurus rex. Six tons of teeth and muscle. Nothing could stop it.",
+   "start": 6.565,
+   "speech_end": 10.735,
+   "end": 11.135
+  },
+  {
+   "i": 2,
+   "shot": "hook_charge",
+   "text": "Nothing... except THIS.",
+   "start": 11.135,
+   "speech_end": 13.056,
+   "end": 13.356
+  },
+  {
+   "i": 3,
+   "shot": "hook_title",
+   "text": "Meet Triceratops. The dinosaur that fought back!",
+   "start": 13.356,
+   "speech_end": 15.835,
+   "end": 17.035
+  },
+  {
+   "i": 4,
+   "shot": "look_reveal",
+   "text": "Picture a tank... built by nature. A huge bony shield. A sharp beak like a parrot's. And three massive horns!",
+   "start": 17.035,
+   "speech_end": 23.61,
+   "end": 24.01
+  },
+  {
+   "i": 5,
+   "shot": "look_horns",
+   "text": "Its name literally means three-horned face. And trust me... you did not want to be on the wrong end of that face.",
+   "start": 24.01,
+   "speech_end": 29.928,
+   "end": 30.428
+  },
+  {
+   "i": 6,
+   "shot": "size_walk",
+   "text": "Triceratops was enormous. Up to nine meters long, and as heavy as twelve tons. That's more than two African elephants!",
+   "start": 30.428,
+   "speech_end": 37.394,
+   "end": 37.794
+  },
+  {
+   "i": 7,
+   "shot": "size_skull",
+   "text": "And its skull? One of the biggest skulls of any land animal... EVER. Over two meters long!",
+   "start": 37.794,
+   "speech_end": 42.798,
+   "end": 43.398
+  },
+  {
+   "i": 8,
+   "shot": "food_graze",
+   "text": "But here's the twist. This armored giant... was a plant eater.",
+   "start": 43.398,
+   "speech_end": 47.04,
+   "end": 47.34
+  },
+  {
+   "i": 9,
+   "shot": "food_teeth",
+   "text": "Its beak snipped through tough plants, and behind it were rows of up to eight hundred teeth, stacked like shingles, constantly growing and replacing themselves!",
+   "start": 47.34,
+   "speech_end": 55.399,
+   "end": 55.799
+  },
+  {
+   "i": 10,
+   "shot": "food_forest",
+   "text": "Its head hung low to the ground, perfect for munching ferns, cycads, and palms, wandering the forests of North America in search of its next meal.",
+   "start": 55.799,
+   "speech_end": 64.472,
+   "end": 65.072
+  },
+  {
+   "i": 11,
+   "shot": "frill_meet",
+   "text": "So what were those horns and that giant frill really for?",
+   "start": 65.072,
+   "speech_end": 67.994,
+   "end": 68.294
+  },
+  {
+   "i": 12,
+   "shot": "frill_lock",
+   "text": "Fighting! Scientists found healed wounds on Triceratops skulls, and they match the horns of... other Triceratops. They locked horns and shoved, like giant prehistoric bulls!",
+   "start": 68.294,
+   "speech_end": 77.905,
+   "end": 78.305
+  },
+  {
+   "i": 13,
+   "shot": "frill_show",
+   "text": "And the frill? It may have been a living billboard. Bright colors and patterns, to show off to rivals... and to impress a mate.",
+   "start": 78.305,
+   "speech_end": 85.522,
+   "end": 86.122
+  },
+  {
+   "i": 14,
+   "shot": "trex_appear",
+   "text": "But one enemy was far more dangerous...",
+   "start": 86.122,
+   "speech_end": 88.487,
+   "end": 89.287
+  },
+  {
+   "i": 15,
+   "shot": "trex_standoff",
+   "text": "When T. rex attacked, Triceratops didn't run. It turned... lowered its head... and pointed three spears straight at its attacker.",
+   "start": 89.287,
+   "speech_end": 96.904,
+   "end": 97.204
+  },
+  {
+   "i": 16,
+   "shot": "trex_charge",
+   "text": "Twelve tons of muscle, charging forward with meter-long horns. One hit could smash ribs and end the fight!",
+   "start": 97.204,
+   "speech_end": 102.935,
+   "end": 103.435
+  },
+  {
+   "i": 17,
+   "shot": "trex_fossil",
+   "text": "And we know these battles really happened. Fossils show T. rex bite marks on Triceratops bones. One Triceratops even had a horn bitten clean off... and it HEALED. It survived!",
+   "start": 103.435,
+   "speech_end": 114.809,
+   "end": 115.509
+  },
+  {
+   "i": 18,
+   "shot": "fact_baby",
+   "text": "Here's something wild. Baby Triceratops had tiny horns that curved backward. As they grew up, the horns slowly turned to point forward!",
+   "start": 115.509,
+   "speech_end": 123.644,
+   "end": 124.144
+  },
+  {
+   "i": 19,
+   "shot": "fact_last",
+   "text": "And Triceratops was one of the very last dinosaurs. It was still walking the Earth... when the asteroid hit.",
+   "start": 124.144,
+   "speech_end": 131.137,
+   "end": 131.937
+  },
+  {
+   "i": 20,
+   "shot": "disc_dig",
+   "text": "In 1887, near Denver, scientists dug up a pair of giant horns. The famous paleontologist Othniel Marsh studied them... and decided they belonged to... a giant bison.",
+   "start": 131.937,
+   "speech_end": 143.568,
+   "end": 143.968
+  },
+  {
+   "i": 21,
+   "shot": "disc_skull",
+   "text": "Oops! Two years later, a complete skull turned up, and Marsh realized his mistake. He named it Triceratops.",
+   "start": 143.968,
+   "speech_end": 150.216,
+   "end": 150.616
+  },
+  {
+   "i": 22,
+   "shot": "disc_museum",
+   "text": "Since then, hundreds of fossils have been found, making Triceratops one of the best understood dinosaurs on the planet.",
+   "start": 150.616,
+   "speech_end": 157.552,
+   "end": 158.252
+  },
+  {
+   "i": 23,
+   "shot": "end_fact",
+   "text": "And here's the most mind-blowing fact of all. Triceratops lived so recently... that it was closer in time to us... than to Stegosaurus!",
+   "start": 158.252,
+   "speech_end": 166.756,
+   "end": 167.356
+  },
+  {
+   "i": 24,
+   "shot": "end_hero",
+   "text": "Three horns. One giant shield. And a dinosaur that stood its ground until the very end. Triceratops.",
+   "start": 167.356,
+   "speech_end": 174.833,
+   "end": 176.833
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook_storm",
+   "start": 0.0,
+   "lines": [
+    {
+     "i": 0,
+     "shot": "hook_storm",
+     "text": "Sixty-six million years ago... the most terrifying predator on Earth... was hungry.",
+     "start": 0.5,
+     "speech_end": 6.065,
+     "end": 6.565
+    }
+   ],
+   "end": 6.4167
+  },
+  {
+   "id": "hook_trex",
+   "start": 6.4167,
+   "lines": [
+    {
+     "i": 1,
+     "shot": "hook_trex",
+     "text": "Tyrannosaurus rex. Six tons of teeth and muscle. Nothing could stop it.",
+     "start": 6.565,
+     "speech_end": 10.735,
+     "end": 11.135
+    }
+   ],
+   "end": 11.0
+  },
+  {
+   "id": "hook_charge",
+   "start": 11.0,
+   "lines": [
+    {
+     "i": 2,
+     "shot": "hook_charge",
+     "text": "Nothing... except THIS.",
+     "start": 11.135,
+     "speech_end": 13.056,
+     "end": 13.356
+    }
+   ],
+   "end": 13.2083
+  },
+  {
+   "id": "hook_title",
+   "start": 13.2083,
+   "lines": [
+    {
+     "i": 3,
+     "shot": "hook_title",
+     "text": "Meet Triceratops. The dinosaur that fought back!",
+     "start": 13.356,
+     "speech_end": 15.835,
+     "end": 17.035
+    }
+   ],
+   "end": 16.875
+  },
+  {
+   "id": "look_reveal",
+   "start": 16.875,
+   "lines": [
+    {
+     "i": 4,
+     "shot": "look_reveal",
+     "text": "Picture a tank... built by nature. A huge bony shield. A sharp beak like a parrot's. And three massive horns!",
+     "start": 17.035,
+     "speech_end": 23.61,
+     "end": 24.01
+    }
+   ],
+   "end": 23.875
+  },
+  {
+   "id": "look_horns",
+   "start": 23.875,
+   "lines": [
+    {
+     "i": 5,
+     "shot": "look_horns",
+     "text": "Its name literally means three-horned face. And trust me... you did not want to be on the wrong end of that face.",
+     "start": 24.01,
+     "speech_end": 29.928,
+     "end": 30.428
+    }
+   ],
+   "end": 30.2917
+  },
+  {
+   "id": "size_walk",
+   "start": 30.2917,
+   "lines": [
+    {
+     "i": 6,
+     "shot": "size_walk",
+     "text": "Triceratops was enormous. Up to nine meters long, and as heavy as twelve tons. That's more than two African elephants!",
+     "start": 30.428,
+     "speech_end": 37.394,
+     "end": 37.794
+    }
+   ],
+   "end": 37.625
+  },
+  {
+   "id": "size_skull",
+   "start": 37.625,
+   "lines": [
+    {
+     "i": 7,
+     "shot": "size_skull",
+     "text": "And its skull? One of the biggest skulls of any land animal... EVER. Over two meters long!",
+     "start": 37.794,
+     "speech_end": 42.798,
+     "end": 43.398
+    }
+   ],
+   "end": 43.25
+  },
+  {
+   "id": "food_graze",
+   "start": 43.25,
+   "lines": [
+    {
+     "i": 8,
+     "shot": "food_graze",
+     "text": "But here's the twist. This armored giant... was a plant eater.",
+     "start": 43.398,
+     "speech_end": 47.04,
+     "end": 47.34
+    }
+   ],
+   "end": 47.2083
+  },
+  {
+   "id": "food_teeth",
+   "start": 47.2083,
+   "lines": [
+    {
+     "i": 9,
+     "shot": "food_teeth",
+     "text": "Its beak snipped through tough plants, and behind it were rows of up to eight hundred teeth, stacked like shingles, constantly growing and replacing themselves!",
+     "start": 47.34,
+     "speech_end": 55.399,
+     "end": 55.799
+    }
+   ],
+   "end": 55.6667
+  },
+  {
+   "id": "food_forest",
+   "start": 55.6667,
+   "lines": [
+    {
+     "i": 10,
+     "shot": "food_forest",
+     "text": "Its head hung low to the ground, perfect for munching ferns, cycads, and palms, wandering the forests of North America in search of its next meal.",
+     "start": 55.799,
+     "speech_end": 64.472,
+     "end": 65.072
+    }
+   ],
+   "end": 64.9167
+  },
+  {
+   "id": "frill_meet",
+   "start": 64.9167,
+   "lines": [
+    {
+     "i": 11,
+     "shot": "frill_meet",
+     "text": "So what were those horns and that giant frill really for?",
+     "start": 65.072,
+     "speech_end": 67.994,
+     "end": 68.294
+    }
+   ],
+   "end": 68.125
+  },
+  {
+   "id": "frill_lock",
+   "start": 68.125,
+   "lines": [
+    {
+     "i": 12,
+     "shot": "frill_lock",
+     "text": "Fighting! Scientists found healed wounds on Triceratops skulls, and they match the horns of... other Triceratops. They locked horns and shoved, like giant prehistoric bulls!",
+     "start": 68.294,
+     "speech_end": 77.905,
+     "end": 78.305
+    }
+   ],
+   "end": 78.1667
+  },
+  {
+   "id": "frill_show",
+   "start": 78.1667,
+   "lines": [
+    {
+     "i": 13,
+     "shot": "frill_show",
+     "text": "And the frill? It may have been a living billboard. Bright colors and patterns, to show off to rivals... and to impress a mate.",
+     "start": 78.305,
+     "speech_end": 85.522,
+     "end": 86.122
+    }
+   ],
+   "end": 85.9583
+  },
+  {
+   "id": "trex_appear",
+   "start": 85.9583,
+   "lines": [
+    {
+     "i": 14,
+     "shot": "trex_appear",
+     "text": "But one enemy was far more dangerous...",
+     "start": 86.122,
+     "speech_end": 88.487,
+     "end": 89.287
+    }
+   ],
+   "end": 89.125
+  },
+  {
+   "id": "trex_standoff",
+   "start": 89.125,
+   "lines": [
+    {
+     "i": 15,
+     "shot": "trex_standoff",
+     "text": "When T. rex attacked, Triceratops didn't run. It turned... lowered its head... and pointed three spears straight at its attacker.",
+     "start": 89.287,
+     "speech_end": 96.904,
+     "end": 97.204
+    }
+   ],
+   "end": 97.0417
+  },
+  {
+   "id": "trex_charge",
+   "start": 97.0417,
+   "lines": [
+    {
+     "i": 16,
+     "shot": "trex_charge",
+     "text": "Twelve tons of muscle, charging forward with meter-long horns. One hit could smash ribs and end the fight!",
+     "start": 97.204,
+     "speech_end": 102.935,
+     "end": 103.435
+    }
+   ],
+   "end": 103.2917
+  },
+  {
+   "id": "trex_fossil",
+   "start": 103.2917,
+   "lines": [
+    {
+     "i": 17,
+     "shot": "trex_fossil",
+     "text": "And we know these battles really happened. Fossils show T. rex bite marks on Triceratops bones. One Triceratops even had a horn bitten clean off... and it HEALED. It survived!",
+     "start": 103.435,
+     "speech_end": 114.809,
+     "end": 115.509
+    }
+   ],
+   "end": 115.375
+  },
+  {
+   "id": "fact_baby",
+   "start": 115.375,
+   "lines": [
+    {
+     "i": 18,
+     "shot": "fact_baby",
+     "text": "Here's something wild. Baby Triceratops had tiny horns that curved backward. As they grew up, the horns slowly turned to point forward!",
+     "start": 115.509,
+     "speech_end": 123.644,
+     "end": 124.144
+    }
+   ],
+   "end": 124.0
+  },
+  {
+   "id": "fact_last",
+   "start": 124.0,
+   "lines": [
+    {
+     "i": 19,
+     "shot": "fact_last",
+     "text": "And Triceratops was one of the very last dinosaurs. It was still walking the Earth... when the asteroid hit.",
+     "start": 124.144,
+     "speech_end": 131.137,
+     "end": 131.937
+    }
+   ],
+   "end": 131.7917
+  },
+  {
+   "id": "disc_dig",
+   "start": 131.7917,
+   "lines": [
+    {
+     "i": 20,
+     "shot": "disc_dig",
+     "text": "In 1887, near Denver, scientists dug up a pair of giant horns. The famous paleontologist Othniel Marsh studied them... and decided they belonged to... a giant bison.",
+     "start": 131.937,
+     "speech_end": 143.568,
+     "end": 143.968
+    }
+   ],
+   "end": 143.8333
+  },
+  {
+   "id": "disc_skull",
+   "start": 143.8333,
+   "lines": [
+    {
+     "i": 21,
+     "shot": "disc_skull",
+     "text": "Oops! Two years later, a complete skull turned up, and Marsh realized his mistake. He named it Triceratops.",
+     "start": 143.968,
+     "speech_end": 150.216,
+     "end": 150.616
+    }
+   ],
+   "end": 150.4583
+  },
+  {
+   "id": "disc_museum",
+   "start": 150.4583,
+   "lines": [
+    {
+     "i": 22,
+     "shot": "disc_museum",
+     "text": "Since then, hundreds of fossils have been found, making Triceratops one of the best understood dinosaurs on the planet.",
+     "start": 150.616,
+     "speech_end": 157.552,
+     "end": 158.252
+    }
+   ],
+   "end": 158.0833
+  },
+  {
+   "id": "end_fact",
+   "start": 158.0833,
+   "lines": [
+    {
+     "i": 23,
+     "shot": "end_fact",
+     "text": "And here's the most mind-blowing fact of all. Triceratops lived so recently... that it was closer in time to us... than to Stegosaurus!",
+     "start": 158.252,
+     "speech_end": 166.756,
+     "end": 167.356
+    }
+   ],
+   "end": 167.2083
+  },
+  {
+   "id": "end_hero",
+   "start": 167.2083,
+   "lines": [
+    {
+     "i": 24,
+     "shot": "end_hero",
+     "text": "Three horns. One giant shield. And a dinosaur that stood its ground until the very end. Triceratops.",
+     "start": 167.356,
+     "speech_end": 174.833,
+     "end": 176.833
+    }
+   ],
+   "end": 176.8333
+  }
+ ]
+}

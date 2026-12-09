@@ -1,0 +1,74 @@
+[
+ {
+  "png": "post/ov/mya.png",
+  "t0": 0.6,
+  "t1": 5.6,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/title.png",
+  "t0": 13.458,
+  "t1": 16.775,
+  "fade": 0.25
+ },
+ {
+  "png": "post/ov/name.png",
+  "t0": 25.319,
+  "t1": 27.328,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/len.png",
+  "t0": 31.763,
+  "t1": 34.174,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/wt.png",
+  "t0": 34.324,
+  "t1": 37.525,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/skull.png",
+  "t0": 41.497,
+  "t1": 43.15,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/teeth.png",
+  "t0": 50.967,
+  "t1": 55.467,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/horns.png",
+  "t0": 99.637,
+  "t1": 103.092,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/y1887.png",
+  "t0": 132.192,
+  "t1": 137.878,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/y1889.png",
+  "t0": 144.318,
+  "t1": 150.258,
+  "fade": 0.35
+ },
+ {
+  "png": "post/ov/timeline.png",
+  "t0": 161.15,
+  "t1": 167.108,
+  "fade": 0.5
+ },
+ {
+  "png": "post/ov/end.png",
+  "t0": 173.836,
+  "t1": 176.833,
+  "fade": 0.6
+ }
+]

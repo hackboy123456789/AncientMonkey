@@ -1,0 +1,1336 @@
+{
+ "duration": 235.989,
+ "sr": 22050,
+ "lines": [
+  {
+   "i": 0,
+   "shot": "hook_rise",
+   "text": "This is the biggest meat-eating dinosaur that ever lived.",
+   "start": 0.5,
+   "speech_end": 3.449,
+   "end": 3.749
+  },
+  {
+   "i": 1,
+   "shot": "hook_rise",
+   "text": "Longer than a T. rex. Bigger teeth. A sail on its back.",
+   "start": 3.749,
+   "speech_end": 7.209,
+   "end": 7.409
+  },
+  {
+   "i": 2,
+   "shot": "hook_rise",
+   "text": "And it might be the unluckiest animal in history.",
+   "start": 7.409,
+   "speech_end": 9.707,
+   "end": 9.907
+  },
+  {
+   "i": 3,
+   "shot": "hook_slap",
+   "text": "",
+   "start": 9.907,
+   "speech_end": 9.907,
+   "end": 11.507
+  },
+  {
+   "i": 4,
+   "shot": "hook_q1",
+   "text": "It can't run.",
+   "start": 11.507,
+   "speech_end": 12.413,
+   "end": 12.563
+  },
+  {
+   "i": 5,
+   "shot": "hook_q2",
+   "text": "It can't float.",
+   "start": 12.563,
+   "speech_end": 13.538,
+   "end": 13.688
+  },
+  {
+   "i": 6,
+   "shot": "hook_q3",
+   "text": "Scientists can't agree what it looks like.",
+   "start": 13.688,
+   "speech_end": 15.883,
+   "end": 16.033
+  },
+  {
+   "i": 7,
+   "shot": "hook_q4",
+   "text": "And the only skeleton... got blown up.",
+   "start": 16.033,
+   "speech_end": 17.89,
+   "end": 18.59
+  },
+  {
+   "i": 8,
+   "shot": "hook_title",
+   "text": "Here are the seven worst things about being a Spinosaurus.",
+   "start": 18.59,
+   "speech_end": 22.096,
+   "end": 22.296
+  },
+  {
+   "i": 9,
+   "shot": "hook_title",
+   "text": "And number one isn't even its fault.",
+   "start": 22.296,
+   "speech_end": 24.27,
+   "end": 24.87
+  },
+  {
+   "i": 10,
+   "shot": "n7",
+   "text": "Number seven. Your legs.",
+   "start": 24.87,
+   "speech_end": 26.356,
+   "end": 26.756
+  },
+  {
+   "i": 11,
+   "shot": "legs_tilt",
+   "text": "Spinosaurus had a huge body... and tiny back legs.",
+   "start": 26.756,
+   "speech_end": 30.088,
+   "end": 30.388
+  },
+  {
+   "i": 12,
+   "shot": "legs_factory",
+   "text": "Like someone was building a giant dinosaur, and ran out of leg.",
+   "start": 30.388,
+   "speech_end": 34.545,
+   "end": 35.345
+  },
+  {
+   "i": 13,
+   "shot": "legs_run",
+   "text": "Running? Not really its thing.",
+   "start": 35.345,
+   "speech_end": 36.784,
+   "end": 36.984
+  },
+  {
+   "i": 14,
+   "shot": "legs_run",
+   "text": "Chasing dinner across the desert was a bit like chasing a bus in flip-flops.",
+   "start": 36.984,
+   "speech_end": 41.605,
+   "end": 42.605
+  },
+  {
+   "i": 15,
+   "shot": "legs_river",
+   "text": "But don't worry. It had a plan. It would just... live in the river.",
+   "start": 42.605,
+   "speech_end": 45.635,
+   "end": 45.935
+  },
+  {
+   "i": 16,
+   "shot": "legs_river",
+   "text": "Which brings us to problem number six.",
+   "start": 45.935,
+   "speech_end": 47.839,
+   "end": 48.039
+  },
+  {
+   "i": 17,
+   "shot": "n6",
+   "text": "Number six. Nobody knows if you can swim.",
+   "start": 48.039,
+   "speech_end": 50.559,
+   "end": 50.959
+  },
+  {
+   "i": 18,
+   "shot": "swim_toe",
+   "text": "In twenty twenty, scientists found its tail. And it was a paddle. Like a giant newt.",
+   "start": 50.959,
+   "speech_end": 55.823,
+   "end": 56.023
+  },
+  {
+   "i": 19,
+   "shot": "swim_zoom",
+   "text": "Case closed! Spinosaurus, river monster!",
+   "start": 56.023,
+   "speech_end": 58.961,
+   "end": 59.561
+  },
+  {
+   "i": 20,
+   "shot": "swim_tip",
+   "text": "Then in twenty twenty-two, another team made a computer model, and said: actually... it would tip over.",
+   "start": 59.561,
+   "speech_end": 65.563,
+   "end": 66.763
+  },
+  {
+   "i": 21,
+   "shot": "swim_float",
+   "text": "Too top-heavy. That big sail. Basically a dinosaur-shaped boat, with a design flaw.",
+   "start": 66.763,
+   "speech_end": 71.941,
+   "end": 72.741
+  },
+  {
+   "i": 22,
+   "shot": "swim_wade",
+   "text": "So maybe it waded instead. Standing in the shallows, like a giant, terrifying heron.",
+   "start": 72.741,
+   "speech_end": 78.116,
+   "end": 78.516
+  },
+  {
+   "i": 23,
+   "shot": "swim_pose",
+   "text": "To be fair, it looked great doing it.",
+   "start": 78.516,
+   "speech_end": 80.56,
+   "end": 81.96
+  },
+  {
+   "i": 24,
+   "shot": "swim_pose",
+   "text": "And even if it did swim, there's another problem.",
+   "start": 81.96,
+   "speech_end": 84.793,
+   "end": 84.993
+  },
+  {
+   "i": 25,
+   "shot": "n5",
+   "text": "Number five. You sink.",
+   "start": 84.993,
+   "speech_end": 86.409,
+   "end": 86.809
+  },
+  {
+   "i": 26,
+   "shot": "sink_pals",
+   "text": "Spinosaurus had super dense bones. Like a penguin. Or a hippo.",
+   "start": 86.809,
+   "speech_end": 90.722,
+   "end": 91.122
+  },
+  {
+   "i": 27,
+   "shot": "sink_dive",
+   "text": "That's great if you want to dive.",
+   "start": 91.122,
+   "speech_end": 92.433,
+   "end": 92.733
+  },
+  {
+   "i": 28,
+   "shot": "sink_dive",
+   "text": "It's less great if you want to stop diving.",
+   "start": 92.733,
+   "speech_end": 94.835,
+   "end": 97.035
+  },
+  {
+   "i": 29,
+   "shot": "n4",
+   "text": "Number four. The sail.",
+   "start": 97.035,
+   "speech_end": 98.335,
+   "end": 98.735
+  },
+  {
+   "i": 30,
+   "shot": "sail_spine",
+   "text": "The spines on its back were taller than a person. Over one and a half metres.",
+   "start": 98.735,
+   "speech_end": 102.926,
+   "end": 103.326
+  },
+  {
+   "i": 31,
+   "shot": "sail_three",
+   "text": "What was it for? Keeping warm? Cooling down?",
+   "start": 103.326,
+   "speech_end": 105.706,
+   "end": 105.906
+  },
+  {
+   "i": 32,
+   "shot": "sail_three",
+   "text": "Scientists' favourite answer is: display.",
+   "start": 105.906,
+   "speech_end": 108.553,
+   "end": 108.853
+  },
+  {
+   "i": 33,
+   "shot": "sail_glasses",
+   "text": "Which is science for: to look cool. We think.",
+   "start": 108.853,
+   "speech_end": 111.373,
+   "end": 112.373
+  },
+  {
+   "i": 34,
+   "shot": "sail_wind",
+   "text": "It also caught the wind. Probably. Don't quote me on that.",
+   "start": 112.373,
+   "speech_end": 115.403,
+   "end": 116.703
+  },
+  {
+   "i": 35,
+   "shot": "n3",
+   "text": "Number three. Your neighbourhood.",
+   "start": 116.703,
+   "speech_end": 118.352,
+   "end": 118.752
+  },
+  {
+   "i": 36,
+   "shot": "hood_rival",
+   "text": "Spinosaurus lived in North Africa, next to other giant predators, like Carcharodontosaurus.",
+   "start": 118.752,
+   "speech_end": 124.673,
+   "end": 124.873
+  },
+  {
+   "i": 37,
+   "shot": "hood_rival",
+   "text": "Its name means shark-toothed lizard. Great neighbour.",
+   "start": 124.873,
+   "speech_end": 127.845,
+   "end": 128.645
+  },
+  {
+   "i": 38,
+   "shot": "hood_queue",
+   "text": "But there weren't many big plant-eaters around. Scientists literally call this Stromer's riddle. Too many hunters. Not enough food.",
+   "start": 128.645,
+   "speech_end": 135.785,
+   "end": 136.585
+  },
+  {
+   "i": 39,
+   "shot": "hood_fish",
+   "text": "So Spinosaurus ate fish. Including a giant sawfish thing, as long as a car.",
+   "start": 136.585,
+   "speech_end": 142.065,
+   "end": 143.265
+  },
+  {
+   "i": 40,
+   "shot": "hood_snorkel",
+   "text": "It even had crocodile teeth, and nostrils halfway up its snout, so it could breathe with its face in the water.",
+   "start": 143.265,
+   "speech_end": 149.349,
+   "end": 149.749
+  },
+  {
+   "i": 41,
+   "shot": "hood_snorkel",
+   "text": "Honestly? Respect. But it gets worse.",
+   "start": 149.749,
+   "speech_end": 152.187,
+   "end": 152.387
+  },
+  {
+   "i": 42,
+   "shot": "n2",
+   "text": "Number two. Nobody knows what you look like.",
+   "start": 152.387,
+   "speech_end": 154.825,
+   "end": 155.225
+  },
+  {
+   "i": 43,
+   "shot": "redo_morph",
+   "text": "Since it was discovered, Spinosaurus has been redesigned again, and again.",
+   "start": 155.225,
+   "speech_end": 159.532,
+   "end": 159.732
+  },
+  {
+   "i": 44,
+   "shot": "redo_morph",
+   "text": "Land Spino. Swimming Spino. Wading Spino. Spino on all fours.",
+   "start": 159.732,
+   "speech_end": 164.364,
+   "end": 164.664
+  },
+  {
+   "i": 45,
+   "shot": "redo_update",
+   "text": "It's been updated more times than the apps on your phone.",
+   "start": 164.664,
+   "speech_end": 167.973,
+   "end": 168.873
+  },
+  {
+   "i": 46,
+   "shot": "redo_cafe",
+   "text": "In twenty fourteen, a scientist found new bones by tracking down a fossil hunter he'd met once. He didn't know the guy's name. Only that he had a moustache.",
+   "start": 168.873,
+   "speech_end": 177.848,
+   "end": 178.448
+  },
+  {
+   "i": 47,
+   "shot": "redo_shake",
+   "text": "He found him. It worked. Science!",
+   "start": 178.448,
+   "speech_end": 180.665,
+   "end": 181.465
+  },
+  {
+   "i": 48,
+   "shot": "redo_push",
+   "text": "But why did they need new bones in the first place? Well...",
+   "start": 181.465,
+   "speech_end": 184.008,
+   "end": 184.608
+  },
+  {
+   "i": 49,
+   "shot": "n1",
+   "text": "Number one.",
+   "start": 184.608,
+   "speech_end": 185.293,
+   "end": 185.693
+  },
+  {
+   "i": 50,
+   "shot": "bomb_museum",
+   "text": "The original Spinosaurus was found in Egypt by a German scientist named Ernst Stromer, and it went into a museum in Munich.",
+   "start": 185.693,
+   "speech_end": 193.019,
+   "end": 193.419
+  },
+  {
+   "i": 51,
+   "shot": "bomb_beg",
+   "text": "Then World War Two happened. Stromer begged the museum's director to move his fossils somewhere safe.",
+   "start": 193.419,
+   "speech_end": 198.69,
+   "end": 198.99
+  },
+  {
+   "i": 52,
+   "shot": "bomb_beg",
+   "text": "The director, a Nazi, said no.",
+   "start": 198.99,
+   "speech_end": 201.161,
+   "end": 201.961
+  },
+  {
+   "i": 53,
+   "shot": "bomb_boom",
+   "text": "In April nineteen forty-four, a bombing raid hit the museum.",
+   "start": 201.961,
+   "speech_end": 205.537,
+   "end": 207.137
+  },
+  {
+   "i": 54,
+   "shot": "bomb_dust",
+   "text": "And Spinosaurus... was gone.",
+   "start": 207.137,
+   "speech_end": 208.623,
+   "end": 210.023
+  },
+  {
+   "i": 55,
+   "shot": "bomb_dust",
+   "text": "Luckily, it had already been dead for ninety-five million years.",
+   "start": 210.023,
+   "speech_end": 213.877,
+   "end": 214.377
+  },
+  {
+   "i": 56,
+   "shot": "bomb_mop",
+   "text": "Unluckily, it was the only one they had.",
+   "start": 214.377,
+   "speech_end": 216.641,
+   "end": 217.841
+  },
+  {
+   "i": 57,
+   "shot": "bomb_mop",
+   "text": "Told you it wasn't its fault.",
+   "start": 217.841,
+   "speech_end": 219.258,
+   "end": 220.058
+  },
+  {
+   "i": 58,
+   "shot": "end_montage",
+   "text": "So. The biggest predator ever. Can't run. Might not float. Got redesigned four times, and blown up once.",
+   "start": 220.058,
+   "speech_end": 226.141,
+   "end": 226.541
+  },
+  {
+   "i": 59,
+   "shot": "end_stage",
+   "text": "And it still beat a T. rex in a movie. People are still mad about that.",
+   "start": 226.541,
+   "speech_end": 229.958,
+   "end": 230.758
+  },
+  {
+   "i": 60,
+   "shot": "end_hero",
+   "text": "Honestly? Still cooler than you.",
+   "start": 230.758,
+   "speech_end": 232.789,
+   "end": 233.789
+  },
+  {
+   "i": 61,
+   "shot": "end_slap",
+   "text": "",
+   "start": 233.789,
+   "speech_end": 233.789,
+   "end": 235.989
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook_rise",
+   "start": 0.0,
+   "end": 9.907,
+   "lines": [
+    {
+     "i": 0,
+     "shot": "hook_rise",
+     "text": "This is the biggest meat-eating dinosaur that ever lived.",
+     "start": 0.5,
+     "speech_end": 3.449,
+     "end": 3.749
+    },
+    {
+     "i": 1,
+     "shot": "hook_rise",
+     "text": "Longer than a T. rex. Bigger teeth. A sail on its back.",
+     "start": 3.749,
+     "speech_end": 7.209,
+     "end": 7.409
+    },
+    {
+     "i": 2,
+     "shot": "hook_rise",
+     "text": "And it might be the unluckiest animal in history.",
+     "start": 7.409,
+     "speech_end": 9.707,
+     "end": 9.907
+    }
+   ]
+  },
+  {
+   "id": "hook_slap",
+   "start": 9.907,
+   "end": 11.507,
+   "lines": [
+    {
+     "i": 3,
+     "shot": "hook_slap",
+     "text": "",
+     "start": 9.907,
+     "speech_end": 9.907,
+     "end": 11.507
+    }
+   ]
+  },
+  {
+   "id": "hook_q1",
+   "start": 11.507,
+   "end": 12.563,
+   "lines": [
+    {
+     "i": 4,
+     "shot": "hook_q1",
+     "text": "It can't run.",
+     "start": 11.507,
+     "speech_end": 12.413,
+     "end": 12.563
+    }
+   ]
+  },
+  {
+   "id": "hook_q2",
+   "start": 12.563,
+   "end": 13.688,
+   "lines": [
+    {
+     "i": 5,
+     "shot": "hook_q2",
+     "text": "It can't float.",
+     "start": 12.563,
+     "speech_end": 13.538,
+     "end": 13.688
+    }
+   ]
+  },
+  {
+   "id": "hook_q3",
+   "start": 13.688,
+   "end": 16.033,
+   "lines": [
+    {
+     "i": 6,
+     "shot": "hook_q3",
+     "text": "Scientists can't agree what it looks like.",
+     "start": 13.688,
+     "speech_end": 15.883,
+     "end": 16.033
+    }
+   ]
+  },
+  {
+   "id": "hook_q4",
+   "start": 16.033,
+   "end": 18.59,
+   "lines": [
+    {
+     "i": 7,
+     "shot": "hook_q4",
+     "text": "And the only skeleton... got blown up.",
+     "start": 16.033,
+     "speech_end": 17.89,
+     "end": 18.59
+    }
+   ]
+  },
+  {
+   "id": "hook_title",
+   "start": 18.59,
+   "end": 24.87,
+   "lines": [
+    {
+     "i": 8,
+     "shot": "hook_title",
+     "text": "Here are the seven worst things about being a Spinosaurus.",
+     "start": 18.59,
+     "speech_end": 22.096,
+     "end": 22.296
+    },
+    {
+     "i": 9,
+     "shot": "hook_title",
+     "text": "And number one isn't even its fault.",
+     "start": 22.296,
+     "speech_end": 24.27,
+     "end": 24.87
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "start": 24.87,
+   "end": 26.756,
+   "lines": [
+    {
+     "i": 10,
+     "shot": "n7",
+     "text": "Number seven. Your legs.",
+     "start": 24.87,
+     "speech_end": 26.356,
+     "end": 26.756
+    }
+   ]
+  },
+  {
+   "id": "legs_tilt",
+   "start": 26.756,
+   "end": 30.388,
+   "lines": [
+    {
+     "i": 11,
+     "shot": "legs_tilt",
+     "text": "Spinosaurus had a huge body... and tiny back legs.",
+     "start": 26.756,
+     "speech_end": 30.088,
+     "end": 30.388
+    }
+   ]
+  },
+  {
+   "id": "legs_factory",
+   "start": 30.388,
+   "end": 35.345,
+   "lines": [
+    {
+     "i": 12,
+     "shot": "legs_factory",
+     "text": "Like someone was building a giant dinosaur, and ran out of leg.",
+     "start": 30.388,
+     "speech_end": 34.545,
+     "end": 35.345
+    }
+   ]
+  },
+  {
+   "id": "legs_run",
+   "start": 35.345,
+   "end": 42.605,
+   "lines": [
+    {
+     "i": 13,
+     "shot": "legs_run",
+     "text": "Running? Not really its thing.",
+     "start": 35.345,
+     "speech_end": 36.784,
+     "end": 36.984
+    },
+    {
+     "i": 14,
+     "shot": "legs_run",
+     "text": "Chasing dinner across the desert was a bit like chasing a bus in flip-flops.",
+     "start": 36.984,
+     "speech_end": 41.605,
+     "end": 42.605
+    }
+   ]
+  },
+  {
+   "id": "legs_river",
+   "start": 42.605,
+   "end": 48.039,
+   "lines": [
+    {
+     "i": 15,
+     "shot": "legs_river",
+     "text": "But don't worry. It had a plan. It would just... live in the river.",
+     "start": 42.605,
+     "speech_end": 45.635,
+     "end": 45.935
+    },
+    {
+     "i": 16,
+     "shot": "legs_river",
+     "text": "Which brings us to problem number six.",
+     "start": 45.935,
+     "speech_end": 47.839,
+     "end": 48.039
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "start": 48.039,
+   "end": 50.959,
+   "lines": [
+    {
+     "i": 17,
+     "shot": "n6",
+     "text": "Number six. Nobody knows if you can swim.",
+     "start": 48.039,
+     "speech_end": 50.559,
+     "end": 50.959
+    }
+   ]
+  },
+  {
+   "id": "swim_toe",
+   "start": 50.959,
+   "end": 56.023,
+   "lines": [
+    {
+     "i": 18,
+     "shot": "swim_toe",
+     "text": "In twenty twenty, scientists found its tail. And it was a paddle. Like a giant newt.",
+     "start": 50.959,
+     "speech_end": 55.823,
+     "end": 56.023
+    }
+   ]
+  },
+  {
+   "id": "swim_zoom",
+   "start": 56.023,
+   "end": 59.561,
+   "lines": [
+    {
+     "i": 19,
+     "shot": "swim_zoom",
+     "text": "Case closed! Spinosaurus, river monster!",
+     "start": 56.023,
+     "speech_end": 58.961,
+     "end": 59.561
+    }
+   ]
+  },
+  {
+   "id": "swim_tip",
+   "start": 59.561,
+   "end": 66.763,
+   "lines": [
+    {
+     "i": 20,
+     "shot": "swim_tip",
+     "text": "Then in twenty twenty-two, another team made a computer model, and said: actually... it would tip over.",
+     "start": 59.561,
+     "speech_end": 65.563,
+     "end": 66.763
+    }
+   ]
+  },
+  {
+   "id": "swim_float",
+   "start": 66.763,
+   "end": 72.741,
+   "lines": [
+    {
+     "i": 21,
+     "shot": "swim_float",
+     "text": "Too top-heavy. That big sail. Basically a dinosaur-shaped boat, with a design flaw.",
+     "start": 66.763,
+     "speech_end": 71.941,
+     "end": 72.741
+    }
+   ]
+  },
+  {
+   "id": "swim_wade",
+   "start": 72.741,
+   "end": 78.516,
+   "lines": [
+    {
+     "i": 22,
+     "shot": "swim_wade",
+     "text": "So maybe it waded instead. Standing in the shallows, like a giant, terrifying heron.",
+     "start": 72.741,
+     "speech_end": 78.116,
+     "end": 78.516
+    }
+   ]
+  },
+  {
+   "id": "swim_pose",
+   "start": 78.516,
+   "end": 84.993,
+   "lines": [
+    {
+     "i": 23,
+     "shot": "swim_pose",
+     "text": "To be fair, it looked great doing it.",
+     "start": 78.516,
+     "speech_end": 80.56,
+     "end": 81.96
+    },
+    {
+     "i": 24,
+     "shot": "swim_pose",
+     "text": "And even if it did swim, there's another problem.",
+     "start": 81.96,
+     "speech_end": 84.793,
+     "end": 84.993
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "start": 84.993,
+   "end": 86.809,
+   "lines": [
+    {
+     "i": 25,
+     "shot": "n5",
+     "text": "Number five. You sink.",
+     "start": 84.993,
+     "speech_end": 86.409,
+     "end": 86.809
+    }
+   ]
+  },
+  {
+   "id": "sink_pals",
+   "start": 86.809,
+   "end": 91.122,
+   "lines": [
+    {
+     "i": 26,
+     "shot": "sink_pals",
+     "text": "Spinosaurus had super dense bones. Like a penguin. Or a hippo.",
+     "start": 86.809,
+     "speech_end": 90.722,
+     "end": 91.122
+    }
+   ]
+  },
+  {
+   "id": "sink_dive",
+   "start": 91.122,
+   "end": 97.035,
+   "lines": [
+    {
+     "i": 27,
+     "shot": "sink_dive",
+     "text": "That's great if you want to dive.",
+     "start": 91.122,
+     "speech_end": 92.433,
+     "end": 92.733
+    },
+    {
+     "i": 28,
+     "shot": "sink_dive",
+     "text": "It's less great if you want to stop diving.",
+     "start": 92.733,
+     "speech_end": 94.835,
+     "end": 97.035
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "start": 97.035,
+   "end": 98.735,
+   "lines": [
+    {
+     "i": 29,
+     "shot": "n4",
+     "text": "Number four. The sail.",
+     "start": 97.035,
+     "speech_end": 98.335,
+     "end": 98.735
+    }
+   ]
+  },
+  {
+   "id": "sail_spine",
+   "start": 98.735,
+   "end": 103.326,
+   "lines": [
+    {
+     "i": 30,
+     "shot": "sail_spine",
+     "text": "The spines on its back were taller than a person. Over one and a half metres.",
+     "start": 98.735,
+     "speech_end": 102.926,
+     "end": 103.326
+    }
+   ]
+  },
+  {
+   "id": "sail_three",
+   "start": 103.326,
+   "end": 108.853,
+   "lines": [
+    {
+     "i": 31,
+     "shot": "sail_three",
+     "text": "What was it for? Keeping warm? Cooling down?",
+     "start": 103.326,
+     "speech_end": 105.706,
+     "end": 105.906
+    },
+    {
+     "i": 32,
+     "shot": "sail_three",
+     "text": "Scientists' favourite answer is: display.",
+     "start": 105.906,
+     "speech_end": 108.553,
+     "end": 108.853
+    }
+   ]
+  },
+  {
+   "id": "sail_glasses",
+   "start": 108.853,
+   "end": 112.373,
+   "lines": [
+    {
+     "i": 33,
+     "shot": "sail_glasses",
+     "text": "Which is science for: to look cool. We think.",
+     "start": 108.853,
+     "speech_end": 111.373,
+     "end": 112.373
+    }
+   ]
+  },
+  {
+   "id": "sail_wind",
+   "start": 112.373,
+   "end": 116.703,
+   "lines": [
+    {
+     "i": 34,
+     "shot": "sail_wind",
+     "text": "It also caught the wind. Probably. Don't quote me on that.",
+     "start": 112.373,
+     "speech_end": 115.403,
+     "end": 116.703
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "start": 116.703,
+   "end": 118.752,
+   "lines": [
+    {
+     "i": 35,
+     "shot": "n3",
+     "text": "Number three. Your neighbourhood.",
+     "start": 116.703,
+     "speech_end": 118.352,
+     "end": 118.752
+    }
+   ]
+  },
+  {
+   "id": "hood_rival",
+   "start": 118.752,
+   "end": 128.645,
+   "lines": [
+    {
+     "i": 36,
+     "shot": "hood_rival",
+     "text": "Spinosaurus lived in North Africa, next to other giant predators, like Carcharodontosaurus.",
+     "start": 118.752,
+     "speech_end": 124.673,
+     "end": 124.873
+    },
+    {
+     "i": 37,
+     "shot": "hood_rival",
+     "text": "Its name means shark-toothed lizard. Great neighbour.",
+     "start": 124.873,
+     "speech_end": 127.845,
+     "end": 128.645
+    }
+   ]
+  },
+  {
+   "id": "hood_queue",
+   "start": 128.645,
+   "end": 136.585,
+   "lines": [
+    {
+     "i": 38,
+     "shot": "hood_queue",
+     "text": "But there weren't many big plant-eaters around. Scientists literally call this Stromer's riddle. Too many hunters. Not enough food.",
+     "start": 128.645,
+     "speech_end": 135.785,
+     "end": 136.585
+    }
+   ]
+  },
+  {
+   "id": "hood_fish",
+   "start": 136.585,
+   "end": 143.265,
+   "lines": [
+    {
+     "i": 39,
+     "shot": "hood_fish",
+     "text": "So Spinosaurus ate fish. Including a giant sawfish thing, as long as a car.",
+     "start": 136.585,
+     "speech_end": 142.065,
+     "end": 143.265
+    }
+   ]
+  },
+  {
+   "id": "hood_snorkel",
+   "start": 143.265,
+   "end": 152.387,
+   "lines": [
+    {
+     "i": 40,
+     "shot": "hood_snorkel",
+     "text": "It even had crocodile teeth, and nostrils halfway up its snout, so it could breathe with its face in the water.",
+     "start": 143.265,
+     "speech_end": 149.349,
+     "end": 149.749
+    },
+    {
+     "i": 41,
+     "shot": "hood_snorkel",
+     "text": "Honestly? Respect. But it gets worse.",
+     "start": 149.749,
+     "speech_end": 152.187,
+     "end": 152.387
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "start": 152.387,
+   "end": 155.225,
+   "lines": [
+    {
+     "i": 42,
+     "shot": "n2",
+     "text": "Number two. Nobody knows what you look like.",
+     "start": 152.387,
+     "speech_end": 154.825,
+     "end": 155.225
+    }
+   ]
+  },
+  {
+   "id": "redo_morph",
+   "start": 155.225,
+   "end": 164.664,
+   "lines": [
+    {
+     "i": 43,
+     "shot": "redo_morph",
+     "text": "Since it was discovered, Spinosaurus has been redesigned again, and again.",
+     "start": 155.225,
+     "speech_end": 159.532,
+     "end": 159.732
+    },
+    {
+     "i": 44,
+     "shot": "redo_morph",
+     "text": "Land Spino. Swimming Spino. Wading Spino. Spino on all fours.",
+     "start": 159.732,
+     "speech_end": 164.364,
+     "end": 164.664
+    }
+   ]
+  },
+  {
+   "id": "redo_update",
+   "start": 164.664,
+   "end": 168.873,
+   "lines": [
+    {
+     "i": 45,
+     "shot": "redo_update",
+     "text": "It's been updated more times than the apps on your phone.",
+     "start": 164.664,
+     "speech_end": 167.973,
+     "end": 168.873
+    }
+   ]
+  },
+  {
+   "id": "redo_cafe",
+   "start": 168.873,
+   "end": 178.448,
+   "lines": [
+    {
+     "i": 46,
+     "shot": "redo_cafe",
+     "text": "In twenty fourteen, a scientist found new bones by tracking down a fossil hunter he'd met once. He didn't know the guy's name. Only that he had a moustache.",
+     "start": 168.873,
+     "speech_end": 177.848,
+     "end": 178.448
+    }
+   ]
+  },
+  {
+   "id": "redo_shake",
+   "start": 178.448,
+   "end": 181.465,
+   "lines": [
+    {
+     "i": 47,
+     "shot": "redo_shake",
+     "text": "He found him. It worked. Science!",
+     "start": 178.448,
+     "speech_end": 180.665,
+     "end": 181.465
+    }
+   ]
+  },
+  {
+   "id": "redo_push",
+   "start": 181.465,
+   "end": 184.608,
+   "lines": [
+    {
+     "i": 48,
+     "shot": "redo_push",
+     "text": "But why did they need new bones in the first place? Well...",
+     "start": 181.465,
+     "speech_end": 184.008,
+     "end": 184.608
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "start": 184.608,
+   "end": 185.693,
+   "lines": [
+    {
+     "i": 49,
+     "shot": "n1",
+     "text": "Number one.",
+     "start": 184.608,
+     "speech_end": 185.293,
+     "end": 185.693
+    }
+   ]
+  },
+  {
+   "id": "bomb_museum",
+   "start": 185.693,
+   "end": 193.419,
+   "lines": [
+    {
+     "i": 50,
+     "shot": "bomb_museum",
+     "text": "The original Spinosaurus was found in Egypt by a German scientist named Ernst Stromer, and it went into a museum in Munich.",
+     "start": 185.693,
+     "speech_end": 193.019,
+     "end": 193.419
+    }
+   ]
+  },
+  {
+   "id": "bomb_beg",
+   "start": 193.419,
+   "end": 201.961,
+   "lines": [
+    {
+     "i": 51,
+     "shot": "bomb_beg",
+     "text": "Then World War Two happened. Stromer begged the museum's director to move his fossils somewhere safe.",
+     "start": 193.419,
+     "speech_end": 198.69,
+     "end": 198.99
+    },
+    {
+     "i": 52,
+     "shot": "bomb_beg",
+     "text": "The director, a Nazi, said no.",
+     "start": 198.99,
+     "speech_end": 201.161,
+     "end": 201.961
+    }
+   ]
+  },
+  {
+   "id": "bomb_boom",
+   "start": 201.961,
+   "end": 207.137,
+   "lines": [
+    {
+     "i": 53,
+     "shot": "bomb_boom",
+     "text": "In April nineteen forty-four, a bombing raid hit the museum.",
+     "start": 201.961,
+     "speech_end": 205.537,
+     "end": 207.137
+    }
+   ]
+  },
+  {
+   "id": "bomb_dust",
+   "start": 207.137,
+   "end": 214.377,
+   "lines": [
+    {
+     "i": 54,
+     "shot": "bomb_dust",
+     "text": "And Spinosaurus... was gone.",
+     "start": 207.137,
+     "speech_end": 208.623,
+     "end": 210.023
+    },
+    {
+     "i": 55,
+     "shot": "bomb_dust",
+     "text": "Luckily, it had already been dead for ninety-five million years.",
+     "start": 210.023,
+     "speech_end": 213.877,
+     "end": 214.377
+    }
+   ]
+  },
+  {
+   "id": "bomb_mop",
+   "start": 214.377,
+   "end": 220.058,
+   "lines": [
+    {
+     "i": 56,
+     "shot": "bomb_mop",
+     "text": "Unluckily, it was the only one they had.",
+     "start": 214.377,
+     "speech_end": 216.641,
+     "end": 217.841
+    },
+    {
+     "i": 57,
+     "shot": "bomb_mop",
+     "text": "Told you it wasn't its fault.",
+     "start": 217.841,
+     "speech_end": 219.258,
+     "end": 220.058
+    }
+   ]
+  },
+  {
+   "id": "end_montage",
+   "start": 220.058,
+   "end": 226.541,
+   "lines": [
+    {
+     "i": 58,
+     "shot": "end_montage",
+     "text": "So. The biggest predator ever. Can't run. Might not float. Got redesigned four times, and blown up once.",
+     "start": 220.058,
+     "speech_end": 226.141,
+     "end": 226.541
+    }
+   ]
+  },
+  {
+   "id": "end_stage",
+   "start": 226.541,
+   "end": 230.758,
+   "lines": [
+    {
+     "i": 59,
+     "shot": "end_stage",
+     "text": "And it still beat a T. rex in a movie. People are still mad about that.",
+     "start": 226.541,
+     "speech_end": 229.958,
+     "end": 230.758
+    }
+   ]
+  },
+  {
+   "id": "end_hero",
+   "start": 230.758,
+   "end": 233.789,
+   "lines": [
+    {
+     "i": 60,
+     "shot": "end_hero",
+     "text": "Honestly? Still cooler than you.",
+     "start": 230.758,
+     "speech_end": 232.789,
+     "end": 233.789
+    }
+   ]
+  },
+  {
+   "id": "end_slap",
+   "start": 233.789,
+   "end": 235.989,
+   "lines": [
+    {
+     "i": 61,
+     "shot": "end_slap",
+     "text": "",
+     "start": 233.789,
+     "speech_end": 233.789,
+     "end": 235.989
+    }
+   ]
+  }
+ ]
+}
