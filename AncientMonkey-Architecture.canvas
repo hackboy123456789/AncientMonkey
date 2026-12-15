@@ -1,0 +1,376 @@
+{
+  "nodes": [
+    {
+      "id": "112df553b8531e1e",
+      "type": "group",
+      "x": -40,
+      "y": -40,
+      "width": 1500,
+      "height": 820,
+      "label": "Core (Main.cs / AncientMonkey.cs)",
+      "color": "5"
+    },
+    {
+      "id": "ebdaaa3b7680ab4c",
+      "type": "group",
+      "x": -40,
+      "y": 860,
+      "width": 1500,
+      "height": 560,
+      "label": "In-game shop (MenuUi)",
+      "color": "2"
+    },
+    {
+      "id": "b4275931577a1023",
+      "type": "group",
+      "x": 1540,
+      "y": -40,
+      "width": 1900,
+      "height": 1460,
+      "label": "Content (Weapons-Ability/)",
+      "color": "4"
+    },
+    {
+      "id": "6b302c8c7e771674",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 260,
+      "text": "# AncientMonkeyTower\n`AncientMonkey.cs`\n\n- Base: Dart Monkey, cost **$100**\n- No upgrade paths (0/0/0)\n- Starts weak: pierce 1, range 30, rate 2.5\n- Grows only through weapons and abilities bought in-game",
+      "color": "6"
+    },
+    {
+      "id": "fadb2b4eccde056d",
+      "type": "text",
+      "x": 500,
+      "y": 0,
+      "width": 460,
+      "height": 340,
+      "text": "# AncientMonkey : BloonsTD6Mod\n`Main.cs`\n\n**Settings:** Sandbox Mode, starting slot counts (new weapon 3, stronger weapon 3, ability 1)\n\n**State:** costs, rarity chances, slot levels, luck level\n\n**Hooks:** OnApplicationStart, OnTowerSelected/Deselected, OnTowerSold, OnRestart → `Reset()`",
+      "color": "5"
+    },
+    {
+      "id": "2f9fbce120424f1b",
+      "type": "text",
+      "x": 1020,
+      "y": 0,
+      "width": 400,
+      "height": 300,
+      "text": "## Startup registration\n`OnApplicationStart`\n\nCollects every `WeaponTemplate` and sorts its name and icon into the list for its rarity (`Common.CommonWpn`, `Rare.RareWpn`, …).\n\nEvery `AbilityTemplate` goes into `AbilityClass.AbilityName`."
+    },
+    {
+      "id": "731155aac1d2dd3d",
+      "type": "text",
+      "x": 0,
+      "y": 400,
+      "width": 460,
+      "height": 340,
+      "text": "## Luck system\n\nEach rarity has a threshold (`rareChance` 85, `epicChance` 100, …). A card rolls 1–100; beating a lower threshold gives a better rarity.\n\nEvery purchase **lowers** the thresholds (e.g. rare −5, epic −1.45), scaled up by `ExtraLuckLevel` (max 20, bought in Extra panel).\n\nStronger-weapon cards have their own set of chances.",
+      "color": "3"
+    },
+    {
+      "id": "b6397b3450c78b8d",
+      "type": "text",
+      "x": 520,
+      "y": 400,
+      "width": 440,
+      "height": 340,
+      "text": "## Cost scaling\n\n| Purchase | Start | Growth |\n|---|---|---|\n| New Weapon | $250 | +base, base ×1.06 |\n| Stronger Weapon | $1100 | +base, base ×1.06 |\n| New Ability | $6500 | +$1750 |\n| Extra slots | $80k / $100k / $160k | one-off |\n\nSpend is added to `tower.worth` (sell value)."
+    },
+    {
+      "id": "dca50eb46260509d",
+      "type": "text",
+      "x": 1020,
+      "y": 400,
+      "width": 400,
+      "height": 200,
+      "text": "## Sandbox Mode\n\nReplaces random cards with a pick-any panel (`SandBox…Panel`), using each weapon's `SandboxIndex`.",
+      "color": "1"
+    },
+    {
+      "id": "4bab55422b566cab",
+      "type": "text",
+      "x": 0,
+      "y": 900,
+      "width": 340,
+      "height": 220,
+      "text": "### New Weapon\n`NewWeapon` → `NewWeaponPanel`\n\nRolls a rarity per slot, shows cards. `WeaponSelected` calls the weapon's `EditTower`."
+    },
+    {
+      "id": "ff8f836ef8a18ebc",
+      "type": "text",
+      "x": 370,
+      "y": 900,
+      "width": 340,
+      "height": 220,
+      "text": "### Stronger Weapon\n`StrongWeapon` → `StrongWeaponPanel`\n\nCards with damage / pierce / attack-speed / range / money boosts, applied by `StrongWpnSelected`."
+    },
+    {
+      "id": "af5dbdce222183ea",
+      "type": "text",
+      "x": 740,
+      "y": 900,
+      "width": 340,
+      "height": 220,
+      "text": "### New Ability\n`NewAbility` → `NewAbilityPanel`\n\n`AbilitySelected` applies an `AbilityTemplate`."
+    },
+    {
+      "id": "f0f01bc3f11d7344",
+      "type": "text",
+      "x": 1110,
+      "y": 900,
+      "width": 320,
+      "height": 220,
+      "text": "### Extra panel\n`ExtraPanel`\n\nBuy extra card slots for each shop and Extra Luck levels."
+    },
+    {
+      "id": "7ea70c4533556f39",
+      "type": "text",
+      "x": 0,
+      "y": 1170,
+      "width": 700,
+      "height": 200,
+      "text": "### Upgrade panel\n`Upgrade1Panel`: a tower upgrade with trade-offs\n- Greatly increased luck\n- New / Stronger Weapon cost increased\n- New Ability cost decreased"
+    },
+    {
+      "id": "500e7c6d0dfc35c1",
+      "type": "text",
+      "x": 1580,
+      "y": 0,
+      "width": 560,
+      "height": 300,
+      "text": "# WeaponTemplate (abstract)\n\n- `WeaponName`, `Icon`, `SandboxIndex`\n- `WeaponRarity`: Common → Rare → Epic → Legendary → Exotic → Godly\n- `EditTower(Tower)`: adds the attack\n- `IsCamo`, `IsLead`\n\nNew weapons: subclass this (see the repo wiki).",
+      "color": "4"
+    },
+    {
+      "id": "7a9e622bfdc6c3b8",
+      "type": "text",
+      "x": 2200,
+      "y": 0,
+      "width": 560,
+      "height": 300,
+      "text": "# AbilityTemplate (abstract)\n\n- `AbilityName`, `Icon`\n- `EditTower(Tower)`\n- `IsCamo`, `IsLead`",
+      "color": "4"
+    },
+    {
+      "id": "b4b49f96344de866",
+      "type": "text",
+      "x": 2820,
+      "y": 0,
+      "width": 580,
+      "height": 300,
+      "text": "## README is out of date\n\nREADME lists 15/17/20/16/13/4 weapons and 13 abilities.\n\nThe code currently defines **21 / 24 / 28 / 24 / 14 / 5** weapons and **21** abilities (counts below).\n\nNot changed here; noted only.",
+      "color": "1"
+    },
+    {
+      "id": "a1dc7e93def713d2",
+      "type": "text",
+      "x": 1580,
+      "y": 360,
+      "width": 420,
+      "height": 500,
+      "text": "## Common (21)\n`Common.cs`\n\nDart, Boomerang, Tack, Nail, Glue, Bomb, Magic, Quincy, Shuriken, Obyn, Sauda, Gwendolin, Ezili, Sniper, Thorn, Sub, MonkeyAce, HeliPilot, Acid, Shell, Ice"
+    },
+    {
+      "id": "7b3ed64a4373fda8",
+      "type": "text",
+      "x": 2040,
+      "y": 360,
+      "width": 420,
+      "height": 500,
+      "text": "## Rare (24)\n`Rare.cs`\n\nLaserBlasts, HotRang, Crossbow, Cluster, WhiteHotSpikes, GreaterProduction, HeartOfThunder, DoubleShot, WallOfFire, AirburstDarts, HotShot, LargeCalibre, Churchill, Adora, Etienne, Psi, TripleShot, BurnyStuff, LotsMoreDarts, QuadDarts, FasterBarrelSpin, FasterEngineering, MissileLauncher, BladeShooter",
+      "color": "5"
+    },
+    {
+      "id": "6d416f069d08ec6b",
+      "type": "text",
+      "x": 2500,
+      "y": 360,
+      "width": 420,
+      "height": 500,
+      "text": "## Epic (28)\n`Epic.cs`\n\nPlasmaBlasts, DragonsBreath, RecursiveCluster, BouncingBullet, StickyBomb, SpikedBalls, BananaPlantation, BloonTrap, HydraRocketPods, Destroyer, MoabGlue, Icicles, Overdrive, DruidOfTheJungle, BallisticMissile, SentryExpert, BloonLiquefier, RingOfFire, MoabAssassin, SharpShooter, TheBigOne, OperationDartStorm, ArtilleryBattery, FullAutoRifle, ArmorPiercingDarts, DarkKnight, MarketPlace, FavoredTrades",
+      "color": "6"
+    },
+    {
+      "id": "4f377e31380b13f4",
+      "type": "text",
+      "x": 2960,
+      "y": 360,
+      "width": 420,
+      "height": 500,
+      "text": "## Legendary (24)\n`Legendary.cs`\n\nUltraJuggernaut, BloonSolver, SuperBrittle, TackZone, BombBlitz, PermaCharge, EliteDefender, SubCommander, PlasmaAccelerator, ArcaneSpike, SunAvatar, SpikedMines, BananaResearchFacility, SentryChampion, GlaiveLord, SpiritOfTheForest, CrossBowMaster, MoabEliminator, IcicleImpale, CrippleMOAB, SkyShredder, TheBiggestOne, GrandmasterNinja, PermaSpike",
+      "color": "2"
+    },
+    {
+      "id": "ff44c6df1b35ade0",
+      "type": "text",
+      "x": 1580,
+      "y": 900,
+      "width": 420,
+      "height": 480,
+      "text": "## Exotic (14)\n`Exotic.cs`\n\nLegendOfTheNight, SuperMines, BananaCentral, XXXLTrap, Archmage, MAD, RayOfDoom, AvatarOfWrath, InfernoRing, BloonCrush, MoabDomination, PermaBrew, SuperStorm, FlyingFortress",
+      "color": "1"
+    },
+    {
+      "id": "f4dcf0aa5568a469",
+      "type": "text",
+      "x": 2040,
+      "y": 900,
+      "width": 420,
+      "height": 480,
+      "text": "## Godly (5)\n`Godly.cs`\n\nApexPlasmaMaster, GlaiveDominus, AscendedShadow, GoliathDoomship, MasterBuilder",
+      "color": "3"
+    },
+    {
+      "id": "8b384f7acad090c8",
+      "type": "text",
+      "x": 2500,
+      "y": 900,
+      "width": 880,
+      "height": 480,
+      "text": "## Abilities (21)\n`Ability.cs`\n\nMIB, SummoningPhoenix, Teleportation, BladeMaelstrom, TechTerror, SpikeStorm, Overclock, FirstStrikeCapability, EliteSniper, SnowStorm, CarpetOfSpike, MoabEliminator, MonkeyNomics, PermaPhoenix, FireStorm, MOABHex, BallOfLight, PermaUCAV, PsionicScream, MOABBarrage, BenjaminEndOfRoundCash",
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "fb76a2280cf66fa5",
+      "fromNode": "fadb2b4eccde056d",
+      "toNode": "6b302c8c7e771674",
+      "toEnd": "arrow",
+      "label": "defines",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "98024708e0e618bf",
+      "fromNode": "fadb2b4eccde056d",
+      "toNode": "2f9fbce120424f1b",
+      "toEnd": "arrow",
+      "label": "runs at start",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "9ce2a6d0b4f6ecc0",
+      "fromNode": "2f9fbce120424f1b",
+      "toNode": "500e7c6d0dfc35c1",
+      "toEnd": "arrow",
+      "label": "collects",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "7daccf5e2d37bd0c",
+      "fromNode": "fadb2b4eccde056d",
+      "toNode": "731155aac1d2dd3d",
+      "toEnd": "arrow",
+      "label": "holds chances",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "70b2f13c086a72c2",
+      "fromNode": "fadb2b4eccde056d",
+      "toNode": "b6397b3450c78b8d",
+      "toEnd": "arrow",
+      "label": "holds costs",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "9f5f1ae0bbf6c530",
+      "fromNode": "fadb2b4eccde056d",
+      "toNode": "dca50eb46260509d",
+      "toEnd": "arrow",
+      "label": "setting",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "fe544d6d85916bef",
+      "fromNode": "6b302c8c7e771674",
+      "toNode": "4bab55422b566cab",
+      "toEnd": "arrow",
+      "label": "select tower → menu",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "bce714009a68be8b",
+      "fromNode": "731155aac1d2dd3d",
+      "toNode": "4bab55422b566cab",
+      "toEnd": "arrow",
+      "label": "rarity roll"
+    },
+    {
+      "id": "317812e76d93de7f",
+      "fromNode": "731155aac1d2dd3d",
+      "toNode": "ff8f836ef8a18ebc",
+      "toEnd": "arrow",
+      "label": "rarity roll"
+    },
+    {
+      "id": "ccd38a8d3ec08283",
+      "fromNode": "b6397b3450c78b8d",
+      "toNode": "af5dbdce222183ea",
+      "toEnd": "arrow",
+      "label": "price"
+    },
+    {
+      "id": "32ef5d8aa0b59939",
+      "fromNode": "f0f01bc3f11d7344",
+      "toNode": "731155aac1d2dd3d",
+      "toEnd": "arrow",
+      "label": "buys luck levels",
+      "fromSide": "top",
+      "toSide": "right"
+    },
+    {
+      "id": "31a8abc53a8b680e",
+      "fromNode": "7ea70c4533556f39",
+      "toNode": "731155aac1d2dd3d",
+      "toEnd": "arrow",
+      "label": "boosts",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "8275004f9c5266a2",
+      "fromNode": "4bab55422b566cab",
+      "toNode": "500e7c6d0dfc35c1",
+      "toEnd": "arrow",
+      "label": "EditTower",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "id": "0d1c69c6f5b4f599",
+      "fromNode": "af5dbdce222183ea",
+      "toNode": "7a9e622bfdc6c3b8",
+      "toEnd": "arrow",
+      "label": "EditTower",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "id": "2a82d61ed369f4cd",
+      "fromNode": "a1dc7e93def713d2",
+      "toNode": "500e7c6d0dfc35c1",
+      "toEnd": "arrow",
+      "label": "subclass",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "c92729f0f742d71f",
+      "fromNode": "8b384f7acad090c8",
+      "toNode": "7a9e622bfdc6c3b8",
+      "toEnd": "arrow",
+      "label": "subclass",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ]
+}
