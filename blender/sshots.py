@@ -109,6 +109,10 @@ def couch(name='couch', loc=(0, 0, 0), heading=0, s=1.0):
     box(name + '_back', (2.2, 0.25, 0.7), (0, -0.4, 0.95), c, root)
     for sd in (1, -1):
         box(f'{name}_arm{sd}', (0.25, 0.9, 0.55), (1.0 * sd, 0, 0.75), c, root)
+        sphere(f'{name}_cush{sd}', (0.45 * sd, 0.05, 0.72), (0.44, 0.38, 0.12), pbr(name + '_cm', '#6a8ac8', rough=0.4, spec=0.7), root, 16)
+        sphere(f'{name}_back{sd}', (0.45 * sd, -0.3, 1.05), (0.42, 0.12, 0.28), pbr(name + '_cm', '#6a8ac8', rough=0.4, spec=0.7), root, 16)
+    for k in range(3):   # dripping water
+        sphere(f'{name}_drip{k}', (-0.6 + 0.6 * k, 0.46, 0.22), (0.04, 0.04, 0.07), pbr('drip', '#bfe6ff', rough=0.05, spec=0.9), root, 8)
     return root
 
 
@@ -121,8 +125,8 @@ def victorian(name, loc, heading, coat='#3a2e26'):
     """1800s scientist: dark coat, top hat."""
     h = human(name, loc, heading, shirt=coat, pants='#2a2420', skin='#d8a888')
     hm = pbr(name + '_top', '#161412', rough=0.6)
-    cone(name + '_hat', 0.13, 0.13, 0.28, (0, 0, 1.92), hm, h, 16)
-    cone(name + '_brim', 0.22, 0.22, 0.02, (0, 0, 1.8), hm, h, 16)
+    cone(name + '_hat', 0.11, 0.115, 0.24, (0, 0, 1.74), hm, h, 24)
+    cone(name + '_brim', 0.2, 0.2, 0.02, (0, 0, 1.73), hm, h, 24)
     return h
 
 
@@ -174,9 +178,11 @@ def S_p1_brain(C):
     a.breathe(0, N)
     hologram(a.root, '#5ad0ff', 2.2)
     hw = a.head_world(0)
-    br = brain('brain', (0.1, 0, 0.08), 0.12, a.head)
+    br = brain('brain', (0.12, 0, 0.06), 0.2, a.head)
+    hologram(br, '#ff6fa0', 6.0)
     fb = frame_of(C, 'brain', 1, 0.35)
-    pop_in(br, fb, 0.12, 6)
+    pop_in(br, fb, 0.2, 6)
+    point('brainglow', (hw.x + 0.1, hw.y - 0.3, hw.z + 0.1), '#ff6fa0', 60, 0.1)
     point('bl', (hw.x, hw.y - 1.0, hw.z + 0.6), '#ff9ab0', 120, 0.3)
     point('key', (2, -6, 5), '#bfe8ff', 2000, 1.0)
     ft = frame_of(C, 'truck', 1, 0.85)
@@ -203,9 +209,11 @@ def S_p1_butt(C):
     hp = a.hip_world(0)
     sp = sphere('space', (hp.x, 0, hp.z + 0.1), (0.5, 0.45, 0.4), pbr('void', '#120c0a', rough=0.9, alpha=0.55))
     pop_in(sp, fh, 1.0, 6)
-    pop_out(sp, fb - 4, 1.0, 4)
+    pop_out(sp, fsec - 2, 1.0, 4)
     bb = brain('buttbrain', (hp.x, 0, hp.z + 0.15), 0.9)
-    pop_in(bb, fb - 2, 0.9, 6)
+    hologram(bb, '#ff6fa0', 3.0)
+    fsec = frame_of(C, 'second', 1, 0.7)
+    pop_in(bb, fsec, 0.9, 6)
     wobble(bb, 'rotation_euler', 2, 0.15, 18)
     for s, f in ((s1, fh), (s2, fh + 6)):
         key(s, 'rotation_euler', f - 1, s.rotation_euler[:])
@@ -371,8 +379,21 @@ def S_p2_wrong(C):
     hz = hz_of(ter)
     sign = box('namesign', (0.08, 2.6, 0.7), (2.6, -3.4, hz + 1.4), pbr('sign_m', '#efe7d2', rough=0.6))
     post = box('signpost', (0.1, 0.1, 1.4), (2.6, -3.4, hz + 0.7), pbr('wood', '#6a4a2e', rough=0.7))
-    pop_in(sign, fst - 3, 1.0, 5)
-    pop_in(post, fst - 3, 1.0, 5)
+    cu = bpy.data.curves.new('signtxt', 'FONT')
+    cu.body = 'STEGOSAURUS\n= ROOF LIZARD'
+    cu.align_x = 'CENTER'
+    cu.align_y = 'CENTER'
+    cu.size = 0.26
+    cu.extrude = 0.01
+    tx = bpy.data.objects.new('signtxt', cu)
+    bpy.context.scene.collection.objects.link(tx)
+    tx.data.materials.append(pbr('signink', '#2a1c12', rough=0.7))
+    tx.location = (2.66, -3.4, hz + 1.4)
+    tx.rotation_euler = (R(90), 0, R(90))
+    tx.parent = None
+    for o in (sign, post):
+        pop_in(o, fst - 3, 1.0, 5)
+    pop_in(tx, fst - 3, 1.0, 5)
     cam = Cam(26, 5)
     cam.at(0, (2.5, -11.0, hz + 1.8), (-0.6, 0, hz + 1.8))
     cam.at(fu + 8, (3.0, -10.0, hz + 1.6), (-0.4, 0, hz + 2.0))
@@ -431,12 +452,13 @@ def S_p3_thin(C):
     museum_room()
     a = Stego('a', (0, 0, 0), 0)
     a.stand(0)
-    vein = pbr('veins', '#ff3a3a', rough=0.4, emit='#ff2a2a', emit_s=3.0)
+    vein = pbr('veins', '#ff3a3a', rough=0.4, emit='#ff2a2a', emit_s=8.0)
     fv = frame_of(C, 'channels', 1, 0.45)
     for i, p in enumerate(a.plates):
         for k in range(3):
-            c = cone(f'vein{i}_{k}', 0.015, 0.008, 0.7 * p.dimensions.z, (0.12 * (k - 1) * p.dimensions.x, 0, 0.05), vein, p, 6)
-            pop_in(c, fv + i, 1.0, 4)
+            for sd in (1, -1):
+                c = cone(f'vein{i}_{k}{sd}', 0.035, 0.012, 0.75 * p.dimensions.z, (0.16 * (k - 1) * p.dimensions.x, 0.045 * sd, 0.05), vein, p, 8)
+                pop_in(c, fv + i, 1.0, 4)
     fside = frame_of(C, 'side', 1, 0.8)
     point('key', (2, -7, 6), '#fff1dc', 6000, 1.0)
     point('rim', (-4, 6, 4), '#9ad0ff', 1200, 1.0)
@@ -456,11 +478,11 @@ def S_p3_side(C):
     hz = hz_of(ter)
     r = allosaurus('allo', place_on(ter, 0.6, -11), 90, 0.62)
     fa = frame_of(C, 'nothing', 1, 0.25)
-    rex_walk(r, ter, 0, fa, (0.4, -11), (0.4, -4.2), 90, 26)
+    rex_walk(r, ter, 0, fa, (0.4, -11), (0.4, -5.0), 90, 26)
     r.stand(fa + 1)
     r.jawk(fa - 6, 36)
-    r.body_rot(fa, 18, 0, 0)
-    r.head_rot(fa, 20, 0, 0)
+    r.body_rot(fa, 26, 0, 0)
+    r.head_rot(fa, 28, 0, 0)
     r.jawk(fa + 4, 4)
     a.body_rot(fa + 2, 0, 6, 0)
     a.body_rot(fa + 12, 0, 0, 0)
@@ -549,19 +571,20 @@ def S_p4_spikes(C):
     ter = plains(seed=33, clear=30, az=40, el=30, trees=40, ferns=70, fern_r=(14, 70))
     a = Stego('a', place_on(ter, 0, 0), 0)
     a.stand(0)
-    a.tail_sway(0, N, 90, 14)
+    a.tail_pose(0, 0, -4)
     hz = hz_of(ter)
     tw = a.thag_world(0)
     fa = frame_of(C, 'arm', 1, 0.45)
-    h = human('guy', place_on(ter, tw.x + 0.2, tw.y - 1.6), 90, shirt='#3a7ac4')
+    h = human('guy', place_on(ter, tw.x + 0.15, tw.y - 1.15), 90, shirt='#3a7ac4')
     pop_in(h, fa - 6, 1.0, 5)
     arm = [o for o in h.children if o.name.endswith('_arm1')]
     if arm:
         key(arm[0], 'rotation_euler', fa - 2, (0, 0, 0))
         key(arm[0], 'rotation_euler', fa + 6, (R(-80), 0, 0))
-    cam = Cam(26, 5)
-    cam.at(0, (tw.x + 2.5, -6.5, hz + 1.5), (tw.x, tw.y, tw.z))
-    cam.at(N, (tw.x + 1.5, -5.2, hz + 1.3), (tw.x, tw.y - 0.6, tw.z - 0.2))
+    cam = Cam(30, 5)
+    # above and to the side: all four spikes spread apart, person right beside them
+    cam.at(0, (tw.x + 1.2, tw.y - 4.2, tw.z + 2.6), (tw.x - 0.1, tw.y - 0.2, tw.z))
+    cam.at(N, (tw.x + 0.6, tw.y - 4.6, tw.z + 2.2), (tw.x - 0.1, tw.y - 0.5, tw.z))
 
 
 def S_p4_comic(C):
@@ -595,20 +618,38 @@ def S_p4_comic(C):
 def S_p4_works(C):
     N = C.N
     museum_room()
-    bn = fossil_bone('vert', (0, 0, 1.2), 1.4)
-    stand_ = box('plinth', (1.4, 1.4, 0.8), (0, 0, 0.4), pbr('plinth_m', '#2a2622', rough=0.5))
-    spot('sp', (0, -3, 5), (0, 0, 1.2), '#fff4dc', 3000, 35)
-    point('rim', (-3, 3, 3), '#9ad0ff', 600, 0.5)
+    bm = bone_mat('vert_m', '#dccfae', '#8a7350', rough=0.7)
+    root = empty('vert', (0, 0, 1.25))
+    root.rotation_euler = (0, 0, R(-20))
+    # caudal vertebra: round centrum facing the camera, neural spine up, chevron down, side processes
+    limb('vert_c', [(0, 0.3, 0), (0, -0.3, 0)], [(0.36, 0.36), (0.34, 0.34)], bm, root)
+    limb('vert_sp', [(0, 0.05, 0.3), (0, 0.15, 0.95)], [(0.1, 0.16), (0.06, 0.08)], bm, root)
+    limb('vert_ch', [(0, 0.05, -0.3), (0, 0.18, -0.85)], [(0.08, 0.12), (0.05, 0.06)], bm, root)
+    for sd in (1, -1):
+        limb(f'vert_tp{sd}', [(0.3 * sd, 0.0, 0.05), (0.7 * sd, 0.05, 0.1)], [(0.08, 0.1), (0.05, 0.06)], bm, root)
+    # the wound: a clean round hole on the front face, with a pale broken rim
+    hole = cone('vert_hole', 0.13, 0.11, 0.25, (0.08, -0.37, 0.02), pbr('hole_m', '#120a06', rough=0.95), root, 24, rot=(R(90), 0, 0))
+    rim = cone('vert_rim', 0.17, 0.17, 0.02, (0.08, -0.36, 0.02), bone_mat('rim_m', '#f0e6cc', '#b09870', rough=0.6), root, 24, rot=(R(90), 0, 0))
+    box('plinth', (1.6, 1.6, 0.8), (0, 0, 0.4), pbr('plinth_m', '#2a2622', rough=0.5))
+    spot('sp', (1.0, -3.5, 3.5), (0.1, -0.3, 1.25), '#fff4dc', 5000, 35)
+    point('fillp', (-1.5, -2.5, 1.8), '#cfe0ff', 500, 0.5)
+    fh = frame_of(C, 'hole', 1, 0.45)
     fm = frame_of(C, 'match', 1, 0.8)
-    sm = pbr('spike_holo', '#ffcc66', rough=0.3, alpha=0.6, emit='#ffcc66', emit_s=2.0)
-    spk = cone('spike', 0.18, 0.0, 1.4, (3.0, 0.0, 1.27), sm, None, 12, rot=(0, R(-90), 0))
-    vis(spk, fm - 10)
-    key(spk, 'location', fm - 10, (3.0, 0, 1.27))
-    key(spk, 'location', fm + 2, (0.42 * 1.4 + 0.65, 0, 1.27))
+    # a real stego tail spike (same material) slides into the hole on 'best match'
+    spm = horn_mat('spike_m2', '#e6dcc0', '#5a4a34', axis='X', rough=0.4)
+    spk = cone('spike', 0.12, 0.0, 1.3, (0, 0, 0), spm, None, 16, rot=(R(-90), 0, 0))
+    hw = wpos(hole)
+    vis(spk, fm - 14)
+    key(spk, 'location', fm - 14, (hw.x, hw.y - 2.6, hw.z))
+    key(spk, 'location', fm + 2, (hw.x, hw.y - 1.05, hw.z))
+    pt = point('hit', (hw.x, hw.y - 0.5, hw.z), '#ffd27a', 0.0, 0.2)
+    key(pt.data, 'energy', fm + 1, 0.0)
+    key(pt.data, 'energy', fm + 3, 400.0)
+    key(pt.data, 'energy', fm + 12, 0.0)
     cam = Cam(40, 5)
-    cam.at(0, (0.5, -4.5, 2.2), (0, 0, 1.2))
-    cam.at(fm - 12, (1.5, -3.0, 1.6), (0.3, 0, 1.25))
-    cam.at(N, (1.8, -2.6, 1.5), (0.4, 0, 1.25))
+    cam.at(0, (0.6, -5.0, 2.0), (0.05, -0.2, 1.3))
+    cam.at(fh, (0.5, -3.4, 1.55), (0.08, -0.35, 1.28))
+    cam.at(N, (1.6, -3.4, 1.6), (0.05, -0.6, 1.27))
 
 
 def S_p4_joke(C):
@@ -617,27 +658,34 @@ def S_p4_joke(C):
     a = Stego('a', place_on(ter, 0, 0), 0)
     a.stand(0)
     hz = hz_of(ter)
-    tw = a.thag_world(0)
-    r = allosaurus('allo', place_on(ter, tw.x - 0.5, -4.2), 100, 0.62)
-    r.stand(0)
     fh = frame_of(C, 'hits', 1, 0.4)
     a.tail_swing(fh, -1, 120)
-    r.body_rot(fh + 2, -8, 0, 0)
-    r.body_rot(fh + 10, -20, 12, 0)
+    hit = a.thag_world(fh)               # where the spikes are at the moment of impact
+    # stand the Allosaurus so its shin is right there
+    r = allosaurus('allo', place_on(ter, hit.x + 0.6, hit.y + 1.3), 165, 0.62)
+    r.stand(0)
+    r.body_rot(fh, 0, 0, 0)
+    r.body_rot(fh + 3, -10, 14, 0)       # stagger
+    r.body_rot(fh + 12, -22, 10, 0)
     r.head_rot(fh + 10, -30, 0, 15)
     r.jawk(fh + 4, 40)
+    key(r.root, 'location', fh, place_on(ter, hit.x + 0.6, hit.y + 1.3))
+    key(r.root, 'location', fh + 10, place_on(ter, hit.x + 1.0, hit.y + 2.4))
     fl = frame_of(C, 'laughing', 1, 0.85)
     r.body_rot(fl, -12, 8, 0)
     r.head_rot(fl, -10, -25, -10)
     r.jawk(fl, 6)
-    dust('d', place_on(ter, tw.x - 0.5, -3.0, 0.5), fh + 2, 8, 0.4, 0.8, '#d8c8a8', 18, 1)
+    fl_ = point('impact', (hit.x, hit.y + 0.3, hit.z + 0.3), '#fff0c0', 0.0, 0.3)
+    key(fl_.data, 'energy', fh - 1, 0.0)
+    key(fl_.data, 'energy', fh + 1, 6000.0)
+    key(fl_.data, 'energy', fh + 5, 0.0)
+    dust('d', (hit.x, hit.y + 0.4, hit.z), fh + 1, 10, 0.5, 1.0, '#d8c8a8', 18, 1)
     cam = Cam(24, 5)
-    cam.at(0, (tw.x + 5.5, -10.0, hz + 1.6), (tw.x, -2.5, hz + 1.6))
-    cam.at(N, (tw.x + 4.0, -8.5, hz + 1.6), (tw.x - 0.5, -3.2, hz + 1.8))
-    cam.shake(fh, 0.08, 10)
+    cam.at(0, (hit.x + 6.0, hit.y + 8.0, hz + 1.8), (hit.x, hit.y + 0.6, hz + 1.3))
+    cam.at(N, (hit.x + 5.0, hit.y + 7.0, hz + 1.8), (hit.x + 0.4, hit.y + 1.4, hz + 1.6))
+    cam.shake(fh, 0.1, 6)
 
 
-# ================================================================== PART 5: butt in the air
 def S_p5_hook(C):
     N = C.N
     ter = plains(seed=41, clear=30, az=40, el=30, trees=40, ferns=70, fern_r=(14, 70))
@@ -747,22 +795,23 @@ def S_p5_joke(C):
 # ================================================================== PART 6: wrong era
 def S_p6_hook(C):
     N = C.N
-    museum_room()
-    bar = calendar_line('tl', (-14, 0, 0), 28.0)
-    st = Stego('s', (-12.5, 1.6, 0), 0, scale=0.35)
+    ter = plains(seed=57, clear=34, az=30, el=34, trees=30, ferns=40, fern_r=(18, 80))
+    hz = hz_of(ter)
+    # bright timeline on the ground: stego (150 Mya) ... rex (68 Mya) ... you (today); spacing to scale
+    bar = calendar_line('tl', place_on(ter, -5.8, 0.0, 0.0), 9.6)
+    st = Stego('s', place_on(ter, -4.6, 1.2), 0, scale=0.55)
     st.stand(0)
-    r = TRex('rex', (5.5, 1.6, 0), 180, 0.3)
+    r = TRex('rex', place_on(ter, -0.5, 1.3), 180, 0.36)
     r.stand(0)
-    h = human('you', (13.0, 1.0, 0), 180, shirt='#3a7ac4')
-    for o, f in ((h, 2), (r, frame_of(C, 'rex', 1, 0.3)), (st, frame_of(C, 'stegosaurus', 1, 0.8))):
-        rt = o if not hasattr(o, 'root') else o.root
-        s = rt.scale[0]
-        pop_in(rt, f, s, 6)
-    for x in (-12, 0, 12):
-        point(f'key{x}', (x, -6, 7), '#fff1dc', 9000, 2.0)
+    h = human('you', place_on(ter, 3.2, 1.0), 180, shirt='#3a7ac4')
+    for x, c in ((-4.6, '#7cc230'), (-0.5, '#ff7a5a'), (3.2, '#5ad0ff')):
+        box(f'mark{x}', (0.12, 0.6, 0.5), place_on(ter, x, -0.2, 0.25), pbr(f'mk{x}', c, rough=0.4, emit=c, emit_s=1.5))
+    fc = frame_of(C, 'closer', 1, 0.3)
+    r.head_rot(fc, 0, 25, 0)
+    h.rotation_euler = (0, 0, R(180))
     cam = Cam(24, 5)
-    cam.at(0, (11.5, -4.5, 1.8), (10.0, 1.0, 0.8))
-    cam.at(N, (0.0, -19.0, 5.0), (0.0, 1.0, 0.5))
+    cam.at(0, (-0.8, -7.0, hz + 1.4), (-0.8, 1.0, hz + 1.1), lens=22)
+    cam.at(N, (-0.8, -7.6, hz + 1.5), (-0.8, 1.0, hz + 1.1), lens=22)
 
 
 def S_p6_when(C):
@@ -785,22 +834,25 @@ def S_p6_when(C):
 
 def S_p6_gap(C):
     N = C.N
-    museum_room(w=40, d=90)
-    bar = calendar_line('tl', (-30, 0, 0), 60.0)
-    st = Stego('s', (-28, 1.6, 0), 0, scale=0.35)
+    ter = plains(seed=59, clear=60, az=30, el=34, trees=40, ferns=40, fern_r=(40, 120))
+    hz = hz_of(ter)
+    L = 60.0
+    bar = calendar_line('tl', place_on(ter, -30, 0, 0.0), L)
+    xs = {'s': -30 + 0.0, 'r': -30 + L * 82 / 150, 'y': 30.0}   # 150 Mya -> 68 Mya -> today, to scale
+    st = Stego('s', place_on(ter, xs['s'] + 1.0, 1.4), 0, scale=0.5)
     st.stand(0)
-    r = TRex('rex', (5, 1.6, 0), 180, 0.3)
+    r = TRex('rex', place_on(ter, xs['r'], 1.4), 180, 0.35)
     r.stand(0)
-    h = human('you', (29.0, 1.0, 0), 180, shirt='#3a7ac4')
-    fy = frame_of(C, 'us', 1, 0.85)
-    for x, c in ((-28, '#7cc230'), (5, '#ff7a5a'), (29, '#5ad0ff')):
-        point(f'pl{x}', (x, -3, 4), c, 5000, 1.0)
-    for x in range(-30, 31, 10):
-        point(f'fl{x}', (x, -5, 6), '#fff1dc', 3000, 2.0)
+    h = human('you', place_on(ter, xs['y'] - 0.5, 1.0), 180, shirt='#3a7ac4')
+    for k, (x, c) in enumerate(((xs['s'], '#7cc230'), (xs['r'], '#ff7a5a'), (xs['y'], '#5ad0ff'))):
+        box(f'mark{k}', (0.15, 0.8, 1.2), place_on(ter, x, -0.3, 0.6), pbr(f'mk{k}', c, rough=0.4, emit=c, emit_s=1.5))
+    for k in range(1, 6):   # little tick marks every ~25 million years
+        x = -30 + L * (k * 25) / 150
+        box(f'tick{k}', (0.08, 0.5, 0.25), place_on(ter, x, -0.2, 0.12), pbr('tickm', '#f3f0e6', rough=0.5))
     cam = Cam(24, 5)
-    cam.at(0, (-26.0, -6.0, 2.4), (-26.0, 1.0, 0.8))
-    cam.at(int(N * 0.55), (3.0, -6.0, 2.4), (5.0, 1.0, 1.0))
-    cam.at(N, (26.0, -6.0, 2.2), (29.0, 1.0, 1.0))
+    cam.at(0, (xs['s'] + 2.0, -6.0, hz + 2.0), (xs['s'] + 1.0, 1.0, hz + 1.0))
+    cam.at(int(N * 0.55), (xs['r'] + 1.0, -6.0, hz + 2.2), (xs['r'], 1.0, hz + 1.3))
+    cam.at(N, (xs['y'] - 2.0, -6.0, hz + 2.0), (xs['y'], 1.0, hz + 1.0))
 
 
 def S_p6_movie(C):
