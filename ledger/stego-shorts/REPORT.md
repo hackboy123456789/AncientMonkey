@@ -6,8 +6,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 
 **BLOCKED**
 
-- rounds still pending: [4]
-- video: no APPROVE
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -16,9 +15,9 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 | Script | 8/10 |
 | Humour | 8/10 |
 | Engagement | 8/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 6/10 |
+| Audio quality | 8/10 |
+| Editing | 7/10 |
 
 ## Rounds
 
@@ -27,7 +26,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 | 1 | script | 2026-12-16T13:12:33+0000 | REJECT | script 7, humour 6, engagement 7 | first draft  |
 | 2 | script | 2026-12-16T13:20:12+0000 | APPROVE | script 8, humour 7, engagement 8 | round 2: all S1-S12 addressed  |
 | 3 | script | 2026-12-16T13:24:39+0000 | APPROVE | script 8, humour 8, engagement 8 | round 3: optional S13, S14 applied  |
-| 4 | video | 2026-12-16T17:03:12+0000 | PENDING |  | first cut, 6 Shorts  |
+| 4 | video | 2026-12-16T17:03:12+0000 | REJECT | visual 6, audio 8, editing 7 | first cut, 6 Shorts  |
 
 ## Problems discovered / changes requested
 
@@ -87,6 +86,58 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
   why: A long tail on the most shareable Short.  
   fix requested: Optional trim: "Rest in peace, Stegosaurus. Tiny brain. Roof for a name. Butt higher than your head. ...But at least you had the thagomizer. Start at part one, and suffer with it."  
   status: **verified**, change made: p6_outro trimmed to suggested version (14.2 s -> 11.3 s)
+- **[video r4 V15] MAJOR** at short2 00:14-00:15; short4 00:03-00:06: Keycap emojis 2️⃣ 4️⃣ render as 'NO GLYPH' boxes.  
+  why: Visibly broken text.  
+  fix requested: Remove keycaps; check every pop for missing glyphs.  
+  status: **open**
+- **[video r4 V16] MAJOR** at short4 00:20-00:27: Museum 'tail bone with a hole' reads as a lumpy ball; hole barely visible; plain cone as spike.  
+  why: Visual doesn't show the narration.  
+  fix requested: Recognisable vertebra, hole facing camera and lit, real spike slides in.  
+  status: **open**
+- **[video r4 V17] MAJOR** at short6 00:00-00:03: Hook frame is a near-black empty room with a tiny T. rex.  
+  why: First 1-2 s lose viewers.  
+  fix requested: Well-lit timeline shot, all three figures >=20% frame height from frame 1.  
+  status: **open**
+- **[video r4 V18] MAJOR** at short6 00:08-00:10, 00:21: Caption chunks cross sentence ends ('JURASSIC T. REX', 'WRONG STEGOSAURUS WAS').  
+  why: Sound-off viewers get the wrong fact.  
+  fix requested: Never let a caption chunk cross a sentence end.  
+  status: **open**
+- **[video r4 V19] MINOR** at short1 00:14-00:21: Top hats float above heads.  
+  why: Rigging-bug look.  
+  fix requested: Hat sits on the head.  
+  status: **open**
+- **[video r4 V20] MINOR** at short1 00:07-00:12, 00:19-00:21: Brain never highlighted; hip brain appears late.  
+  why: Told, not shown.  
+  fix requested: Glowing brain in skull 0:08-0:12; hip brain from 0:19.  
+  status: **open**
+- **[video r4 V21] MINOR** at short4 00:00-00:10: Can't count the 4 spikes; person not beside them.  
+  why: Scale joke doesn't land.  
+  fix requested: Side shot, spikes separated, person right beside with arm out.  
+  status: **open**
+- **[video r4 V22] MINOR** at short4 00:28-00:32; short3 00:09-00:13: Tail swing never touches the Allosaurus; knee ring seams.  
+  why: Needs a visible hit.  
+  fix requested: Contact hit with flash, shake, stagger.  
+  status: **open**
+- **[video r4 V23] MINOR** at short3 00:05-00:07: No red veins visible.  
+  why: Visual doesn't back the claim.  
+  fix requested: Glowing red veins in the plates.  
+  status: **open**
+- **[video r4 V24] MINOR** at short2 00:22, 00:32: Blank sign; box couch.  
+  why: Unfinished props at punchlines.  
+  fix requested: Text on the sign; couch with cushions.  
+  status: **open**
+- **[video r4 V25] MINOR** at short6 00:12-00:18: Timeline flight is a white bar in a black void.  
+  why: Reads as darkness.  
+  fix requested: Markers and figures on the bar, ambient light.  
+  status: **open**
+- **[video r4 V26] MINOR** at short1, 3, 4, 6: True peak at or above -1 dBTP.  
+  why: Can clip after transcode.  
+  fix requested: Limiter at -1.5 dBTP.  
+  status: **open**
+- **[video r4 V27] MINOR** at short3 00:12-00:13: Allosaurus head passes into the plates.  
+  why: 3D clipping.  
+  fix requested: Stop short of the plates / bite the flank.  
+  status: **open**
 
 ## Changes completed
 

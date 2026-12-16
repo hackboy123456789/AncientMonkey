@@ -67,7 +67,7 @@
    "stage": "video",
    "opened": "2026-12-16T17:03:12+0000",
    "note": "first cut, 6 Shorts",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short1.mp4": "d14fcc9ad506797d37ef97d4a2acb577da862aa847433d1cfef7a4c366e022a0",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short2.mp4": "46643c067155cf66ff24b5ff77ec2cc6cde767c602898169944b5206f928e22e",
@@ -76,7 +76,15 @@
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short5.mp4": "d3f95cf1b2e69323d8176e19878f2ba1e7f7042b841fde816dadd92a77cdf30a",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short6.mp4": "bfaf746f2d13012f36d34517acbf426c1d656886160d70d6cf9288b22c5fd1a3"
    },
-   "script_sha": "861c8665e0ffc73c8c8299858681b43f388dc536cf359ce4849d5ba3769a6981"
+   "script_sha": "861c8665e0ffc73c8c8299858681b43f388dc536cf359ce4849d5ba3769a6981",
+   "closed": "2026-12-16T17:08:47+0000",
+   "scores": {
+    "visual": 6,
+    "audio": 8,
+    "editing": 7
+   },
+   "summary": "Technically clean (hashes match, 1080x1920 24 fps, 32-37 s, ~-14.6 LUFS, no spikes or dead air; 4:3 crop works). Held back by broken keycap emojis, a museum bone that doesn't show the hole, a dark empty Short 6 hook, a 'JURASSIC T. REX' caption chunk, and placeholder props.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -247,6 +255,162 @@
    "round": 2,
    "status": "verified",
    "resolution": "p6_outro trimmed to suggested version (14.2 s -> 11.3 s)"
+  },
+  {
+   "id": "V15",
+   "severity": "major",
+   "where": "short2 00:14-00:15; short4 00:03-00:06",
+   "problem": "Keycap emojis 2️⃣ 4️⃣ render as 'NO GLYPH' boxes.",
+   "why": "Visibly broken text.",
+   "fix": "Remove keycaps; check every pop for missing glyphs.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V16",
+   "severity": "major",
+   "where": "short4 00:20-00:27",
+   "problem": "Museum 'tail bone with a hole' reads as a lumpy ball; hole barely visible; plain cone as spike.",
+   "why": "Visual doesn't show the narration.",
+   "fix": "Recognisable vertebra, hole facing camera and lit, real spike slides in.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V17",
+   "severity": "major",
+   "where": "short6 00:00-00:03",
+   "problem": "Hook frame is a near-black empty room with a tiny T. rex.",
+   "why": "First 1-2 s lose viewers.",
+   "fix": "Well-lit timeline shot, all three figures >=20% frame height from frame 1.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V18",
+   "severity": "major",
+   "where": "short6 00:08-00:10, 00:21",
+   "problem": "Caption chunks cross sentence ends ('JURASSIC T. REX', 'WRONG STEGOSAURUS WAS').",
+   "why": "Sound-off viewers get the wrong fact.",
+   "fix": "Never let a caption chunk cross a sentence end.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V19",
+   "severity": "minor",
+   "where": "short1 00:14-00:21",
+   "problem": "Top hats float above heads.",
+   "why": "Rigging-bug look.",
+   "fix": "Hat sits on the head.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V20",
+   "severity": "minor",
+   "where": "short1 00:07-00:12, 00:19-00:21",
+   "problem": "Brain never highlighted; hip brain appears late.",
+   "why": "Told, not shown.",
+   "fix": "Glowing brain in skull 0:08-0:12; hip brain from 0:19.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V21",
+   "severity": "minor",
+   "where": "short4 00:00-00:10",
+   "problem": "Can't count the 4 spikes; person not beside them.",
+   "why": "Scale joke doesn't land.",
+   "fix": "Side shot, spikes separated, person right beside with arm out.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V22",
+   "severity": "minor",
+   "where": "short4 00:28-00:32; short3 00:09-00:13",
+   "problem": "Tail swing never touches the Allosaurus; knee ring seams.",
+   "why": "Needs a visible hit.",
+   "fix": "Contact hit with flash, shake, stagger.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V23",
+   "severity": "minor",
+   "where": "short3 00:05-00:07",
+   "problem": "No red veins visible.",
+   "why": "Visual doesn't back the claim.",
+   "fix": "Glowing red veins in the plates.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V24",
+   "severity": "minor",
+   "where": "short2 00:22, 00:32",
+   "problem": "Blank sign; box couch.",
+   "why": "Unfinished props at punchlines.",
+   "fix": "Text on the sign; couch with cushions.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V25",
+   "severity": "minor",
+   "where": "short6 00:12-00:18",
+   "problem": "Timeline flight is a white bar in a black void.",
+   "why": "Reads as darkness.",
+   "fix": "Markers and figures on the bar, ambient light.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V26",
+   "severity": "minor",
+   "where": "short1, 3, 4, 6",
+   "problem": "True peak at or above -1 dBTP.",
+   "why": "Can clip after transcode.",
+   "fix": "Limiter at -1.5 dBTP.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V27",
+   "severity": "minor",
+   "where": "short3 00:12-00:13",
+   "problem": "Allosaurus head passes into the plates.",
+   "why": "3D clipping.",
+   "fix": "Stop short of the plates / bite the flank.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }

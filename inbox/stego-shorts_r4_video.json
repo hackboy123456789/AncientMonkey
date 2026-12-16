@@ -1,0 +1,120 @@
+{
+ "reviewer": "agent3-video",
+ "project": "stego-shorts",
+ "round": 4,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 6,
+  "audio": 8,
+  "editing": 7
+ },
+ "summary": "Technically clean (hashes match, 1080x1920 24 fps, 32-37 s, ~-14.6 LUFS, no spikes or dead air; 4:3 crop works). Held back by broken keycap emojis, a museum bone that doesn't show the hole, a dark empty Short 6 hook, a 'JURASSIC T. REX' caption chunk, and placeholder props.",
+ "issues": [
+  {
+   "id": "V15",
+   "severity": "major",
+   "where": "short2 00:14-00:15; short4 00:03-00:06",
+   "problem": "Keycap emojis 2️⃣ 4️⃣ render as 'NO GLYPH' boxes.",
+   "why": "Visibly broken text.",
+   "fix": "Remove keycaps; check every pop for missing glyphs."
+  },
+  {
+   "id": "V16",
+   "severity": "major",
+   "where": "short4 00:20-00:27",
+   "problem": "Museum 'tail bone with a hole' reads as a lumpy ball; hole barely visible; plain cone as spike.",
+   "why": "Visual doesn't show the narration.",
+   "fix": "Recognisable vertebra, hole facing camera and lit, real spike slides in."
+  },
+  {
+   "id": "V17",
+   "severity": "major",
+   "where": "short6 00:00-00:03",
+   "problem": "Hook frame is a near-black empty room with a tiny T. rex.",
+   "why": "First 1-2 s lose viewers.",
+   "fix": "Well-lit timeline shot, all three figures >=20% frame height from frame 1."
+  },
+  {
+   "id": "V18",
+   "severity": "major",
+   "where": "short6 00:08-00:10, 00:21",
+   "problem": "Caption chunks cross sentence ends ('JURASSIC T. REX', 'WRONG STEGOSAURUS WAS').",
+   "why": "Sound-off viewers get the wrong fact.",
+   "fix": "Never let a caption chunk cross a sentence end."
+  },
+  {
+   "id": "V19",
+   "severity": "minor",
+   "where": "short1 00:14-00:21",
+   "problem": "Top hats float above heads.",
+   "why": "Rigging-bug look.",
+   "fix": "Hat sits on the head."
+  },
+  {
+   "id": "V20",
+   "severity": "minor",
+   "where": "short1 00:07-00:12, 00:19-00:21",
+   "problem": "Brain never highlighted; hip brain appears late.",
+   "why": "Told, not shown.",
+   "fix": "Glowing brain in skull 0:08-0:12; hip brain from 0:19."
+  },
+  {
+   "id": "V21",
+   "severity": "minor",
+   "where": "short4 00:00-00:10",
+   "problem": "Can't count the 4 spikes; person not beside them.",
+   "why": "Scale joke doesn't land.",
+   "fix": "Side shot, spikes separated, person right beside with arm out."
+  },
+  {
+   "id": "V22",
+   "severity": "minor",
+   "where": "short4 00:28-00:32; short3 00:09-00:13",
+   "problem": "Tail swing never touches the Allosaurus; knee ring seams.",
+   "why": "Needs a visible hit.",
+   "fix": "Contact hit with flash, shake, stagger."
+  },
+  {
+   "id": "V23",
+   "severity": "minor",
+   "where": "short3 00:05-00:07",
+   "problem": "No red veins visible.",
+   "why": "Visual doesn't back the claim.",
+   "fix": "Glowing red veins in the plates."
+  },
+  {
+   "id": "V24",
+   "severity": "minor",
+   "where": "short2 00:22, 00:32",
+   "problem": "Blank sign; box couch.",
+   "why": "Unfinished props at punchlines.",
+   "fix": "Text on the sign; couch with cushions."
+  },
+  {
+   "id": "V25",
+   "severity": "minor",
+   "where": "short6 00:12-00:18",
+   "problem": "Timeline flight is a white bar in a black void.",
+   "why": "Reads as darkness.",
+   "fix": "Markers and figures on the bar, ambient light."
+  },
+  {
+   "id": "V26",
+   "severity": "minor",
+   "where": "short1, 3, 4, 6",
+   "problem": "True peak at or above -1 dBTP.",
+   "why": "Can clip after transcode.",
+   "fix": "Limiter at -1.5 dBTP."
+  },
+  {
+   "id": "V27",
+   "severity": "minor",
+   "where": "short3 00:12-00:13",
+   "problem": "Allosaurus head passes into the plates.",
+   "why": "3D clipping.",
+   "fix": "Stop short of the plates / bite the flank."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
