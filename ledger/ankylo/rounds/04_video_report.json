@@ -1,0 +1,46 @@
+{
+ "reviewer": "agent3-video",
+ "project": "ankylo",
+ "round": 4,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 7,
+  "audio": 8,
+  "editing": 7
+ },
+ "summary": "Big improvement: clipping, predator on the juvenile, face-covering tooth, flag text, dead air and loudness spikes all fixed; the new Shorts hooks are strong. One regression blocks release: the recap pops at the end overlap. Short 6 is about 2 dB quieter than the rest.",
+ "issues": [
+  {
+   "id": "V28",
+   "severity": "major",
+   "where": "full 03:21-03:27; short7 00:17-00:21",
+   "problem": "Regression: the four recap pops overlap ('ARMOR (not the b...TEASPOON TEETH', 'GREAT BELLY' over 'COUSINS').",
+   "why": "The punchline recap is half unreadable.",
+   "fix": "Stack the 4 pops as separate rows with gaps, or shrink and re-arrange."
+  },
+  {
+   "id": "V29",
+   "severity": "minor",
+   "where": "short6",
+   "problem": "Integrated loudness -17.0 LUFS vs -14.9 to -15.5 for the others.",
+   "why": "Quieter in a binge.",
+   "fix": "+2 dB before the limiter (~-15 LUFS)."
+  }
+ ],
+ "verified_fixed": [
+  "V1",
+  "V2",
+  "V3",
+  "V6",
+  "V8",
+  "V10",
+  "V11",
+  "V12",
+  "V14"
+ ],
+ "reopened": [
+  "V4",
+  "V13",
+  "V9"
+ ]
+}

@@ -51,6 +51,45 @@
    },
    "summary": "All files download, hashes match, specs right (1920x1080 24 fps, 213.5 s, -14.6 LUFS; Shorts 1080x1920, -14.1 to -15.3 LUFS). Voice sits 12-15 LU above music; captions readable and synced. The picture lets it down: two model clipping errors, a confusing tooth prop covering the face, and flag emojis that render as letters. Several placeholder-looking props (truck, miner, asteroid) look amateur.",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-16T18:14:11+0000",
+   "note": "round 3: S15-S17 fixes",
+   "status": "APPROVE",
+   "script_sha": "8de039dad54b8b66d85e43ea75ba0dd16c20f67314ce937e153c2d747e85c5ec",
+   "closed": "2026-12-16T18:16:12+0000",
+   "scores": {
+    "script": 8,
+    "humour": 7,
+    "engagement": 7
+   },
+   "summary": "All three blocking issues are fixed. Shorts 4-6 now open on standalone hooks, the Borealopelta lead-in no longer leans on 'another cousin', and the recap and the Short 5 title no longer credit Zuul's club fights to Ankylosaurus. The new hooks leave two near-verbatim repeats later in the same Short (S24, S25), minor and fixable without a re-voice.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 4,
+   "stage": "video",
+   "opened": "2026-12-16T18:14:11+0000",
+   "note": "round 4: V1-V4, V6, V8-V14 fixes + Borealopelta re-voice",
+   "status": "REJECT",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus.mp4": "7ad4be34b5609700e1feb781982bb9ab5230998231d17cf5b192a535e9445f88",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4.mp4": "7efe7054ee9bcf0e01377e8e59b777f8bd4b6e3c029a53f305040fba618b1848",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5.mp4": "5c9a472f23db537ddb7dc2952ef2ae8279a4b7c00361fca1e4220590c943cfef",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6.mp4": "129dae22a353ac81b82cb417964097ca533d3450b510c27a01aba122e280cc40",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7.mp4": "7386c7867a54e60cbe02a8eea0b3fa1ac85e8a6bcae621067715b57e26438212"
+   },
+   "script_sha": "8de039dad54b8b66d85e43ea75ba0dd16c20f67314ce937e153c2d747e85c5ec",
+   "closed": "2026-12-16T18:19:25+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 8,
+    "editing": 7
+   },
+   "summary": "Big improvement: clipping, predator on the juvenile, face-covering tooth, flag text, dead air and loudness spikes all fixed; the new Shorts hooks are strong. One regression blocks release: the recap pops at the end overlap. Short 6 is about 2 dB quieter than the rest.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -63,8 +102,8 @@
    "fix": "Prepend a Short-only hook: \"This dinosaur was a walking tank... and it STILL needed camouflage.\" and a re-voiced lead-in: \"An armored dinosaur called Borealopelta was found by a miner in Canada, so well preserved it looks like a statue.\"",
    "stage": "script",
    "round": 1,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "Short 6 now opens with a new hook 'This dinosaur was a walking tank... and it still needed camouflage.' and the camo_mine lead-in is replaced (Short only) by 'An armored dinosaur called Borealopelta was found by a miner in Canada...'"
   },
   {
    "id": "S16",
@@ -75,8 +114,8 @@
    "fix": "Short 4 hook: \"An eight tonne dinosaur... with teeth the size of your fingernail.\" then food_low from 'Ankylosaurus kept its head...'. Short 5 hook: \"This dinosaur had a wrecking ball for a tail.\" then tail_club from 'The tail club...'.",
    "stage": "script",
    "round": 1,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "Short 4 hook 'An eight tonne dinosaur... with teeth the size of your fingernail.' then starts at 'Ankylosaurus kept its head...'; Short 5 hook 'This dinosaur had a wrecking ball for a tail.' then starts at 'The tail club...'"
   },
   {
    "id": "S17",
@@ -87,8 +126,8 @@
    "fix": "end_final: \"...teeth like teaspoons, a club your cousins probably used on each other... and a name that calls you fat.\" Short 5 title: \"A Wrecking Ball for a Tail 🏏 Ankylosaurus Part 5/7\".",
    "stage": "script",
    "round": 1,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "end_final re-voiced: '...a club your cousins probably used on each other...'; Short 5 title/banner 'A Wrecking Ball for a Tail'"
   },
   {
    "id": "S18",
@@ -171,8 +210,8 @@
    "fix": "Use words 'CANADA' and 'USA & Canada' (overlay pass only).",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "flags replaced by words: 'FOUND BY A MINER IN CANADA', 'Montana & Alberta (USA & Canada)'"
   },
   {
    "id": "V2",
@@ -183,8 +222,8 @@
    "fix": "Move the second ankylo ~1.5 body-widths away, side-on standoff with the fern between; optional flank bump at ~2:28.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "tail_fight re-staged: flank-to-flank standoff ~4.6 m apart, fern between, swings toward each other"
   },
   {
    "id": "V3",
@@ -195,8 +234,8 @@
    "fix": "Put the predator on the ground 3-5 m behind/beside the juvenile, looming.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "baby_grow: predator on the ground beside/behind the juvenile, camera pulls back to show both"
   },
   {
    "id": "V4",
@@ -208,7 +247,7 @@
    "stage": "video",
    "round": 2,
    "status": "open",
-   "resolution": ""
+   "resolution": "food_teeth: tooth ~60% smaller, beside the head (no overlap), no growing scale"
   },
   {
    "id": "V5",
@@ -231,8 +270,8 @@
    "fix": "Move miner to frame edge.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "camo_mine: miner moved to the left third, fossil unobstructed"
   },
   {
    "id": "V7",
@@ -255,8 +294,8 @@
    "fix": "Remove the tree or reframe.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "food_low: tall tree moved far back, camera reframed on head and ferns"
   },
   {
    "id": "V9",
@@ -268,7 +307,7 @@
    "stage": "video",
    "round": 2,
    "status": "open",
-   "resolution": ""
+   "resolution": "tail_trex: daylight golden env instead of dark dusk"
   },
   {
    "id": "V10",
@@ -279,8 +318,8 @@
    "fix": "Trim or add faint ambience; brighten.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "faint crickets under 0:14.7-16.8 (now about -34 dBFS instead of -50)"
   },
   {
    "id": "V11",
@@ -291,8 +330,8 @@
    "fix": "Gas -4 dB, end sting -3 dB.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "gas SFX -4 dB, end sting -3 dB"
   },
   {
    "id": "V12",
@@ -303,8 +342,8 @@
    "fix": "True-peak limiter at -1.5 dBTP.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "verified",
+   "resolution": "true-peak ceiling -1.5 dBTP on the full mix (4x oversampled) and alimiter on each Short"
   },
   {
    "id": "V13",
@@ -315,8 +354,8 @@
    "fix": "Ticker text 1.5x; fewer, bigger end-card lines in Shorts.",
    "stage": "video",
    "round": 2,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "end card rebuilt with 3 big lines (56-76 px)"
   },
   {
    "id": "V14",
@@ -327,8 +366,56 @@
    "fix": "Zoom picture to ~1080x810 (4:3 centre crop).",
    "stage": "video",
    "round": 2,
+   "status": "verified",
+   "resolution": "Shorts 4-7: 1080x810 4:3 centre crop"
+  },
+  {
+   "id": "S24",
+   "severity": "minor",
+   "where": "Short 6: new hook vs camo_joke",
+   "problem": "The hook is repeated almost word for word ~20 s later in camo_joke.",
+   "why": "The payoff becomes a rerun.",
+   "fix": "In Short 6 only, cut camo_joke to 'That's how scary the neighborhood was.' if the cut is clean.",
+   "stage": "script",
+   "round": 3,
    "status": "open",
    "resolution": ""
+  },
+  {
+   "id": "S25",
+   "severity": "minor",
+   "where": "Short 4: new hook vs food_teeth",
+   "problem": "'fingernail' and 'eight tonne' repeated before the teaspoon punchline.",
+   "why": "Mild repeat.",
+   "fix": "Optional: cut food_teeth to 'And its teeth? Tiny. Little leaf shaped teeth... That's a bulldozer... eating with a teaspoon.'",
+   "stage": "script",
+   "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V28",
+   "severity": "major",
+   "where": "full 03:21-03:27; short7 00:17-00:21",
+   "problem": "Regression: the four recap pops overlap ('ARMOR (not the b...TEASPOON TEETH', 'GREAT BELLY' over 'COUSINS').",
+   "why": "The punchline recap is half unreadable.",
+   "fix": "Stack the 4 pops as separate rows with gaps, or shrink and re-arrange.",
+   "stage": "video",
+   "round": 4,
+   "status": "done",
+   "resolution": "recap pops now 4 separate rows (no overlap); an overlap check over all pops in both projects reports 0"
+  },
+  {
+   "id": "V29",
+   "severity": "minor",
+   "where": "short6",
+   "problem": "Integrated loudness -17.0 LUFS vs -14.9 to -15.5 for the others.",
+   "why": "Quieter in a binge.",
+   "fix": "+2 dB before the limiter (~-15 LUFS).",
+   "stage": "video",
+   "round": 4,
+   "status": "done",
+   "resolution": "loudnorm I=-15 before the limiter on every Short"
   }
  ]
 }

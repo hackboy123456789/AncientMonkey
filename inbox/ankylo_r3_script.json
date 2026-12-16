@@ -1,0 +1,8 @@
+{"reviewer": "agent2-script", "project": "ankylo", "round": 3, "verdict": "APPROVE",
+ "scores": {"script": 8, "humour": 7, "engagement": 7},
+ "summary": "All three blocking issues are fixed. Shorts 4-6 now open on standalone hooks, the Borealopelta lead-in no longer leans on 'another cousin', and the recap and the Short 5 title no longer credit Zuul's club fights to Ankylosaurus. The new hooks leave two near-verbatim repeats later in the same Short (S24, S25), minor and fixable without a re-voice.",
+ "issues": [
+  {"id": "S24", "severity": "minor", "where": "Short 6: new hook vs camo_joke", "problem": "The hook is repeated almost word for word ~20 s later in camo_joke.", "why": "The payoff becomes a rerun.", "fix": "In Short 6 only, cut camo_joke to 'That's how scary the neighborhood was.' if the cut is clean."},
+  {"id": "S25", "severity": "minor", "where": "Short 4: new hook vs food_teeth", "problem": "'fingernail' and 'eight tonne' repeated before the teaspoon punchline.", "why": "Mild repeat.", "fix": "Optional: cut food_teeth to 'And its teeth? Tiny. Little leaf shaped teeth... That's a bulldozer... eating with a teaspoon.'"}
+ ],
+ "verified_fixed": ["S15", "S16", "S17"], "reopened": []}
