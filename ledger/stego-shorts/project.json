@@ -28,8 +28,32 @@
    "stage": "script",
    "opened": "2026-12-16T13:20:12+0000",
    "note": "round 2: all S1-S12 addressed",
-   "status": "PENDING",
-   "script_sha": "2f5f5ca30eb838c51aae657ce8281075061b3084f65ab91773fe442cf9ab6d0f"
+   "status": "APPROVE",
+   "script_sha": "2f5f5ca30eb838c51aae657ce8281075061b3084f65ab91773fe442cf9ab6d0f",
+   "closed": "2026-12-16T13:23:21+0000",
+   "scores": {
+    "script": 8,
+    "humour": 7,
+    "engagement": 8
+   },
+   "summary": "Every round-1 issue is resolved. The facts are now accurately worded, Part 2 tells events in order, and every part ends on a real button ('Big. Tasty. Unprotected.', 'Apex snack.' and 'Allosaurus was not laughing' are the strongest). All parts run 32.0-39.7 s, inside target, and each hook stands alone. Two minor polish notes below are optional and don't block release.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-16T13:24:39+0000",
+   "note": "round 3: optional S13, S14 applied",
+   "status": "APPROVE",
+   "script_sha": "861c8665e0ffc73c8c8299858681b43f388dc536cf359ce4849d5ba3769a6981",
+   "closed": "2026-12-16T13:28:32+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "Both optional polish notes are applied cleanly. 'Wet Couch' is an absurd, specific button that fits the 'coolest thing, dumbest name' logic far better than 'Mister Fin'. The trimmed outro keeps the best callbacks and gets to the CTA 3 s sooner. All six parts run 32.0-36.8 s, inside target, and the rest is unchanged from the approved round 2. Ready for production.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -42,7 +66,7 @@
    "fix": "\"And the spikes worked. Scientists found an Allosaurus tail bone with a hole punched right through it... a perfect fit for a Stegosaurus spike.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p4_works: 'hole punched right through it. The best match? A Stegosaurus spike.' (no 'exact')"
   },
   {
@@ -54,7 +78,7 @@
    "fix": "p4_spikes end: \"...and for over a hundred years, nobody had a proper name for them.\" p4_comic: \"Then, in nineteen eighty two, a newspaper comic called them the thagomizer. As a joke. And scientists... just started using it. They still do.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p4_spikes 'nobody had a proper name'; p4_comic 'scientists... just started using it. They still do.'"
   },
   {
@@ -66,7 +90,7 @@
    "fix": "Reorder: p2_name -> p2_argue rewritten as \"Then scientists argued for decades. One row? Two rows? Flat? Sideways? Pointy end down?\" -> p2_wrong rewritten as \"Turns out, the plates stood straight up, in two staggered rows. But by then... the name had stuck.\" -> p2_joke.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "Part 2 reordered: name -> argue (decades) -> wrong ('Turns out... by then the name had stuck') -> joke"
   },
   {
@@ -78,7 +102,7 @@
    "fix": "p1 end: \"Stegosaurus had one tiny brain. Just one. ...And honestly? It still made it further than most of us.\" OR \"No butt brain. Just a butt. Sorry.\" | p2_joke: \"So for almost a hundred and fifty years, the coolest back in dinosaur history... has been named after a shed.\" | p3_joke: \"So Stegosaurus walked around with a giant billboard that said: 'Big. Tasty. Unprotected.'\" | p5_joke: \"So picture it. Butt in the air. Head in the ferns. Chewing like a toddler with a carrot. Apex predator? No. Apex snack.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "new closers: p1_joke 'Honestly? Respect.', p2 'Mister Fin', p3 billboard 'Big. Tasty. Unprotected.', p5 'Apex snack'"
   },
   {
@@ -90,7 +114,7 @@
    "fix": "Narration text only (captions keep the real spelling): 'T. rex' -> 'Tee rex'. 'thagomizer' -> 'THAG-oh-mizer' or 'thaggo-miser' (test both). 'Othniel Marsh' -> 'Othneel Marsh' tested, or just 'When Marsh named it'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "thagomizer + Othniel given phoneme overrides (were unknown to G2P); T. rex tested: G2P reads 'tee rex' correctly, kept"
   },
   {
@@ -102,7 +126,7 @@
    "fix": "\"Stegosaurus has the wrong name.\" or \"This dinosaur's name is a lie.\" Title: 'Its Name Is a Lie 🏠 Stegosaurus Part 2/6'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p2_hook 'This dinosaur's name is a lie.'"
   },
   {
@@ -114,7 +138,7 @@
    "fix": "\"Its real weapon was at the other end... and it was terrifying.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p3_side ends 'Its real weapon was at the other end... and it was terrifying.' (no part-4 reference)"
   },
   {
@@ -126,7 +150,7 @@
    "fix": "\"Spoiler: it didn't. Birds have the same space. It probably held an energy store. Not a brain. A butt snack.\" Then the S4 closer.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p1_myth rewritten, punchy; closer split into p1_joke"
   },
   {
@@ -138,7 +162,7 @@
    "fix": "p5_rear: \"...Five tonnes... balancing on two legs... for a salad.\" p5_joke: use the S4 version. p5_slow: \"And with legs like that? Not a sprinter. More of a... shuffler.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p5_rear '...for a salad'; p5_joke has no 'five tonnes'; p5_slow 'Not a sprinter. More of a... shuffler.'"
   },
   {
@@ -150,7 +174,7 @@
    "fix": "\"Its butt was higher than its head.\" Title: 'Its Butt Was Higher Than Its Head 🍑 Stegosaurus Part 5/6'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p5_hook 'Its butt was higher than its head.'"
   },
   {
@@ -162,7 +186,7 @@
    "fix": "\"And T. rex? Only sixty six million years before us.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p6_gap 'And T. rex? Only sixty six million years before us.'"
   },
   {
@@ -174,8 +198,32 @@
    "fix": "\"Rest in peace, Stegosaurus. Tiny brain. A roof for a name. A billboard on your back. And a butt higher than your head. ...At least you had the thagomizer. Watch from part one, if you want to suffer with it.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p6_outro adds butt + thagomizer callbacks and 'Watch from part one...' CTA"
+  },
+  {
+   "id": "S13",
+   "severity": "minor",
+   "where": "p2_joke (10.2 s)",
+   "problem": "'Mister Fin' is the weakest closer in the series. The comparison doesn't quite match (a fin is accurate; 'roof' was a mistake), and at 10.2 s the line is the longest closer.",
+   "why": "A slightly soft ending on Part 2.",
+   "fix": "Optional: \"...has been named after a roof. Imagine discovering a shark... and calling it Wet Couch.\" Or trim to \"...has been named after a roof. Of a shed.\"",
+   "stage": "script",
+   "round": 2,
+   "status": "verified",
+   "resolution": "p2_joke: '...named after a roof. Imagine discovering a shark... and calling it Wet Couch.'"
+  },
+  {
+   "id": "S14",
+   "severity": "minor",
+   "where": "p6_outro (14.2 s)",
+   "problem": "The outro is a 14 s list of callbacks plus a call to action. Viewers who haven't seen parts 1-5 may drift before the CTA.",
+   "why": "A long tail on the most shareable Short.",
+   "fix": "Optional trim: \"Rest in peace, Stegosaurus. Tiny brain. Roof for a name. Butt higher than your head. ...But at least you had the thagomizer. Start at part one, and suffer with it.\"",
+   "stage": "script",
+   "round": 2,
+   "status": "verified",
+   "resolution": "p6_outro trimmed to suggested version (14.2 s -> 11.3 s)"
   }
  ]
 }

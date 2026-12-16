@@ -1,0 +1,45 @@
+{
+ "reviewer": "agent2-script",
+ "project": "stego-shorts",
+ "round": 2,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 8,
+  "humour": 7,
+  "engagement": 8
+ },
+ "summary": "Every round-1 issue is resolved. The facts are now accurately worded, Part 2 tells events in order, and every part ends on a real button ('Big. Tasty. Unprotected.', 'Apex snack.' and 'Allosaurus was not laughing' are the strongest). All parts run 32.0-39.7 s, inside target, and each hook stands alone. Two minor polish notes below are optional and don't block release.",
+ "issues": [
+  {
+   "id": "S13",
+   "severity": "minor",
+   "where": "p2_joke (10.2 s)",
+   "problem": "'Mister Fin' is the weakest closer in the series. The comparison doesn't quite match (a fin is accurate; 'roof' was a mistake), and at 10.2 s the line is the longest closer.",
+   "why": "A slightly soft ending on Part 2.",
+   "fix": "Optional: \"...has been named after a roof. Imagine discovering a shark... and calling it Wet Couch.\" Or trim to \"...has been named after a roof. Of a shed.\""
+  },
+  {
+   "id": "S14",
+   "severity": "minor",
+   "where": "p6_outro (14.2 s)",
+   "problem": "The outro is a 14 s list of callbacks plus a call to action. Viewers who haven't seen parts 1-5 may drift before the CTA.",
+   "why": "A long tail on the most shareable Short.",
+   "fix": "Optional trim: \"Rest in peace, Stegosaurus. Tiny brain. Roof for a name. Butt higher than your head. ...But at least you had the thagomizer. Start at part one, and suffer with it.\""
+  }
+ ],
+ "verified_fixed": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
+  "S9",
+  "S10",
+  "S11",
+  "S12"
+ ],
+ "reopened": []
+}

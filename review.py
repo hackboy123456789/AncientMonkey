@@ -103,6 +103,7 @@ def cmd_submit(slug, stage, note=''):
         if not P['files']:
             sys.exit('register files first (review.py files)')
         r['file_sha'] = file_hashes(P)
+        r['script_sha'] = script_hash(P)   # the script version this video was built from
         if len(r['file_sha']) != len(P['files']):
             sys.exit('a registered file is missing on disk')
     P['rounds'].append(r)
@@ -224,9 +225,9 @@ def gate(P):
         if cur != v['file_sha'] or set(cur) != set(P['files']):
             why.append('video: files changed or added since approval -> needs re-review')
     if s and v and s['status'] == v['status'] == 'APPROVE':
-        # the video must have been approved after the script it is built from
-        if v['opened'] < s['closed']:
-            why.append('video: approved before the final script approval -> needs re-review')
+        # the approved video must be built from the approved script version
+        if v.get('script_sha') != s['script_sha']:
+            why.append('video: built from a different script version than the approved one -> needs re-review')
     crit = [it['id'] for it in P['issues'] if it['severity'] == 'critical' and it['status'] not in ('verified',)]
     if crit:
         why.append(f'critical issues not verified fixed: {crit}')

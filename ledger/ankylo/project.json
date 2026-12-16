@@ -1,0 +1,41 @@
+{
+ "slug": "ankylo",
+ "title": "Why It Sucked to Be an Ankylosaurus 🛡️🦖 (video + Shorts 4-7)",
+ "kind": "series",
+ "created": "2026-12-16T13:46:44+0000",
+ "script_file": "/home/user/ankylo-video/lines.py",
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus.mp4": "/home/user/ankylo-render/upload/ankylosaurus.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short4.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short5.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short6.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short7.mp4"
+ },
+ "titles": [],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-16T13:46:44+0000",
+   "note": "legacy: already produced, review before release",
+   "status": "PENDING",
+   "script_sha": "795f929a874d84eed46e2f42ea12f6f15f5ef172e880a836c8dd8f85c69922c5"
+  },
+  {
+   "n": 2,
+   "stage": "video",
+   "opened": "2026-12-16T13:46:44+0000",
+   "note": "legacy: already produced",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus.mp4": "818e05b2efad615e05d50495f491706b64b02bf1f38ebeb84dd37ff5194624f9",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4.mp4": "4cd3cc2c519a1d7321d8919aab7e9a53713184a4de29ee03fc998c8819491b3a",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5.mp4": "cfc4249bbb33079a1c4c01a0693a4b3768beccde1ccd34450cd383fd009d8f1e",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6.mp4": "13db6707bd22d866ff2eb4e7dcb21ffa0cdc159f47db324dd663525ba0542c55",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7.mp4": "0aeffef70c2350ed89d6699ef3003adced0fdd91fd697463ca473b92c208d56b"
+   },
+   "script_sha": "795f929a874d84eed46e2f42ea12f6f15f5ef172e880a836c8dd8f85c69922c5"
+  }
+ ],
+ "issues": []
+}
