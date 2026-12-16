@@ -6,6 +6,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 
 **BLOCKED**
 
+- rounds still pending: [4]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -26,6 +27,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 | 1 | script | 2026-12-16T13:12:33+0000 | REJECT | script 7, humour 6, engagement 7 | first draft  |
 | 2 | script | 2026-12-16T13:20:12+0000 | APPROVE | script 8, humour 7, engagement 8 | round 2: all S1-S12 addressed  |
 | 3 | script | 2026-12-16T13:24:39+0000 | APPROVE | script 8, humour 8, engagement 8 | round 3: optional S13, S14 applied  |
+| 4 | video | 2026-12-16T17:03:12+0000 | PENDING |  | first cut, 6 Shorts  |
 
 ## Problems discovered / changes requested
 

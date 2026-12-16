@@ -4,7 +4,14 @@
  "kind": "series",
  "created": "2026-12-16T13:12:33+0000",
  "script_file": "/home/user/stego-video/lines.py",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short1.mp4": "/home/user/stego-render/upload/stegosaurus_short1.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short2.mp4": "/home/user/stego-render/upload/stegosaurus_short2.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short3.mp4": "/home/user/stego-render/upload/stegosaurus_short3.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short4.mp4": "/home/user/stego-render/upload/stegosaurus_short4.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short5.mp4": "/home/user/stego-render/upload/stegosaurus_short5.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short6.mp4": "/home/user/stego-render/upload/stegosaurus_short6.mp4"
+ },
  "titles": [],
  "rounds": [
   {
@@ -54,6 +61,22 @@
    },
    "summary": "Both optional polish notes are applied cleanly. 'Wet Couch' is an absurd, specific button that fits the 'coolest thing, dumbest name' logic far better than 'Mister Fin'. The trimmed outro keeps the best callbacks and gets to the CTA 3 s sooner. All six parts run 32.0-36.8 s, inside target, and the rest is unchanged from the approved round 2. Ready for production.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 4,
+   "stage": "video",
+   "opened": "2026-12-16T17:03:12+0000",
+   "note": "first cut, 6 Shorts",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short1.mp4": "d14fcc9ad506797d37ef97d4a2acb577da862aa847433d1cfef7a4c366e022a0",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short2.mp4": "46643c067155cf66ff24b5ff77ec2cc6cde767c602898169944b5206f928e22e",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short3.mp4": "91e73d0017011359c6f3854bd6edcf966a017848c9b16e903bc75815ffe22ae6",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short4.mp4": "9dee956ce9c4c5f5f8d60213f8437d95a443d2bebc78b2fe587bb1c80f9223c3",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short5.mp4": "d3f95cf1b2e69323d8176e19878f2ba1e7f7042b841fde816dadd92a77cdf30a",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short6.mp4": "bfaf746f2d13012f36d34517acbf426c1d656886160d70d6cf9288b22c5fd1a3"
+   },
+   "script_sha": "861c8665e0ffc73c8c8299858681b43f388dc536cf359ce4849d5ba3769a6981"
   }
  ],
  "issues": [
