@@ -7,8 +7,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 **BLOCKED**
 
 - script: no APPROVE (latest REJECT)
-- rounds still pending: [2]
-- video: no APPROVE
+- video: no APPROVE (latest REJECT)
 - critical issues not verified fixed: ['S15']
 
 ## Scores (latest completed round)
@@ -18,16 +17,16 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 | Script | 7/10 |
 | Humour | 7/10 |
 | Engagement | 6/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 5/10 |
+| Audio quality | 7/10 |
+| Editing | 7/10 |
 
 ## Rounds
 
 | # | stage | opened | status | scores | note |
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-16T13:46:44+0000 | REJECT | script 7, humour 7, engagement 6 | legacy: already produced, review before release  |
-| 2 | video | 2026-12-16T13:46:44+0000 | PENDING |  | legacy: already produced  |
+| 2 | video | 2026-12-16T13:46:44+0000 | REJECT | visual 5, audio 7, editing 7 | legacy: already produced  |
 
 ## Problems discovered / changes requested
 
@@ -66,6 +65,62 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 - **[script r1 S23] MINOR** at food_belly: Gas stated as certain.  
   why: Low risk; reads as a joke.  
   fix requested: No change needed.  
+  status: **open**
+- **[video r2 V1] MAJOR** at full 02:36-02:38, 03:29-03:33; short6 00:04-00:06; short7 00:26-00:29: Flag emojis render as letters: 'FOUND BY A MINER CA', 'Montana & Alberta USCA'.  
+  why: Looks like broken text.  
+  fix requested: Use words 'CANADA' and 'USA & Canada' (overlay pass only).  
+  status: **open**
+- **[video r2 V2] MAJOR** at full 02:26-02:31 (short5 ~00:23-00:29): In the fern fight the two models overlap; one sinks into the other.  
+  why: Obvious 3D glitch, doesn't read as a fight.  
+  fix requested: Move the second ankylo ~1.5 body-widths away, side-on standoff with the fern between; optional flank bump at ~2:28.  
+  status: **open**
+- **[video r2 V3] MAJOR** at full 03:00-03:04 (short6 ~00:28-00:32): A predator stands on top of the young ankylo's back.  
+  why: Reads as a placement bug.  
+  fix requested: Put the predator on the ground 3-5 m behind/beside the juvenile, looming.  
+  status: **open**
+- **[video r2 V4] MAJOR** at full 01:45-01:52 (short4 00:09-00:16): The tooth is a huge featureless blob that clips into the snout and covers the head, and blows out at 1:50-1:52.  
+  why: Undercuts the 'tiny teeth' joke and looks broken.  
+  fix requested: Scale down ~60%, place beside the head, leaf-shaped serrated crown with outline, stop scaling before it fills the frame.  
+  status: **open**
+- **[video r2 V5] MINOR** at full 00:42-00:43: Delivery truck looks like a placeholder; tail club clips into it.  
+  why: Unfinished look.  
+  fix requested: Move truck 1 m; better model.  
+  status: **open**
+- **[video r2 V6] MINOR** at full 02:36-02:39: Miner hides the fossil at the 'statue' moment.  
+  why: Fossil should be the subject.  
+  fix requested: Move miner to frame edge.  
+  status: **open**
+- **[video r2 V7] MINOR** at full 03:05-03:11: Asteroid looks like candy corn.  
+  why: Weakens the climax.  
+  fix requested: Rough rocky sphere with fire trail.  
+  status: **open**
+- **[video r2 V8] MINOR** at full 01:39-01:44: Big foreground tree; ankylo pushed into a corner.  
+  why: Subject barely visible.  
+  fix requested: Remove the tree or reframe.  
+  status: **open**
+- **[video r2 V9] MINOR** at full 02:12-02:16: Shins shot very dark; swing not clearly shown.  
+  why: Gag has no visible action.  
+  fix requested: Clear swing + brighter.  
+  status: **open**
+- **[video r2 V10] MINOR** at full 00:13-00:17: Dark shot and 2.2 s near-silence.  
+  why: Early drop-off risk.  
+  fix requested: Trim or add faint ambience; brighten.  
+  status: **open**
+- **[video r2 V11] MINOR** at full 01:59-02:00, 03:31-03:32: Gas SFX and end sting spike 5-6 LU above the voice.  
+  why: Jarring.  
+  fix requested: Gas -4 dB, end sting -3 dB.  
+  status: **open**
+- **[video r2 V12] MINOR** at full + short7: True peak -0.9 dBTP.  
+  why: Can clip after transcode.  
+  fix requested: True-peak limiter at -1.5 dBTP.  
+  status: **open**
+- **[video r2 V13] MINOR** at full 02:50-02:52; short7 00:26-00:28: Ticker second line and end card text tiny; unreadable in Shorts.  
+  why: Wasted screen time.  
+  fix requested: Ticker text 1.5x; fewer, bigger end-card lines in Shorts.  
+  status: **open**
+- **[video r2 V14] MINOR** at short4-7: 16:9 picture is only 1080x608, gag cards very small.  
+  why: Phones.  
+  fix requested: Zoom picture to ~1080x810 (4:3 centre crop).  
   status: **open**
 
 ## Changes completed
