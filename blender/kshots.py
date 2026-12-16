@@ -380,11 +380,11 @@ def S_food_low(C):
     for i, (x, y, s) in enumerate(((2.8, 1.0, 0.8), (3.0, -0.6, 0.7), (2.2, 1.9, 0.6), (3.6, 0.4, 0.9), (2.0, -1.4, 0.6))):
         fern_bush(f'fb{i}', place_on(ter, x, y), s)
     # a tall tree with all the good leaves... out of reach
-    conifer('tall', place_on(ter, 5.5, 3.5), 14, 3)
+    conifer('tall', place_on(ter, 9.5, 8.0), 14, 3)
     hz = hz_of(ter)
     cam = Cam(26, 5)
-    cam.at(0, (7.0, -4.0, hz + 0.6), (2.2, 0.6, hz + 0.6))
-    cam.at(N, (7.5, -5.0, hz + 1.0), (3.5, 1.8, hz + 3.5))
+    cam.at(0, (6.5, -4.5, hz + 0.9), (1.8, 0.4, hz + 0.6))
+    cam.at(N, (7.2, -5.2, hz + 1.1), (2.2, 0.6, hz + 0.8))
 
 
 def S_food_teeth(C):
@@ -401,10 +401,10 @@ def S_food_teeth(C):
     a.munch(int(N * 0.68), N, 8, 12)
     h = a.head_world(0)
     fl = C.wt('leaf', 1, int(N * 0.35))
-    tp = tooth_prop('bigtooth', tuple(h + V(1.5, -1.05, 0.1)), 0.001)
+    tp = tooth_prop('bigtooth', tuple(h + V(0.55, 0.95, 0.15)), 0.001)
     key(tp, 'scale', fl - 2, (0.001,) * 3)
-    key(tp, 'scale', fl + 6, (0.34,) * 3)
-    key(tp, 'scale', fl + 10, (0.3,) * 3)
+    key(tp, 'scale', fl + 5, (0.15,) * 3)
+    key(tp, 'scale', fl + 8, (0.13,) * 3)
     key(tp, 'rotation_euler', fl, (0, 0, R(-20)))
     key(tp, 'rotation_euler', N, (0, 0, R(30)))
     cam = Cam(40, 3)
@@ -472,7 +472,7 @@ def S_tail_club(C):
 
 def S_tail_trex(C):
     N = C.N
-    ter = env_dusk(31, 34)
+    ter = plains(seed=31, clear=34, golden=True, az=40, el=16, trees=45, ferns=60, fern_r=(16, 80))
     a = Ankylo('a', place_on(ter, 0, 0), 0)
     a.stand(0)
     r = TRex('rex', (0, 0, 0), 20)
@@ -533,9 +533,9 @@ def S_tail_zuul(C):
 def S_tail_fight(C):
     N = C.N
     ter = plains(seed=34, clear=30, trees=45, ferns=60, fern_r=(14, 80))
-    fern_bush('prize', place_on(ter, -1.0, 0), 0.9)
-    a = Ankylo('a', place_on(ter, 0, -1.4), 0)
-    b = Ankylo('b', place_on(ter, -3.0, 1.4), 180, kind='zuul')
+    fern_bush('prize', place_on(ter, -2.2, 0.6), 0.9)
+    a = Ankylo('a', place_on(ter, 0, -2.0), 0)
+    b = Ankylo('b', place_on(ter, -4.4, 3.2), 180, kind='zuul')
     a.stand(0)
     b.stand(0)
     a.head_rot(0, 14, 0, 0)
@@ -543,11 +543,11 @@ def S_tail_fight(C):
     # they swing round and bonk each other's flanks, repeatedly
     fw = C.wt('weapon', 1, int(N * 0.3))
     for i, f in enumerate(range(fw, N - 10, 26)):
-        (a if i % 2 == 0 else b).tail_swing(f, -1, 100)
+        (a if i % 2 == 0 else b).tail_swing(f, 1, 100)
     hz = hz_of(ter)
     cam = Cam(26, 6)
-    cam.at(0, (0.0, -10.5, hz + 3.0), (-1.3, 0, hz + 0.6))
-    cam.at(N, (-2.5, -10.0, hz + 2.6), (-1.3, 0, hz + 0.6))
+    cam.at(0, (-1.0, -12.5, hz + 3.6), (-2.2, 0, hz + 0.7))
+    cam.at(N, (-2.8, -12.0, hz + 3.2), (-2.2, 0, hz + 0.7))
 
 
 # ================================================================== CAMOUFLAGE
@@ -560,11 +560,11 @@ def S_camo_mine(C):
     for (front, side), (piv, knee) in n.legs.items():
         piv.rotation_euler = (R(20 * side), 0, 0)
     stone(n.root)
-    m = helmet_miner('miner', (2.3, -1.9, 0), 135)
+    m = helmet_miner('miner', (-1.9, -2.0, 0), 46)
     fm = C.wt('miner', 1, int(N * 0.4))
     vis(m, fm - 6)
-    point('lamp_l', (2.1, -1.6, 1.8), '#fff1c8', 300, 0.3)
-    sp = spot('beam', (2.15, -1.7, 1.76), (0, 0, 0.6), '#fff1c8', 900, 30, 0.4, 0.05)
+    point('lamp_l', (-1.75, -1.85, 1.8), '#fff1c8', 300, 0.3)
+    sp = spot('beam', (-1.8, -1.9, 1.76), (0, 0, 0.6), '#fff1c8', 900, 30, 0.4, 0.05)
     spot('fill', (-4, -5, 6), (0, 0, 0.5), '#9bb0d8', 600, 60, 0.8)
     fs = C.wt('statue', 1, N - 30)
     cam = Cam(30, 4)
@@ -632,7 +632,7 @@ def S_baby_grow(C):
     bb.munch(0, N, 8, 12)
     key(bb.root, 'scale', 0, (0.25,) * 3)
     key(bb.root, 'scale', N, (0.45,) * 3)
-    r = TRex('juv', place_on(ter, -4.5, 6.0), -60, 0.45)
+    r = TRex('juv', place_on(ter, -5.2, 2.6), -25, 0.45)
     r.stand(0)
     fh = C.wt('hoping', 1, int(N * 0.6))
     vis(r.root, fh - 8)
@@ -642,7 +642,7 @@ def S_baby_grow(C):
     hz = hz_of(ter)
     cam = Cam(28, 4)
     cam.at(0, (2.6, -3.2, hz + 0.7), (0, 0.6, hz + 0.4))
-    cam.at(N, (3.0, -4.0, hz + 0.9), (-1.0, 1.8, hz + 0.9))
+    cam.at(N, (3.6, -6.0, hz + 1.3), (-2.2, 1.2, hz + 1.0))
 
 
 # ================================================================== ENDING
