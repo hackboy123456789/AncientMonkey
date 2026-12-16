@@ -1,0 +1,88 @@
+{
+ "reviewer": "agent2-script",
+ "project": "ankylo",
+ "round": 1,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 7,
+  "humour": 7,
+  "engagement": 6
+ },
+ "summary": "The full video is solid and the facts check out. The problems are in the cuts: Shorts 4-6 open on context-dependent lines, which don't work as standalone hooks. The recap line and the Short 5 title credit Zuul's club-on-club fights to Ankylosaurus itself. Fixing those needs ~3 new 2-s hook lines plus one re-voiced line; everything else is minor polish.",
+ "issues": [
+  {
+   "id": "S15",
+   "severity": "critical",
+   "where": "Short 6 opening, camo_mine 2:31.8",
+   "problem": "Short 6 opens with 'And it still wasn't safe. Another cousin, Borealopelta...'. A cold viewer has no idea what 'it' is, what 'still' refers to, or whose cousin this is.",
+   "why": "A broken hook is the main reason Shorts get swiped.",
+   "fix": "Prepend a Short-only hook: \"This dinosaur was a walking tank... and it STILL needed camouflage.\" and a re-voiced lead-in: \"An armored dinosaur called Borealopelta was found by a miner in Canada, so well preserved it looks like a statue.\""
+  },
+  {
+   "id": "S16",
+   "severity": "major",
+   "where": "Short 4 opening (food_low) and Short 5 opening (tail_club)",
+   "problem": "Both Shorts open on lines that only make sense mid-video ('number three' of what? 'But' after what?).",
+   "why": "The first 2 s don't stop a scroller.",
+   "fix": "Short 4 hook: \"An eight tonne dinosaur... with teeth the size of your fingernail.\" then food_low from 'Ankylosaurus kept its head...'. Short 5 hook: \"This dinosaur had a wrecking ball for a tail.\" then tail_club from 'The tail club...'."
+  },
+  {
+   "id": "S17",
+   "severity": "major",
+   "where": "end_final 3:16.2 + Short 5 title",
+   "problem": "The club-fight evidence is from Zuul, a cousin. The recap and the title state it as Ankylosaurus fact and add 'mostly'.",
+   "why": "A factual overstatement in a Short title is what viewers fact-check first.",
+   "fix": "end_final: \"...teeth like teaspoons, a club your cousins probably used on each other... and a name that calls you fat.\" Short 5 title: \"A Wrecking Ball for a Tail 🏏 Ankylosaurus Part 5/7\"."
+  },
+  {
+   "id": "S18",
+   "severity": "minor",
+   "where": "tail_zuul",
+   "problem": "Missed joke: Zuul crurivastator means 'destroyer of shins'.",
+   "why": "Free laugh plus a real fact.",
+   "fix": "Only if Short 5 is re-voiced anyway."
+  },
+  {
+   "id": "S19",
+   "severity": "minor",
+   "where": "intro_bones",
+   "problem": "Missing bones is a problem for scientists, not for being an Ankylosaurus.",
+   "why": "Small logic wobble; already live.",
+   "fix": "Leave as is."
+  },
+  {
+   "id": "S20",
+   "severity": "minor",
+   "where": "hook_fail 0:12.5",
+   "problem": "Three words over 4.2 s may be dead air.",
+   "why": "Retention dip.",
+   "fix": "Trim only if Agent 3 confirms dead air."
+  },
+  {
+   "id": "S21",
+   "severity": "minor",
+   "where": "camo_joke",
+   "problem": "Borealopelta lived ~110 Mya, a different neighborhood.",
+   "why": "Checkable mismatch.",
+   "fix": "Optional on-screen caption 'Borealopelta: ~110 million years ago'."
+  },
+  {
+   "id": "S22",
+   "severity": "minor",
+   "where": "Shorts 4, 5, 7 lengths",
+   "problem": "Slightly under 30 s.",
+   "why": "Minor format inconsistency.",
+   "fix": "Accept after S16 hooks."
+  },
+  {
+   "id": "S23",
+   "severity": "minor",
+   "where": "food_belly",
+   "problem": "Gas stated as certain.",
+   "why": "Low risk; reads as a joke.",
+   "fix": "No change needed."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
