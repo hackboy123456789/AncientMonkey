@@ -1,0 +1,4 @@
+{
+ "agent2_script": {"session_id": "session_01TpUM28mYzsuaUh3rni5bK5", "role_file": "agents/script_reviewer.md"},
+ "agent3_video": {"session_id": "session_01TpUM2A9cZz7ZDEz14wHQGS", "role_file": "agents/video_reviewer.md"}
+}

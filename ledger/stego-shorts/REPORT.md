@@ -1,0 +1,95 @@
+# Review report: Why It Sucked to Be a Stegosaurus 💀 (6 Shorts)
+
+Project `stego-shorts` · created 2026-12-16T13:12:33+0000
+
+## Final approval status
+
+**BLOCKED**
+
+- script: no APPROVE (latest REJECT)
+- rounds still pending: [2]
+- video: no APPROVE
+
+## Scores (latest completed round)
+
+| | score |
+|---|---|
+| Script | 7/10 |
+| Humour | 6/10 |
+| Engagement | 7/10 |
+| Visual quality | n/a |
+| Audio quality | n/a |
+| Editing | n/a |
+
+## Rounds
+
+| # | stage | opened | status | scores | note |
+|---|---|---|---|---|---|
+| 1 | script | 2026-12-16T13:12:33+0000 | REJECT | script 7, humour 6, engagement 7 | first draft  |
+| 2 | script | 2026-12-16T13:20:12+0000 | PENDING |  | round 2: all S1-S12 addressed  |
+
+## Problems discovered / changes requested
+
+- **[script r1 S1] MAJOR** at p4_works: 'the exact size and shape of a Stegosaurus spike' is overstated. The Allosaurus tail vertebra (UMNH 10781, Carpenter et al. 2005) has a puncture that is consistent with a thagomizer spike, not proven to match it exactly.  
+  why: Comment-section fact checkers will pounce, and the channel's credibility depends on 'REAL fact'.  
+  fix requested: "And the spikes worked. Scientists found an Allosaurus tail bone with a hole punched right through it... a perfect fit for a Stegosaurus spike."  
+  status: **done**, change made: p4_works: 'hole punched right through it. The best match? A Stegosaurus spike.' (no 'exact')
+- **[script r1 S2] MAJOR** at p4_spikes / p4_comic: 'they had no official name' / 'started using it for real' suggests thagomizer became an official term. It is still informal, but palaeontologists really do use it (popularised by Ken Carpenter in 1993).  
+  why: A small accuracy slip, and it is easy to say it in a funnier, fully true way.  
+  fix requested: p4_spikes end: "...and for over a hundred years, nobody had a proper name for them." p4_comic: "Then, in nineteen eighty two, a newspaper comic called them the thagomizer. As a joke. And scientists... just started using it. They still do."  
+  status: **done**, change made: p4_spikes 'nobody had a proper name'; p4_comic 'scientists... just started using it. They still do.'
+- **[script r1 S3] MAJOR** at Part 2, p2_wrong -> p2_argue: The order of events is muddled. We are told the plates stood up in two staggered rows, then 'even after that, scientists argued for decades', so the viewer can't tell when the answer was actually known.  
+  why: A confusing timeline mid-Short is a swipe point, and the 'they argued' beat loses its energy because we already know the answer.  
+  fix requested: Reorder: p2_name -> p2_argue rewritten as "Then scientists argued for decades. One row? Two rows? Flat? Sideways? Pointy end down?" -> p2_wrong rewritten as "Turns out, the plates stood straight up, in two staggered rows. But by then... the name had stuck." -> p2_joke.  
+  status: **done**, change made: Part 2 reordered: name -> argue (decades) -> wrong ('Turns out... by then the name had stuck') -> joke
+- **[script r1 S4] MAJOR** at Closing jokes p1_myth, p2_joke, p3_joke, p5_joke: Most closers summarise the fact ('basically a billboard', 'has been called a roof', 'worked fine... probably') rather than hitting a punchline. Only p4_joke ('Allosaurus was not laughing') truly lands.  
+  why: The last 3-5 s decide rewatch, like and share. A flat button makes a Short feel unfinished.  
+  fix requested: p1 end: "Stegosaurus had one tiny brain. Just one. ...And honestly? It still made it further than most of us." OR "No butt brain. Just a butt. Sorry." | p2_joke: "So for almost a hundred and fifty years, the coolest back in dinosaur history... has been named after a shed." | p3_joke: "So Stegosaurus walked around with a giant billboard that said: 'Big. Tasty. Unprotected.'" | p5_joke: "So picture it. Butt in the air. Head in the ferns. Chewing like a toddler with a carrot. Apex predator? No. Apex snack."  
+  status: **done**, change made: new closers: p1_joke 'Honestly? Respect.', p2 'Mister Fin', p3 billboard 'Big. Tasty. Unprotected.', p5 'Apex snack'
+- **[script r1 S5] MAJOR** at TTS: 'T. rex' (p6 x4), 'thagomizer' (p4_comic), 'Othniel' (p2_name): Kokoro may read 'T.' as 'T period' or produce a pause after 'T'. 'thagomizer' and 'Othniel' are uncommon words, and the stress may come out wrong.  
+  why: A garbled key word in the hook (p6) or the payoff word (p4) kills the line.  
+  fix requested: Narration text only (captions keep the real spelling): 'T. rex' -> 'Tee rex'. 'thagomizer' -> 'THAG-oh-mizer' or 'thaggo-miser' (test both). 'Othniel Marsh' -> 'Othneel Marsh' tested, or just 'When Marsh named it'.  
+  status: **done**, change made: thagomizer + Othniel given phoneme overrides (were unknown to G2P); T. rex tested: G2P reads 'tee rex' correctly, kept
+- **[script r1 S6] MINOR** at p2_hook: 'Its name is a mistake.' The scroller doesn't yet know whose name. 'Its' with no subject is weak in the first 1.5 s.  
+  why: The hook needs to carry the subject, since on-screen text may not be read in 1.5 s.  
+  fix requested: "Stegosaurus has the wrong name." or "This dinosaur's name is a lie." Title: 'Its Name Is a Lie 🏠 Stegosaurus Part 2/6'.  
+  status: **done**, change made: p2_hook 'This dinosaur's name is a lie.'
+- **[script r1 S7] MINOR** at p3_side: 'But that's part four.' A cross-reference is unusual in a Short that should stand alone. Also 'Its only real defense' ignores the small bony studs on its throat.  
+  why: It slightly breaks the self-contained rule.  
+  fix requested: "Its real weapon was at the other end... and it was terrifying."  
+  status: **done**, change made: p3_side ends 'Its real weapon was at the other end... and it was terrifying.' (no part-4 reference)
+- **[script r1 S8] MINOR** at p1_myth: 'Birds have the same space, and it might have stored energy.' The 'it' is vague, and the line is 10.3 s and slow.  
+  why: The longest line in Part 1 is the least punchy one, which is a swipe risk.  
+  fix requested: "Spoiler: it didn't. Birds have the same space. It probably held an energy store. Not a brain. A butt snack." Then the S4 closer.  
+  status: **done**, change made: p1_myth rewritten, punchy; closer split into p1_joke
+- **[script r1 S9] MINOR** at Part 5, p5_rear + p5_joke: 'Five tonnes' is said in both p5_rear and p5_joke, back to back. p5_slow is a filler line.  
+  why: The repetition dulls the closer, and the filler line adds 3.7 s with no joke.  
+  fix requested: p5_rear: "...Five tonnes... balancing on two legs... for a salad." p5_joke: use the S4 version. p5_slow: "And with legs like that? Not a sprinter. More of a... shuffler."  
+  status: **done**, change made: p5_rear '...for a salad'; p5_joke has no 'five tonnes'; p5_slow 'Not a sprinter. More of a... shuffler.'
+- **[script r1 S10] MINOR** at p5_hook / title 5: Technically the tallest plates over the hips were the highest point, not the butt itself.  
+  why: Pedants will comment, but a safer hook is just as funny.  
+  fix requested: "Its butt was higher than its head." Title: 'Its Butt Was Higher Than Its Head 🍑 Stegosaurus Part 5/6'.  
+  status: **done**, change made: p5_hook 'Its butt was higher than its head.'
+- **[script r1 S11] MINOR** at p6_gap: 'T. rex is only sixty six million years before us' is awkward grammar.  
+  why: It reads oddly and sounds clumsy in TTS.  
+  fix requested: "And T. rex? Only sixty six million years before us."  
+  status: **done**, change made: p6_gap 'And T. rex? Only sixty six million years before us.'
+- **[script r1 S12] MINOR** at p6_outro: The finale callback skips the thagomizer and butt gags and has no call to action.  
+  why: The last Short is the best place to send viewers back to Part 1.  
+  fix requested: "Rest in peace, Stegosaurus. Tiny brain. A roof for a name. A billboard on your back. And a butt higher than your head. ...At least you had the thagomizer. Watch from part one, if you want to suffer with it."  
+  status: **done**, change made: p6_outro adds butt + thagomizer callbacks and 'Watch from part one...' CTA
+
+## Changes completed
+
+- S1 (done): p4_works: 'hole punched right through it. The best match? A Stegosaurus spike.' (no 'exact')
+- S2 (done): p4_spikes 'nobody had a proper name'; p4_comic 'scientists... just started using it. They still do.'
+- S3 (done): Part 2 reordered: name -> argue (decades) -> wrong ('Turns out... by then the name had stuck') -> joke
+- S4 (done): new closers: p1_joke 'Honestly? Respect.', p2 'Mister Fin', p3 billboard 'Big. Tasty. Unprotected.', p5 'Apex snack'
+- S5 (done): thagomizer + Othniel given phoneme overrides (were unknown to G2P); T. rex tested: G2P reads 'tee rex' correctly, kept
+- S6 (done): p2_hook 'This dinosaur's name is a lie.'
+- S7 (done): p3_side ends 'Its real weapon was at the other end... and it was terrifying.' (no part-4 reference)
+- S8 (done): p1_myth rewritten, punchy; closer split into p1_joke
+- S9 (done): p5_rear '...for a salad'; p5_joke has no 'five tonnes'; p5_slow 'Not a sprinter. More of a... shuffler.'
+- S10 (done): p5_hook 'Its butt was higher than its head.'
+- S11 (done): p6_gap 'And T. rex? Only sixty six million years before us.'
+- S12 (done): p6_outro adds butt + thagomizer callbacks and 'Watch from part one...' CTA
