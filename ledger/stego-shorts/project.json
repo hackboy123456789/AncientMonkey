@@ -85,6 +85,22 @@
    },
    "summary": "Technically clean (hashes match, 1080x1920 24 fps, 32-37 s, ~-14.6 LUFS, no spikes or dead air; 4:3 crop works). Held back by broken keycap emojis, a museum bone that doesn't show the hole, a dark empty Short 6 hook, a 'JURASSIC T. REX' caption chunk, and placeholder props.",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 5,
+   "stage": "video",
+   "opened": "2026-12-17T22:34:31+0000",
+   "note": "Round 5: all V15-V27 fixed. Same 6 URLs, new files (commit 9027bcb on stego-render). Durations 36.3/33.7/32.0/32.9/33.5/36.8 s.",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short1.mp4": "fe0460a61f4e1d03d1eb6ec4ae48c148c550fac6485d8927ea0f0126803cef85",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short2.mp4": "df0511b24d6bc39b72365ba99b194ff007471c907880f5a9b20d4d33495c4d33",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short3.mp4": "a3cfa9d92937bcd898ed27863ddfbabbcd2a4c18977360b1bdffe8ce8affed60",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short4.mp4": "bc43886b5cae5b3e2eee1bdf6a499213dcc900bb0dc2d90af9d67b31637fce6c",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short5.mp4": "277763714d61681a415c10d32e1c194fc0d17774c7356f3b27ab183380e076bb",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/stego-render/upload/stegosaurus_short6.mp4": "8b23d4037349bb8ddad9f32a122470831685f7bd700ad0bdae7df0e97e85d507"
+   },
+   "script_sha": "861c8665e0ffc73c8c8299858681b43f388dc536cf359ce4849d5ba3769a6981"
   }
  ],
  "issues": [
@@ -265,8 +281,8 @@
    "fix": "Remove keycaps; check every pop for missing glyphs.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Keycaps removed; rich() strips U+20E3."
   },
   {
    "id": "V16",
@@ -277,8 +293,8 @@
    "fix": "Recognisable vertebra, hole facing camera and lit, real spike slides in.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p4_works: vertebra with clear front hole, spike slides in."
   },
   {
    "id": "V17",
@@ -289,8 +305,8 @@
    "fix": "Well-lit timeline shot, all three figures >=20% frame height from frame 1.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p6_hook re-staged in daylight, 3 animals, wide lens 22."
   },
   {
    "id": "V18",
@@ -301,8 +317,8 @@
    "fix": "Never let a caption chunk cross a sentence end.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Captions break at sentence ends (SENT_END)."
   },
   {
    "id": "V19",
@@ -313,8 +329,8 @@
    "fix": "Hat sits on the head.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Hats lowered to z 1.74, sit on heads."
   },
   {
    "id": "V20",
@@ -325,8 +341,8 @@
    "fix": "Glowing brain in skull 0:08-0:12; hip brain from 0:19.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p1_brain glowing pink brain; hip brain pops at word 'second'."
   },
   {
    "id": "V21",
@@ -337,8 +353,8 @@
    "fix": "Side shot, spikes separated, person right beside with arm out.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p4_spikes camera above/side; 4 spikes and person in frame."
   },
   {
    "id": "V22",
@@ -349,8 +365,8 @@
    "fix": "Contact hit with flash, shake, stagger.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p4_joke Allosaurus at hit point, tail contacts, impact light."
   },
   {
    "id": "V23",
@@ -361,8 +377,8 @@
    "fix": "Glowing red veins in the plates.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Veins on both plate faces."
   },
   {
    "id": "V24",
@@ -373,8 +389,8 @@
    "fix": "Text on the sign; couch with cushions.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Sign reads STEGOSAURUS = ROOF LIZARD; couch has cushions."
   },
   {
    "id": "V25",
@@ -385,8 +401,8 @@
    "fix": "Markers and figures on the bar, ambient light.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p6_gap daylight with to-scale markers."
   },
   {
    "id": "V26",
@@ -397,8 +413,8 @@
    "fix": "Limiter at -1.5 dBTP.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "loudnorm I=-15 + alimiter; true peak now -1.8/-1.9 dBTP."
   },
   {
    "id": "V27",
@@ -409,8 +425,8 @@
    "fix": "Stop short of the plates / bite the flank.",
    "stage": "video",
    "round": 4,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "p3_side Allosaurus stops at y -5.0, clear of plates."
   }
  ]
 }
