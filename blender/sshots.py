@@ -209,10 +209,10 @@ def S_p1_butt(C):
     hp = a.hip_world(0)
     sp = sphere('space', (hp.x, 0, hp.z + 0.1), (0.5, 0.45, 0.4), pbr('void', '#120c0a', rough=0.9, alpha=0.55))
     pop_in(sp, fh, 1.0, 6)
+    fsec = frame_of(C, 'second', 1, 0.7)
     pop_out(sp, fsec - 2, 1.0, 4)
     bb = brain('buttbrain', (hp.x, 0, hp.z + 0.15), 0.9)
     hologram(bb, '#ff6fa0', 3.0)
-    fsec = frame_of(C, 'second', 1, 0.7)
     pop_in(bb, fsec, 0.9, 6)
     wobble(bb, 'rotation_euler', 2, 0.15, 18)
     for s, f in ((s1, fh), (s2, fh + 6)):
