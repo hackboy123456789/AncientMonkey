@@ -4,10 +4,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [6]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -29,7 +26,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 | 3 | script | 2026-12-16T18:14:11+0000 | APPROVE | script 8, humour 7, engagement 7 | round 3: S15-S17 fixes  |
 | 4 | video | 2026-12-16T18:14:11+0000 | REJECT | visual 7, audio 8, editing 7 | round 4: V1-V4, V6, V8-V14 fixes + Borealopelta re-voice  |
 | 5 | video | 2026-12-16T19:14:27+0000 | APPROVE | visual 7, audio 8, editing 8 | round 5: V28 V29 V13 + overlap sweep  |
-| 6 | video | 2026-12-17T12:55:06+0000 | PENDING |  | round 6: identical copies of approved round-5 files under new names  |
+| 6 | video | 2026-12-17T12:55:06+0000 | APPROVE | visual 7, audio 8, editing 8 | round 6: identical copies of approved round-5 files under new names  |
 
 ## Problems discovered / changes requested
 
