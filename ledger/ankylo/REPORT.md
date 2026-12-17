@@ -6,8 +6,8 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 
 **BLOCKED**
 
-- rounds still pending: [5]
-- video: no APPROVE (latest REJECT)
+- rounds still pending: [6]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -18,7 +18,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 | Engagement | 7/10 |
 | Visual quality | 7/10 |
 | Audio quality | 8/10 |
-| Editing | 7/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -28,7 +28,8 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 | 2 | video | 2026-12-16T13:46:44+0000 | REJECT | visual 5, audio 7, editing 7 | legacy: already produced  |
 | 3 | script | 2026-12-16T18:14:11+0000 | APPROVE | script 8, humour 7, engagement 7 | round 3: S15-S17 fixes  |
 | 4 | video | 2026-12-16T18:14:11+0000 | REJECT | visual 7, audio 8, editing 7 | round 4: V1-V4, V6, V8-V14 fixes + Borealopelta re-voice  |
-| 5 | video | 2026-12-16T19:14:27+0000 | PENDING |  | round 5: V28 V29 V13 + overlap sweep  |
+| 5 | video | 2026-12-16T19:14:27+0000 | APPROVE | visual 7, audio 8, editing 8 | round 5: V28 V29 V13 + overlap sweep  |
+| 6 | video | 2026-12-17T12:55:06+0000 | PENDING |  | round 6: identical copies of approved round-5 files under new names  |
 
 ## Problems discovered / changes requested
 
@@ -119,7 +120,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 - **[video r2 V13] MINOR** at full 02:50-02:52; short7 00:26-00:28: Ticker second line and end card text tiny; unreadable in Shorts.  
   why: Wasted screen time.  
   fix requested: Ticker text 1.5x; fewer, bigger end-card lines in Shorts.  
-  status: **done**, change made: end card rebuilt with 3 big lines (56-76 px)
+  status: **verified**, change made: end card rebuilt with 3 big lines (56-76 px)
 - **[video r2 V14] MINOR** at short4-7: 16:9 picture is only 1080x608, gag cards very small.  
   why: Phones.  
   fix requested: Zoom picture to ~1080x810 (4:3 centre crop).  
@@ -135,11 +136,11 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 - **[video r4 V28] MAJOR** at full 03:21-03:27; short7 00:17-00:21: Regression: the four recap pops overlap ('ARMOR (not the b...TEASPOON TEETH', 'GREAT BELLY' over 'COUSINS').  
   why: The punchline recap is half unreadable.  
   fix requested: Stack the 4 pops as separate rows with gaps, or shrink and re-arrange.  
-  status: **done**, change made: recap pops now 4 separate rows (no overlap); an overlap check over all pops in both projects reports 0
+  status: **verified**, change made: recap pops now 4 separate rows (no overlap); an overlap check over all pops in both projects reports 0
 - **[video r4 V29] MINOR** at short6: Integrated loudness -17.0 LUFS vs -14.9 to -15.5 for the others.  
   why: Quieter in a binge.  
   fix requested: +2 dB before the limiter (~-15 LUFS).  
-  status: **done**, change made: loudnorm I=-15 before the limiter on every Short
+  status: **verified**, change made: loudnorm I=-15 before the limiter on every Short
 
 ## Changes completed
 
@@ -154,7 +155,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 - V10 (verified): faint crickets under 0:14.7-16.8 (now about -34 dBFS instead of -50)
 - V11 (verified): gas SFX -4 dB, end sting -3 dB
 - V12 (verified): true-peak ceiling -1.5 dBTP on the full mix (4x oversampled) and alimiter on each Short
-- V13 (done): end card rebuilt with 3 big lines (56-76 px)
+- V13 (verified): end card rebuilt with 3 big lines (56-76 px)
 - V14 (verified): Shorts 4-7: 1080x810 4:3 centre crop
-- V28 (done): recap pops now 4 separate rows (no overlap); an overlap check over all pops in both projects reports 0
-- V29 (done): loudnorm I=-15 before the limiter on every Short
+- V28 (verified): recap pops now 4 separate rows (no overlap); an overlap check over all pops in both projects reports 0
+- V29 (verified): loudnorm I=-15 before the limiter on every Short
