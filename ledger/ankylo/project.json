@@ -12,7 +12,9 @@
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short7.mp4",
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_r5.mp4",
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short6_r5.mp4",
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short7_r5.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short7_r5.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short4_r5.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5_r5.mp4": "/home/user/ankylo-render/upload/ankylosaurus_short5_r5.mp4"
  },
  "titles": [],
  "rounds": [
@@ -141,6 +143,34 @@
     "editing": 8
    },
    "summary": "Confirmation only: the 3 new-name files are byte-for-byte identical to the approved round-5 files (sha256 verified, full decode clean).",
+   "reviewer": "agent3-video"
+  },
+  {
+   "n": 7,
+   "stage": "video",
+   "opened": "2026-12-17T17:10:04+0000",
+   "note": "round 7: identical copies of approved Shorts 4-5 for re-posting",
+   "status": "APPROVE",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus.mp4": "05a0243e5563a9f3431e5a402bd175244e050b7e829d1dcb1f8aaf455f303a93",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4.mp4": "b27a194a7481e23819df6fae2ad9a1741d57d791b5ae5916532dfb8ed501a94f",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5.mp4": "9c5d2f99e2f1299f315e2e6c825f137a932af3bb9f516eaa394e7a2ef420cc82",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6.mp4": "7d2bb08c7e203880b52bb03979d452c3c51b1751536364c68be08e7496640e89",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7.mp4": "5547e0ce55895a6863a1b16ec0925bff097b3b5f1c16202e24dafe497476f305",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_r5.mp4": "05a0243e5563a9f3431e5a402bd175244e050b7e829d1dcb1f8aaf455f303a93",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short6_r5.mp4": "7d2bb08c7e203880b52bb03979d452c3c51b1751536364c68be08e7496640e89",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short7_r5.mp4": "5547e0ce55895a6863a1b16ec0925bff097b3b5f1c16202e24dafe497476f305",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short4_r5.mp4": "b27a194a7481e23819df6fae2ad9a1741d57d791b5ae5916532dfb8ed501a94f",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ankylo-render/upload/ankylosaurus_short5_r5.mp4": "9c5d2f99e2f1299f315e2e6c825f137a932af3bb9f516eaa394e7a2ef420cc82"
+   },
+   "script_sha": "8de039dad54b8b66d85e43ea75ba0dd16c20f67314ce937e153c2d747e85c5ec",
+   "closed": "2026-12-17T17:14:20+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 8,
+    "editing": 8
+   },
+   "summary": "Confirmation only: Shorts 4 and 5 under new names are byte-for-byte identical to the approved round-5 files (b27a194a7481..., 9c5d2f99e2f1...).",
    "reviewer": "agent3-video"
   }
  ],

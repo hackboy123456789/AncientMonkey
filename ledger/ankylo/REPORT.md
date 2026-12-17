@@ -27,6 +27,7 @@ Project `ankylo` · created 2026-12-16T13:46:44+0000
 | 4 | video | 2026-12-16T18:14:11+0000 | REJECT | visual 7, audio 8, editing 7 | round 4: V1-V4, V6, V8-V14 fixes + Borealopelta re-voice  |
 | 5 | video | 2026-12-16T19:14:27+0000 | APPROVE | visual 7, audio 8, editing 8 | round 5: V28 V29 V13 + overlap sweep  |
 | 6 | video | 2026-12-17T12:55:06+0000 | APPROVE | visual 7, audio 8, editing 8 | round 6: identical copies of approved round-5 files under new names  |
+| 7 | video | 2026-12-17T17:10:04+0000 | APPROVE | visual 7, audio 8, editing 8 | round 7: identical copies of approved Shorts 4-5 for re-posting  |
 
 ## Problems discovered / changes requested
 
