@@ -1,0 +1,47 @@
+{
+ "reviewer": "agent3-video",
+ "project": "stego-shorts",
+ "round": 5,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 7,
+  "audio": 8,
+  "editing": 8
+ },
+ "summary": "All 6 files match their hashes and are 1080x1920 at 24 fps, 32.0-36.8 s. Integrated loudness is -15.0 to -15.4 LUFS with true peaks of -1.8/-1.9 dBTP, no dead air. All 4 major issues from round 4 are fixed. The rest are minor polish: V20 is not visible, and V21, V22 and V24 are only partly fixed.",
+ "files_checked": {
+  "stegosaurus_short1.mp4": "fe0460a61f4e1d03d1eb6ec4ae48c148c550fac6485d8927ea0f0126803cef85",
+  "stegosaurus_short2.mp4": "df0511b24d6bc39b72365ba99b194ff007471c907880f5a9b20d4d33495c4d33",
+  "stegosaurus_short3.mp4": "a3cfa9d92937bcd898ed27863ddfbabbcd2a4c18977360b1bdffe8ce8affed60",
+  "stegosaurus_short4.mp4": "bc43886b5cae5b3e2eee1bdf6a499213dcc900bb0dc2d90af9d67b31637fce6c",
+  "stegosaurus_short5.mp4": "277763714d61681a415c10d32e1c194fc0d17774c7356f3b27ab183380e076bb",
+  "stegosaurus_short6.mp4": "8b23d4037349bb8ddad9f32a122470831685f7bd700ad0bdae7df0e97e85d507"
+ },
+ "issues": [
+  {
+   "id": "V28",
+   "severity": "minor",
+   "where": "stegosaurus_short4 00:29.2-00:29.5",
+   "problem": "The impact light makes the stego's body turn into sparkly speckle noise for about 0.3 s.",
+   "why": "A brief glitchy look at the payoff hit.",
+   "fix": "Optional: raise render samples or turn on denoise for those frames, or limit the dust particles to the ground."
+  }
+ ],
+ "verified_fixed": [
+  "V15",
+  "V16",
+  "V17",
+  "V18",
+  "V19",
+  "V23",
+  "V25",
+  "V26",
+  "V27"
+ ],
+ "reopened": [
+  "V20 (minor): claimed fixed but not visible. There is no pink brain in the hologram skull at 0:07-0:12 and no pink brain at the hips on 'second'; the hip glow at 0:22+ is still white.",
+  "V21 (minor, partly fixed): 4 spikes are countable but small; in the scale shot the person stands in front of the spikes, not beside them.",
+  "V22 (minor, partly fixed): the tail contact is hidden behind the Allosaurus's body.",
+  "V24 (minor, partly fixed): the couch still reads as a plain blue box at phone size."
+ ]
+}

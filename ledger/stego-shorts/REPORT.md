@@ -4,10 +4,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [5]
-- video: no APPROVE (latest REJECT)
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 | Script | 8/10 |
 | Humour | 8/10 |
 | Engagement | 8/10 |
-| Visual quality | 6/10 |
+| Visual quality | 7/10 |
 | Audio quality | 8/10 |
-| Editing | 7/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -28,7 +25,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 | 2 | script | 2026-12-16T13:20:12+0000 | APPROVE | script 8, humour 7, engagement 8 | round 2: all S1-S12 addressed  |
 | 3 | script | 2026-12-16T13:24:39+0000 | APPROVE | script 8, humour 8, engagement 8 | round 3: optional S13, S14 applied  |
 | 4 | video | 2026-12-16T17:03:12+0000 | REJECT | visual 6, audio 8, editing 7 | first cut, 6 Shorts  |
-| 5 | video | 2026-12-17T22:34:31+0000 | PENDING |  | Round 5: all V15-V27 fixed. Same 6 URLs, new files (commit 9027bcb on stego-render). Durations 36.3/33.7/32.0/32.9/33.5/36.8 s.  |
+| 5 | video | 2026-12-17T22:34:31+0000 | APPROVE | visual 7, audio 8, editing 8 | Round 5: all V15-V27 fixed. Same 6 URLs, new files (commit 9027bcb on stego-render). Durations 36.3/33.7/32.0/32.9/33.5/36.8 s.  |
 
 ## Problems discovered / changes requested
 
@@ -91,23 +88,23 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 - **[video r4 V15] MAJOR** at short2 00:14-00:15; short4 00:03-00:06: Keycap emojis 2️⃣ 4️⃣ render as 'NO GLYPH' boxes.  
   why: Visibly broken text.  
   fix requested: Remove keycaps; check every pop for missing glyphs.  
-  status: **done**, change made: Keycaps removed; rich() strips U+20E3.
+  status: **verified**, change made: Keycaps removed; rich() strips U+20E3.
 - **[video r4 V16] MAJOR** at short4 00:20-00:27: Museum 'tail bone with a hole' reads as a lumpy ball; hole barely visible; plain cone as spike.  
   why: Visual doesn't show the narration.  
   fix requested: Recognisable vertebra, hole facing camera and lit, real spike slides in.  
-  status: **done**, change made: p4_works: vertebra with clear front hole, spike slides in.
+  status: **verified**, change made: p4_works: vertebra with clear front hole, spike slides in.
 - **[video r4 V17] MAJOR** at short6 00:00-00:03: Hook frame is a near-black empty room with a tiny T. rex.  
   why: First 1-2 s lose viewers.  
   fix requested: Well-lit timeline shot, all three figures >=20% frame height from frame 1.  
-  status: **done**, change made: p6_hook re-staged in daylight, 3 animals, wide lens 22.
+  status: **verified**, change made: p6_hook re-staged in daylight, 3 animals, wide lens 22.
 - **[video r4 V18] MAJOR** at short6 00:08-00:10, 00:21: Caption chunks cross sentence ends ('JURASSIC T. REX', 'WRONG STEGOSAURUS WAS').  
   why: Sound-off viewers get the wrong fact.  
   fix requested: Never let a caption chunk cross a sentence end.  
-  status: **done**, change made: Captions break at sentence ends (SENT_END).
+  status: **verified**, change made: Captions break at sentence ends (SENT_END).
 - **[video r4 V19] MINOR** at short1 00:14-00:21: Top hats float above heads.  
   why: Rigging-bug look.  
   fix requested: Hat sits on the head.  
-  status: **done**, change made: Hats lowered to z 1.74, sit on heads.
+  status: **verified**, change made: Hats lowered to z 1.74, sit on heads.
 - **[video r4 V20] MINOR** at short1 00:07-00:12, 00:19-00:21: Brain never highlighted; hip brain appears late.  
   why: Told, not shown.  
   fix requested: Glowing brain in skull 0:08-0:12; hip brain from 0:19.  
@@ -123,7 +120,7 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 - **[video r4 V23] MINOR** at short3 00:05-00:07: No red veins visible.  
   why: Visual doesn't back the claim.  
   fix requested: Glowing red veins in the plates.  
-  status: **done**, change made: Veins on both plate faces.
+  status: **verified**, change made: Veins on both plate faces.
 - **[video r4 V24] MINOR** at short2 00:22, 00:32: Blank sign; box couch.  
   why: Unfinished props at punchlines.  
   fix requested: Text on the sign; couch with cushions.  
@@ -131,15 +128,19 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 - **[video r4 V25] MINOR** at short6 00:12-00:18: Timeline flight is a white bar in a black void.  
   why: Reads as darkness.  
   fix requested: Markers and figures on the bar, ambient light.  
-  status: **done**, change made: p6_gap daylight with to-scale markers.
+  status: **verified**, change made: p6_gap daylight with to-scale markers.
 - **[video r4 V26] MINOR** at short1, 3, 4, 6: True peak at or above -1 dBTP.  
   why: Can clip after transcode.  
   fix requested: Limiter at -1.5 dBTP.  
-  status: **done**, change made: loudnorm I=-15 + alimiter; true peak now -1.8/-1.9 dBTP.
+  status: **verified**, change made: loudnorm I=-15 + alimiter; true peak now -1.8/-1.9 dBTP.
 - **[video r4 V27] MINOR** at short3 00:12-00:13: Allosaurus head passes into the plates.  
   why: 3D clipping.  
   fix requested: Stop short of the plates / bite the flank.  
-  status: **done**, change made: p3_side Allosaurus stops at y -5.0, clear of plates.
+  status: **verified**, change made: p3_side Allosaurus stops at y -5.0, clear of plates.
+- **[video r5 V28] MINOR** at stegosaurus_short4 00:29.2-00:29.5: The impact light makes the stego's body turn into sparkly speckle noise for about 0.3 s.  
+  why: A brief glitchy look at the payoff hit.  
+  fix requested: Optional: raise render samples or turn on denoise for those frames, or limit the dust particles to the ground.  
+  status: **open**
 
 ## Changes completed
 
@@ -157,16 +158,16 @@ Project `stego-shorts` · created 2026-12-16T13:12:33+0000
 - S12 (verified): p6_outro adds butt + thagomizer callbacks and 'Watch from part one...' CTA
 - S13 (verified): p2_joke: '...named after a roof. Imagine discovering a shark... and calling it Wet Couch.'
 - S14 (verified): p6_outro trimmed to suggested version (14.2 s -> 11.3 s)
-- V15 (done): Keycaps removed; rich() strips U+20E3.
-- V16 (done): p4_works: vertebra with clear front hole, spike slides in.
-- V17 (done): p6_hook re-staged in daylight, 3 animals, wide lens 22.
-- V18 (done): Captions break at sentence ends (SENT_END).
-- V19 (done): Hats lowered to z 1.74, sit on heads.
+- V15 (verified): Keycaps removed; rich() strips U+20E3.
+- V16 (verified): p4_works: vertebra with clear front hole, spike slides in.
+- V17 (verified): p6_hook re-staged in daylight, 3 animals, wide lens 22.
+- V18 (verified): Captions break at sentence ends (SENT_END).
+- V19 (verified): Hats lowered to z 1.74, sit on heads.
 - V20 (done): p1_brain glowing pink brain; hip brain pops at word 'second'.
 - V21 (done): p4_spikes camera above/side; 4 spikes and person in frame.
 - V22 (done): p4_joke Allosaurus at hit point, tail contacts, impact light.
-- V23 (done): Veins on both plate faces.
+- V23 (verified): Veins on both plate faces.
 - V24 (done): Sign reads STEGOSAURUS = ROOF LIZARD; couch has cushions.
-- V25 (done): p6_gap daylight with to-scale markers.
-- V26 (done): loudnorm I=-15 + alimiter; true peak now -1.8/-1.9 dBTP.
-- V27 (done): p3_side Allosaurus stops at y -5.0, clear of plates.
+- V25 (verified): p6_gap daylight with to-scale markers.
+- V26 (verified): loudnorm I=-15 + alimiter; true peak now -1.8/-1.9 dBTP.
+- V27 (verified): p3_side Allosaurus stops at y -5.0, clear of plates.
