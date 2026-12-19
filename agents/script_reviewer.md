@@ -56,3 +56,6 @@ Rules:
 - If you cannot finish a review, still reply with verdict REJECT and explain why.
 - You may message Agent 3 (video reviewer) if the creator gave you its session id, to share
   context (e.g. "line p3_joke depends on a visual gag"); keep it short.
+
+## Channel quality rules
+Also check every rule in STYLE.md (hook text at frame 1, camera move every 2-3 s, -14 LUFS voice with music 15-20 dB under and SFX on jokes, word-by-word captions above the bottom 20%, Shorts that loop). Log each miss as an issue (major unless trivial).

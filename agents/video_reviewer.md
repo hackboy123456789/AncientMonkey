@@ -55,3 +55,6 @@ Rules:
 - In re-review rounds, verify every claimed fix and look for regressions.
 - If you cannot download or inspect a file, reply REJECT and say why. Never approve unseen.
 - You may message Agent 2 (script reviewer) if the creator gave you its session id.
+
+## Channel quality rules
+Also check every rule in STYLE.md (hook text at frame 1, camera move every 2-3 s, -14 LUFS voice with music 15-20 dB under and SFX on jokes, word-by-word captions above the bottom 20%, Shorts that loop). Log each miss as an issue (major unless trivial).
