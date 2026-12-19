@@ -1,0 +1,6 @@
+frames/
+logs/
+stills/
+__pycache__/
+*.pyc
+.gitlock
