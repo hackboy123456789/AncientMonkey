@@ -38,3 +38,9 @@ Hook failure blocks (onFailure: block). Missing feedback is never approval.
 ## Records
 `ledger/<slug>/REPORT.md` (title, all 6 scores, problems, requested and completed changes, approval status),
 `ledger/<slug>/rounds/*.json` (raw reports), `review.py history` (scores across all videos).
+
+## Script review request must include (STYLE.md)
+- frame-1 hook text (3-6 words) per part
+- shot notes per beat (each beat 2-3 s and visual)
+- joke beats marked for SFX
+- for Shorts: the loop line (last line -> first line)
