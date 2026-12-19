@@ -1,0 +1,43 @@
+{
+ "reviewer": "agent2-script",
+ "project": "theri-shorts",
+ "round": 2,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 8,
+  "humour": 8,
+  "engagement": 8
+ },
+ "summary": "All round-1 fixes verified. One problem remains: S33 wording 'spent fifty years... being a turtle' is factually wrong (turtle idea dropped by ~1970-76). One-line change.",
+ "issues": [
+  {
+   "id": "S36",
+   "severity": "critical",
+   "where": "p2_truth 'A dinosaur that spent fifty years... being a turtle.'",
+   "problem": "Factually wrong: recognised as dinosaur claws by about 1970-76, not fifty years.",
+   "why": "Checkable false number in a real-facts Short.",
+   "fix": "'A dinosaur that started its career... as a turtle.'"
+  },
+  {
+   "id": "S37",
+   "severity": "minor",
+   "where": "p6_loop 'always on the menu'",
+   "problem": "Mildly contradicts the claws telling Tarbosaurus to back off.",
+   "why": "Minor logic wobble.",
+   "fix": "Optional: 'always one bad day from being lunch.'"
+  }
+ ],
+ "verified_fixed": [
+  "S26",
+  "S27",
+  "S28",
+  "S29",
+  "S30",
+  "S31",
+  "S32",
+  "S33",
+  "S34",
+  "S35"
+ ],
+ "reopened": []
+}

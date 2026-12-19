@@ -33,8 +33,24 @@
    "stage": "script",
    "opened": "2026-12-19T18:55:46+0000",
    "note": "Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.",
+   "status": "REJECT",
+   "script_sha": "1afb91759d405104204d62a39f50a61551e10f0c6f6a1f7ff4980e0bcd83583e",
+   "closed": "2026-12-19T18:56:41+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "All round-1 fixes verified. One problem remains: S33 wording 'spent fifty years... being a turtle' is factually wrong (turtle idea dropped by ~1970-76). One-line change.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-19T18:56:41+0000",
+   "note": "Round 3: S36, S37 fixed",
    "status": "PENDING",
-   "script_sha": "1afb91759d405104204d62a39f50a61551e10f0c6f6a1f7ff4980e0bcd83583e"
+   "script_sha": "48899afb436c7cab4892027cd168b1b7bebdee14572c23cc5dbe0913ec1e2c21"
   }
  ],
  "issues": [
@@ -47,7 +63,7 @@
    "fix": "Voice 'Born into a family of meat eaters.' Frame-1 'BORN INTO A MEAT-EATING FAMILY'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p3_hook 'Born into a family of meat eaters.'; frame-1 BORN INTO A MEAT-EATING FAMILY."
   },
   {
@@ -59,7 +75,7 @@
    "fix": "'Scientists still argue about how fluffy it was. But their best guess?...'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p5_loop ends 'But their best guess?...'"
   },
   {
@@ -71,7 +87,7 @@
    "fix": "p4_body: 'Therizinosaurus ate leaves, and leaves are hard to digest. So it needed a giant gut...'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p4_body opens 'Therizinosaurus ate leaves, and leaves are hard to digest.'"
   },
   {
@@ -83,7 +99,7 @@
    "fix": "Run G2P check, force overrides; check 'T. rex's' reads 'tee rex-iz'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "G2P tested: plain spelling garbles Therizinosaurus (ð-) and Beipiaosaurus; forced overrides θˌɛɹɪzˌinəsˈɔɹəs, bˌApjˌaʊsˈɔɹəs, tˌɑɹbəsˈɔɹəs verified; 'T. rex' -> tˈi ɹˈɛks; 'T. rex's' no longer in script."
   },
   {
@@ -95,7 +111,7 @@
    "fix": "P3 add 'T. rex asks for the salt. You ask for the... fern dressing.' P5 add 'Basically a giant duckling with attitude.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "Added p3_salt and p5_duck lines; est. P3 34 s, P5 31 s."
   },
   {
@@ -107,7 +123,7 @@
    "fix": "'It lived next door to a T. rex lookalike.' Frame-1 'NEXT DOOR TO A T. REX LOOKALIKE'; title to match.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p6_hook 'It lived next door to a T. rex lookalike.'; frame-1 + title updated."
   },
   {
@@ -119,7 +135,7 @@
    "fix": "'...nearly a meter long, counting its horn covering.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "'nearly a meter long, counting its horn covering.'"
   },
   {
@@ -131,7 +147,7 @@
    "fix": "p2_truth end 'A dinosaur that spent fifty years... being a turtle.' p2_loop 'So the biggest claws in history spent their first years... on a turtle. Because...'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p2_truth + p2_loop rewritten as suggested."
   },
   {
@@ -143,7 +159,7 @@
    "fix": "'And the fluff of a giant chick.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "'the fluff of a giant chick'."
   },
   {
@@ -155,8 +171,32 @@
    "fix": "'Ten meters long. Five tonnes. Claws like swords. And from the side? Honestly...'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "p4_loop rewritten as suggested."
+  },
+  {
+   "id": "S36",
+   "severity": "critical",
+   "where": "p2_truth 'A dinosaur that spent fifty years... being a turtle.'",
+   "problem": "Factually wrong: recognised as dinosaur claws by about 1970-76, not fifty years.",
+   "why": "Checkable false number in a real-facts Short.",
+   "fix": "'A dinosaur that started its career... as a turtle.'",
+   "stage": "script",
+   "round": 2,
+   "status": "done",
+   "resolution": "p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)"
+  },
+  {
+   "id": "S37",
+   "severity": "minor",
+   "where": "p6_loop 'always on the menu'",
+   "problem": "Mildly contradicts the claws telling Tarbosaurus to back off.",
+   "why": "Minor logic wobble.",
+   "fix": "Optional: 'always one bad day from being lunch.'",
+   "stage": "script",
+   "round": 2,
+   "status": "done",
+   "resolution": "p6_loop: 'always one bad day from being lunch.'"
   }
  ]
 }
