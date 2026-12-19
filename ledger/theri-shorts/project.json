@@ -59,6 +59,14 @@
    },
    "summary": "S36 and S37 fixed; all six parts meet the brief and owner rules; G2P overrides verified. Ready to voice; confirm 30-40 s at video stage.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 4,
+   "stage": "script",
+   "opened": "2026-12-19T19:03:58+0000",
+   "note": "Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.",
+   "status": "PENDING",
+   "script_sha": "4957fb2bc6c5b839f8e07d48e9e74864b8ef77129db1d0c14707869f245594ed"
   }
  ],
  "issues": [
