@@ -24,6 +24,7 @@ $MSG_TAIL"
   ) 9>.gitlock
 }
 for S in "$@"; do
+  ( flock 9; git pull -q --rebase origin theri-render ) 9>.gitlock 2>/dev/null || true
   if [ -f clips/$S.mp4 ]; then echo "SKIP $S (already rendered)"; continue; fi
   find frames/$S -size 0 -delete 2>/dev/null || true
   $B -b --factory-startup -P blender/run.py -- $S --res 0.5 --samples 4 > logs/$S.log 2>&1
