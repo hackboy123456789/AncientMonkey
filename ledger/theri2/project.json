@@ -35,8 +35,16 @@
    "stage": "script",
    "opened": "2026-12-19T23:13:15+0000",
    "note": "round 2: all S39-S48 applied",
-   "status": "PENDING",
-   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9"
+   "status": "APPROVE",
+   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9",
+   "closed": "2026-12-19T23:24:31+0000",
+   "scores": {
+    "script": 8,
+    "humour": 9,
+    "engagement": 8
+   },
+   "summary": "Every fix landed cleanly. The claw facts now agree ('Mostly... salad tongs' -> 'the claws' other job'), Theri is forced to /θˈɛɹi/ on every voice (good catch on the en-GB THUR-ee), both hook texts meet the 3-6 word rule, and Parts 2 and 4 now orient a cold viewer. The fact lines have gag-driven 2-3 s beats, so the 'science lesson' risk is gone. The new 'Hey, cousin Rex' / 'Get off my lawn' exchange pays off the premise and is one of the best beats in the series. The mustache-in-salad finish is a nice running-gag payoff. All parts run 33.2-37.0 s, and every cliffhanger pulls forward. Funny first, one fact per part, a continuous story: it meets the owner's brief. Ready for render.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -49,7 +57,7 @@
    "fix": "p2_fact: keep it, but soften to \"...weren't really for killing. Mostly, they were for pulling down branches. Basically, salad tongs.\" p6_fact: \"And scientists think that was the claws' other job. Not hunting. Telling bullies to back off.\" ('Other job' also calls back to the salad tongs.)",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -61,7 +69,7 @@
    "fix": "Decide the pronunciation: THERR-ee /ˈθɛɹi/ (matches THERR-ih-zin-o-SOR-us). Force it with a phoneme override in every voice that says it (narrator, Mom, Dad, Kid, Tarbo, Fluffy). Re-verify the Therizinosaurus and Tarbosaurus overrides on the en-GB voices specifically.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -73,7 +81,7 @@
    "fix": "P1: \"VEGAN IN A T. REX FAMILY\" (6). P3: \"DINOSAUR GOES UNDERCOVER TURTLE\" (4) or \"UNDERCOVER AS A TURTLE\" (4). The titles can stay as they are.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -85,7 +93,7 @@
    "fix": "p2_hook: \"Theri, the only vegan in a T. rex family. First hunt. Dad was so proud.\" p4_hook: \"This is Tarbosaurus. The neighbour. And he was hungry. For one fluffy, plant-eating dinosaur in a turtle costume.\" p6_hook: keep as is (the visual of six raised claws is self-explanatory). Each adds ~1.5-2 s, and every part is still under 40 s.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -97,7 +105,7 @@
    "fix": "\"...the scariest words a vegan can hear.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -109,7 +117,7 @@
    "fix": "\"Nearly a meter long. The longest claws of any animal we know of. Ever.\" (+3 words)",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -121,7 +129,7 @@
    "fix": "Shot note for p4_belly: the belly bounce pops the shell off and it rolls away. Keep the mustache on until Part 6 for a final mustache gag (it falls into the salad on 'Pass the... fern dressing').",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -133,7 +141,7 @@
    "fix": "Optional, in p6_family: Tarbo sees Dad and says \"...Oh. Hey, cousin Rex.\" Dad: \"Get off my lawn.\" (+3 s; P6 is at 32.3 s, so it stays under 40).",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -145,7 +153,7 @@
    "fix": "Give each fact line 2-3 visual beats tied to the gag (e.g. p2_fact: the claw grabs a branch, then a 'SALAD TONGS' text pop, then the lizard in a spa robe). Send them with round 2 so I can confirm rule 2.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
   },
   {
@@ -157,8 +165,20 @@
    "fix": "Test it. If it's flat, write \"Grrrr. Raaawr. Fear... us.\" or replace it with \"Be afraid. Very afraid.\" in a squeaky delivery.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "applied in round 2"
+  },
+  {
+   "id": "S49",
+   "severity": "minor",
+   "where": "p4_hook '...For one fluffy, plant eating dinosaur in a turtle costume.'",
+   "problem": "'Fluffy' slightly pre-empts Part 5's 'Theri was probably fluffy too' reveal. The hook is also now 7.7 s, the longest opening line of the six.",
+   "why": "This is small, since the first 2 s ('This is Tarbosaurus. The neighbour.') still hook.",
+   "fix": "Optional, only if you re-voice anything else: \"...For one slow, plant eating dinosaur in a turtle costume.\" (it also sets up 'Too slow to run'). Not worth a re-voice on its own.",
+   "stage": "script",
+   "round": 2,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }

@@ -1,0 +1,35 @@
+{
+ "reviewer": "agent2-script",
+ "project": "theri2",
+ "round": 2,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 8,
+  "humour": 9,
+  "engagement": 8
+ },
+ "summary": "Every fix landed cleanly. The claw facts now agree ('Mostly... salad tongs' -> 'the claws' other job'), Theri is forced to /θˈɛɹi/ on every voice (good catch on the en-GB THUR-ee), both hook texts meet the 3-6 word rule, and Parts 2 and 4 now orient a cold viewer. The fact lines have gag-driven 2-3 s beats, so the 'science lesson' risk is gone. The new 'Hey, cousin Rex' / 'Get off my lawn' exchange pays off the premise and is one of the best beats in the series. The mustache-in-salad finish is a nice running-gag payoff. All parts run 33.2-37.0 s, and every cliffhanger pulls forward. Funny first, one fact per part, a continuous story: it meets the owner's brief. Ready for render.",
+ "issues": [
+  {
+   "id": "S49",
+   "severity": "minor",
+   "where": "p4_hook '...For one fluffy, plant eating dinosaur in a turtle costume.'",
+   "problem": "'Fluffy' slightly pre-empts Part 5's 'Theri was probably fluffy too' reveal. The hook is also now 7.7 s, the longest opening line of the six.",
+   "why": "This is small, since the first 2 s ('This is Tarbosaurus. The neighbour.') still hook.",
+   "fix": "Optional, only if you re-voice anything else: \"...For one slow, plant eating dinosaur in a turtle costume.\" (it also sets up 'Too slow to run'). Not worth a re-voice on its own."
+  }
+ ],
+ "verified_fixed": [
+  "S39",
+  "S40",
+  "S41",
+  "S42",
+  "S43",
+  "S44",
+  "S45",
+  "S46",
+  "S47",
+  "S48"
+ ],
+ "reopened": []
+}
