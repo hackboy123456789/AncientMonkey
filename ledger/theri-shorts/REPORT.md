@@ -6,6 +6,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 
 **BLOCKED**
 
+- rounds still pending: [5]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -27,6 +28,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 | 2 | script | 2026-12-19T18:55:46+0000 | REJECT | script 8, humour 8, engagement 8 | Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.  |
 | 3 | script | 2026-12-19T18:56:41+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 3: S36, S37 fixed  |
 | 4 | script | 2026-12-19T19:03:58+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.  |
+| 5 | video | 2026-12-19T21:59:30+0000 | PENDING |  | 6 Shorts, ALL_PARTS_CLEAN  |
 
 ## Problems discovered / changes requested
 
