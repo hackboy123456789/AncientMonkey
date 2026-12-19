@@ -6,8 +6,6 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [4]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -28,7 +26,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 | 1 | script | 2026-12-19T18:51:48+0000 | FAILED | script 7, humour 7, engagement 7 | Round 1: first draft, 6 parts with hook text, shot notes, SFX beats, loop lines issue 0 missing why; issue 0 missing fix; issue 1 missing why; issue 1 missing fix; issue 2 missing why; issue 2 missing fix; issue 3 missing why; issue 3 missing fix; issue 4 missing why; issue 4 missing fix; issue 5 missing why; issue 5 missing fix; issue 6 missing why; issue 6 missing fix; issue 7 missing why; issue 7 missing fix; issue 8 missing why; issue 8 missing fix; issue 9 missing why; issue 9 missing fix | creator recorder error (truncated report); full Agent 2 report (REJECT 7/7/7) saved to rounds/01_script_report.json and issues entered; round stays FAILED = not approved |
 | 2 | script | 2026-12-19T18:55:46+0000 | REJECT | script 8, humour 8, engagement 8 | Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.  |
 | 3 | script | 2026-12-19T18:56:41+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 3: S36, S37 fixed  |
-| 4 | script | 2026-12-19T19:03:58+0000 | PENDING |  | Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.  |
+| 4 | script | 2026-12-19T19:03:58+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.  |
 
 ## Problems discovered / changes requested
 
@@ -80,6 +78,10 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
   why: Minor logic wobble.  
   fix requested: Optional: 'always one bad day from being lunch.'  
   status: **verified**, change made: p6_loop: 'always one bad day from being lunch.'
+- **[script r4 S38] MINOR** at p4_flee 'A sad, slow waddle.': 'Slow' a third time in ~8 s.  
+  why: Mildly dulls the beat; acceptable as comic repetition.  
+  fix requested: Optional: 'A sad, squeaky waddle.' No re-voice needed.  
+  status: **open**
 
 ## Changes completed
 

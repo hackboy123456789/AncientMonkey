@@ -65,8 +65,16 @@
    "stage": "script",
    "opened": "2026-12-19T19:03:58+0000",
    "note": "Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.",
-   "status": "PENDING",
-   "script_sha": "4957fb2bc6c5b839f8e07d48e9e74864b8ef77129db1d0c14707869f245594ed"
+   "status": "APPROVE",
+   "script_sha": "4957fb2bc6c5b839f8e07d48e9e74864b8ef77129db1d0c14707869f245594ed",
+   "closed": "2026-12-19T19:23:57+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "Timing fix works: all six parts 30.6-35.2 s; 0.1 s loop seams kept tight; don't trim P4 further.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -213,6 +221,18 @@
    "round": 2,
    "status": "verified",
    "resolution": "p6_loop: 'always one bad day from being lunch.'"
+  },
+  {
+   "id": "S38",
+   "severity": "minor",
+   "where": "p4_flee 'A sad, slow waddle.'",
+   "problem": "'Slow' a third time in ~8 s.",
+   "why": "Mildly dulls the beat; acceptable as comic repetition.",
+   "fix": "Optional: 'A sad, squeaky waddle.' No re-voice needed.",
+   "stage": "script",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }
