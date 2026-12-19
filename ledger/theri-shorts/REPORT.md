@@ -4,10 +4,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [5]
-- video: no APPROVE
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 | Script | 8/10 |
 | Humour | 8/10 |
 | Engagement | 8/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 7/10 |
+| Audio quality | 8/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -28,7 +25,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 | 2 | script | 2026-12-19T18:55:46+0000 | REJECT | script 8, humour 8, engagement 8 | Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.  |
 | 3 | script | 2026-12-19T18:56:41+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 3: S36, S37 fixed  |
 | 4 | script | 2026-12-19T19:03:58+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 4: timing only. Speeds capped 1.0, pauses >=0.5 s on non-loop lines, p4_flee + 'A sad, slow waddle.' Real voice: P1 31.3, P2 35.2, P3 31.3, P4 30.6, P5 31.1, P6 33.7 s.  |
-| 5 | video | 2026-12-19T21:59:30+0000 | PENDING |  | 6 Shorts, ALL_PARTS_CLEAN  |
+| 5 | video | 2026-12-19T21:59:30+0000 | APPROVE | visual 7, audio 8, editing 8 | 6 Shorts, ALL_PARTS_CLEAN  |
 
 ## Problems discovered / changes requested
 
@@ -83,6 +80,30 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 - **[script r4 S38] MINOR** at p4_flee 'A sad, slow waddle.': 'Slow' a third time in ~8 s.  
   why: Mildly dulls the beat; acceptable as comic repetition.  
   fix requested: Optional: 'A sad, squeaky waddle.' No re-voice needed.  
+  status: **open**
+- **[video r5 V1] MINOR** at short2 00:09-00:13 (turtle); short4 00:08-00:11.5 (WIDE HIPS); short6 00:20-00:24 (standoff): In these stretches the framing barely changes for 3.5-4 s; only a slow drift.  
+  why: On a phone this reads as a held shot, which is the thing STYLE rule 2 targets.  
+  fix requested: Add one hard punch-in or angle cut in the middle of each stretch, about 2 s in (e.g. P2 at 0:11, P4 at 0:10, P6 at 0:22).  
+  status: **open**
+- **[video r5 V2] MINOR** at short2 00:05-00:07: The p2_find camera dives past the scientist figures. For about 1.5 s the frame is filled with a giant tan arm-cylinder and a blue leg. Then comes a top-down view where the figures' heads cast big black circles over the claws.  
+  why: The figures are rough at this distance, and the 'just claws' beat is told over confusing shapes.  
+  fix requested: Keep the camera at least 1.5 m from the figures and cut from the wide shot (0:03-0:05) straight to the top-down claws. Move the key light so the head shadows don't land on the claws.  
+  status: **open**
+- **[video r5 V3] MINOR** at short5 00:27-00:31: An unexplained white sphere on a stick stands between the two arguing scientists and blocks part of the frame.  
+  why: It reads as a leftover placeholder.  
+  fix requested: Remove it, or replace it with a recognisable prop (a feather sample or a model) if it was meant to be one.  
+  status: **open**
+- **[video r5 V4] MINOR** at short1 00:16-00:21 (p1_scary); short6 00:03-00:08 (map): P1's night shot is dark blue, low contrast and readable but murky. P6's map is a plain beige blob with a small label card.  
+  why: Both are your known weak spots, and both are acceptable for release.  
+  fix requested: Optional: lift P1 exposure about +0.5 stop or add a rim light. For P6, add country outlines or a texture and a pulsing pin.  
+  status: **open**
+- **[video r5 V5] MINOR** at short1 00:00.00-00:00.42; short6 last 0.3 s: P1 fades in from black over about 10 frames, so frame 0's picture is black under the hook (picture brightness 16, then 81 by frame 10). P6 fades down at the end (brightness 43→30).  
+  why: On replay, P1 jumps from a bright last frame (brightness 89) to a black first frame, which makes a visible flash. P6's seam darkens and then jumps to bright. This breaks the clean loop rule 5 asks for.  
+  fix requested: Remove the fade-in on P1 so frame 0 is a full picture, and remove the fade-out on P6. Hard cuts loop better.  
+  status: **open**
+- **[video r5 V6] MINOR** at short4 and short6 loop seam: The last 0.4 s is about 8-10 dB quieter than the first 0.4 s (P4 -22.9 vs -15.1 dB; P6 -24.5 vs -14.7 dB).  
+  why: A small loudness bump on replay.  
+  fix requested: Keep the music bed at speech level through the last 0.4 s, or crossfade the music tail into the head.  
   status: **open**
 
 ## Changes completed

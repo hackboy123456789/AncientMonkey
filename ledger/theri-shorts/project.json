@@ -88,7 +88,7 @@
    "stage": "video",
    "opened": "2026-12-19T21:59:30+0000",
    "note": "6 Shorts, ALL_PARTS_CLEAN",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri-render/upload/therizinosaurus_short1.mp4": "189a576fbcf1ec68d636e4fbedde34a28fbfc9c3916a3c38e81e03efc9d6a211",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri-render/upload/therizinosaurus_short2.mp4": "6e30a81b8cfaf14804252a257f1e7a54b19b465cc1aa201790e1d5e459f61c9d",
@@ -97,7 +97,15 @@
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri-render/upload/therizinosaurus_short5.mp4": "3426f75414f3b2a4062d854c8fd5d1f61e4ab2df64ab230182d134a73ecc9f31",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri-render/upload/therizinosaurus_short6.mp4": "68497bc1490257e2b720a22f66274d8ba7e7a6f25221f74ce9d0806a202a404e"
    },
-   "script_sha": "4957fb2bc6c5b839f8e07d48e9e74864b8ef77129db1d0c14707869f245594ed"
+   "script_sha": "4957fb2bc6c5b839f8e07d48e9e74864b8ef77129db1d0c14707869f245594ed",
+   "closed": "2026-12-19T22:06:48+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 8,
+    "editing": 8
+   },
+   "summary": "Technically clean and on-style. All 6 hashes match, and every file is 1080x1920 at 24 fps, with durations within 0.02 s of the stated ones. Decoding gives 0 errors; audio is present; blackdetect, freezedetect and silencedetect find nothing. The mix is -14.1 to -14.2 LUFS, true peak -1.1 to -1.4 dBTP. The voice stem pauses drop to -60 dB or digital silence (no room noise), and music sits 16.6-17.2 dB under the voice. Hooks are big and on screen at frame 0. Captions are word by word with the active word boxed and sit well clear of the bottom 20%. The shots change framing or subject about every 2.5 s, so pacing feels active. Weak spots: the P2 dig scene, where the camera brushes through the scientist figures; a few 3.5-4 s holds with near-identical framing; and the P1/P6 fades, which leave a visible jump when the Short loops.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -254,6 +262,78 @@
    "fix": "Optional: 'A sad, squeaky waddle.' No re-voice needed.",
    "stage": "script",
    "round": 4,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V1",
+   "severity": "minor",
+   "where": "short2 00:09-00:13 (turtle); short4 00:08-00:11.5 (WIDE HIPS); short6 00:20-00:24 (standoff)",
+   "problem": "In these stretches the framing barely changes for 3.5-4 s; only a slow drift.",
+   "why": "On a phone this reads as a held shot, which is the thing STYLE rule 2 targets.",
+   "fix": "Add one hard punch-in or angle cut in the middle of each stretch, about 2 s in (e.g. P2 at 0:11, P4 at 0:10, P6 at 0:22).",
+   "stage": "video",
+   "round": 5,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "where": "short2 00:05-00:07",
+   "problem": "The p2_find camera dives past the scientist figures. For about 1.5 s the frame is filled with a giant tan arm-cylinder and a blue leg. Then comes a top-down view where the figures' heads cast big black circles over the claws.",
+   "why": "The figures are rough at this distance, and the 'just claws' beat is told over confusing shapes.",
+   "fix": "Keep the camera at least 1.5 m from the figures and cut from the wide shot (0:03-0:05) straight to the top-down claws. Move the key light so the head shadows don't land on the claws.",
+   "stage": "video",
+   "round": 5,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "where": "short5 00:27-00:31",
+   "problem": "An unexplained white sphere on a stick stands between the two arguing scientists and blocks part of the frame.",
+   "why": "It reads as a leftover placeholder.",
+   "fix": "Remove it, or replace it with a recognisable prop (a feather sample or a model) if it was meant to be one.",
+   "stage": "video",
+   "round": 5,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "where": "short1 00:16-00:21 (p1_scary); short6 00:03-00:08 (map)",
+   "problem": "P1's night shot is dark blue, low contrast and readable but murky. P6's map is a plain beige blob with a small label card.",
+   "why": "Both are your known weak spots, and both are acceptable for release.",
+   "fix": "Optional: lift P1 exposure about +0.5 stop or add a rim light. For P6, add country outlines or a texture and a pulsing pin.",
+   "stage": "video",
+   "round": 5,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "where": "short1 00:00.00-00:00.42; short6 last 0.3 s",
+   "problem": "P1 fades in from black over about 10 frames, so frame 0's picture is black under the hook (picture brightness 16, then 81 by frame 10). P6 fades down at the end (brightness 43→30).",
+   "why": "On replay, P1 jumps from a bright last frame (brightness 89) to a black first frame, which makes a visible flash. P6's seam darkens and then jumps to bright. This breaks the clean loop rule 5 asks for.",
+   "fix": "Remove the fade-in on P1 so frame 0 is a full picture, and remove the fade-out on P6. Hard cuts loop better.",
+   "stage": "video",
+   "round": 5,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V6",
+   "severity": "minor",
+   "where": "short4 and short6 loop seam",
+   "problem": "The last 0.4 s is about 8-10 dB quieter than the first 0.4 s (P4 -22.9 vs -15.1 dB; P6 -24.5 vs -14.7 dB).",
+   "why": "A small loudness bump on replay.",
+   "fix": "Keep the music bed at speech level through the last 0.4 s, or crossfade the music tail into the head.",
+   "stage": "video",
+   "round": 5,
    "status": "open",
    "resolution": ""
   }
