@@ -1,0 +1,85 @@
+# Review report: Why It Sucked to Be a Therizinosaurus REDO (6 connected Shorts + long form)
+
+Project `theri2` · created 2026-12-19T23:08:37+0000
+
+## Final approval status
+
+**BLOCKED**
+
+- script: no APPROVE (latest REJECT)
+- rounds still pending: [2]
+- video: no APPROVE
+
+## Scores (latest completed round)
+
+| | score |
+|---|---|
+| Script | 8/10 |
+| Humour | 8/10 |
+| Engagement | 8/10 |
+| Visual quality | n/a |
+| Audio quality | n/a |
+| Editing | n/a |
+
+## Rounds
+
+| # | stage | opened | status | scores | note |
+|---|---|---|---|---|---|
+| 1 | script | 2026-12-19T23:08:37+0000 | REJECT | script 8, humour 8, engagement 8 | round 1: new comedy redo  |
+| 2 | script | 2026-12-19T23:13:15+0000 | PENDING |  | round 2: all S39-S48 applied  |
+
+## Problems discovered / changes requested
+
+- **[script r1 S39] MAJOR** at p2_fact vs p6_fact: p2: 'those giant claws weren't really for killing. They were for pulling down branches.' p6: 'that's what they were really for. Not hunting. Telling bullies to back off.' Two different 'real' purposes read as a contradiction, especially in the joined long-form.  
+  why: It looks like the channel doesn't know its own facts. In the literature both are hypotheses and they aren't exclusive.  
+  fix requested: p2_fact: keep it, but soften to "...weren't really for killing. Mostly, they were for pulling down branches. Basically, salad tongs." p6_fact: "And scientists think that was the claws' other job. Not hunting. Telling bullies to back off." ('Other job' also calls back to the salad tongs.)  
+  status: **done**, change made: applied in round 2
+- **[script r1 S40] MAJOR** at TTS: 'Theri' (every part), 'Therizinosaurus' (p1_hook, p6_out), 'Tarbosaurus' (p4_hook), on new voices bm_george / bm_fable (en-GB): The theri-shorts overrides were verified on an American voice. British voices go through Kokoro's en-GB G2P, which can differ. 'Theri' is a brand-new word and very likely gets the voiced 'th' ('there-ee'), the same bug the plain spelling of Therizinosaurus had.  
+  why: The hero's name is said ~25 times. If it comes out as 'Their-ee' the whole series sounds wrong.  
+  fix requested: Decide the pronunciation: THERR-ee /ˈθɛɹi/ (matches THERR-ih-zin-o-SOR-us). Force it with a phoneme override in every voice that says it (narrator, Mom, Dad, Kid, Tarbo, Fluffy). Re-verify the Therizinosaurus and Tarbosaurus overrides on the en-GB voices specifically.  
+  status: **done**, change made: applied in round 2
+- **[script r1 S41] MAJOR** at Frame-1 hook text, P1 and P3 (owner rule 1: 3-6 words): P1 'THE ONLY VEGAN IN A T. REX FAMILY' has 8 words. P3 'UNDERCOVER TURTLE' has 2 words.  
+  why: Both break a stated owner rule.  
+  fix requested: P1: "VEGAN IN A T. REX FAMILY" (6). P3: "DINOSAUR GOES UNDERCOVER TURTLE" (4) or "UNDERCOVER AS A TURTLE" (4). The titles can stay as they are.  
+  status: **done**, change made: applied in round 2
+- **[script r1 S42] MINOR** at Cold viewer: p2_hook, p4_hook, p6_hook: For someone landing on Part 2, 4 or 6 cold, 'Theri' is never introduced as the plant-eating dinosaur. P4 opens on Tarbo, then says 'So Theri ran' with no context.  
+  why: The owner asked whether each part works alone. They mostly do thanks to the visuals, but one extra phrase would make it certain.  
+  fix requested: p2_hook: "Theri, the only vegan in a T. rex family. First hunt. Dad was so proud." p4_hook: "This is Tarbosaurus. The neighbour. And he was hungry. For one fluffy, plant-eating dinosaur in a turtle costume." p6_hook: keep as is (the visual of six raised claws is self-explanatory). Each adds ~1.5-2 s, and every part is still under 40 s.  
+  status: **done**, change made: applied in round 2
+- **[script r1 S43] MINOR** at p1_cliff 'the scariest words a vegetarian can hear' vs title/hook 'vegan': The script says 'vegan' in the title and hook but 'vegetarian' here.  
+  why: A small inconsistency.  
+  fix requested: "...the scariest words a vegan can hear."  
+  status: **done**, change made: applied in round 2
+- **[script r1 S44] MINOR** at p1_claws 'The longest claws of any animal. Ever.': theri-shorts had the hedges 'counting its horn covering' and 'we know of'. Both are gone.  
+  why: Low risk in a comedy, but it is the one straight fact in Part 1.  
+  fix requested: "Nearly a meter long. The longest claws of any animal we know of. Ever." (+3 words)  
+  status: **done**, change made: applied in round 2
+- **[script r1 S45] MINOR** at Part 4 continuity (turtle costume): Part 3 ends with Theri in a shell and mustache, and the Part 4 notes don't say what happens to the costume.  
+  why: A continuity gap, and a missed gag.  
+  fix requested: Shot note for p4_belly: the belly bounce pops the shell off and it rolls away. Keep the mustache on until Part 6 for a final mustache gag (it falls into the salad on 'Pass the... fern dressing').  
+  status: **done**, change made: applied in round 2
+- **[script r1 S46] MINOR** at Missed gag: Tarbo vs the T. rex family: Tarbo is a T. rex relative, and Theri's family is T. rexes. That irony goes unused in the finale.  
+  why: There is a free laugh, and it pays off the premise.  
+  fix requested: Optional, in p6_family: Tarbo sees Dad and says "...Oh. Hey, cousin Rex." Dad: "Get off my lawn." (+3 s; P6 is at 32.3 s, so it stays under 40).  
+  status: **done**, change made: applied in round 2
+- **[script r1 S47] MINOR** at Owner rule 2 (2-3 s camera beats): long fact lines p2_fact, p3_fact, p4_fact, p5_fact, p6_fact (~6-7 s each): There are no per-beat shot notes for the fact lines, and these are the lines most likely to turn into long still shots, which is the 'science lesson' feeling the owner rejected.  
+  why: This is exactly where the energy dropped last time.  
+  fix requested: Give each fact line 2-3 visual beats tied to the gag (e.g. p2_fact: the claw grabs a branch, then a 'SALAD TONGS' text pop, then the lizard in a spa robe). Send them with round 2 so I can confirm rule 2.  
+  status: **done**, change made: applied in round 2
+- **[script r1 S48] MINOR** at p5_rawr 'Grr. Rawr. Fear us.': Kokoro often renders interjections like 'Grr' and 'Rawr' flat or spells them out.  
+  why: A deflating beat is the intent, but it shouldn't sound like a glitch.  
+  fix requested: Test it. If it's flat, write "Grrrr. Raaawr. Fear... us." or replace it with "Be afraid. Very afraid." in a squeaky delivery.  
+  status: **done**, change made: applied in round 2
+
+## Changes completed
+
+- S39 (done): applied in round 2
+- S40 (done): applied in round 2
+- S41 (done): applied in round 2
+- S42 (done): applied in round 2
+- S43 (done): applied in round 2
+- S44 (done): applied in round 2
+- S45 (done): applied in round 2
+- S46 (done): applied in round 2
+- S47 (done): applied in round 2
+- S48 (done): applied in round 2

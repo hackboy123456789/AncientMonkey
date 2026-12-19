@@ -1,0 +1,164 @@
+{
+ "slug": "theri2",
+ "title": "Why It Sucked to Be a Therizinosaurus REDO (6 connected Shorts + long form)",
+ "kind": "series",
+ "created": "2026-12-19T23:08:37+0000",
+ "script_file": "/home/user/theri2-video/script_review.md",
+ "files": {},
+ "titles": [
+  "The Only Vegan in a T. Rex Family 🥗 Therizinosaurus Part 1/6",
+  "Dad's First Hunting Lesson 🦖 Therizinosaurus Part 2/6",
+  "Undercover Turtle 🐢 Therizinosaurus Part 3/6",
+  "Too Slow to Run 🍐 Therizinosaurus Part 4/6",
+  "Attack of the Fluff 🐣 Therizinosaurus Part 5/6",
+  "The Claws Finally Work 💪 Therizinosaurus Part 6/6"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-19T23:08:37+0000",
+   "note": "round 1: new comedy redo",
+   "status": "REJECT",
+   "script_sha": "4c0769dfce28587969d4a903bc3fcc14103eb40e5928a14f1223706881601041",
+   "closed": "2026-12-19T23:10:57+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "A big step up. It now plays as a sitcom with a fact tucked into each part, as the owner asked. Strong jokes: 'It's just a phase, sweetie', 'That is not hunting. That is a spa', 'salad tongs', 'Hello fellow turtle. I too enjoy... being slow', 'Lunch with a mustache', 'The belly got there first', 'I can see you / No you can't', 'two angry pillows', 'Nobody needs to get scythed'. All five cliffhangers pull into the next part, and each part runs 31.7-34.4 s. The facts are accurate: claws ~1 m including the sheath, the 1954 turtle idea, branch-pulling, the gut and pear shape, a feathered cousin, and the defence idea. Three cheap fixes block approval. Your concern was right: p2_fact and p6_fact both say what the claws were 'really for', so they read as contradicting each other. The new British narrator voice and the name 'Theri' need fresh G2P checks. Two frame-1 hook texts break the owner's 3-6 word rule.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-19T23:13:15+0000",
+   "note": "round 2: all S39-S48 applied",
+   "status": "PENDING",
+   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9"
+  }
+ ],
+ "issues": [
+  {
+   "id": "S39",
+   "severity": "major",
+   "where": "p2_fact vs p6_fact",
+   "problem": "p2: 'those giant claws weren't really for killing. They were for pulling down branches.' p6: 'that's what they were really for. Not hunting. Telling bullies to back off.' Two different 'real' purposes read as a contradiction, especially in the joined long-form.",
+   "why": "It looks like the channel doesn't know its own facts. In the literature both are hypotheses and they aren't exclusive.",
+   "fix": "p2_fact: keep it, but soften to \"...weren't really for killing. Mostly, they were for pulling down branches. Basically, salad tongs.\" p6_fact: \"And scientists think that was the claws' other job. Not hunting. Telling bullies to back off.\" ('Other job' also calls back to the salad tongs.)",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S40",
+   "severity": "major",
+   "where": "TTS: 'Theri' (every part), 'Therizinosaurus' (p1_hook, p6_out), 'Tarbosaurus' (p4_hook), on new voices bm_george / bm_fable (en-GB)",
+   "problem": "The theri-shorts overrides were verified on an American voice. British voices go through Kokoro's en-GB G2P, which can differ. 'Theri' is a brand-new word and very likely gets the voiced 'th' ('there-ee'), the same bug the plain spelling of Therizinosaurus had.",
+   "why": "The hero's name is said ~25 times. If it comes out as 'Their-ee' the whole series sounds wrong.",
+   "fix": "Decide the pronunciation: THERR-ee /ˈθɛɹi/ (matches THERR-ih-zin-o-SOR-us). Force it with a phoneme override in every voice that says it (narrator, Mom, Dad, Kid, Tarbo, Fluffy). Re-verify the Therizinosaurus and Tarbosaurus overrides on the en-GB voices specifically.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S41",
+   "severity": "major",
+   "where": "Frame-1 hook text, P1 and P3 (owner rule 1: 3-6 words)",
+   "problem": "P1 'THE ONLY VEGAN IN A T. REX FAMILY' has 8 words. P3 'UNDERCOVER TURTLE' has 2 words.",
+   "why": "Both break a stated owner rule.",
+   "fix": "P1: \"VEGAN IN A T. REX FAMILY\" (6). P3: \"DINOSAUR GOES UNDERCOVER TURTLE\" (4) or \"UNDERCOVER AS A TURTLE\" (4). The titles can stay as they are.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S42",
+   "severity": "minor",
+   "where": "Cold viewer: p2_hook, p4_hook, p6_hook",
+   "problem": "For someone landing on Part 2, 4 or 6 cold, 'Theri' is never introduced as the plant-eating dinosaur. P4 opens on Tarbo, then says 'So Theri ran' with no context.",
+   "why": "The owner asked whether each part works alone. They mostly do thanks to the visuals, but one extra phrase would make it certain.",
+   "fix": "p2_hook: \"Theri, the only vegan in a T. rex family. First hunt. Dad was so proud.\" p4_hook: \"This is Tarbosaurus. The neighbour. And he was hungry. For one fluffy, plant-eating dinosaur in a turtle costume.\" p6_hook: keep as is (the visual of six raised claws is self-explanatory). Each adds ~1.5-2 s, and every part is still under 40 s.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S43",
+   "severity": "minor",
+   "where": "p1_cliff 'the scariest words a vegetarian can hear' vs title/hook 'vegan'",
+   "problem": "The script says 'vegan' in the title and hook but 'vegetarian' here.",
+   "why": "A small inconsistency.",
+   "fix": "\"...the scariest words a vegan can hear.\"",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S44",
+   "severity": "minor",
+   "where": "p1_claws 'The longest claws of any animal. Ever.'",
+   "problem": "theri-shorts had the hedges 'counting its horn covering' and 'we know of'. Both are gone.",
+   "why": "Low risk in a comedy, but it is the one straight fact in Part 1.",
+   "fix": "\"Nearly a meter long. The longest claws of any animal we know of. Ever.\" (+3 words)",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S45",
+   "severity": "minor",
+   "where": "Part 4 continuity (turtle costume)",
+   "problem": "Part 3 ends with Theri in a shell and mustache, and the Part 4 notes don't say what happens to the costume.",
+   "why": "A continuity gap, and a missed gag.",
+   "fix": "Shot note for p4_belly: the belly bounce pops the shell off and it rolls away. Keep the mustache on until Part 6 for a final mustache gag (it falls into the salad on 'Pass the... fern dressing').",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S46",
+   "severity": "minor",
+   "where": "Missed gag: Tarbo vs the T. rex family",
+   "problem": "Tarbo is a T. rex relative, and Theri's family is T. rexes. That irony goes unused in the finale.",
+   "why": "There is a free laugh, and it pays off the premise.",
+   "fix": "Optional, in p6_family: Tarbo sees Dad and says \"...Oh. Hey, cousin Rex.\" Dad: \"Get off my lawn.\" (+3 s; P6 is at 32.3 s, so it stays under 40).",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S47",
+   "severity": "minor",
+   "where": "Owner rule 2 (2-3 s camera beats): long fact lines p2_fact, p3_fact, p4_fact, p5_fact, p6_fact (~6-7 s each)",
+   "problem": "There are no per-beat shot notes for the fact lines, and these are the lines most likely to turn into long still shots, which is the 'science lesson' feeling the owner rejected.",
+   "why": "This is exactly where the energy dropped last time.",
+   "fix": "Give each fact line 2-3 visual beats tied to the gag (e.g. p2_fact: the claw grabs a branch, then a 'SALAD TONGS' text pop, then the lizard in a spa robe). Send them with round 2 so I can confirm rule 2.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  },
+  {
+   "id": "S48",
+   "severity": "minor",
+   "where": "p5_rawr 'Grr. Rawr. Fear us.'",
+   "problem": "Kokoro often renders interjections like 'Grr' and 'Rawr' flat or spells them out.",
+   "why": "A deflating beat is the intent, but it shouldn't sound like a glitch.",
+   "fix": "Test it. If it's flat, write \"Grrrr. Raaawr. Fear... us.\" or replace it with \"Be afraid. Very afraid.\" in a squeaky delivery.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "applied in round 2"
+  }
+ ]
+}
