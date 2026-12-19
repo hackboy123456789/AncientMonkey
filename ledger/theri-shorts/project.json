@@ -49,8 +49,16 @@
    "stage": "script",
    "opened": "2026-12-19T18:56:41+0000",
    "note": "Round 3: S36, S37 fixed",
-   "status": "PENDING",
-   "script_sha": "48899afb436c7cab4892027cd168b1b7bebdee14572c23cc5dbe0913ec1e2c21"
+   "status": "APPROVE",
+   "script_sha": "48899afb436c7cab4892027cd168b1b7bebdee14572c23cc5dbe0913ec1e2c21",
+   "closed": "2026-12-19T18:57:20+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "S36 and S37 fixed; all six parts meet the brief and owner rules; G2P overrides verified. Ready to voice; confirm 30-40 s at video stage.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -183,7 +191,7 @@
    "fix": "'A dinosaur that started its career... as a turtle.'",
    "stage": "script",
    "round": 2,
-   "status": "done",
+   "status": "verified",
    "resolution": "p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)"
   },
   {
@@ -195,7 +203,7 @@
    "fix": "Optional: 'always one bad day from being lunch.'",
    "stage": "script",
    "round": 2,
-   "status": "done",
+   "status": "verified",
    "resolution": "p6_loop: 'always one bad day from being lunch.'"
   }
  ]

@@ -1,0 +1,18 @@
+{
+ "reviewer": "agent2-script",
+ "project": "theri-shorts",
+ "round": 3,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 8,
+  "humour": 8,
+  "engagement": 8
+ },
+ "summary": "S36 and S37 fixed; all six parts meet the brief and owner rules; G2P overrides verified. Ready to voice; confirm 30-40 s at video stage.",
+ "issues": [],
+ "verified_fixed": [
+  "S36",
+  "S37"
+ ],
+ "reopened": []
+}

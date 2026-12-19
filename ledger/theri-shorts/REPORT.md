@@ -6,10 +6,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 
 **BLOCKED**
 
-- script: no APPROVE (latest REJECT)
-- rounds still pending: [3]
 - video: no APPROVE
-- critical issues not verified fixed: ['S36']
 
 ## Scores (latest completed round)
 
@@ -28,7 +25,7 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-19T18:51:48+0000 | FAILED | script 7, humour 7, engagement 7 | Round 1: first draft, 6 parts with hook text, shot notes, SFX beats, loop lines issue 0 missing why; issue 0 missing fix; issue 1 missing why; issue 1 missing fix; issue 2 missing why; issue 2 missing fix; issue 3 missing why; issue 3 missing fix; issue 4 missing why; issue 4 missing fix; issue 5 missing why; issue 5 missing fix; issue 6 missing why; issue 6 missing fix; issue 7 missing why; issue 7 missing fix; issue 8 missing why; issue 8 missing fix; issue 9 missing why; issue 9 missing fix | creator recorder error (truncated report); full Agent 2 report (REJECT 7/7/7) saved to rounds/01_script_report.json and issues entered; round stays FAILED = not approved |
 | 2 | script | 2026-12-19T18:55:46+0000 | REJECT | script 8, humour 8, engagement 8 | Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.  |
-| 3 | script | 2026-12-19T18:56:41+0000 | PENDING |  | Round 3: S36, S37 fixed  |
+| 3 | script | 2026-12-19T18:56:41+0000 | APPROVE | script 8, humour 8, engagement 8 | Round 3: S36, S37 fixed  |
 
 ## Problems discovered / changes requested
 
@@ -75,11 +72,11 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 - **[script r2 S36] CRITICAL** at p2_truth 'A dinosaur that spent fifty years... being a turtle.': Factually wrong: recognised as dinosaur claws by about 1970-76, not fifty years.  
   why: Checkable false number in a real-facts Short.  
   fix requested: 'A dinosaur that started its career... as a turtle.'  
-  status: **done**, change made: p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)
+  status: **verified**, change made: p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)
 - **[script r2 S37] MINOR** at p6_loop 'always on the menu': Mildly contradicts the claws telling Tarbosaurus to back off.  
   why: Minor logic wobble.  
   fix requested: Optional: 'always one bad day from being lunch.'  
-  status: **done**, change made: p6_loop: 'always one bad day from being lunch.'
+  status: **verified**, change made: p6_loop: 'always one bad day from being lunch.'
 
 ## Changes completed
 
@@ -93,5 +90,5 @@ Project `theri-shorts` · created 2026-12-19T18:51:48+0000
 - S33 (verified): p2_truth + p2_loop rewritten as suggested.
 - S34 (verified): 'the fluff of a giant chick'.
 - S35 (verified): p4_loop rewritten as suggested.
-- S36 (done): p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)
-- S37 (done): p6_loop: 'always one bad day from being lunch.'
+- S36 (verified): p2_truth: 'A dinosaur that started its career... as a turtle.' (no number)
+- S37 (verified): p6_loop: 'always one bad day from being lunch.'
