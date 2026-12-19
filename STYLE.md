@@ -14,6 +14,10 @@ Agent 2 (script) and Agent 3 (video) check them and log a miss as an issue.
    watch muted. Keep them clear of the bottom 20% of the frame (YouTube buttons).
 5. **Shorts loop.** The last line leads back into the first line, so the replay feels
    natural. Rewatches count toward views.
+6. **Render 1080x1920.** Every Short is a vertical 1080x1920 file.
+7. **Every part plays clean before upload.** Agent 1 plays each final file end to end
+   (ffmpeg decode with no errors, correct duration, audio present, no black or frozen
+   frames) before any Buffer booking. Agent 3 confirms this in its review.
 
 Agent 2 checks rules 1 and 5 in the script (hook line, loop line, joke beats for SFX).
 Agent 3 checks all 5 in the render (time every shot, measure LUFS, music gap, caption
