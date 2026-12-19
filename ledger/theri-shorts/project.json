@@ -1,0 +1,162 @@
+{
+ "slug": "theri-shorts",
+ "title": "Why It Sucked to Be a Therizinosaurus 💀 (6 Shorts)",
+ "kind": "series",
+ "created": "2026-12-19T18:51:48+0000",
+ "script_file": "/home/user/theri-video/lines.py",
+ "files": {},
+ "titles": [
+  "Meter-Long Claws, Ate Salad 🥗 Therizinosaurus Part 1/6",
+  "They Thought It Was a Turtle 🐢 Therizinosaurus Part 2/6",
+  "The Vegetarian of a Meat-Eating Family 🥩 Therizinosaurus Part 3/6",
+  "Built Like a Pear 🍐 Therizinosaurus Part 4/6",
+  "A Giant Fluffy Dinosaur 🐣 Therizinosaurus Part 5/6",
+  "Next Door to a T. Rex Lookalike 🦖 Therizinosaurus Part 6/6"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-19T18:51:48+0000",
+   "note": "Round 1: first draft, 6 parts with hook text, shot notes, SFX beats, loop lines",
+   "status": "FAILED",
+   "script_sha": "46957a88e6323b37d9f4b0677083e18317e969d5c36d25f44ddc6b736a791ad2",
+   "error": "issue 0 missing why; issue 0 missing fix; issue 1 missing why; issue 1 missing fix; issue 2 missing why; issue 2 missing fix; issue 3 missing why; issue 3 missing fix; issue 4 missing why; issue 4 missing fix; issue 5 missing why; issue 5 missing fix; issue 6 missing why; issue 6 missing fix; issue 7 missing why; issue 7 missing fix; issue 8 missing why; issue 8 missing fix; issue 9 missing why; issue 9 missing fix | creator recorder error (truncated report); full Agent 2 report (REJECT 7/7/7) saved to rounds/01_script_report.json and issues entered; round stays FAILED = not approved",
+   "scores": {
+    "script": 7,
+    "humour": 7,
+    "engagement": 7
+   }
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-19T18:55:46+0000",
+   "note": "Round 2: S26-S35 fixed; p6_loop reworded to avoid repeating 'next door'.",
+   "status": "PENDING",
+   "script_sha": "1afb91759d405104204d62a39f50a61551e10f0c6f6a1f7ff4980e0bcd83583e"
+  }
+ ],
+ "issues": [
+  {
+   "id": "S26",
+   "severity": "major",
+   "where": "p3_hook 'Its whole family ate meat.' + frame-1 text",
+   "problem": "False as stated: Therizinosauridae ate plants; many wider theropod relatives were omnivores/herbivores.",
+   "why": "First thing on screen, most fact-checkable claim.",
+   "fix": "Voice 'Born into a family of meat eaters.' Frame-1 'BORN INTO A MEAT-EATING FAMILY'.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p3_hook 'Born into a family of meat eaters.'; frame-1 BORN INTO A MEAT-EATING FAMILY."
+  },
+  {
+   "id": "S27",
+   "severity": "major",
+   "where": "p5_loop 'But one thing's sure...'",
+   "problem": "No feathers known for Therizinosaurus itself; inferred from Beipiaosaurus. Loop claims certainty.",
+   "why": "Overstatement in replayed loop line.",
+   "fix": "'Scientists still argue about how fluffy it was. But their best guess?...'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p5_loop ends 'But their best guess?...'"
+  },
+  {
+   "id": "S28",
+   "severity": "major",
+   "where": "Part 4, all lines",
+   "problem": "Voice never says 'Therizinosaurus' in Part 4.",
+   "why": "A Short must stand alone; searchable/shareable.",
+   "fix": "p4_body: 'Therizinosaurus ate leaves, and leaves are hard to digest. So it needed a giant gut...'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p4_body opens 'Therizinosaurus ate leaves, and leaves are hard to digest.'"
+  },
+  {
+   "id": "S29",
+   "severity": "major",
+   "where": "TTS: Therizinosaurus, Beipiaosaurus, Tarbosaurus, T. rex's",
+   "problem": "Same risk class as Borealopelta (espeak fallback garble).",
+   "why": "Garbled title name repeats 6 times.",
+   "fix": "Run G2P check, force overrides; check 'T. rex's' reads 'tee rex-iz'.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "G2P tested: plain spelling garbles Therizinosaurus (ð-) and Beipiaosaurus; forced overrides θˌɛɹɪzˌinəsˈɔɹəs, bˌApjˌaʊsˈɔɹəs, tˌɑɹbəsˈɔɹəs verified; 'T. rex' -> tˈi ɹˈɛks; 'T. rex's' no longer in script."
+  },
+  {
+   "id": "S30",
+   "severity": "minor",
+   "where": "P3 and P5 (est. 30 s)",
+   "problem": "Right at 30 s floor; may come in under.",
+   "why": "Risk of missing 30-40 s target.",
+   "fix": "P3 add 'T. rex asks for the salt. You ask for the... fern dressing.' P5 add 'Basically a giant duckling with attitude.'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "Added p3_salt and p5_duck lines; est. P3 34 s, P5 31 s."
+  },
+  {
+   "id": "S31",
+   "severity": "minor",
+   "where": "p6_hook",
+   "problem": "Weakest hook; 'cousin' undersells a 10 m predator.",
+   "why": "May not stop the scroll.",
+   "fix": "'It lived next door to a T. rex lookalike.' Frame-1 'NEXT DOOR TO A T. REX LOOKALIKE'; title to match.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p6_hook 'It lived next door to a T. rex lookalike.'; frame-1 + title updated."
+  },
+  {
+   "id": "S32",
+   "severity": "minor",
+   "where": "p1_claws 'up to a meter long'",
+   "problem": "Bony core ~50-70 cm; 1 m includes keratin sheath.",
+   "why": "Pedant could object.",
+   "fix": "'...nearly a meter long, counting its horn covering.'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "'nearly a meter long, counting its horn covering.'"
+  },
+  {
+   "id": "S33",
+   "severity": "minor",
+   "where": "p2_truth / p2_loop",
+   "problem": "Softest button; 'sad little backstory' doesn't land.",
+   "why": "Closer decides rewatches.",
+   "fix": "p2_truth end 'A dinosaur that spent fifty years... being a turtle.' p2_loop 'So the biggest claws in history spent their first years... on a turtle. Because...'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p2_truth + p2_loop rewritten as suggested."
+  },
+  {
+   "id": "S34",
+   "severity": "minor",
+   "where": "p5_scary 'the fur of a giant chick'",
+   "problem": "'Fur' wrong for feathers.",
+   "why": "Accuracy slip.",
+   "fix": "'And the fluff of a giant chick.'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "'the fluff of a giant chick'."
+  },
+  {
+   "id": "S35",
+   "severity": "minor",
+   "where": "p4_loop",
+   "problem": "Repeats the pear idea; 'Because honestly' filler.",
+   "why": "Weaker loop.",
+   "fix": "'Ten meters long. Five tonnes. Claws like swords. And from the side? Honestly...'",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "p4_loop rewritten as suggested."
+  }
+ ]
+}

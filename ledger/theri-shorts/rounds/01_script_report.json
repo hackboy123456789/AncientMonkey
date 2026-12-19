@@ -1,0 +1,96 @@
+{
+ "reviewer": "agent2-script",
+ "project": "theri-shorts",
+ "round": 1,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 7,
+  "humour": 7,
+  "engagement": 7
+ },
+ "summary": "Strong series; facts check out; all 5 owner rules addressed. Four cheap major fixes before voicing: P3 hook claim, P5 certainty, P4 name, G2P check. P3/P5 near 30 s floor. Extra: add growl SFX on p6 loop 'next door to a monster'.",
+ "issues": [
+  {
+   "id": "S26",
+   "severity": "major",
+   "where": "p3_hook 'Its whole family ate meat.' + frame-1 text",
+   "problem": "False as stated: Therizinosauridae ate plants; many wider theropod relatives were omnivores/herbivores.",
+   "why": "First thing on screen, most fact-checkable claim.",
+   "fix": "Voice 'Born into a family of meat eaters.' Frame-1 'BORN INTO A MEAT-EATING FAMILY'."
+  },
+  {
+   "id": "S27",
+   "severity": "major",
+   "where": "p5_loop 'But one thing's sure...'",
+   "problem": "No feathers known for Therizinosaurus itself; inferred from Beipiaosaurus. Loop claims certainty.",
+   "why": "Overstatement in replayed loop line.",
+   "fix": "'Scientists still argue about how fluffy it was. But their best guess?...'"
+  },
+  {
+   "id": "S28",
+   "severity": "major",
+   "where": "Part 4, all lines",
+   "problem": "Voice never says 'Therizinosaurus' in Part 4.",
+   "why": "A Short must stand alone; searchable/shareable.",
+   "fix": "p4_body: 'Therizinosaurus ate leaves, and leaves are hard to digest. So it needed a giant gut...'"
+  },
+  {
+   "id": "S29",
+   "severity": "major",
+   "where": "TTS: Therizinosaurus, Beipiaosaurus, Tarbosaurus, T. rex's",
+   "problem": "Same risk class as Borealopelta (espeak fallback garble).",
+   "why": "Garbled title name repeats 6 times.",
+   "fix": "Run G2P check, force overrides; check 'T. rex's' reads 'tee rex-iz'."
+  },
+  {
+   "id": "S30",
+   "severity": "minor",
+   "where": "P3 and P5 (est. 30 s)",
+   "problem": "Right at 30 s floor; may come in under.",
+   "why": "Risk of missing 30-40 s target.",
+   "fix": "P3 add 'T. rex asks for the salt. You ask for the... fern dressing.' P5 add 'Basically a giant duckling with attitude.'"
+  },
+  {
+   "id": "S31",
+   "severity": "minor",
+   "where": "p6_hook",
+   "problem": "Weakest hook; 'cousin' undersells a 10 m predator.",
+   "why": "May not stop the scroll.",
+   "fix": "'It lived next door to a T. rex lookalike.' Frame-1 'NEXT DOOR TO A T. REX LOOKALIKE'; title to match."
+  },
+  {
+   "id": "S32",
+   "severity": "minor",
+   "where": "p1_claws 'up to a meter long'",
+   "problem": "Bony core ~50-70 cm; 1 m includes keratin sheath.",
+   "why": "Pedant could object.",
+   "fix": "'...nearly a meter long, counting its horn covering.'"
+  },
+  {
+   "id": "S33",
+   "severity": "minor",
+   "where": "p2_truth / p2_loop",
+   "problem": "Softest button; 'sad little backstory' doesn't land.",
+   "why": "Closer decides rewatches.",
+   "fix": "p2_truth end 'A dinosaur that spent fifty years... being a turtle.' p2_loop 'So the biggest claws in history spent their first years... on a turtle. Because...'"
+  },
+  {
+   "id": "S34",
+   "severity": "minor",
+   "where": "p5_scary 'the fur of a giant chick'",
+   "problem": "'Fur' wrong for feathers.",
+   "why": "Accuracy slip.",
+   "fix": "'And the fluff of a giant chick.'"
+  },
+  {
+   "id": "S35",
+   "severity": "minor",
+   "where": "p4_loop",
+   "problem": "Repeats the pear idea; 'Because honestly' filler.",
+   "why": "Weaker loop.",
+   "fix": "'Ten meters long. Five tonnes. Claws like swords. And from the side? Honestly...'"
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
