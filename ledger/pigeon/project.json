@@ -30,8 +30,16 @@
    "stage": "script",
    "opened": "2026-12-20T13:33:06+0000",
    "note": "round 2",
-   "status": "PENDING",
-   "script_sha": "be9eb5a7c66099c13cc772c1847561aa0679c7758fd0f768c0cd9f3909169327"
+   "status": "APPROVE",
+   "script_sha": "be9eb5a7c66099c13cc772c1847561aa0679c7758fd0f768c0cd9f3909169327",
+   "closed": "2026-12-20T13:33:57+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "All fixes landed. The new opener is punchy and our own, and the n-gram diff confirms the script no longer borrows from the reference. Velociraptor title + 'Not the eagle kind' resolves the ambiguity. Quill-knob beat ends on 'looks fabulous'; climax ~8 s; 'tiny steak knives' gives the teeth beat its fact. Chain complete, one body part per beat, fries loop, ~2.9 words/s at 76.2 s. Facts accurate. Ready to voice and render.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -44,7 +52,7 @@
    "fix": "Own opener, e.g. 'Seventy five million years ago. One pigeon. Big problem.' and match b11.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   },
   {
@@ -56,7 +64,7 @@
    "fix": "'Could a Pigeon Become a Velociraptor? 🦖'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   },
   {
@@ -68,7 +76,7 @@
    "fix": "Add 'Now he can't fly... but he looks fabulous.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   },
   {
@@ -80,7 +88,7 @@
    "fix": "'So he picks a fight with a Protoceratops. Bad idea. We have a fossil of exactly that fight. Both of them. Stuck. Forever.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   },
   {
@@ -92,7 +100,7 @@
    "fix": "'Serrated. Like tiny steak knives.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   },
   {
@@ -116,7 +124,7 @@
    "fix": "Run the G2P dump.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "round 2"
   }
  ]
