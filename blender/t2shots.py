@@ -543,13 +543,14 @@ def S_p3_fact(C):
     w = set_pond(C, shell=False)
     th = w['theri']
     show(th.acc['disg'], N + 10)       # not yet disguised
-    tr, nk, _ = turtle('dream_turtle', (60.0, 60.0, w['z'] + 0.0), 200, 1.2, scythe=True)
+    tr, nk, _ = turtle('dream_turtle', place_on(w['ter'], 60.0, 60.0), 200, 1.2, scythe=True)
+    tz = ground_z(w['ter'], 60.0, 60.0)
     ft = W(C, 'thought', 1, 0.5)
     fg = W(C, 'giant', 1, 0.75)
     for f in range(fg, N, 10):
         th.look(f, -10, 0); th.look(f + 5, 6, 0)
     run(C, [(0, mv(face(th, 0, side=1, lens=36), 0.1)),
-            (ft - 4, mv(at((66.0, 52.0, w['z'] + 2.0), (60.0, 60.0, w['z'] + 1.0), 30), 0.15)),
+            (ft - 4, mv(at((66.0, 52.0, tz + 2.2), (60.0, 60.0, tz + 1.0), 30), 0.15)),
             (fg + 8, mv(face(th, fg + 12, side=-1, lens=40), 0.1))])
 
 
