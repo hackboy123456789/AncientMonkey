@@ -11,7 +11,7 @@
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short4.mp4": "/home/user/theri2-render/upload/theri2_short4.mp4",
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short5.mp4": "/home/user/theri2-render/upload/theri2_short5.mp4",
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short6.mp4": "/home/user/theri2-render/upload/theri2_short6.mp4",
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/therizinosaurus_redo_v3.mp4": "/home/user/theri2-render/upload/therizinosaurus_redo_v3.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/therizinosaurus_redo_v6.mp4": "/home/user/theri2-render/upload/therizinosaurus_redo_v6.mp4"
  },
  "titles": [
   "The Only Vegan in a T. Rex Family 🥗 Therizinosaurus Part 1/6",
@@ -59,7 +59,7 @@
    "stage": "video",
    "opened": "2026-12-20T12:18:14+0000",
    "note": "6 Shorts + long form",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short1.mp4": "852b42ccdd6ae67404fd7e12f34be80391c0897384880f94aa52b763165d2c58",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short2.mp4": "107862ad4198edf60a239a429eb7ae1afaa81f07e32b38d7f8e3b9ccc880a872",
@@ -68,6 +68,31 @@
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short5.mp4": "38735552c46ba1c968a8b098dae557dbed58d6ded5f099f385d295a2f1b80e2f",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short6.mp4": "783baaafe7eb15dbb5ed5709aa19f2a0f873af8180a157fa7ba03bd8bce2dee7",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/therizinosaurus_redo_v3.mp4": "59a41fe02290a6ce1646e442ece87d4b3d70eabce9ac289cf66500646e03b43b"
+   },
+   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9",
+   "closed": "2026-12-20T12:27:42+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 7,
+    "editing": 8
+   },
+   "summary": "A big step up from the first cut. The story reads clearly part to part, the cast gags land, and the name tags make every speaker clear. All 7 hashes match. Every Short is 1080x1920, 24 fps, plays clean (0 decode errors, no black, frozen or silent stretches), has audio, and sits at -14.0 to -14.1 LUFS with true peak -1.2 to -2.2 dBTP. The long form decodes clean and correctly drops the PART badges and hook cards, but three things block it. Its master peaks at -0.3 dBTP (no limiter). It has no hook text at frame 0 and fades in from black. Its captions sit in the bottom 20% of the frame. There are also a few repeated recap lines at the seams and some minor prop and rig issues.",
+   "reviewer": "agent3-video"
+  },
+  {
+   "n": 4,
+   "stage": "video",
+   "opened": "2026-12-20T12:56:40+0000",
+   "note": "round 4: long form v6",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short1.mp4": "852b42ccdd6ae67404fd7e12f34be80391c0897384880f94aa52b763165d2c58",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short2.mp4": "107862ad4198edf60a239a429eb7ae1afaa81f07e32b38d7f8e3b9ccc880a872",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short3.mp4": "38569b878c59c6a46937ab466ce289d49fb3c0e4a431b438c8c88207b669a08b",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short4.mp4": "a5278f177dd56dcaa7d73efa6aaf8a3af88e037fc29bcd881f02c84ca0030c4e",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short5.mp4": "38735552c46ba1c968a8b098dae557dbed58d6ded5f099f385d295a2f1b80e2f",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short6.mp4": "783baaafe7eb15dbb5ed5709aa19f2a0f873af8180a157fa7ba03bd8bce2dee7",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/therizinosaurus_redo_v6.mp4": "78f358e01948f478e733031a77cf870460d96fb88b7e26cb3a1b50df5ecd82b5"
    },
    "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9"
   }
@@ -202,6 +227,126 @@
    "fix": "Optional, only if you re-voice anything else: \"...For one slow, plant eating dinosaur in a turtle costume.\" (it also sets up 'Too slow to run'). Not worth a re-voice on its own.",
    "stage": "script",
    "round": 2,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V1",
+   "severity": "major",
+   "where": "therizinosaurus_redo_v3.mp4 from 01:33.5 (the same moment as short3 00:25.2)",
+   "problem": "The long-form master has no true-peak limiter. The peak climbs to -0.3 dBTP at 1:33.5; the Shorts versions of the same moments sit at -1.3.",
+   "why": "This breaks STYLE rule 3 (≤ -1 dBTP), and it can clip after YouTube's re-encode.",
+   "fix": "Put the same -1.5 dBTP true-peak limiter (4x oversampled) on the long-form master that the Shorts use, then re-measure. It should land around -14.4 LUFS and ≤ -1.5 dBTP.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "fixed in long form v6 / stems"
+  },
+  {
+   "id": "V2",
+   "severity": "major",
+   "where": "therizinosaurus_redo_v3.mp4 00:00-00:01",
+   "problem": "There is no hook text at frame 0, and the video fades in from black (frame 0 is about 80% darker than frame 10).",
+   "why": "This breaks STYLE rule 1. The first second decides whether viewers stay, and a black first frame also makes a weak thumbnail.",
+   "fix": "Drop the 0.4 s fade-in and put one big 3-6 word hook (e.g. 'THE ONLY VEGAN IN A T. REX FAMILY') on screen from frame 0 to about 2.5 s. Overlay only.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "fixed in long form v6 / stems"
+  },
+  {
+   "id": "V3",
+   "severity": "major",
+   "where": "therizinosaurus_redo_v3.mp4 (whole file)",
+   "problem": "The word-by-word captions sit at about 85% of frame height, inside the bottom 20% that rule 4 keeps clear.",
+   "why": "Player controls and the progress bar cover them, and the owner's rule asks for captions near centre.",
+   "fix": "Move the long-form caption baseline to about 65-72% height (y ≈ 700-780 on 1080). Overlay only.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "fixed in long form v6 / stems"
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "where": "therizinosaurus_redo_v3.mp4 at about 00:34.0 and 01:43.2",
+   "problem": "In the joined cut the Shorts' standalone recap lines repeat what the viewer just saw. P2 restarts with 'Theri, the only vegan in a T. rex family…' straight after P1. P4 restarts with 'This is Tarbosaurus' right after P3 already ended on him.",
+   "why": "This is the 'seams double up' problem Agent 2 asked me to check; in a long watch it reads as filler.",
+   "fix": "In the long form only, trim those recap lines (about 3 s at 34.0 and about 1.5 s at 103.2). Start P2 at 'First hunt…' and P4 at 'The neighbour. Hungry…'.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "fixed in long form v6 / stems"
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "where": "short1 00:12-00:15 (long form the same)",
+   "problem": "'THE LONGEST CLAWS… OF ANY ANIMAL WE KNOW OF' plays over Mom T. rex and the dinner table, not over Theri's claws.",
+   "why": "This is the one fact in Part 1, and the picture doesn't show it.",
+   "fix": "Swap in a claw close-up (like the 0:09-0:11 shot with the 1 m ruler), or hold that ruler shot through 0:15.",
+   "stage": "video",
+   "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V6",
+   "severity": "minor",
+   "where": "short4 00:24-00:32 (and short6 00:09-00:12)",
+   "problem": "Tarbosaurus's sunglasses are two black cubes floating off the side of the head, not sitting on the eyes.",
+   "why": "It looks like a rig or parenting bug.",
+   "fix": "Parent the glasses to the head bone, set the lenses over the eyes and add a bridge across the snout.",
+   "stage": "video",
+   "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V7",
+   "severity": "minor",
+   "where": "short3 00:12-00:14 and 00:24-00:27; short4 00:07; long form 1:42",
+   "problem": "The 'fake mustache' doesn't read. At phone size it's a thin dark wire near the eyes and looks like glasses.",
+   "why": "This costume gag is named in the narration ('one fake mustache').",
+   "fix": "Make it a thick, bushy black moustache under the beak tip, about 2x as wide as the beak.",
+   "stage": "video",
+   "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V8",
+   "severity": "minor",
+   "where": "theri2_short{1-6}_voice.wav",
+   "problem": "Every voice stem hits 0.0 dBFS: 5 to 60 samples sit at full scale per file (most in P3-P5). The final mixes are limited, so nothing over-reads in them, but if these stems feed the mix bus at this level the clipping is baked in.",
+   "why": "There may be small amounts of clipping distortion in the voice that I can't hear to confirm.",
+   "fix": "Confirm whether the bus uses these levels. If it does, render the voice stems with a -1 dBFS ceiling (or apply -1.5 dB of gain before summing) and re-export.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "fixed in long form v6 / stems"
+  },
+  {
+   "id": "V9",
+   "severity": "minor",
+   "where": "short2 00:29-00:30",
+   "problem": "The 'salad tongs' shot is a big white egg-shaped blob next to the lizard, and it doesn't read as tongs or claws.",
+   "why": "The visual doesn't land the joke.",
+   "fix": "Show Theri's two claws pinching a leaf bunch like tongs, with the camera on the claws.",
+   "stage": "video",
+   "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V10",
+   "severity": "minor",
+   "where": "short1 00:23-00:25",
+   "problem": "Your known weak spot: the Kid is small next to the table. The 'KID:' tag is readable, though, and the backwards cap is visible.",
+   "why": "Acceptable.",
+   "fix": "Optional: push in about 30% on the Kid for that line.",
+   "stage": "video",
+   "round": 3,
    "status": "open",
    "resolution": ""
   }
