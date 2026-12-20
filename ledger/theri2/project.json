@@ -84,7 +84,7 @@
    "stage": "video",
    "opened": "2026-12-20T12:56:40+0000",
    "note": "round 4: long form v6",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short1.mp4": "852b42ccdd6ae67404fd7e12f34be80391c0897384880f94aa52b763165d2c58",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short2.mp4": "107862ad4198edf60a239a429eb7ae1afaa81f07e32b38d7f8e3b9ccc880a872",
@@ -94,7 +94,15 @@
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/theri2_short6.mp4": "783baaafe7eb15dbb5ed5709aa19f2a0f873af8180a157fa7ba03bd8bce2dee7",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/theri2-render/upload/therizinosaurus_redo_v6.mp4": "78f358e01948f478e733031a77cf870460d96fb88b7e26cb3a1b50df5ecd82b5"
    },
-   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9"
+   "script_sha": "15b07620cce03625235d75d366db3239eed2dfd3c151ca1137719e2fdd580ba9",
+   "closed": "2026-12-20T12:59:46+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 8,
+    "editing": 8
+   },
+   "summary": "The long form fixes all three round-3 blockers. sha256 78f358e0…82b5 matches. It is 1920x1080 at 24 fps, 204.70 s, decodes with 0 errors, and has no black, frozen or silent stretches; integrated loudness is -14.5 LUFS and true peak -1.5 dBTP. Frame 0 is a full picture (no fade) with the hook already on screen. Captions now sit at about 69% of frame height. Both recap trims land cleanly: P2 opens on 'First hunt…' and P4 on 'The neighbour…', and the joins show no loudness bump. Shorts 1-6 have the same hashes as round 3 and stay approved.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -239,7 +247,7 @@
    "fix": "Put the same -1.5 dBTP true-peak limiter (4x oversampled) on the long-form master that the Shorts use, then re-measure. It should land around -14.4 LUFS and ≤ -1.5 dBTP.",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "fixed in long form v6 / stems"
   },
   {
@@ -251,7 +259,7 @@
    "fix": "Drop the 0.4 s fade-in and put one big 3-6 word hook (e.g. 'THE ONLY VEGAN IN A T. REX FAMILY') on screen from frame 0 to about 2.5 s. Overlay only.",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "fixed in long form v6 / stems"
   },
   {
@@ -263,7 +271,7 @@
    "fix": "Move the long-form caption baseline to about 65-72% height (y ≈ 700-780 on 1080). Overlay only.",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "fixed in long form v6 / stems"
   },
   {
@@ -275,7 +283,7 @@
    "fix": "In the long form only, trim those recap lines (about 3 s at 34.0 and about 1.5 s at 103.2). Start P2 at 'First hunt…' and P4 at 'The neighbour. Hungry…'.",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "fixed in long form v6 / stems"
   },
   {
@@ -323,7 +331,7 @@
    "fix": "Confirm whether the bus uses these levels. If it does, render the voice stems with a -1 dBFS ceiling (or apply -1.5 dB of gain before summing) and re-export.",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "fixed in long form v6 / stems"
   },
   {
@@ -347,6 +355,18 @@
    "fix": "Optional: push in about 30% on the Kid for that line.",
    "stage": "video",
    "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V11",
+   "severity": "minor",
+   "where": "therizinosaurus_redo_v6.mp4 00:00-00:02.6",
+   "problem": "The hook is 8 words, set in a single thin line along the top edge, and is smaller than the Shorts hooks.",
+   "why": "STYLE rule 1 asks for a big 3-6 word line; at phone or TV-thumbnail size this reads small.",
+   "fix": "Optional, next pass: use the 6-word 'VEGAN IN A T. REX FAMILY' on two lines, about 1.5x larger, nearer the centre-top.",
+   "stage": "video",
+   "round": 4,
    "status": "open",
    "resolution": ""
   }

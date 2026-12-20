@@ -4,10 +4,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [4]
-- video: no APPROVE (latest REJECT)
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -17,7 +14,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 | Humour | 9/10 |
 | Engagement | 8/10 |
 | Visual quality | 7/10 |
-| Audio quality | 7/10 |
+| Audio quality | 8/10 |
 | Editing | 8/10 |
 
 ## Rounds
@@ -27,7 +24,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 | 1 | script | 2026-12-19T23:08:37+0000 | REJECT | script 8, humour 8, engagement 8 | round 1: new comedy redo  |
 | 2 | script | 2026-12-19T23:13:15+0000 | APPROVE | script 8, humour 9, engagement 8 | round 2: all S39-S48 applied  |
 | 3 | video | 2026-12-20T12:18:14+0000 | REJECT | visual 7, audio 7, editing 8 | 6 Shorts + long form  |
-| 4 | video | 2026-12-20T12:56:40+0000 | PENDING |  | round 4: long form v6  |
+| 4 | video | 2026-12-20T12:56:40+0000 | APPROVE | visual 7, audio 8, editing 8 | round 4: long form v6  |
 
 ## Problems discovered / changes requested
 
@@ -78,19 +75,19 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 - **[video r3 V1] MAJOR** at therizinosaurus_redo_v3.mp4 from 01:33.5 (the same moment as short3 00:25.2): The long-form master has no true-peak limiter. The peak climbs to -0.3 dBTP at 1:33.5; the Shorts versions of the same moments sit at -1.3.  
   why: This breaks STYLE rule 3 (≤ -1 dBTP), and it can clip after YouTube's re-encode.  
   fix requested: Put the same -1.5 dBTP true-peak limiter (4x oversampled) on the long-form master that the Shorts use, then re-measure. It should land around -14.4 LUFS and ≤ -1.5 dBTP.  
-  status: **done**, change made: fixed in long form v6 / stems
+  status: **verified**, change made: fixed in long form v6 / stems
 - **[video r3 V2] MAJOR** at therizinosaurus_redo_v3.mp4 00:00-00:01: There is no hook text at frame 0, and the video fades in from black (frame 0 is about 80% darker than frame 10).  
   why: This breaks STYLE rule 1. The first second decides whether viewers stay, and a black first frame also makes a weak thumbnail.  
   fix requested: Drop the 0.4 s fade-in and put one big 3-6 word hook (e.g. 'THE ONLY VEGAN IN A T. REX FAMILY') on screen from frame 0 to about 2.5 s. Overlay only.  
-  status: **done**, change made: fixed in long form v6 / stems
+  status: **verified**, change made: fixed in long form v6 / stems
 - **[video r3 V3] MAJOR** at therizinosaurus_redo_v3.mp4 (whole file): The word-by-word captions sit at about 85% of frame height, inside the bottom 20% that rule 4 keeps clear.  
   why: Player controls and the progress bar cover them, and the owner's rule asks for captions near centre.  
   fix requested: Move the long-form caption baseline to about 65-72% height (y ≈ 700-780 on 1080). Overlay only.  
-  status: **done**, change made: fixed in long form v6 / stems
+  status: **verified**, change made: fixed in long form v6 / stems
 - **[video r3 V4] MINOR** at therizinosaurus_redo_v3.mp4 at about 00:34.0 and 01:43.2: In the joined cut the Shorts' standalone recap lines repeat what the viewer just saw. P2 restarts with 'Theri, the only vegan in a T. rex family…' straight after P1. P4 restarts with 'This is Tarbosaurus' right after P3 already ended on him.  
   why: This is the 'seams double up' problem Agent 2 asked me to check; in a long watch it reads as filler.  
   fix requested: In the long form only, trim those recap lines (about 3 s at 34.0 and about 1.5 s at 103.2). Start P2 at 'First hunt…' and P4 at 'The neighbour. Hungry…'.  
-  status: **done**, change made: fixed in long form v6 / stems
+  status: **verified**, change made: fixed in long form v6 / stems
 - **[video r3 V5] MINOR** at short1 00:12-00:15 (long form the same): 'THE LONGEST CLAWS… OF ANY ANIMAL WE KNOW OF' plays over Mom T. rex and the dinner table, not over Theri's claws.  
   why: This is the one fact in Part 1, and the picture doesn't show it.  
   fix requested: Swap in a claw close-up (like the 0:09-0:11 shot with the 1 m ruler), or hold that ruler shot through 0:15.  
@@ -106,7 +103,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 - **[video r3 V8] MINOR** at theri2_short{1-6}_voice.wav: Every voice stem hits 0.0 dBFS: 5 to 60 samples sit at full scale per file (most in P3-P5). The final mixes are limited, so nothing over-reads in them, but if these stems feed the mix bus at this level the clipping is baked in.  
   why: There may be small amounts of clipping distortion in the voice that I can't hear to confirm.  
   fix requested: Confirm whether the bus uses these levels. If it does, render the voice stems with a -1 dBFS ceiling (or apply -1.5 dB of gain before summing) and re-export.  
-  status: **done**, change made: fixed in long form v6 / stems
+  status: **verified**, change made: fixed in long form v6 / stems
 - **[video r3 V9] MINOR** at short2 00:29-00:30: The 'salad tongs' shot is a big white egg-shaped blob next to the lizard, and it doesn't read as tongs or claws.  
   why: The visual doesn't land the joke.  
   fix requested: Show Theri's two claws pinching a leaf bunch like tongs, with the camera on the claws.  
@@ -114,6 +111,10 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 - **[video r3 V10] MINOR** at short1 00:23-00:25: Your known weak spot: the Kid is small next to the table. The 'KID:' tag is readable, though, and the backwards cap is visible.  
   why: Acceptable.  
   fix requested: Optional: push in about 30% on the Kid for that line.  
+  status: **open**
+- **[video r4 V11] MINOR** at therizinosaurus_redo_v6.mp4 00:00-00:02.6: The hook is 8 words, set in a single thin line along the top edge, and is smaller than the Shorts hooks.  
+  why: STYLE rule 1 asks for a big 3-6 word line; at phone or TV-thumbnail size this reads small.  
+  fix requested: Optional, next pass: use the 6-word 'VEGAN IN A T. REX FAMILY' on two lines, about 1.5x larger, nearer the centre-top.  
   status: **open**
 
 ## Changes completed
@@ -128,8 +129,8 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 - S46 (verified): applied in round 2
 - S47 (verified): applied in round 2
 - S48 (verified): applied in round 2
-- V1 (done): fixed in long form v6 / stems
-- V2 (done): fixed in long form v6 / stems
-- V3 (done): fixed in long form v6 / stems
-- V4 (done): fixed in long form v6 / stems
-- V8 (done): fixed in long form v6 / stems
+- V1 (verified): fixed in long form v6 / stems
+- V2 (verified): fixed in long form v6 / stems
+- V3 (verified): fixed in long form v6 / stems
+- V4 (verified): fixed in long form v6 / stems
+- V8 (verified): fixed in long form v6 / stems

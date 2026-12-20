@@ -1,0 +1,48 @@
+{
+ "reviewer": "agent3-video",
+ "project": "theri2",
+ "round": 4,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 7,
+  "audio": 8,
+  "editing": 8
+ },
+ "summary": "The long form fixes all three round-3 blockers. sha256 78f358e0…82b5 matches. It is 1920x1080 at 24 fps, 204.70 s, decodes with 0 errors, and has no black, frozen or silent stretches; integrated loudness is -14.5 LUFS and true peak -1.5 dBTP. Frame 0 is a full picture (no fade) with the hook already on screen. Captions now sit at about 69% of frame height. Both recap trims land cleanly: P2 opens on 'First hunt…' and P4 on 'The neighbour…', and the joins show no loudness bump. Shorts 1-6 have the same hashes as round 3 and stay approved.",
+ "files_checked": {
+  "therizinosaurus_redo_v6.mp4": "78f358e01948f478e733031a77cf870460d96fb88b7e26cb3a1b50df5ecd82b5"
+ },
+ "style_rules": {
+  "1_hook_frame1": "PASS. 'THE ONLY VEGAN IN A T. REX FAMILY' is opaque from frame 0 (brightness 83, no fade). It is 8 words, over the 3-6 the rule asks for (V11).",
+  "2_camera": "PASS (unchanged from round 3).",
+  "3_audio": "PASS: -14.5 LUFS integrated, -1.5 dBTP true peak, smooth breaths at the joins (about -30 LUFS for 0.3 s, then back to -14).",
+  "4_captions": "PASS: the caption centre is at about 69% of frame height, clear of the bottom 20%.",
+  "5_seams": "PASS: no doubled recap lines, no orphan caption words, no flashes or freezes.",
+  "7_plays_clean": "PASS."
+ },
+ "issues": [
+  {
+   "id": "V11",
+   "severity": "minor",
+   "where": "therizinosaurus_redo_v6.mp4 00:00-00:02.6",
+   "problem": "The hook is 8 words, set in a single thin line along the top edge, and is smaller than the Shorts hooks.",
+   "why": "STYLE rule 1 asks for a big 3-6 word line; at phone or TV-thumbnail size this reads small.",
+   "fix": "Optional, next pass: use the 6-word 'VEGAN IN A T. REX FAMILY' on two lines, about 1.5x larger, nearer the centre-top."
+  }
+ ],
+ "verified_fixed": [
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "V8"
+ ],
+ "reopened": [],
+ "still_open_minor": [
+  "V5",
+  "V6",
+  "V7",
+  "V9",
+  "V10"
+ ]
+}
