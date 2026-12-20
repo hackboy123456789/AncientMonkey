@@ -24,14 +24,14 @@ longest stretch without a cut: 4.92 s (every setup also dollies/zooms)
 
 ## Short 3  (34.38 s)
   0.00-  3.62  p3_hook      camera moves throughout; hard cuts at 2.54
-  3.62- 10.67  p3_fact      camera moves throughout; hard cuts at none (one moving setup)
+  3.62- 10.67  p3_fact      camera moves throughout; hard cuts at 8.29
  10.67- 14.88  p3_shell     camera moves throughout; hard cuts at 12.33
  14.88- 18.54  p3_pond      camera moves throughout; hard cuts at none (one moving setup)
  18.54- 23.62  p3_problem   camera moves throughout; hard cuts at none (one moving setup)
  23.62- 27.58  p3_turtle    camera moves throughout; hard cuts at 26.54
  27.58- 31.79  p3_cliff     camera moves throughout; hard cuts at 29.88
  31.79- 34.38  p3_tarbo     camera moves throughout; hard cuts at 33.25
-longest stretch without a cut: 7.04 s (every setup also dollies/zooms)
+longest stretch without a cut: 5.08 s (every setup also dollies/zooms)
 
 ## Short 4  (36.96 s)
   0.00-  7.71  p4_hook      camera moves throughout; hard cuts at 1.67, 6.58
