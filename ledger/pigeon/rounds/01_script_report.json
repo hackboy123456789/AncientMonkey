@@ -1,0 +1,72 @@
+{
+ "reviewer": "agent2-script",
+ "project": "pigeon",
+ "round": 1,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 7,
+  "humour": 7,
+  "engagement": 7
+ },
+ "summary": "A solid first try at the new format. It is one continuous transformation, each beat changes one body part, the fries callback closes the loop, and the pace is about 2.9 words/s. Facts check out. Four cheap fixes: the opener reuses the reference's signature sentence template; the eagle emoji makes 'raptor' read as a bird of prey; the quill-knob beat is a bare fact with no payoff; the fossil-fight beat runs 12 s against a 4-7 s format.",
+ "issues": [
+  {
+   "id": "S50",
+   "severity": "major",
+   "where": "b1_drop opener",
+   "problem": "'Drop a <animal> <N> million years into the past' is the reference's signature opening sentence.",
+   "why": "No borrowed lines (owner rule).",
+   "fix": "Own opener, e.g. 'Seventy five million years ago. One pigeon. Big problem.' and match b11."
+  },
+  {
+   "id": "S51",
+   "severity": "major",
+   "where": "Title emoji",
+   "problem": "Raptor + eagle emoji reads as bird of prey.",
+   "why": "Ambiguous click promise.",
+   "fix": "'Could a Pigeon Become a Velociraptor? 🦖'."
+  },
+  {
+   "id": "S52",
+   "severity": "major",
+   "where": "b7_arms + b8_quill",
+   "problem": "No payoff; 6 s of pure fact.",
+   "why": "Science-lesson dead spot.",
+   "fix": "Add 'Now he can't fly... but he looks fabulous.'"
+  },
+  {
+   "id": "S53",
+   "severity": "major",
+   "where": "b10_fight",
+   "problem": "12 s climax, mostly explaining a fossil.",
+   "why": "Energy dips before the payoff.",
+   "fix": "'So he picks a fight with a Protoceratops. Bad idea. We have a fossil of exactly that fight. Both of them. Stuck. Forever.'"
+  },
+  {
+   "id": "S54",
+   "severity": "minor",
+   "where": "b5_teeth",
+   "problem": "No real fact in the teeth beat.",
+   "why": "Unbalanced chain.",
+   "fix": "'Serrated. Like tiny steak knives.'"
+  },
+  {
+   "id": "S55",
+   "severity": "minor",
+   "where": "b4_movie",
+   "problem": "Missed extra laugh.",
+   "why": "Optional punch-up.",
+   "fix": "'They used his bigger cousin and changed the name.'"
+  },
+  {
+   "id": "S56",
+   "severity": "minor",
+   "where": "TTS en-GB names",
+   "problem": "Not G2P-checked on the British voice.",
+   "why": "Cheap insurance.",
+   "fix": "Run the G2P dump."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
