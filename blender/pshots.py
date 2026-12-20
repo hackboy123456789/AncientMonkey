@@ -99,7 +99,7 @@ def fr(p, f=0, kind='mid', side=1, lens=32, dz=0.0):
     F = V(math.cos(yaw), math.sin(yaw), 0)
     L = V(-F.y, F.x, 0)
     if kind == 'face':
-        pos, look = H + F * 0.22 * s + L * side * 0.2 * s + V(0, 0, 0.02 * s), H
+        pos, look = H + F * 0.42 * s + L * side * 0.36 * s + V(0, 0, 0.03 * s), H + F * 0.05 * s
     elif kind == 'mid':
         pos, look = B + F * 0.45 * s + L * side * 0.6 * s + V(0, 0, 0.12 * s + dz), (H + B) / 2
     elif kind == 'wide':
