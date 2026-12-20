@@ -6,6 +6,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 
 **BLOCKED**
 
+- rounds still pending: [3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -25,6 +26,7 @@ Project `theri2` · created 2026-12-19T23:08:37+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-19T23:08:37+0000 | REJECT | script 8, humour 8, engagement 8 | round 1: new comedy redo  |
 | 2 | script | 2026-12-19T23:13:15+0000 | APPROVE | script 8, humour 9, engagement 8 | round 2: all S39-S48 applied  |
+| 3 | video | 2026-12-20T12:18:14+0000 | PENDING |  | 6 Shorts + long form  |
 
 ## Problems discovered / changes requested
 
