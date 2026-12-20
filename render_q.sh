@@ -30,9 +30,14 @@ for S in "$@"; do
   ( flock 9; git pull -q --rebase origin pigeon-render ) 9>.gitlock 2>/dev/null || true
   if [ -f clips/$S.mp4 ]; then echo "SKIP $S (already rendered)"; continue; fi
   find frames/$S -size 0 -delete 2>/dev/null || true
-  $B -b --factory-startup -P blender/run.py -- $S --res 0.6667 --samples 8 > logs/$S.log 2>&1
+  for try in $(seq 1 200); do
+    find frames/$S -size 0 -delete 2>/dev/null || true
+    $B -b --factory-startup -P blender/run.py -- $S --res 0.6667 --samples 8 --chunk 24 > logs/$S.log 2>&1
+    grep -q "DONE $S" logs/$S.log && break
+    grep -q "CHUNK $S" logs/$S.log || sleep 5   # killed (OOM) or crashed: retry, finished frames are kept
+  done
   grep -q "DONE $S" logs/$S.log || { echo "FAILED $S (see logs/$S.log)"; tail -20 logs/$S.log; exit 1; }
   ffmpeg -loglevel error -y -framerate 24 -i frames/$S/%04d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv444p clips/$S.mp4
   push_clip $S
-  echo "PUSHED $S"
+  git cat-file -e origin/pigeon-render:clips/$S.mp4 2>/dev/null && echo "PUSHED $S" || echo "NOT-ON-ORIGIN $S"
 done

@@ -138,5 +138,16 @@ else:
     sc.render.filepath = os.path.join(outdir, '')
     sc.render.use_overwrite = False
     sc.render.use_placeholder = True
-    bpy.ops.render.render(animation=True)
+    # --chunk K: render only the next K missing frames, then quit (Blender leaks memory across
+    # long animation renders); the caller loops until DONE is printed.
+    have = lambda f: os.path.exists(os.path.join(outdir, f'{f:04d}.png')) and os.path.getsize(os.path.join(outdir, f'{f:04d}.png')) > 0
+    miss = [f for f in range(N) if not have(f)]
+    if miss and '--chunk' in opts:
+        sc.frame_start = miss[0]
+        sc.frame_end = min(miss[0] + int(opts['--chunk']) - 1, N - 1)
+    if miss:
+        bpy.ops.render.render(animation=True)
+    if any(not have(f) for f in range(N)):
+        print('CHUNK', shot_id, sc.frame_start, sc.frame_end)
+        sys.exit(0)
 print('DONE', shot_id)
