@@ -54,7 +54,7 @@ longest stretch without a cut: 6.83 s (every setup also dollies/zooms)
  14.12- 15.04  p5_poof      camera moves throughout; hard cuts at 14.21
  15.04- 19.42  p5_air       camera moves throughout; hard cuts at 16.75, 18.46
  19.42- 23.25  p5_result    camera moves throughout; hard cuts at none (one moving setup)
- 23.25- 24.75  p5_rawr      camera moves throughout; hard cuts at none (one moving setup)
+ 23.25- 24.75  p5_afraid    camera moves throughout; hard cuts at none (one moving setup)
  24.75- 27.33  p5_tarbo     camera moves throughout; hard cuts at 26.58
  27.33- 33.29  p5_cliff     camera moves throughout; hard cuts at 29.12, 30.21
 longest stretch without a cut: 3.83 s (every setup also dollies/zooms)
