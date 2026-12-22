@@ -288,7 +288,7 @@ class Pigeon3(PigeonRaptor):
             sk = empty(ft.name + '_sickle', (0.008, 0.010 * sd, 0.005), ft)
             sphere(sk.name + '_k', (.001, 0, .002), (.0095, .0075, .0085), LEG, sk, 14); paint(bpy.data.objects[sk.name + '_k'], lambda p: PK)
             path = curve_pts((.002, 0, .004), (.030, 0, .034), bend=(.017, 0, -.010), n=12)
-            tube(sk.name + '_m', [tuple(p) for p in path], [.0078 * (1 - (i / 11.3) ** 1.25) + .0005 for i in range(12)], CLAW, sk, seg=14)
+            tube(sk.name + '_m', [tuple(p) for p in path], [.0078 * (1 - (i / 11.3) ** 1.25) + .0005 for i in range(12)], CLAW, sk, seg=14, side=(0, 1, 0))
             sk.scale = (0.001,) * 3; self.sickles.append(sk); self.legs[sd] = (piv, ft)
 
         def lean(p):

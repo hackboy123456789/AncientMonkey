@@ -708,14 +708,14 @@ def skin(name, pts, radii, mat, parent=None, edges=None, loc=(0, 0, 0), sub=2, a
     return o
 
 
-def tube(name, path, radii, mat, parent=None, seg=12, loc=(0, 0, 0), rot=(0, 0, 0), cap=True):
+def tube(name, path, radii, mat, parent=None, seg=12, loc=(0, 0, 0), rot=(0, 0, 0), cap=True, side=None):
     """Tapered tube along explicit points (horns, ribs, fronds). path in local coords; Generated X ~ along path."""
     bm = bmesh.new()
     rings = []
     pts = [Vector(p) for p in path]
     for i, p in enumerate(pts):
         t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        up = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((0, 1, 0))
+        up = Vector(side) if side else Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((0, 1, 0))      # side: one fixed axis, so the rings never twist
         n1 = t.cross(up).normalized()
         n2 = t.cross(n1).normalized()
         r = radii[i]
