@@ -1,0 +1,56 @@
+{
+ "reviewer": "agent3-video",
+ "project": "pigeon",
+ "round": 3,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 8,
+  "audio": 8,
+  "editing": 9
+ },
+ "summary": "Best render the channel has produced; picture, edit and mix are publish-quality. REJECT only because two written rules are broken without a waiver: the 60 s Shorts limit in the role file (64.1 s) and STYLE.md's 15-20 dB music gap (11.1 dB). [Condensed from Agent 3's message]",
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "major",
+   "where": "whole file, 64.125 s",
+   "problem": "4.1 s over the 60 s Shorts limit in the role file",
+   "why": "Written rule; YouTube accepts up to 3 min, only the owner can waive it",
+   "fix": "Owner waives in writing, or trim about 4.2 s"
+  },
+  {
+   "id": "V2",
+   "severity": "major",
+   "where": "whole file (stems)",
+   "problem": "Music 11.1 dB under voice; STYLE.md asks 15-20 dB",
+   "why": "Written owner rule; can mask the narrator on phone speakers",
+   "fix": "Owner waives, or lower music about 4 dB and remaster to -14 LUFS"
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "where": "loop seam",
+   "problem": "Opening 0.4 s is 10.5 dB quieter than the last 0.4 s",
+   "why": "Breaks the continuous-loop feel",
+   "fix": "Start music and ambience at full level from sample 0"
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "where": "b2_snack, b8_quill, b5_teeth, b9_claw",
+   "problem": "Hero's head briefly leaves the frame in fast moves",
+   "why": "Weakens the read",
+   "fix": "Optional: widen those moves about 10%"
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "where": "voice stem",
+   "problem": "Voice stem touches 0.0 dBFS twice",
+   "why": "Possible clipping baked into the voice",
+   "fix": "Export voice with a -1 dBFS ceiling"
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}

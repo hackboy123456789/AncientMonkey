@@ -6,8 +6,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 **BLOCKED**
 
-- rounds still pending: [3]
-- video: no APPROVE
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -16,9 +15,9 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | Script | 8/10 |
 | Humour | 8/10 |
 | Engagement | 8/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 8/10 |
+| Audio quality | 8/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -26,7 +25,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-20T13:24:39+0000 | REJECT | script 7, humour 7, engagement 7 | round 1  |
 | 2 | script | 2026-12-20T13:33:06+0000 | APPROVE | script 8, humour 8, engagement 8 | round 2  |
-| 3 | video | 2026-12-22T14:01:51+0000 | PENDING |  | final render v5, reference format  |
+| 3 | video | 2026-12-22T14:01:51+0000 | REJECT | visual 8, audio 8, editing 9 | final render v5, reference format  |
 
 ## Problems discovered / changes requested
 
@@ -58,6 +57,26 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
   why: Cheap insurance.  
   fix requested: Run the G2P dump.  
   status: **verified**, change made: round 2
+- **[video r3 V1] MAJOR** at whole file, 64.125 s: 4.1 s over the 60 s Shorts limit in the role file  
+  why: Written rule; YouTube accepts up to 3 min, only the owner can waive it  
+  fix requested: Owner waives in writing, or trim about 4.2 s  
+  status: **open**
+- **[video r3 V2] MAJOR** at whole file (stems): Music 11.1 dB under voice; STYLE.md asks 15-20 dB  
+  why: Written owner rule; can mask the narrator on phone speakers  
+  fix requested: Owner waives, or lower music about 4 dB and remaster to -14 LUFS  
+  status: **open**
+- **[video r3 V3] MINOR** at loop seam: Opening 0.4 s is 10.5 dB quieter than the last 0.4 s  
+  why: Breaks the continuous-loop feel  
+  fix requested: Start music and ambience at full level from sample 0  
+  status: **open**
+- **[video r3 V4] MINOR** at b2_snack, b8_quill, b5_teeth, b9_claw: Hero's head briefly leaves the frame in fast moves  
+  why: Weakens the read  
+  fix requested: Optional: widen those moves about 10%  
+  status: **open**
+- **[video r3 V5] MINOR** at voice stem: Voice stem touches 0.0 dBFS twice  
+  why: Possible clipping baked into the voice  
+  fix requested: Export voice with a -1 dBFS ceiling  
+  status: **open**
 
 ## Changes completed
 
