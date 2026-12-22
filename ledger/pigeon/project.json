@@ -83,8 +83,16 @@
    "stage": "script",
    "opened": "2026-12-22T14:22:28+0000",
    "note": "voiced and measured 58.9 s; S61-S63 applied",
-   "status": "PENDING",
-   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678"
+   "status": "APPROVE",
+   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678",
+   "closed": "2026-12-22T14:23:02+0000",
+   "scores": {
+    "script": 8,
+    "humour": 9,
+    "engagement": 8
+   },
+   "summary": "All round-4 issues resolved; measured 58.9 s fits. Originality against MS3VDmc7a5g judged from the creator's summary of its transcript. Could not listen to the MP3; pace judged from timings. [Condensed from Agent 2's message]",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -241,7 +249,7 @@
    "fix": "Trim to ~175 words, then voice it and measure; or owner accepts 65-70 s",
    "stage": "script",
    "round": 4,
-   "status": "done",
+   "status": "verified",
    "resolution": "Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed"
   },
   {
@@ -253,7 +261,7 @@
    "fix": "'But he takes corners like a runaway sofa.'",
    "stage": "script",
    "round": 4,
-   "status": "done",
+   "status": "verified",
    "resolution": "Now 'But he takes corners like a runaway sofa.'"
   },
   {
@@ -265,7 +273,7 @@
    "fix": "Optionally 'feather duster' in c7 and c8",
    "stage": "script",
    "round": 4,
-   "status": "done",
+   "status": "verified",
    "resolution": "c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'"
   },
   {
@@ -277,7 +285,7 @@
    "fix": "Keep; add badge REAL FOSSIL 1971",
    "stage": "script",
    "round": 4,
-   "status": "done",
+   "status": "verified",
    "resolution": "Line kept; badge REAL FOSSIL 1971 added to the visual notes"
   },
   {
@@ -291,6 +299,18 @@
    "round": 4,
    "status": "open",
    "resolution": ""
+  },
+  {
+   "id": "S65",
+   "severity": "minor",
+   "where": "c3, c4, c8, c10 punchlines",
+   "problem": "Only ~0.16 s after each punchline",
+   "why": "Laugh beat gets stepped on",
+   "fix": "Insert ~0.35 s after c3, c4 and c8 (total ~59.9 s); leave c10 tight for the loop",
+   "stage": "script",
+   "round": 5,
+   "status": "done",
+   "resolution": "Pauses added after c3, c4, c8"
   }
  ]
 }

@@ -6,8 +6,6 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 **BLOCKED**
 
-- script: no APPROVE (latest REJECT)
-- rounds still pending: [5]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -29,7 +27,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 2 | script | 2026-12-20T13:33:06+0000 | APPROVE | script 8, humour 8, engagement 8 | round 2  |
 | 3 | video | 2026-12-22T14:01:51+0000 | REJECT | visual 8, audio 8, editing 9 | final render v5, reference format  |
 | 4 | script | 2026-12-22T14:18:58+0000 | REJECT | script 8, humour 9, engagement 8 | full rewrite after comparing 7 reference scripts  |
-| 5 | script | 2026-12-22T14:22:28+0000 | PENDING |  | voiced and measured 58.9 s; S61-S63 applied  |
+| 5 | script | 2026-12-22T14:22:28+0000 | APPROVE | script 8, humour 9, engagement 8 | voiced and measured 58.9 s; S61-S63 applied  |
 
 ## Problems discovered / changes requested
 
@@ -84,23 +82,27 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[script r4 S60] MAJOR** at whole script: length estimate: 3.35 words/s is faster than the measured George rate (~2.9); realistic length ~68-72 s  
   why: Misses the <=60 s target  
   fix requested: Trim to ~175 words, then voice it and measure; or owner accepts 65-70 s  
-  status: **done**, change made: Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed
+  status: **verified**, change made: Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed
 - **[script r4 S61] MINOR** at c5: 'he corners' can be heard as 'he traps something'  
   why: Weakens the sofa punchline  
   fix requested: 'But he takes corners like a runaway sofa.'  
-  status: **done**, change made: Now 'But he takes corners like a runaway sofa.'
+  status: **verified**, change made: Now 'But he takes corners like a runaway sofa.'
 - **[script r4 S62] MINOR** at c7: 'angry pillow' was already used in theri2  
   why: Self-repetition  
   fix requested: Optionally 'feather duster' in c7 and c8  
-  status: **done**, change made: c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
+  status: **verified**, change made: c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
 - **[script r4 S63] MINOR** at c10 'We found them': Some viewers may read it as THIS pigeon  
   why: Net positive double meaning  
   fix requested: Keep; add badge REAL FOSSIL 1971  
-  status: **done**, change made: Line kept; badge REAL FOSSIL 1971 added to the visual notes
+  status: **verified**, change made: Line kept; badge REAL FOSSIL 1971 added to the visual notes
 - **[script r4 S64] MINOR** at c4: 'bread' twice in one sentence pair  
   why: Watch over-use  
   fix requested: Optional: 'Nothing to cut.'  
   status: **open**
+- **[script r5 S65] MINOR** at c3, c4, c8, c10 punchlines: Only ~0.16 s after each punchline  
+  why: Laugh beat gets stepped on  
+  fix requested: Insert ~0.35 s after c3, c4 and c8 (total ~59.9 s); leave c10 tight for the loop  
+  status: **done**, change made: Pauses added after c3, c4, c8
 
 ## Changes completed
 
@@ -111,7 +113,8 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - S54 (verified): round 2
 - S55 (done): round 2
 - S56 (verified): round 2
-- S60 (done): Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed
-- S61 (done): Now 'But he takes corners like a runaway sofa.'
-- S62 (done): c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
-- S63 (done): Line kept; badge REAL FOSSIL 1971 added to the visual notes
+- S60 (verified): Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed
+- S61 (verified): Now 'But he takes corners like a runaway sofa.'
+- S62 (verified): c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
+- S63 (verified): Line kept; badge REAL FOSSIL 1971 added to the visual notes
+- S65 (done): Pauses added after c3, c4, c8
