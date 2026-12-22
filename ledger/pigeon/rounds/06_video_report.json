@@ -1,0 +1,86 @@
+{
+ "reviewer": "agent3-video",
+ "project": "pigeon",
+ "round": 6,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 7,
+  "audio": 8,
+  "editing": 8
+ },
+ "summary": "Draft judged on everything the final render keeps. All hashes match. The file is 1080x1920 at 24 fps with 1436 frames (59.85 s), decodes with 0 errors, and has no black, frozen or silent stretches. The mix is -14.4 LUFS, true peak -1.8 dBTP, LRA 1.5. Stems: voice -15.7 LUFS (peak -1.0), music -32.7 (a 17.0 dB gap), SFX -21.5. All four previous blockers or minors (V1 length, V2 music gap, V3 loop seam, V5 voice peak) check out. Each transformation beat is on screen when named: turkey size and the 15 KG badge at 0:10-0:11, teeth at 0:18, tail at 0:23-0:25, three fingers at 0:29-0:30, quill knobs at 0:36, sickle claw at 0:41-0:43. The 'BREAD: 0' running gag and the props (bread rolls, BREAD bag) read well. The 1971 fossil payoff and loop into the hook work. About 34% of frames are exact duplicates, which is expected from 12 fps drawing; there is no held motion longer than one frame pair.",
+ "files_checked": {
+  "pigeon_velociraptor_v7_draft.mp4": "3639291915b9a272f2f53db49a9355a8f2f1dbeac5fdf7e40e4140554ebdea6a",
+  "stems/v7/voice.flac": "c60d46036e4181d4ed83693fbcf6349ee8f62f61db7d3ada0d533d3f924fe1f4",
+  "stems/v7/music.flac": "d5d7d9037e24020454494dbf5eff8836d4a845bbfe9e4a1f585c29f40bb439a5",
+  "stems/v7/sfx.flac": "51fbebbcbb2a39051be0bbca0a1b6109cf1d66bbdb6edd874942442f1622cca8"
+ },
+ "style_rules": {
+  "1_hook": "PASS: 'PIGEON TO RAPTOR?' is on screen from frame 0.",
+  "2_camera_moves_wipes": "PASS: continuous moves; fern and trunk wipes at about 0:08, 0:14 and 0:32 read clean. I'll re-measure the still-frame percentage on the 24 fps final.",
+  "3_audio": "PASS: -14.4 LUFS, -1.8 dBTP, music 17.0 dB under the voice. SFX density is below the reference (V10).",
+  "4_captions": "PASS: one word at a time, white with a black outline, at about 66% height, nothing in the bottom 20%.",
+  "5_loop": "PASS: the last frame (fossil close-up on 'BREAD') leads into the frame-0 pigeon. The audio step at the seam is now 3.5 dB (-24.9 → -21.4 dB), down from 10.5.",
+  "6_1080x1920": "PASS.",
+  "7_plays_clean": "PASS (as a draft).",
+  "reference_format": "PASS: beats on screen, hero over 40% of the frame in most shots, faces readable at phone size, no floating props, no continuity pops between wipes, original character."
+ },
+ "issues": [
+  {
+   "id": "V6",
+   "severity": "minor",
+   "fix_type": "scene redraw (camera only)",
+   "where": "c8, 0:42.5-0:43.3",
+   "problem": "Your concern is right. Between the two claw close-ups the camera whips to a blurred torso and face for about 0.8 s (frames at 42.6-43.2 show fur, a half-face and an open mouth). The claw itself reads clearly before (0:41.9-0:42.4) and after (0:43.3-0:43.9).",
+   "why": "The detour adds nothing at the beat's payoff word 'claw' and briefly loses the subject.",
+   "fix": "Hold on the claw through 'curved claw' (a slow push-in), and save the face reaction for 'pinky at a tea party' at 0:44."
+  },
+  {
+   "id": "V7",
+   "severity": "minor",
+   "fix_type": "scene redraw (camera only)",
+   "where": "c4, 0:15.0-0:15.8",
+   "problem": "Your concern is right. The T. rex only pokes its head in from the right edge (about 20% of it in frame) and is gone by 0:15.75, so on a phone the 'still dinner' threat is easy to miss.",
+   "why": "This is the problem setup for the teeth beat.",
+   "fix": "Frame both characters, with the predator's head and jaws at least 40% in frame for about 1 s, or push in past the pigeon to the predator on 'dinner'."
+  },
+  {
+   "id": "V8",
+   "severity": "minor",
+   "fix_type": "scene redraw (camera move) OR badge timing",
+   "where": "c3, 0:12.9-0:14.0",
+   "problem": "Your concern again: the joke half-reads. The cardboard raptor is clearly a prop, but it's already beside the pigeon at a similar size, so 'Hollywood just zoomed in' has no zoom to land on.",
+   "why": "Without a visual zoom, the line is only told.",
+   "fix": "Start the cutout the same size as the pigeon, then do a quick camera or scale zoom (2-3x) on 'zoomed in' so it towers over him. A cheaper option is to time a punch-in on the 'HOLLYWOOD ZOOM' badge to the word 'zoomed'."
+  },
+  {
+   "id": "V9",
+   "severity": "minor",
+   "fix_type": "scene redraw (framing)",
+   "where": "c5 0:22.5-0:23.5; c4 0:20",
+   "problem": "The head leaves the frame on fast moves. At 0:23 ('GROWS') the head is out of frame on the left, and at 0:20 the top of the head is cut. Everywhere else it's fine; the close-ups at 0:36-0:37 and 0:41-0:43 are deliberate.",
+   "why": "This continues the old V4; the face is the anchor.",
+   "fix": "Pull out about 10% or reframe those two moves so the eyes stay in frame."
+  },
+  {
+   "id": "V10",
+   "severity": "minor",
+   "fix_type": "sound only",
+   "where": "sfx stem (whole file)",
+   "problem": "SFX density is about 52 separate events in 60 s (roughly 0.9 per second), against the reference's roughly 1.5 per second.",
+   "why": "The reference's punchy feel comes from very dense SFX.",
+   "fix": "Add about 30 small hits (whooshes on every camera move and wipe, pops on every badge, ticks on caption words that land a joke). Keep the stem at about -21 LUFS."
+  }
+ ],
+ "verified_fixed": [
+  "V1",
+  "V2",
+  "V3",
+  "V5"
+ ],
+ "reopened": [
+  "V4"
+ ],
+ "not_verified": "Narrator expressiveness and pitch, whether the SFX land on the joke words by ear, and anything that depends on listening. Also draft image quality, which I'll judge on the final render.",
+ "reopened_note": "V4 (minor): now V9, two spots only"
+}
