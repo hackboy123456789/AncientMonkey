@@ -1,0 +1,6 @@
+__pycache__/
+logs/
+*.raw
+voice/seg/
+look/*
+!look/duck_*.png
