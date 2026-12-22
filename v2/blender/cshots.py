@@ -236,7 +236,7 @@ def S_c5_tail(C):
     a.walk(0, co + 1, 7, 34, 1.2, True); a.tr('bp', [(0, 12), (co, 12), (co + 4, -14), (sf - 1, -10), (sf + 2, 20), (sf + 6, 6), (so, 0)]); a.osc('wf', 0, co, 26, 6)
     a.tr('hd', [(co - 1, 0), (co + 7, 84), (sf, 96), (gr - 5, 96), (gr + 1, 30)]); a.tr('rx', [(co, 0), (co + 8, .52), (sf - 1, 1.06), (sf + 2, 1.10)]); a.osc('br', co + 5, sf, 9, 8); a.tr('br', [(co, 0), (co + 6, 16), (sf - 1, 20), (sf + 3, -16), (sf + 8, 0)])
     a.tr('ws', [(co, 0), (co + 4, 84), (sf, 84), (sf + 6, 20), (so, 0)]); a.osc('wf', co + 3, sf + 2, 46, 5); a.tr('lid', [(co, 0), (co + 4, -.42), (sf, -.42), (sf + 2, .6), (sf + 9, .6), (sf + 12, -.2), (gr, 0)]); a.osc('ll', co + 4, sf, 30, 5); a.osc('lr', co + 4, sf, 30, 5, .5); a.tr('jw', [(co + 3, 0), (co + 6, 40), (sf, 44), (sf + 3, 0)])
-    a.look(co + 2, -60, 0, 5); a.look(sf - 1, 0, 10, 3); a.tr('sq', [(sf - 1, 0), (sf + 1, -.24), (sf + 5, .08), (sf + 9, 0)]); a.shake_off(so - 2, 18, 4); a.tr('rx', [(so - 1, 0), (gr + 3, -.16)])
+    a.look(co + 2, -60, 0, 5); a.look(sf - 1, 0, 10, 3); a.tr('sq', [(sf - 1, 0), (sf + 1, -.24), (sf + 5, .08), (sf + 9, 0)]); a.hop(so - 1, .09, 8, -.62, crouch=4, sq=.76); a.shake_off(so + 8, 16, 2)
     a.tremble(gr - 5, gr + 5, 1.8, 3); G = lo - 1
     a.tr('bp', [(G - 5, 0), (G - 1, 20), (G + 2, -15), (G + 8, 6), (G + 13, 0)]); a.tr('lid', [(G - 5, 0), (G - 1, .6), (G + 2, -.42), (G + 14, 0)]); a.pop('fan', G, .001, 2); a.pop('tail', G + 1, 1.0, 4, 1.3, 9)
     a.look(G + 6, 74, 0, 5); a.step('hd', G + 6, 26, 6); a.osc('ty', tl, stf + 4, 32, 14); a.step('hd', stf - 2, -26, 5); a.look(stf - 2, 60, 4, 5); a.osc('fp', bo - 3, ro + 9, 26, 10); a.look(ro + 2, 0, 0, 4); a.tr('lid', [(ro + 4, 0), (ro + 8, .24), (gk + 8, .24)])
@@ -244,12 +244,13 @@ def S_c5_tail(C):
     a.tr('bp', [(no - 6, 0), (no - 2, 14), (ste - 2, 14), (gk, 4), (N, 0)]); a.walk(no - 4, N + 4, 7, 33, 1.0, True); a.tr('path', [(he - 1, 0), (N - 4, 178)]); a.tr('br', [(he - 4, 0), (he + 1, -24), (N - 7, -22), (N, -4)]); a.tr('hd', [(he - 3, 0), (he + 3, 20), (N - 8, 18), (N, 0)])
     a.tr('ty', [(he - 4, 0), (he + 2, 40), (N - 9, 34), (N - 2, -10)]); a.tr('ws', [(he - 4, 0), (he, 50), (N - 6, 40), (N, 10)]); a.tr('wf', [(he - 4, 0), (he, 30), (N - 6, 20), (N, 0)])
     finish(a, ter, .7)
-    q = at(a, sf + 1, 0, 0); h = R(a.HD[int(sf)]); bx, by = q[0] + math.cos(h) * .85, q[1] + math.sin(h) * .85; bz = place_on(ter, bx, by)[2]
-    for k, (dx, dy, s) in enumerate(((0, 0, 1.5), (.35, .5, 1.25), (.4, -.5, 1.3))):
+    q = at(a, sf + 1, 0, 0); h = R(a.HD[int(sf)]); bx, by = q[0] + math.cos(h) * .42, q[1] + math.sin(h) * .42; bz = place_on(ter, bx, by)[2]
+    for k, (dx, dy, s) in enumerate(((0, .15, 2.0), (.45, 1.0, 1.6), (.7, -.7, 1.8))):
         X, Y = bx + math.cos(h) * dx - math.sin(h) * dy, by + math.sin(h) * dx + math.cos(h) * dy; o = bush('bush' + str(k), (X, Y, bz - .04), s, 5 + k)
         F = np.arange(N) - sf; w = np.where(F > 0, np.exp(-np.clip(F, 0, None) / 9.0), 0)
         fcurves(o, 'rotation_euler', np.stack([w * .42 * np.cos(F * .9 + k) * -math.sin(h) + NZ(N, .02, 31, k), w * .42 * np.cos(F * .9 + k) * math.cos(h) + NZ(N, .02, 27, k + 3), np.full(N, 1.1 * k)], 1))
     leaves(bx - math.cos(h) * .3, by - math.sin(h) * .3, bz + .9, sf, 34, N)
+    hat = sphere('clod_leaf', (-.02, 0, .078), (.060, .026, .005), pbr('leafhat', '#7fb04a', rough=.7), p.head, 14, rot=(.2, -.25, .5)); fcurves(hat, 'scale', [[1.0 if sf + 2 <= f < G + 2 else .001] * 3 for f in range(N)])
     kick(ter, a, co + 3, 50, .05, seed=60, big=6); kick(ter, a, co + 10, 60, .05, seed=61, big=6); kick(ter, a, sf + 1, 80, .1, seed=62, big=10, power=1.3); kick(ter, a, G + 2, 30, -.1, seed=63)
     for k in range(5): kick(ter, a, he + 1 + 5 * k, 34, -.05, seed=64 + k, big=5, power=1.0)
     crash = lambda f: (bx, by, bz + .7)
@@ -295,9 +296,10 @@ def S_c6_arms(C):
     on = T(N, (gt - 1, .001), (gt + 2, 1.2), (gt + 6, 1)); up = T(N, (gt - 1, -.10), (gt + 4, 0)); fcurves(hold, 'scale', [[max(.001, q)] * 3 for q in on]); fcurves(hold, 'location', [(.235, 0, .005 + q) for q in up])
     for sd in (1, -1):
         h_ = empty(f'bag_half{sd}', (0, 0, 0), hold); b_ = box(f'bag_b{sd}', (.055, .080, .150), (0, .0395 * sd, 0), pap, h_)
+        box(f'bag_i{sd}', (.047, .003, .138), (0, .0002 * sd, 0), pbr('bag_in', '#4a3320', rough=1), h_)
         for k in range(4): cone(f'bag_z{sd}{k}', .0125, 0, .024, (0, (.010 + .0195 * k) * sd, .074), pap, h_, 4, rot=(0, 0, R(45)))
         t = T(N, (br - 1, 0), (br + 2, 1.15), (br + 6, 1)); fcurves(h_, 'location', [(-.02 * q, .062 * sd * q, -.012 * q) for q in t]); fcurves(h_, 'rotation_euler', [(R(-34 * sd * q), 0, R(24 * sd * q)) for q in t])
-    tx = text3d('bag_txt', 'BREAD', .044, (.0285, 0, .012), ink, hold, (R(90), 0, R(90))); fcurves(tx, 'scale', [[1.0 if f < br else .001] * 3 for f in range(N)])
+    tx = text3d('bag_txt', 'BREAD', .058, (.0285, 0, .012), ink, hold, (R(90), 0, R(90))); fcurves(tx, 'scale', [[1.0 if f < br else .001] * 3 for f in range(N)])
     crumb = sphere('grain_crumb', (0, 0, 0), (.028, .024, .02), pbr('crumb', '#e8c27a', rough=.9), None, 12); cx, cy, cz = at(a, br, .30, 0, .15); g0 = place_on(ter, cx, cy)[2] + .02
     fcurves(crumb, 'location', [(cx, cy, max(g0, cz - 4.9 * (max(0, f - br - 2) / 24) ** 2) + (.05 * abs(math.sin((f - br - 9) * .7)) * math.exp(-(f - br - 9) * .35) if f > br + 9 else 0)) for f in range(N)]); fcurves(crumb, 'scale', [[1.0 if f > br else .001] * 3 for f in range(N)])
     kick(ter, a, fl + 2, 80, .1, seed=71, big=10, power=1.3); kick(ter, a, gr + 1, 26, seed=72)
