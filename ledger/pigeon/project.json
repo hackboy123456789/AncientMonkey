@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-20T13:24:39+0000",
  "script_file": "/home/user/pigeon-raptor/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v5.mp4": "/home/user/pigeon-render/upload/pigeon_velociraptor_v5.mp4"
+ },
  "titles": [
   "Could a Pigeon Become a Velociraptor? 🦖"
  ],
@@ -40,6 +42,17 @@
    },
    "summary": "All fixes landed. The new opener is punchy and our own, and the n-gram diff confirms the script no longer borrows from the reference. Velociraptor title + 'Not the eagle kind' resolves the ambiguity. Quill-knob beat ends on 'looks fabulous'; climax ~8 s; 'tiny steak knives' gives the teeth beat its fact. Chain complete, one body part per beat, fries loop, ~2.9 words/s at 76.2 s. Facts accurate. Ready to voice and render.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "video",
+   "opened": "2026-12-22T14:01:51+0000",
+   "note": "final render v5, reference format",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v5.mp4": "12c24aa1e0ca79853969ac1930cbc99a5faacb03b3ea717efb67ba089565f1c0"
+   },
+   "script_sha": "be9eb5a7c66099c13cc772c1847561aa0679c7758fd0f768c0cd9f3909169327"
   }
  ],
  "issues": [
