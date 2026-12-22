@@ -25,3 +25,18 @@ Agent 2 (script) and Agent 3 (video) check them and log a miss as an issue.
 Agent 2 checks rules 1 and 5 in the script (hook line, loop line, joke beats for SFX).
 Agent 3 checks all 5 in the render (time every shot, measure LUFS, music gap, caption
 position, frame 1, the loop seam).
+
+9. **Transitions happen inside the world** (owner, 2026-12-22). Nothing pasted slides over the screen:
+   no leaf, wave or white-flash overlay. The camera itself hides the cut: it passes behind a tree, a leg
+   or an animal, goes under and comes out of the water, or pushes into an eye. The hiding object is real
+   3D geometry in the scene's own light, moves the same way on both sides of the cut, covers the whole
+   frame at the cut, and the pass takes no more than about 0.8 s. Two neighbours never use the same trick.
+10. **Five review rounds before the final render** (owner, 2026-12-22): transitions; first 3 s and
+    swipe-away risk; movement and models; sound and captions; one full watch as a new viewer. Fix after
+    every round and log it in the project's REVIEW_LOG.md.
+11. **Every 3 seconds gives a reason to stay**: a new threat, change, joke or question. A stretch without
+    one gets cut or rewritten.
+12. **Hero readable at phone size**: face or changing part large and unobstructed by captions or badges.
+
+The owner gave standing permission (2026-12-22) to decide without asking: script, voice, models, rules,
+renders. The Agent 2 / Agent 3 gate stays strict: no approval, no publishing.
