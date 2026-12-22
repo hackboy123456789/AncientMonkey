@@ -61,6 +61,14 @@
    },
    "summary": "Best render the channel has produced; picture, edit and mix are publish-quality. REJECT only because two written rules are broken without a waiver: the 60 s Shorts limit in the role file (64.1 s) and STYLE.md's 15-20 dB music gap (11.1 dB). [Condensed from Agent 3's message]",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 4,
+   "stage": "script",
+   "opened": "2026-12-22T14:18:58+0000",
+   "note": "full rewrite after comparing 7 reference scripts",
+   "status": "PENDING",
+   "script_sha": "393ba31e1f65108f766f451a74dabd2b81d567a57d67c45fedeb9a247f2078d5"
   }
  ],
  "issues": [

@@ -6,6 +6,8 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 **BLOCKED**
 
+- script: changed since approval -> needs re-review
+- rounds still pending: [4]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -26,6 +28,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 1 | script | 2026-12-20T13:24:39+0000 | REJECT | script 7, humour 7, engagement 7 | round 1  |
 | 2 | script | 2026-12-20T13:33:06+0000 | APPROVE | script 8, humour 8, engagement 8 | round 2  |
 | 3 | video | 2026-12-22T14:01:51+0000 | REJECT | visual 8, audio 8, editing 9 | final render v5, reference format  |
+| 4 | script | 2026-12-22T14:18:58+0000 | PENDING |  | full rewrite after comparing 7 reference scripts  |
 
 ## Problems discovered / changes requested
 

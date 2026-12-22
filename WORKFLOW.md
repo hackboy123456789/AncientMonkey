@@ -44,3 +44,7 @@ Hook failure blocks (onFailure: block). Missing feedback is never approval.
 - shot notes per beat (each beat 2-3 s and visual)
 - joke beats marked for SFX
 - for Shorts: the loop line (last line -> first line)
+
+## Owner standing permission (2026-12-22)
+- Send scripts and videos to Agent 2 / Agent 3 without asking the owner first ("from now on don't ask me to send it to other agents").
+- This covers review requests only. The gate still applies, and previews still go to the owner before a full render or posting.
