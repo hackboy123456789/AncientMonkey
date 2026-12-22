@@ -104,7 +104,7 @@ def at(d, f):
 ev('hook', 0.0, at(1, 49))
 badge(at(1, 62), '⏰', '95 MILLION YEARS EARLY', 39 / FPS)
 badge(at(3, 168), '🦷', "GRAB, DON'T CHEW", 19 / FPS)
-ev('pointer', at(3, 163), at(3, 184), text='CONE TEETH', tx=.80, ty=.515, cx=.74, cy=.592)
+ev('pointer', at(3, 163), at(3, 184), text='CONE TEETH', tx=.80, ty=.515, cx=.72, cy=.600)
 badge(at(4, 96), '🦴', 'DENSE BONES = LESS FLOAT', 26 / FPS)
 badge(at(6, 113), '👗', 'PROBABLY FASHION', 31 / FPS)
 badge(at(7, 114), '🦖', 'SPINOSAURUS', 24 / FPS)
@@ -209,7 +209,7 @@ def render(g):
     if c:
         im = cap_img(c[0]); a_ = t - c[1]; s = 1 + .16 * max(0, 1 - max(0, a_) / .10)
         if s > 1.01: im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
-        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.47 if at(1, 57) <= t < at(1, 101) else .66) - im.height / 2)))
+        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.47 if at(1, 57) <= t < at(1, 101) else .73) - im.height / 2)))
     return fr.convert('RGB')
 
 
