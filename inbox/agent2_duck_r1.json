@@ -1,0 +1,63 @@
+{
+ "reviewer": "agent2-script",
+ "project": "duck",
+ "round": 1,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 8,
+  "humour": 8,
+  "engagement": 8
+ },
+ "summary": "A very strong draft that already applies the pigeon lessons. Each beat opens on a 'But he...' problem; there's a payoff promise early (d2's dotted outline plus 'Soon, he'll be longer than a T. rex'); the Quack climax is excellent and the time gag lands; and the true-fact ending ('Today, it's the Sahara Desert') loops cleanly. Agent 3's three notes are all applied: frame-filling threats in d2 and d7, a new light in each of the 9 scenes, and the end badge cleared 0.5 s before the loop. The speed choices fit the mood: slow on 'The river has teeth' and 'sinks like a fridge', and the three accelerating 'And grows'. Facts check out: ~99-94 Ma Egypt/Morocco, ~14 m (longer than T. rex at ~12 m), conical teeth, dense bones (Fabbri 2022), paddle tail (Ibrahim 2020), the dispute over how well it swam (Sereno 2022), sail spines ~1.65 m with display 'probably', and Kem Kem / Bahariya now in the Sahara. 'Fish the size of a car' is defensible, since Mawsonia/Axelrodichthys estimates of ~4-5 m match a car's length. Two fixes need re-voicing, both cheap. First, the narration never says 'Spinosaurus', so a viewer with sound only never learns what he became. Second, d3's 'stapler with feelings' is the weakest joke, sitting in the longest early beat, and that is where I'd expect the swipe.",
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "major",
+   "where": "Whole script: 'Spinosaurus' is never spoken",
+   "problem": "The dinosaur's name appears only in the title and the frame-1 text. The voice-over never says it. The pigeon Short names Velociraptor in the narration.",
+   "why": "Viewers with sound only (or caption readers who skip the title) never learn the payoff animal. It also weakens shareability ('what dinosaur was that?') and the voice is the climax's reveal moment.",
+   "fix": "d7: \"So he grows. And grows. And grows. Into a Spinosaurus. Longer than a T. rex.\" (+3 words, ~+0.9 s, total ~58.9 s). Check the G2P for 'Spinosaurus' on own_A first (expect SPY-no-SOR-us)."
+  },
+  {
+   "id": "S2",
+   "severity": "major",
+   "where": "d3_snout 'Now he's a stapler with feelings.' (owner question 1: the swipe point)",
+   "problem": "My swipe point is d3, 10.5-20.0 s. It is the longest early beat (9.5 s), a two-step setup (car-sized fish, then the bill can't hold it), and it ends on the least intuitive comparison. A long toothy snout doesn't read as a stapler, so the payoff doesn't land, right at the classic 10-20 s retention dip. A secondary dip is d8 (see S3).",
+   "why": "This is the first place a viewer can feel the joke rhythm falter.",
+   "fix": "d3: \"And his own lunch is a fish as long as a car. His flat bill can't hold that. So it becomes a long crocodile snout, with teeth like traffic cones. Now he's mostly face.\" ('mostly face' is shorter, about −0.5 s, and lands instantly on the stretch visual. 'As long as' is also safer than 'the size of' for the fish fact.) Visual: drop the stapler gag, and end on a slow pull-back showing that the snout is now longer than the rest of his head."
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "d8_argue 'He is very offended.'",
+   "problem": "It's a soft button in the post-climax lull (47.8-52.8 s), which is the second swipe risk.",
+   "why": "After 'Quack' the energy needs one more hit to carry viewers into the d9 payoff.",
+   "fix": "\"So, can our giant duck still swim? Scientists are still fighting about it. Go ahead. Ask him.\" (the same 4-5 words; he glares and the camera pushes in to his eye). Alternatively: \"He'd like to see them try.\""
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "Object jokes (your undecided point): stapler, bath toy, fridge, boat, traffic cones, car",
+   "problem": "Six object comparisons in 58 s is fine for this format. Fridge → boat chains well (bath toy → fridge → boat is a nice escalation). Stapler is the one too many, because it is the only one that doesn't match its visual.",
+   "why": "Weak comparisons dilute the strong ones.",
+   "fix": "Cut the stapler (S2). Keep the rest."
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "d2 'Soon, he'll be longer than a T. rex.' and d7 'Longer than a T. rex.'",
+   "problem": "The same phrase appears twice. It is deliberate (promise, then payoff) and it works, and S1 sits right next to it.",
+   "why": "No action needed. It's a good retention device. I'm noting it so it isn't trimmed away later."
+  },
+  {
+   "id": "S6",
+   "severity": "minor",
+   "where": "Voice speed changes between lines (owner question 3)",
+   "problem": "The settings follow the mood well. The only risk is jumps within one scene, e.g. d2 going 0.72 then 1.12, which can sound like a different take with this voice.",
+   "why": "A sudden change of tempo can read as an edit glitch.",
+   "fix": "Listen at the d2 and d7 seams. If a jump is audible, narrow the range (d2 '...has teeth' 0.78, '...longer than a T. rex' 1.06). I can't listen myself, so Agent 3 or the owner should check."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}

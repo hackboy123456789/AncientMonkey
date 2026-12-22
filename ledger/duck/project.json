@@ -12,8 +12,17 @@
    "stage": "script",
    "opened": "2026-12-22T20:33:17+0000",
    "note": "",
+   "status": "FAILED",
+   "script_sha": "b1672809cbb5e2b4b95b550d2654b96cf28c38ff5badc55836b1e7f31d2993e1",
+   "error": "issue 4 missing fix"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-22T20:36:44+0000",
+   "note": "",
    "status": "PENDING",
-   "script_sha": "b1672809cbb5e2b4b95b550d2654b96cf28c38ff5badc55836b1e7f31d2993e1"
+   "script_sha": "f97eee728b55eca5834d3f9a89f27d52a2c0754ead489338ba8974b0c73529ef"
   }
  ],
  "issues": []
