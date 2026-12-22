@@ -19,6 +19,9 @@ Agent 2 (script) and Agent 3 (video) check them and log a miss as an issue.
    (ffmpeg decode with no errors, correct duration, audio present, no black or frozen
    frames) before any Buffer booking. Agent 3 confirms this in its review.
 
+8. **Quality above speed** (owner, 2026-12-22). Never skip a check, simplify a scene or lower
+   a final render to finish sooner. If something looks weak, fix it before showing it.
+
 Agent 2 checks rules 1 and 5 in the script (hook line, loop line, joke beats for SFX).
 Agent 3 checks all 5 in the render (time every shot, measure LUFS, music gap, caption
 position, frame 1, the loop seam).
