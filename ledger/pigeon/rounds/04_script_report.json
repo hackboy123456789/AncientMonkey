@@ -1,0 +1,56 @@
+{
+ "reviewer": "agent2-script",
+ "project": "pigeon",
+ "round": 4,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 8,
+  "humour": 9,
+  "engagement": 8
+ },
+ "summary": "Funnier and tighter than round 2; facts correct. One blocker: the <=60 s estimate assumes 3.35 words/s, but George measured about 2.9, so about 70 s expected. Could not check MS3VDmc7a5g (quota). [Condensed from Agent 2's message]",
+ "issues": [
+  {
+   "id": "S60",
+   "severity": "major",
+   "where": "whole script: length estimate",
+   "problem": "3.35 words/s is faster than the measured George rate (~2.9); realistic length ~68-72 s",
+   "why": "Misses the <=60 s target",
+   "fix": "Trim to ~175 words, then voice it and measure; or owner accepts 65-70 s"
+  },
+  {
+   "id": "S61",
+   "severity": "minor",
+   "where": "c5",
+   "problem": "'he corners' can be heard as 'he traps something'",
+   "why": "Weakens the sofa punchline",
+   "fix": "'But he takes corners like a runaway sofa.'"
+  },
+  {
+   "id": "S62",
+   "severity": "minor",
+   "where": "c7",
+   "problem": "'angry pillow' was already used in theri2",
+   "why": "Self-repetition",
+   "fix": "Optionally 'feather duster' in c7 and c8"
+  },
+  {
+   "id": "S63",
+   "severity": "minor",
+   "where": "c10 'We found them'",
+   "problem": "Some viewers may read it as THIS pigeon",
+   "why": "Net positive double meaning",
+   "fix": "Keep; add badge REAL FOSSIL 1971"
+  },
+  {
+   "id": "S64",
+   "severity": "minor",
+   "where": "c4",
+   "problem": "'bread' twice in one sentence pair",
+   "why": "Watch over-use",
+   "fix": "Optional: 'Nothing to cut.'"
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}

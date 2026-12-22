@@ -67,8 +67,24 @@
    "stage": "script",
    "opened": "2026-12-22T14:18:58+0000",
    "note": "full rewrite after comparing 7 reference scripts",
+   "status": "REJECT",
+   "script_sha": "393ba31e1f65108f766f451a74dabd2b81d567a57d67c45fedeb9a247f2078d5",
+   "closed": "2026-12-22T14:22:10+0000",
+   "scores": {
+    "script": 8,
+    "humour": 9,
+    "engagement": 8
+   },
+   "summary": "Funnier and tighter than round 2; facts correct. One blocker: the <=60 s estimate assumes 3.35 words/s, but George measured about 2.9, so about 70 s expected. Could not check MS3VDmc7a5g (quota). [Condensed from Agent 2's message]",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 5,
+   "stage": "script",
+   "opened": "2026-12-22T14:22:28+0000",
+   "note": "voiced and measured 58.9 s; S61-S63 applied",
    "status": "PENDING",
-   "script_sha": "393ba31e1f65108f766f451a74dabd2b81d567a57d67c45fedeb9a247f2078d5"
+   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678"
   }
  ],
  "issues": [
@@ -213,6 +229,66 @@
    "fix": "Export voice with a -1 dBFS ceiling",
    "stage": "video",
    "round": 3,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "S60",
+   "severity": "major",
+   "where": "whole script: length estimate",
+   "problem": "3.35 words/s is faster than the measured George rate (~2.9); realistic length ~68-72 s",
+   "why": "Misses the <=60 s target",
+   "fix": "Trim to ~175 words, then voice it and measure; or owner accepts 65-70 s",
+   "stage": "script",
+   "round": 4,
+   "status": "done",
+   "resolution": "Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed"
+  },
+  {
+   "id": "S61",
+   "severity": "minor",
+   "where": "c5",
+   "problem": "'he corners' can be heard as 'he traps something'",
+   "why": "Weakens the sofa punchline",
+   "fix": "'But he takes corners like a runaway sofa.'",
+   "stage": "script",
+   "round": 4,
+   "status": "done",
+   "resolution": "Now 'But he takes corners like a runaway sofa.'"
+  },
+  {
+   "id": "S62",
+   "severity": "minor",
+   "where": "c7",
+   "problem": "'angry pillow' was already used in theri2",
+   "why": "Self-repetition",
+   "fix": "Optionally 'feather duster' in c7 and c8",
+   "stage": "script",
+   "round": 4,
+   "status": "done",
+   "resolution": "c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'"
+  },
+  {
+   "id": "S63",
+   "severity": "minor",
+   "where": "c10 'We found them'",
+   "problem": "Some viewers may read it as THIS pigeon",
+   "why": "Net positive double meaning",
+   "fix": "Keep; add badge REAL FOSSIL 1971",
+   "stage": "script",
+   "round": 4,
+   "status": "done",
+   "resolution": "Line kept; badge REAL FOSSIL 1971 added to the visual notes"
+  },
+  {
+   "id": "S64",
+   "severity": "minor",
+   "where": "c4",
+   "problem": "'bread' twice in one sentence pair",
+   "why": "Watch over-use",
+   "fix": "Optional: 'Nothing to cut.'",
+   "stage": "script",
+   "round": 4,
    "status": "open",
    "resolution": ""
   }
