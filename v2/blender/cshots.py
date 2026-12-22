@@ -389,16 +389,16 @@ def dune_mesh(name, r, h, seed=4, n=90):
             V_.append((x, y, h * b * (1 + .16 * noise.noise(Vector((x * .9 + seed, y * .9, 0)))) + .012 * h * math.sin(x * 9 / r * 2.4 + 2.2 * noise.noise(Vector((x, y, seed)))) * min(1, 3 * b)))
     for i in range(n):
         for j in range(n): k = (j + 1) % n; F_.append((i * n + j, (i + 1) * n + j, (i + 1) * n + k, i * n + k))
-    me = bpy.data.meshes.new(name); me.from_pydata(V_, [], F_); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(ground_mat('dune_sand', dirt='#dcb878', grass='#d3ab69', dry='#ecd09a', scale=5.0)); me.update()
+    me = bpy.data.meshes.new(name); me.from_pydata(V_, [], F_); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(ground_mat('dune_sand', dirt='#b98f52', grass='#a67d43', dry='#cda766', scale=5.0)); me.update()
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     return o
 
 
 def pour(x, y, z0, f0, f1, N, n, r=1.2, top=4.5, seed=1, s=1.0):
     """Sand grains and clods raining down; each lands and stays."""
-    rng = random.Random(seed); burst_mats = [pbr('grain_a', '#e3c184', rough=1), pbr('grain_b', '#cda262', rough=1)]
+    rng = random.Random(seed); burst_mats = [pbr('grain_a', '#c9a467', rough=1), pbr('grain_b', '#a9824a', rough=1)]
     for k in range(n):
-        q = rng.uniform(.012, .034) * s if rng.random() < .8 else rng.uniform(.05, .09) * s; o = sphere(f'grain_{seed}_{k}', (0, 0, 0), (q, q * .9, q * .7), burst_mats[k % 2], None, 6)
+        q = rng.uniform(.006, .015) * s if rng.random() < .88 else rng.uniform(.02, .034) * s; o = sphere(f'grain_{seed}_{k}', (0, 0, 0), (q, q * .9, q * .7), burst_mats[k % 2], None, 6)
         a = rng.uniform(0, math.tau); d = r * math.sqrt(rng.random()); px, py = x + d * math.cos(a), y + d * math.sin(a); f = rng.uniform(f0, f1); zt = top * rng.uniform(.8, 1.1); P = []; v0 = rng.uniform(1.5, 4)
         for g in range(N):
             t = max(0, g - f) / 24.0; P.append((px + .1 * t, py, z0 + max(.03, zt - v0 * t - 4.9 * t * t)))
@@ -426,7 +426,7 @@ def S_c9_fight(C):
     for f in (nb + 2, nb + 9): a.pulse('apl', f, -58, 2, 1, 4); a.pulse('hp', f, -8, 2, 0, 4); a.pulse('jw', f, 22, 2, 1, 3)                    # ahem
     a.look(pr + 3, 34, 0, 4); a.pulse('hr', pr + 6, 10, 4, 8, 5); a.look(go - 6, 0, -2, 4); a.tr('lid', [(nb, 0), (pr, -.1), (go - 6, .25), (go, .1), (nk, -.2), (bi - 1, 0), (bi + 2, -.42), (N, -.42)])
     J = nk - 7; L = J + 8; S = sa + 6                                                                                                  # take-off, landing, sand arrives
-    a.tr('bz', [(go - 2, 0), (J - 2, -.045), (J, 0)]); a.hop(J, .11, 8, .22, crouch=6, sq=.74); h_ = T(N, (J - 1, 0), (L + 1, 1)); a.tr('ap', [(J - 3, 0), (J + 2, -50), (L + 3, 0)])
+    a.tr('bz', [(go - 2, 0), (J - 2, -.045), (J, 0)]); a.hop(J, .11, 8, .17, crouch=6, sq=.74); h_ = T(N, (J - 1, 0), (L + 1, 1)); a.tr('ap', [(J - 3, 0), (J + 2, -50), (L + 3, 0)])
     for k_, v in HOLD.items(): a.c(k_)[:] += v * (T(N, (bi - 3, 0), (bi + 2, 1)) if k_ in ('apl', 'arl', 'ayl', 'jw', 'hy') else h_)
     a.tr('jw', [(J - 2, 0), (J + 1, 36), (L + 3, 30), (bi - 1, 0)]); a.osc('skl', L, bi, 20, 6)
     fight = (T(N, (L - 1, 0), (L + 2, 1), (am + 6, 1), (tn - 1, .25), (sa, .12), (N, .10)))
@@ -434,7 +434,7 @@ def S_c9_fight(C):
     a.pulse('hp', bi, -26, 2, 5, 6); a.pulse('sq', bi, .10, 2, 3, 5); a.osc('hy', bi + 1, am + 3, 16, 4)                                       # YOW
     a.tr('gx', [(tn, 0), (tn + 3, .8), (pb - 1, .8), (pb + 2, 0)]); a.tr('hp', [(pb - 2, 0), (pb + 5, -34), (N, -38)]); a.tr('np', [(pb - 2, 0), (pb + 5, -20), (N, -22)]); a.tr('gz', [(pb - 2, 0), (pb + 3, 1), (N, 1)]); a.tremble(sa, fa + 6, 1.2, 4)          # looks up
     finish(a, ter, .8, .8)
-    hx, hy, _ = at(a, L + 4); px = T(N, (0, .62), (go, .60), (J, .50), (L - 1, .10), (L + 2, .02), (N, 0)); stomp = T(N, (pr + 5, 0), (pr + 8, 1), (pr + 10, 0), (pr + 14, 1), (pr + 16, 0))
+    hx, hy, _ = at(a, L + 4); px = T(N, (0, .28), (go, .26), (J, .22), (L - 1, .08), (L + 2, .02), (N, 0)); stomp = T(N, (pr + 5, 0), (pr + 8, 1), (pr + 10, 0), (pr + 14, 1), (pr + 16, 0))
     pro = neighbour(a, ter, hx, hy, px, N, J, lambda v: v, stomp, fight, turn=T(N, (0, 62), (nb + 4, 62), (nb + 12, 0), (N, 0)), hold=T(N, (J, 0), (L + 1, .5), (bi - 2, .5), (bi + 2, 1)))
     chew = T(N, (0, 1), (nb + 6, 1), (nb + 10, 0)); hk = T(N, (bi - 3, 0), (bi + 1, 1)); upk = T(N, (pb, 0), (pb + 7, 1)); F = np.arange(N)
     fcurves(pro.head, 'rotation_euler', np.radians(np.stack([NZ(N, 4, 21, 8) + fight * NZ(N, 8, 8, 1) + hk * PRO['hr'], chew * (16 + 7 * np.sin(F * .9)) + 12 * stomp + NZ(N, 3, 17, 9) + T(N, (J - 4, 0), (J, 14), (L, -12), (bi - 4, -10), (bi - 1, -22), (bi + 2, 0)) + hk * PRO['hp'] - 16 * upk, NZ(N, 7, 27, 2) * (1 - hk) + fight * NZ(N, 6, 11, 5) + hk * PRO['hy']], 1)))
@@ -443,11 +443,11 @@ def S_c9_fight(C):
     cx, cy = hx + .52, hy; g = place_on(ter, cx, cy)[2]; d = dune_mesh('dune', 3.3, 2.6); back = Vector((.10, 1, 0)).normalized()
     slide = T(N, (tn, 5.6), (sa, 4.3), (du + 2, 3.5), (fa + 4, .55), (bo + 3, .10), (N, 0)); hgt = T(N, (tn - 2, .02), (sa + 2, 1.0), (du + 4, 1.45), (fa + 2, 1.05), (bo + 2, .46), (N, .44)); lean = T(N, (sa, 0), (du + 4, 16), (fa + 4, 10), (bo + 2, 0))
     fcurves(d, 'location', [(cx + back.x * q, cy + back.y * q, g - .05) for q in slide]); fcurves(d, 'scale', [(1, .9, q) for q in hgt]); fcurves(d, 'rotation_euler', [(R(q), 0, .4) for q in lean])
-    pour(cx, cy + .3, g, sa - 4, sa + 14, N, 40, .8, 3.4, 11, .8); pour(cx, cy, g + .45, du + 2, bo + 6, N, 230, 1.5, 4.2, 12, 1.5)
+    pour(cx, cy + .3, g, sa - 4, sa + 14, N, 90, .8, 3.4, 11, 1.0); pour(cx, cy, g + .45, du + 2, bo + 6, N, 420, 1.5, 4.2, 12, 1.7)
     kick(ter, a, L, 90, .1, seed=95, big=10, power=1.5)
     for k in range(3): burst(ter, cx + .3 * (k - 1), cy, L + 7 * k, n=40, up=(.8, 2.2), out=(.4, 1.6), r0=.16, green=.1, seed=100 + k, big=5, name='dust', k=1.7)
     mid = lambda f: (a.X[f] * .5 + .5 * (hx + GAP + px[f]), hy, a.G[f] + .80); sky = lambda f: (cx + back.x * 1.2, cy + back.y * 1.2, g + 1.75)
-    hero_cam(a, [(0, -44, .82, -.04, .23, .04, 28), (wd, -38, .76, -.06, .25, .05, 29), (nb, -62, 1.42, -.03, .20, 0, 28), (pr + 6, -74, 1.46, -.04, .20, 0, 28), (go - 4, -66, 1.40, -.05, .21, 0, 28), (J + 2, -84, 1.72, -.08, .20, 0, 26), (nk + 2, -76, 1.44, -.04, .21, 0, 28), (n2 + 2, -66, 1.30, -.02, .22, 0, 29), (bi + 2, -58, 1.02, 0, .26, 0, 31), (am + 4, -70, 1.12, .02, .25, 0, 30), (pb, -82, 1.50, -.06, .22, 0, 28),
+    hero_cam(a, [(0, -44, .82, -.04, .23, .04, 28), (wd, -38, .76, -.06, .25, .05, 29), (nb, -64, 1.80, -.04, .20, 0, 28), (pr + 6, -76, 1.72, -.05, .20, 0, 28), (go - 4, -66, 1.62, -.06, .21, 0, 28), (J + 2, -84, 1.78, -.08, .20, 0, 26), (nk + 2, -76, 1.44, -.04, .21, 0, 28), (n2 + 2, -66, 1.30, -.02, .22, 0, 29), (bi + 2, -58, 1.02, 0, .26, 0, 31), (am + 4, -70, 1.12, .02, .25, 0, 30), (pb, -82, 1.50, -.06, .22, 0, 28),
                  (sa + 2, -88, 2.15, -.20, .22, 0, 25), (du + 4, -92, 2.45, -.22, .22, 0, 25), (fa + 3, -88, 2.10, -.05, .22, 0, 26), (bo + 3, -80, 1.80, .10, .20, 0, 28), (N, -74, 1.62, .14, .19, 0, 29)],
              extra=[(mid, [(0, .1), (wd, .1), (nb, .85), (N, .95)]), (sky, [(pb, 0), (sa + 2, .45), (du + 5, .5), (fa + 5, .15), (bo + 4, 0)])], shakes=((L, .045, 8), (bi + 1, .015, 5), (fa + 3, .05, 12)))
 
@@ -461,8 +461,8 @@ def S_c10_fossil(C):
     a.bake(gz(ter)); clear_path(a, .8)
     hx, hy, _ = at(a, 0); O = np.zeros(N); pro = neighbour(a, ter, hx, hy, O, N, 0, lambda v: v, O, O, hold=1.0); fcurves(pro.head, 'rotation_euler', np.radians(np.array([[PRO['hr'], PRO['hp'], PRO['hy']]] * N)))
     st = pbr('stone', '#b39a78', rough=.95, spec=.15); nt = st.node_tree; bsdf = nt.nodes['Principled BSDF']
-    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 9; ns.inputs['Detail'].default_value = 8; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .3; rp.color_ramp.elements[1].position = .7; rp.color_ramp.elements[0].color = (*lin('#7d674d')[:3], 1); rp.color_ramp.elements[1].color = (*lin('#cfb891')[:3], 1)
-    ge = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(ge.outputs['Position'], ns.inputs['Vector']); nt.links.new(ns.outputs['Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], bsdf.inputs['Base Color']); bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = .5; nt.links.new(ns.outputs['Fac'], bm_.inputs['Height']); nt.links.new(bm_.outputs[0], bsdf.inputs['Normal'])
+    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 9; ns.inputs['Detail'].default_value = 8; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .3; rp.color_ramp.elements[1].position = .7; rp.color_ramp.elements[0].color = (*lin('#6f6353')[:3], 1); rp.color_ramp.elements[1].color = (*lin('#b9ab94')[:3], 1)
+    ge = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(ge.outputs['Position'], ns.inputs['Vector']); nt.links.new(ns.outputs['Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], bsdf.inputs['Base Color']); bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = .35; bm_.inputs['Distance'].default_value = .02; nt.links.new(ns.outputs['Fac'], bm_.inputs['Height']); nt.links.new(bm_.outputs[0], bsdf.inputs['Normal'])
     live = {o for g_ in p.gaze for o in [g_] + list(g_.children_recursive)}
     for root in (p.root, pro.root):
         for o in root.children_recursive:
@@ -480,5 +480,5 @@ def S_c10_fossil(C):
     sw = lambda f: math.sin(f * .85); vis_ = T(N, (re, 0), (re + 5, 1), (yr - 4, 1), (yr + 4, 0))                          # an unseen hand keeps brushing his snout
     P0 = Vector(at(a, 0, .20, 0, .40)); fcurves(b, 'location', [(P0.x + .10 * sw(f), P0.y - .12, P0.z + .06 + 1.4 * (1 - vis_[f])) for f in range(N)]); fcurves(b, 'rotation_euler', [(R(-28), R(24 * sw(f + 1)), 0) for f in range(N)])
     mid = (cx - .02, cy, g + .74); eye = lambda f: at(a, 0, .16, -.02, .385)
-    hero_cam(a, [(0, -74, 1.55, .12, .20, 0, 29), (re + 4, -66, 1.34, .02, .21, 0, 30), (we, -80, 1.42, -.02, .21, 0, 30), (lk, -58, 1.12, .02, .24, 0, 31), (tg + 4, -72, 1.20, .0, .24, 0, 31), (se + 6, -96, 1.75, .10, .21, 0, 28), (yr, -112, 2.1, .26, .20, 0, 27), (no - 5, -84, 1.5, .10, .24, 0, 29), (no + 3, -58, .52, .02, .30, .1, 36), (br + 3, -46, .34, .0, .33, .1, 42), (N, -42, .30, 0, .33, .1, 44)],
+    hero_cam(a, [(0, -78, 1.85, .10, .20, 0, 28), (re + 4, -68, 1.62, .02, .21, 0, 29), (we, -82, 1.70, -.02, .21, 0, 29), (lk, -60, 1.36, .02, .24, 0, 30), (tg + 4, -74, 1.44, .0, .24, 0, 30), (se + 6, -96, 1.95, .10, .21, 0, 28), (yr, -112, 2.3, .26, .20, 0, 27), (no - 5, -84, 1.7, .10, .24, 0, 29), (no + 3, -58, .52, .02, .30, .1, 36), (br + 3, -46, .34, .0, .33, .1, 42), (N, -42, .30, 0, .33, .1, 44)],
              extra=[(mid, [(0, 1), (no - 6, 1), (no + 3, .12), (N, 0)]), (eye, [(no - 5, 0), (no + 3, .8), (N, 1)])], shakes=((re + 2, .008, 5),))
