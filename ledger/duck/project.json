@@ -53,8 +53,16 @@
    "stage": "script",
    "opened": "2026-12-22T23:51:03+0000",
    "note": "S9 fixed: size is back in the fish line",
-   "status": "PENDING",
-   "script_sha": "6ef13109af3f282de5661fd2b230c0a3a99f8372e9cdbcb5f7c5d15053606f01"
+   "status": "APPROVE",
+   "script_sha": "6ef13109af3f282de5661fd2b230c0a3a99f8372e9cdbcb5f7c5d15053606f01",
+   "closed": "2026-12-22T23:51:41+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "S9 is fixed. 'A fish bigger than he is' is clear on first listen, and it restores the size problem, so 'His flat bill can't hold that' sets up the snout change again. The speech-to-text check confirms the words come through. S10: no change needed, as agreed. S11: the rumble now builds from 'fighting about it', so d8 builds instead of resetting after the climax. The originality rewrites from round 3 (marshmallow, piano, rudder, taller than your mom, cool down or look hot) are all our own wording and stronger than before. The chain is complete, the frame-1 shadow promise pays off in d7, and the Sahara fact closes the loop. Total 59.17 s, at or under 59.5 s. Facts correct. Ready for render.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -91,7 +99,7 @@
    "fix": "\"And his own lunch is a fish bigger than he is. His flat bill can't hold that.\" (the same length, roughly ±0 s; our own wording, and the size is back). If you want to keep the eat-or-be-eaten gag: \"And his own lunch is a fish that's bigger than him. And hungrier.\" (needs a time check).",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "Line is now: And his own lunch is a fish bigger than he is. Voice redone, 59.17 s"
   },
   {
