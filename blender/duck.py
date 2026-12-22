@@ -268,13 +268,13 @@ class Croc:
 
 # ------------------------------------------------------------------ fish as long as a car (a giant coelacanth)
 class Fish:
-    def __init__(s, name='fi', loc=(0, 0, 0), heading=0, scale=1.0):
+    def __init__(s, name='fi', loc=(0, 0, 0), heading=0, scale=1.0, fine=1):
         B1, B2, W_ = C3('#3f6f8f'), C3('#1f3f5f'), C3('#cfe0dc'); HM = vmat('fishskin', rough=.30, spec=.6, fine=.5, fscale=60); FM = vmat('finv', rough=.42, spec=.35, trans=.25)
         s.root = empty(name, loc, rot=(0, 0, R(heading))); s.root.scale = (scale,) * 3; pr = [(-.95, .02, .16), (-.70, .06, .19), (-.35, .13, .25), (.05, .18, .30), (.40, .19, .29), (.66, .15, .22), (.82, .09, .13)]
         def col(p):
             c = mix(B1, B2, ss(-.05, .2, p.z)); c = mix(c, W_, ss(-.06, -.24, p.z) * .8); sc = math.sin(p.x * 62 + (int(p.z * 24 + 40) % 2) * math.pi) * math.sin(p.z * 75); c = mix(c, c * 1.35, ss(.1, .8, sc) * ss(.45, .35, p.x) * .7)
             k = noise.cell(Vector((p.x * 7, p.z * 8, 2 if p.y > 0 else 5))); d = noise.noise(Vector((p.x * 9, p.y * 6, p.z * 10))); return mix(c, W_, ss(.30, .38, d) * .75)
-        paint(limb(name + '_b', [(x, 0, 0) for x, _, _ in pr], [(a, c) for _, a, c in pr], HM, s.root, seg=56, n_per=14), col)
+        paint(limb(name + '_b', [(x, 0, 0) for x, _, _ in pr], [(a, c) for _, a, c in pr], HM, s.root, seg=56 * fine, n_per=14 * fine), col)
         fc = lambda u, v: mix(mix(B1, B2, .4), C3('#e2a13a'), ss(.55, 1, v) * .8)
         def pf(nm, loc, rot, L, W):
             e = empty(f'{name}_{nm}', loc, s.root, rot=[R(a) for a in rot]); paint(limb(e.name + '_l', [(0, 0, 0), (0, 0, L * .30), (0, 0, L * .5)], [(.030, W * .28), (.026, W * .24), (.010, W * .10)], HM, e, seg=14), lambda p: mix(B1, B2, .4))

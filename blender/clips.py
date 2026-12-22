@@ -9,6 +9,7 @@ CL = [('d1a', 'd1_pond', 0, 50), ('d1b', 'd1_pond', 50, 101), ('d2a', 'd2_river'
  ('d5a', 'd5_tail', 0, 32), ('d5b', 'd5_tail', 32, 76), ('d5c', 'd5_tail', 76, 98), ('d6a', 'd6_sail', 0, 31), ('d6b', 'd6_sail', 31, 85), ('d6c', 'd6_sail', 85, 145),
  ('d7a', 'd7_quack', 0, 47), ('d7b', 'd7_quack', 47, 108), ('d7c', 'd7_quack', 108, 166), ('d7d', 'd7_quack', 166, 228), ('d7e', 'd7_quack', 228, 251), ('d7f', 'd7_quack', 251, 281),
  ('d8a', 'd8_argue', 0, 45), ('d8b', 'd8_argue', 45, 86), ('d8c', 'd8_argue', 86, 126), ('d9a', 'd9_sahara', 0, 45), ('d9b', 'd9_sahara', 45, 66), ('d9c', 'd9_sahara', 66, 124)]
+EYE = [None, 1]                                                                                          # gaze object the camera dives into, its side
 ARCS = dict(d1b=.40, d2c=.75, d3c=-.28, d3d=.40, d3e=-.42, d4b=-.18, d4c=-.38, d6c=.36, d7b=-.26, d7c=.36, d7d=.28, d7e=-.62, d8a=-.36, d8c=.35, d9a=1.10, d9b=1.35, d9c=-.72)          # camera swing per clip, degrees per frame
 FL = -.115                                                                                               # root height when he floats at z = 0
 def drops(): return pbr('dropm', '#dff6ff', rough=.05, spec=.9)
@@ -31,14 +32,23 @@ def deepset(**k):
 # ---------------------------------------------------------------- 1 pond
 def pond():
     river.make('noon', pond=.42, clear=1.6, plants=1.1); return drops()
+def spinoshadow():
+    """The joke of frame 1: a tiny duck throws the shadow of a Spinosaurus. A walking Spinosaurus pressed flat on the sand."""
+    e = empty('shd_flat', (0, 0, 0)); g = duck.Spino('shd'); bpy.context.view_layer.update(); m = emission('shadow_nofog', '#a18a63', .62)
+    for o in g.root.children_recursive:
+        if o.type == 'MESH':
+            o.visible_shadow = False
+            for i in range(len(o.data.materials)): o.data.materials[i] = m
+    p = empty('shd_lay', (0, 0, 0), e, rot=(R(90), 0, 0)); g.root.parent = p; return g, e
 def d1a():
-    m = pond(); d = duck.Duck(); g = duck.ring('mv_ring', d.body, (0, 0, -.045), .150, .040, (0, 4, 0)); v = View(30, 4, d.head); sp = [Splash('sa', 46, m, (0, .02, .0), 35, .062, .020, .009, seed=1), Splash('sb', 26, m, (0, .02, .0), 36, .036, .030, .007, seed=2)]; rp = [rip(0, .02, -.012, [(.20, .012)], a=.9, seed=i) for i in range(3)]
+    m = pond(); sg, se = spinoshadow(); d = duck.Duck(); g = duck.ring('mv_ring', d.body, (0, 0, -.045), .150, .040, (0, 4, 0)); v = View(30, 4, d.head); sp = [Splash('sa', 46, m, (0, .02, .0), 35, .062, .020, .009, seed=1), Splash('sb', 26, m, (0, .02, .0), 36, .036, .030, .007, seed=2)]; rp = [rip(0, .02, -.012, [(.20, .012)], a=.9, seed=i) for i in range(3)]
     def st(f):
         u = tk(f, (0, .10, 'l'), (23, .72, 'l'), (35, 1.0, 'l')); x, y = .95 * (1 - u), .02 + .85 * (1 - u); j = max(0, (f - 23) / 12) if f < 35 else 0; z = tk(f, (0, .02), (23, .0), (35, -.055)) + 1.15 * j * (1 - j) if f < 35 else -.055 + hit(f, 35, -.02, 12)
         pose(d, f, x, y, z, hd=tk(f, (0, -138), (24, -138), (35, -66, 'out')), p=tk(f, (18, 0), (25, -16), (32, 14), (35, 6), (39, 0)), sq=tk(f, (19, 0), (23, .14), (26, -.14), (34, -.08), (36, .26), (41, -.06), (46, 0)), hp=tk(f, (0, -4), (24, -4), (30, -20), (36, 10), (42, -8)), hr=tk(f, (38, 0), (46, 10)), jaw=tk(f, (0, 14), (23, 16), (27, 30), (34, 32), (38, 8), (44, 20)), lid=tk(f, (0, .1), (30, -.2), (36, .9), (41, .45)), gy=tk(f, (0, 8), (36, 0), (44, -12)), walk=f / 3.6 if f < 24 else None, amp=34, legs=(-50, -50) if f >= 24 else None, wl=tk(f, (0, 20), (22, 24)) + (38 * abs(math.sin(f * 1.1)) if f < 36 else tk(f, (36, 50), (44, 0))), wr=tk(f, (0, 20), (22, 24)) + (38 * abs(math.sin(f * 1.1)) if f < 36 else tk(f, (36, 50), (44, 0))))
+        k = tk(f, (0, 1), (13, 1), (19, 0, 'in')); pose(sg, f, 0, 0, 0, hd=0, walk=f / 3.6, amp=26, np_=-16, hp=12 + 5 * math.sin(f * .7), jaw=tk(f, (0, 10), (8, 34), (14, 8), (22, 30)), wag=(0, 10 * math.sin(f * .5)), s=max(Z, .36 * k)); se.location = (x, y, .022); se.rotation_euler = (0, 0, R(tk(f, (0, -17), (22, 4)))); se.scale = (-.44, .98, .002)
         for q in sp: q(f)
         for i, o in enumerate(rp): t = (f - 35 - 5 * i) / 16; o.scale = (.75 + 1.15 * t, .75 + 1.15 * t, 1) if 0 < t < 1 else (Z,) * 3
-        v(f, tk(f, (0, (.42, -.42, .34)), (22, (.12, -1.18, .33)), (50, (.02, -1.06, .36))), tk(f, (0, (.80, .80, .27)), (22, (.20, .2, .29)), (35, (.02, .06, .22)), (50, (.02, .06, .22))), 30, shake=hit(f, 35, .018, 9))
+        v(f, tk(f, (0, (.52, -.22, .46)), (22, (.12, -1.12, .38)), (50, (.02, -1.06, .36))), tk(f, (0, (.80, .72, .12)), (22, (.20, .2, .24)), (35, (.02, .06, .22)), (50, (.02, .06, .22))), 30, shake=hit(f, 35, .018, 9))
     return st
 def d1b():
     m = pond(); d = duck.Duck(); duck.ring('mv_ring', d.body, (0, 0, -.045), .150, .040, (0, 4, 0)); L_ = duck.bigleg('leg', (-.80, 1.05, 0)); L2 = duck.bigleg('leg2', (-1.9, 3.6, 0)); v = View(27, 6, d.head); sp = Splash('sa', 40, m, (0, .02, .0), 90, .055, .024, .009, seed=5); du = Splash('dd', 60, pbr('dustm', '#d8b988', rough=1), (-.72, .85, .02), 89, .030, .055, .020, .0028, seed=6); rp = rip(0, .02, -.012, [(.24, .012), (.33, .010)], a=.9)
@@ -61,7 +71,7 @@ def d2a():
 def d2b():
     mist(); m = drops(); c = duck.Croc(scale=1.5, teeth=1.5, wide=1.45); d = duck.Duck(scale=1.15); v = View(24, 5.6, d.head); sp = [Splash('sa', 60, m, (0, .3, .1), 37, .10, .055, .014, seed=1), Splash('sb', 40, m, (0, 1.2, .1), 35, .12, .06, .016, seed=3)]; rp = [rip(0, .9, 0, [(1.05, .04)], '#d9fff6', .6, i) for i in range(3)]; bg = random.Random(3); dr = [(sphere(f'fx_dr{i}', (0, 0, 0), (1, 1, 1), m, None, 10), bg.uniform(-.42, .42), bg.uniform(-.25, .5), bg.uniform(0, 14)) for i in range(16)]
     def st(f):
-        cz = tk(f, (34, -1.0), (47, .23, 'out'), (53, .20)); croc(c, f, 0, 1.55, cz, -90, tk(f, (34, 30), (50, 35), (75, 32)), 5); dz = max(FL, cz - .015); fz = f - 47
+        cz = tk(f, (34, -1.0), (47, .23, 'out'), (53, .20)); croc(c, f, 0, 1.55, cz, -90, tk(f, (34, 30), (50, 35), (75, 32)), 3); dz = max(FL, cz - .015); fz = f - 47
         pose(d, f, .0, .16, dz + (.05 * max(0, 1 - ((f - 49) / 3) ** 2) if 46 < f < 52 else 0), hd=-80, s=1.15, r=hit(f, 38, 10, 14), sq=tk(f, (45, 0), (48, .14), (53, 0)), hp=tk(f, (34, -8), (40, 6), (56, 4)), hy=tk(f, (52, 0), (58, 0), (62, 38), (66, 38), (70, -34), (75, -34)), np_=tk(f, (50, 0), (56, -8)), jaw=tk(f, (34, 16), (40, 5), (72, 4)) + (1.6 * math.sin(f * 2.4) if f > 56 else 0), lid=tk(f, (34, .3), (42, .3), (48, -.4), (75, -.5)) + (blink(f, 55) if f < 60 else 0), ew=tk(f, (50, 1), (56, 1.12)), gy=tk(f, (52, 0), (56, 14), (62, 0)), gp=tk(f, (54, 0), (57, 8)), wl=tk(f, (36, 0), (40, 45), (52, 6)), wr=tk(f, (36, 0), (40, 45), (52, 6)), walk=None)
         for q in sp: q(f)
         for i, o in enumerate(rp): t = ((f - 38 + 7 * i) % 21) / 21 if f > 38 else 0; o.scale = (.8 + .9 * t,) * 2 + (1,) if f > 38 else (Z,) * 3
@@ -316,18 +326,18 @@ def d8b():
         v(f, tk(f, (45, (.10, -1.42, .32)), (86, (-.10, -1.18, .33))), tk(f, (45, (0, 0, .28)), (86, (0, 0, .28))), 28, shake=.004)
     return st
 def d8c():
-    even(); g = giant(); v = View(28, 5, g.hd['eyes'][1])
+    even(); g = giant(); EYE[:] = [g.hd['gaze'][1], -1]; v = View(28, 5, g.hd['eyes'][1])
     def st(f):
-        pose(g, f, -.25, 1.15, -.36, s=1.2, hd=-60, np_=tk(f, (86, 20), (94, 2)), hp=tk(f, (86, 26), (94, 6), (126, 8)), hy=tk(f, (86, -8), (94, 44, 'b'), (126, 46)), hr=tk(f, (98, 0), (108, -7)), jaw=2, lid=tk(f, (86, .3), (94, .1), (103, .12), (110, .56), (126, .60)) + blink(f, 97), gy=tk(f, (86, 0), (94, -6)), gp=0, idle=.2, legs=(0, 0)); bpy.context.view_layer.update(); e = g.hd['eyes'][1].matrix_world.translation
+        pose(g, f, -.25, 1.15, -.36, s=1.2, hd=-60, np_=tk(f, (86, 20), (94, 2)), hp=tk(f, (86, 26), (94, 6), (126, 8)), hy=tk(f, (86, -8), (94, 44, 'b'), (126, 46)), hr=tk(f, (98, 0), (108, -7)), jaw=2, lid=tk(f, (86, .3), (94, .1), (103, .12), (110, .56), (116, .60), (119, -.45, 'b'), (126, -.45)) + blink(f, 97), gy=tk(f, (86, 0), (94, -6)), gp=0, idle=.2, legs=(0, 0)); bpy.context.view_layer.update(); e = g.hd['eyes'][1].matrix_world.translation
         u = tk(f, (94, 0), (124, 1)); v(f, V2((.42, -1.85, .75), tuple(e + Vector((.06, -.62, .02))), u), V2((.05, .6, .80), tuple(e + Vector((.035, 0, -.006))), u), tk(f, (94, 28), (124, 36)), hand=.6)
     return st
 # ---------------------------------------------------------------- 9 Sahara
 def d9a():
-    river.make('morning', half=6.0, plants=1.0, ws=.42); g = giant(); v = View(25, 9, None); rp = [rip(-.25, 1.1, 0, [(.42, .03)], '#fff0d8', .6, i) for i in range(3)]; k = duck.Fish(scale=.45); sp = Splash('sa', 30, drops(), (1.0, 2.2, 0), 14, .07, .03, .012, seed=1)
+    river.make('morning', half=6.0, plants=1.0, ws=.42); g = giant(); EYE[:] = [g.hd['gaze'][1], -1]; v = View(25, 9, None); rp = [rip(-.25, 1.1, 0, [(.42, .03)], '#fff0d8', .6, i) for i in range(3)]; k = duck.Fish(scale=.45); sp = Splash('sa', 30, drops(), (1.0, 2.2, 0), 14, .07, .03, .012, seed=1)
     def st(f):
-        pose(g, f, tk(f, (0, -.55), (45, -.25)), 1.15, -.36, s=1.2, hd=tk(f, (0, -40), (45, -36)), walk=f / 9, amp=16, np_=-4, hp=tk(f, (0, -10), (20, -14), (45, -4)), hy=tk(f, (0, 26), (22, -16), (45, 6)), jaw=tk(f, (0, 6), (12, 14), (45, 10)), lid=tk(f, (0, .5), (45, .55)), wag=(20 * math.sin(f * .16), -10), wl=tk(f, (4, 0), (14, 40), (40, 30)), wr=tk(f, (4, 0), (14, 40), (40, 30))); u = (f - 10) / 22; fish(k, f, 1.4 - 1.1 * u, 2.2, -.3 + 3.0 * u * (1 - u) if 0 < u < 1 else -2, 180, p=-45 + 90 * u); sp(f)
+        pose(g, f, tk(f, (0, -.55), (45, -.25)), 1.15, -.36, s=1.2, hd=tk(f, (0, -40), (45, -36)), walk=f / 9, amp=16, np_=-4, hp=tk(f, (0, -10), (20, -14), (45, -4)), hy=tk(f, (0, 26), (22, -16), (45, 6)), jaw=tk(f, (0, 6), (12, 14), (45, 10)), lid=tk(f, (0, -.45), (10, -.3), (16, .5), (45, .55)), wag=(20 * math.sin(f * .16), -10), wl=tk(f, (4, 0), (14, 40), (40, 30)), wr=tk(f, (4, 0), (14, 40), (40, 30))); u = (f - 10) / 22; fish(k, f, 1.4 - 1.1 * u, 2.2, -.3 + 3.0 * u * (1 - u) if 0 < u < 1 else -2, 180, p=-45 + 90 * u); sp(f)
         for i, o in enumerate(rp): t = ((f + 7 * i) % 21) / 21; o.location.x = g.root.location.x; o.scale = (.8 + 1.5 * t,) * 2 + (1,)
-        v(f, tk(f, (0, (-.10, -1.75, 0.200)), (45, (.10, -2.35, 0.420))), tk(f, (0, (-.15, .9, 0.570)), (45, (.0, .9, 0.690))), 25)
+        v(f, tk(f, (0, (-.10, -1.75, 0.200)), (45, (.10, -2.35, 0.420))), tk(f, (0, (-.15, .9, 0.570)), (45, (.0, .9, 0.690))), tk(f, (0, 36), (13, 25)))
     return st
 def d9b():
     H = river.make('morning', half=6.0, plants=1.0, ws=.42, bank_h=.3); g = giant(); v = View(26, 9, None); wa = bpy.data.objects['water']; wa['mv'] = 1; S_ = bpy.data.objects['keysun']; F_ = bpy.data.objects['fillsun'].data; EXTRA.extend([(S_.data, 'energy'), (F_, 'energy')]); az = S_.rotation_euler[2]; tr = [o for o in bpy.data.objects if o.name.startswith(('pal', 'tf', 'fr', 'con')) and o.parent is None and not o.hide_render]
@@ -349,5 +359,5 @@ def d9c():
     dr = river.noshadow(raw('fx_drift', V_, F_, C_, river.glow('drift', '#ffe3b5', 1.0), None)); tb = tube('fx_tumble', [(math.sin(a * 5) * .10 * math.cos(a * 3), math.cos(a * 4) * .10, math.sin(a * 3 + 1) * .10) for a in [i / 160 * math.tau for i in range(161)]], [.0035] * 161, pbr('tumble', '#8a6236', rough=.9), None, 6)
     def st(f):
         on = f >= 101; pose(g, f, -.25, 1.0, -.16, s=1.2, hd=-44, np_=tk(f, (66, 22), (120, 22)), hp=tk(f, (99, 16), (102, 10), (110, 18), (124, 20)), hy=-6, jaw=tk(f, (66, 7), (112, 7), (115, 12), (118, 6)), lid=tk(f, (100, 1), (103, .05), (112, .30), (124, .45)) + blink(f, 106, 111), gy=tk(f, (101, 0), (104, 22), (108, -20), (113, -4)), idle=0, ew=1.05 if on else Z, legs=(0, 0), wag=(0, -10)); rg.location = (.62, .15, .035); rg.rotation_euler = (R(16), R(8), R(20)); dr.location.x = (f * .16) % 3 - 1.5
-        tb.location = (tk(f, (66, -2.4, 'l'), (100, 1.7, 'l')), .3, .12 + .10 * abs(math.sin(f * .3))); tb.rotation_euler = (0, f * .28, .2); v(f, tk(f, (66, (.55, -3.5, .60)), (96, (.62, -2.5, .62)), (103, (.62, -1.35, .78)), (124, (.58, -1.20, .80))), tk(f, (66, (-.05, .8, .80)), (96, (.05, .7, .82)), (103, (.31, .55, .88)), (124, (.34, .55, .88))), 27)
+        tb.location = (tk(f, (66, -2.4, 'l'), (100, 1.7, 'l')), .3, .12 + .10 * abs(math.sin(f * .3))); tb.rotation_euler = (0, f * .28, .2); v(f, tk(f, (66, (.30, -2.75, .42)), (96, (.62, -2.5, .62)), (103, (.62, -1.35, .78)), (124, (.58, -1.20, .80))), tk(f, (66, (0, .9, .56)), (96, (.05, .7, .82)), (103, (.31, .55, .88)), (124, (.34, .55, .88))), 27)
     return st

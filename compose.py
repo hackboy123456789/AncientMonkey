@@ -1,4 +1,4 @@
-"""Compose the duck Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges, wipes + audio/mix.wav.
+"""Compose the duck Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -106,30 +106,12 @@ badge(at(1, 62), '⏰', '95 MILLION YEARS EARLY', 39 / FPS)
 badge(at(3, 168), '🦷', "GRAB, DON'T CHEW", 19 / FPS)
 ev('pointer', at(3, 163), at(3, 184), text='CONE TEETH', tx=.80, ty=.515, cx=.72, cy=.600)
 badge(at(4, 96), '🦴', 'DENSE BONES = LESS FLOAT', 26 / FPS)
-badge(at(6, 113), '👗', 'PROBABLY FASHION', 31 / FPS)
+badge(at(6, 125), '🔥', 'LOOKING HOT', 13 / FPS)
 badge(at(7, 114), '🦖', 'SPINOSAURUS', 24 / FPS)
 numb(at(7, 139), '14', 'METERS', 27 / FPS, x=.80, y=430)
 badge(at(9, 78), '❓', 'WHAT DO WE EVOLVE NEXT?', 34 / FPS)
-WN = 14
 C_ = lambda d, f=0: round(at(d, f) * FPS)
-CUTS = [(C_(2), 'fern', 0), (C_(3), 'flash', 0), (C_(4), 'wave', 0), (C_(5), 'flash', 0), (C_(5, 76), 'wave', 1), (C_(7), 'flash', 0), (C_(8), 'fern', 1), (C_(9), 'trunk', 0)]
-POP = {C_(4, 77): .55, C_(4, 78): .85, C_(4, 79): .35, C_(4, 118): .5, C_(4, 119): .7, C_(4, 120): .25, C_(7, 113): .6, C_(7, 114): .3, C_(9, 66): .8, C_(9, 67): .45, C_(9, 68): .2}      # X-ray on / off, big transformation, Sahara
-FLASH = dict(flash=(255, 252, 240))
-
-
-@functools.lru_cache(None)
-def wipe_img(kind, i, flip):
-    if kind == 'wave':                            # a sheet of water washes up past the lens, the cut sits behind it
-        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); u = i / (WN - 1); top = H * 1.15 - u * H * 2.45; bot = top + H * 1.28
-        def edge(y, a, ph): return [(x, y + a * math.sin(x / 150 + ph) + a * .5 * math.sin(x / 61 + ph * 2)) for x in range(-20, W + 40, 20)]
-        t_ = edge(top, 60, i * .8); b_ = edge(bot, 70, 2 + i * .7)
-        d.polygon(t_ + b_[::-1], fill=(24, 128, 158, 255)); d.polygon(edge(top + 150, 50, 1 + i * .8) + edge(top + 420, 60, 3 + i * .6)[::-1], fill=(52, 168, 190, 255)); d.polygon(edge(bot - 420, 60, i * .9) + edge(bot - 260, 50, 1 + i)[::-1], fill=(18, 104, 138, 255))
-        d.line(t_, fill=(235, 252, 255, 255), width=34); d.line(b_, fill=(215, 246, 252, 255), width=22)
-        r = __import__('random').Random(5)
-        for _ in range(60): x, y, q = r.uniform(0, W), r.uniform(top - 170, bot), r.uniform(5, 26); d.ellipse((x - q, y - q, x + q, y + q), fill=(225, 248, 255, 230))
-        return im.filter(ImageFilter.GaussianBlur(3))
-    im = Image.open(f'wipes/{kind}/{i:04d}.png').convert('RGBA').resize((W, H), Image.LANCZOS)
-    return im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
+POP = {C_(4, 77): .18, C_(4, 78): .40, C_(4, 119): .30, C_(7, 113): .35}      # X-ray on / off, lightning. Scene changes live in the 3D world (blender/pas.py)
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
@@ -171,14 +153,6 @@ def src(g):
 def render(g):
     t = (g + .001) / FPS
     fr = src(g)
-    for f0, kind, _ in CUTS:
-        i = g - f0
-        if kind in FLASH and -5 <= i < 7:
-            z = 1 + (.09 * (i + 6) ** 1.35 / 2.2 if i < 0 else .30 * (1 - i / 7) ** 3)
-            w_, h_ = W / z, H / z; x_, y_ = (W - w_) / 2, (H - h_) * .42
-            fr = fr.resize((W, H), Image.BICUBIC, box=(x_, y_, x_ + w_, y_ + h_))
-            al = {-2: .25, -1: .70, 0: .92, 1: .55, 2: .28, 3: .10}.get(i, 0)
-            if al: fr = Image.blend(fr, Image.new('RGB', (W, H), FLASH[kind]), al)
     if g in POP: fr = Image.blend(fr, Image.new('RGB', (W, H), (240, 252, 255)), POP[g])
     fr = fr.convert('RGBA')
     d = ImageDraw.Draw(fr)
@@ -202,14 +176,11 @@ def render(g):
             for txt, sz, st, y in (('DUCK TO', 120, 15, 130), ('SPINOSAURUS?', 118, 15, 262)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
-    for f0, kind, flip in CUTS:
-        i = g - f0 + WN // 2
-        if kind not in FLASH and 0 <= i < WN: fr.alpha_composite(wipe_img(kind, i, flip))
     c = cap_at(t)
     if c:
         im = cap_img(c[0]); a_ = t - c[1]; s = 1 + .16 * max(0, 1 - max(0, a_) / .10)
         if s > 1.01: im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
-        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.47 if at(1, 57) <= t < at(1, 101) else .73) - im.height / 2)))
+        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.47 if at(1, 57) <= t < at(1, 101) else .775 if t < at(1, 20) else .73) - im.height / 2)))
     return fr.convert('RGB')
 
 

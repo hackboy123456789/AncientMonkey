@@ -36,7 +36,7 @@ def pumps(f, base, *P):
 
 EXTRA = []                                                                                              # (datablock, path)
 def bake(N, step, handles=True):
-    objs = [o for o in bpy.data.objects if o.type in ('EMPTY', 'CAMERA', 'LIGHT') or o.name.startswith(('fx_', 'mv_')) or o.get('mv')]; A = {o: np.zeros((N, 9)) for o in objs}; X = [np.zeros(N) for _ in EXTRA]
+    objs = [o for o in bpy.data.objects if not (o.type == 'MESH' and o.name.startswith(('pal', 'con', 'tf', 'fr', 'src_', 'ground', 'terrain')) and not o.get('mv'))]; A = {o: np.zeros((N, 9)) for o in objs}; X = [np.zeros(N) for _ in EXTRA]
     for f in range(N):
         step(f)
         for o in objs: A[o][f, :3], A[o][f, 3:6], A[o][f, 6:] = o.location, o.rotation_euler, o.scale
@@ -45,6 +45,7 @@ def bake(N, step, handles=True):
         if not idb.animation_data: idb.animation_data_create()
         if not idb.animation_data.action: idb.animation_data.action = bpy.data.actions.new(idb.name)
         fc = idb.animation_data.action.fcurves.new(path, index=idx) if idx >= 0 else idb.animation_data.action.fcurves.new(path); fc.keyframe_points.add(N); fc.keyframe_points.foreach_set('co', np.stack([np.arange(N), v], 1).ravel()); fc.keyframe_points.foreach_set('interpolation', [1] * N); fc.update()
+    late = [o.name for o, a in A.items() if o.type == 'MESH' and not o.name.startswith(('fx_', 'mv_')) and (np.ptp(a, 0) > 1e-6).any()]; print('MOVING MESHES', len(late), late[:12])
     for o, a in A.items():
         for c in range(9):
             if np.ptp(a[:, c]) > 1e-6: curve(o, ('location', 'rotation_euler', 'scale')[c // 3], c % 3, a[:, c])
@@ -97,6 +98,7 @@ def fish(k, f, x=0, y=0, z=0, hd=0, p=0, sw=1.0, s=None, wave=0):
     if s: k.root.scale = (s,) * 3
     for i, q in enumerate(k.fins): sd = 1 if i % 2 == 0 else -1; b = -118 if i < 2 else -140; q.rotation_euler = (R(b * sd + sd * (16 * math.sin(f * .33 + i) + wave * 55 * (1 + math.sin(f * .9)) * (i == 1 or i == 0))), R(-30), 0)
 
+PASS = [None]; CAMNOW = []
 ARC = [0.0, 0.0]                                                                                          # degrees per frame, middle frame: steady swing around the subject, so the picture never stands still
 class View:
     """Camera with a little hand shake, pushes and hits."""
@@ -104,6 +106,8 @@ class View:
     def __call__(s, f, pos, look, lens=30, roll=0, shake=0, hand=1.0):
         j = Vector((nz(f, .06, 21), nz(f, .07, 22), nz(f, .06, 23))) * .010 * hand * (Vector(pos) - Vector(look)).length; k = Vector((math.sin(f * 2.9), 0, math.cos(f * 3.7))) * shake
         if ARC[0]: d = Vector(pos) - Vector(look); d.rotate(__import__('mathutils').Euler((0, 0, R(ARC[0] * (f - ARC[1]))))); pos = Vector(look) + d
+        if PASS[0]: pos, look = PASS[0].cam(f, pos, look, lens)
+        CAMNOW[:] = [Vector(pos), Vector(look)]
         s.c.rig.location, s.c.tgt.location = Vector(pos) + j + k, Vector(look) + j * .4 + k * .7; s.c.cam.data.lens = lens; s.c.cam.rotation_euler = (0, 0, R(roll + shake * 60 * math.sin(f * 2.3)))
 
 class Splash:

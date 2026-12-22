@@ -42,7 +42,7 @@ for k in range(3): A(s_squeak(1200 + 160 * (k % 2)), 3, 211 + 3 * k, .25)
 A(s_squeak(700), 4, 6, .5); A(s_splash(.5, .7), 4, 11, .7); A(s_bubbles(.5), 4, 14, .5); A(s_pop(), 4, 25, .9); A(s_splash(.7, .9), 4, 26, .75); A(s_squeak(1700), 4, 31, .45); A(s_squeak(1500), 4, 34, .35)
 A(under(s_whoosh(1.1)), 4, 46, .9); A(s_bubbles(1.3), 4, 42, .55); A(under(s_growl(.7), 600), 4, 57, .4); A(under(s_chomp(.5)), 4, 60, .4); A(under(s_chomp(.5)), 4, 67, .4)
 A(s_zap(), 4, 78, .8); A(s_hum(1.7), 4, 79, .75); grow(4, 88, 96, 106, size=1.0); A(s_ding(1568), 4, 80, .4); A(s_zap(.3), 4, 119, .55)
-A(s_slide(1100, 180, 1.1), 4, 124, .55); A(s_bubbles(1.0), 4, 126, .6); A(s_vineboom(1.6), 4, 150, 1.0); A(under(s_dirtrain(.7)), 4, 151, .7); A(s_ding(659), 4, 155, .3); A(s_pop(), 4, 162, .55)
+A(s_slide(1100, 180, 1.1), 4, 124, .55); A(s_bubbles(1.0), 4, 126, .6); A(s_vineboom(1.6), 4, 150, .8); [A(under(pluck(m2f(q), 1.6, R, .9, .5), 1800), 4, 150 + .25 * k, .55) for k, q in enumerate((33, 34, 39, 45, 46, 51, 58))]; A(under(s_dirtrain(.7)), 4, 151, .7); A(s_ding(659), 4, 155, .3); A(s_pop(), 4, 162, .55)
 # 5 tail
 for k in range(4): A(under(s_step(1.2)), 5, 1 + 5 * k, .7)
 A(s_thud(1.5), 5, 18, 1.0); A(s_ding(523), 5, 18.5, .5); A(s_boing(200), 5, 19, .4)
@@ -71,9 +71,18 @@ A(s_ding(1318), 8, 52, .3); A(s_scratch(), 8, 86, .55); A(s_whoosh(.35), 8, 91, 
 A(t_chirp(), 9, 4, .4); A(t_chirp(), 9, 20, .35); A(s_splash(.6, .6), 9, 14, .4); A(s_splash(.6, .6), 9, 30, .4); A(s_whoosh(1.0, False), 9, 45, .9); A(s_sand(1.2), 9, 47, .9); A(s_slide(1000, 160, .8), 9, 46, .4); A(s_quack(290, .22, .4), 9, 54, .45)
 A(s_vineboom(1.3), 9, 66, .8); A(s_wind(2.4), 9, 66, .55); A(s_tick(), 9, 101, .8); A(s_tink(), 9, 102, .5); A(s_tick(), 9, 107, .7); A(s_quack(175, .34, .05), 9, 114, .62)
 # camera cuts, badges
-cuts = [(1, 50, 0), (2, 0, 1), (2, 34, 0), (2, 75, 0), (2, 120, 0), (3, 0, 1), (3, 60, 0), (3, 97, 0), (3, 146, 0), (3, 187, 0), (4, 0, 1), (4, 38, 0), (4, 73, 0), (4, 123, 0), (5, 0, 1), (5, 32, 0), (5, 76, 1), (6, 31, 0), (6, 85, 0), (7, 0, 1), (7, 47, 0), (7, 108, 0), (7, 166, 0), (7, 251, 0), (8, 0, 1), (8, 45, 0), (8, 86, 0), (9, 0, 1), (9, 45, 0)]
-for d, f, big in cuts: A(s_whoosh(.45 if big else .22, d % 2 == 0), d, f - (6 if big else 3), .55 if big else .32)
-for d, f in ((1, 62), (3, 163), (3, 168), (4, 96), (6, 113), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
+cuts = [(1, 50), (2, 34), (2, 75), (2, 120), (3, 60), (3, 97), (3, 146), (3, 187), (4, 38), (4, 73), (4, 123), (5, 32), (6, 31), (6, 85), (7, 47), (7, 108), (7, 166), (7, 251), (8, 45), (8, 86)]
+for d, f in cuts: A(s_whoosh(.22, d % 2 == 0), d, f - 3, .32)
+# scene changes: the sound of the thing that hides the cut
+def rustle(d, f, g=.55): A(s_whoosh(.45), d, f - 7, .5); A(s_patter(), d, f - 5, g); A(s_dirtrain(.35), d, f - 3, g * .5)
+A(s_whoosh(.5), 1, 91, .7); A(s_thud(2.0), 1, 99, 1.0); rustle(2, 2, .45)                                   # giant leg steps past, out from behind the tree
+A(s_splash(.9, 1.2), 2, 148, .9); A(s_bubbles(.5), 2, 149, .7); A(s_splash(.8, 1.0), 3, 2, .75)            # lens goes under, comes up
+rustle(3, 222); A(under(s_whoosh(.7)), 4, 161, .95); A(under(t_rumble(.5)), 4, 163, .6); A(s_bubbles(.6), 5, 2, .5)      # behind the palm; the big fish swims past
+A(s_bubbles(.6), 5, 66, .8); A(s_splash(1.0, 1.2), 5, 76, .85)                                             # up through the surface
+A(s_growl(.8), 6, 137, .8); A(t_rumble(.7), 6, 138, .8); A(s_whoosh(.5), 6, 139, .6); A(s_splash(.8, .9), 7, 3, .6)      # the teeth glide past the lens
+rustle(8, 0); A(s_whirr(.35, 150), 8, 117, .45); A(s_whoosh(.4), 8, 118, .8); A(s_gulp(.8), 8, 124, .6); A(s_whoosh(.4, False), 9, 0, .6)      # into his eye and out again
+A(t_insects(1.2), 9, 60, .5); A(s_ding(1046), 9, 73, .35)                                                  # night, morning
+for d, f in ((1, 62), (3, 163), (3, 168), (4, 96), (6, 125), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
 S0 = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * S0)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-47)
 put(SFX, t_insects(DUR), 0, .07)
 
