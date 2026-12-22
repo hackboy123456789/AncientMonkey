@@ -126,12 +126,15 @@ def boulder(name, seed, mat):
     return hide(o)
 
 
+SUN = dict(az=40, el=40, e=4.6, col='#fff0d2', fe=1.6, fcol='#e6f2dc', shaft='#eef2ae', expo=.50)          # the day; a scene may change it before the set is built
+
+
 def make(ws=1.0, seed=8):
     """ws: world scale (plants grow with the hero after the growth spurt so the framing stays lush)."""
     sc = bpy.context.scene; rng = random.Random(seed)
-    az, el = 40, 40
+    az, el = SUN['az'], SUN['el']
     sky2()
-    s = sun(az, el, 4.6, '#fff0d2', 5.0); fill(az + 180, 28, 1.25, '#dff0e2')
+    s = sun(az, el, SUN['e'], SUN['col'], 5.0); fill(az + 180, 28, SUN['fe'], SUN['fcol'])
     old = rcast.terrain(seed=6, flat_r=12, amp=2.0)                                                # same heights as before near the hero, so all acting still lands on the floor
     H0 = lambda x, y: rcast.ground_z(old, x, y)
     off = Vector((3.3, 9.1, 0)); fbm = lambda x, y, f, o=3: noise.fractal(Vector((x * f, y * f, 0)) + off, 1.0, 2.0, o)
@@ -223,7 +226,7 @@ def make(ws=1.0, seed=8):
                 t = j / 40 * math.tau; w = e * q * u * (1 + .16 * math.sin(2 * t + k) + .10 * math.sin(5 * t + 2 * k)); px, py = x + math.cos(t) * w * 1.35, y + math.sin(t) * w * .8; V_.append((px, py, gz(px, py) + .004 + .003 * (1 - u)))
         raw(f'ground_puddle{k}', V_, [(i * 40 + j, i * 40 + (j + 1) % 40, (i + 1) * 40 + (j + 1) % 40, (i + 1) * 40 + j) for i in range(2) for j in range(40)], [(1, 1, 1)] * 120, wm, None)
     sm = bpy.data.materials.new('shaft_nofog'); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new          # soft light shafts through the trees
-    at, em, tr, ad, ou = [N('ShaderNode' + k_) for k_ in ('Attribute', 'Emission', 'BsdfTransparent', 'MixShader', 'OutputMaterial')]; at.attribute_name = 'Col'; em.inputs['Color'].default_value = lin('#eef2ae'); em.inputs['Strength'].default_value = 1.15
+    at, em, tr, ad, ou = [N('ShaderNode' + k_) for k_ in ('Attribute', 'Emission', 'BsdfTransparent', 'MixShader', 'OutputMaterial')]; at.attribute_name = 'Col'; em.inputs['Color'].default_value = lin(SUN['shaft']); em.inputs['Strength'].default_value = 1.15
     L(at.outputs['Fac'], ad.inputs[0]); L(tr.outputs[0], ad.inputs[1]); L(em.outputs[0], ad.inputs[2]); L(ad.outputs[0], ou.inputs[0]); sm.surface_render_method = 'BLENDED'; sm.use_transparent_shadow = True
     sv = Vector(sun_vec(az, el))
     for i in range(16):
@@ -237,7 +240,7 @@ def make(ws=1.0, seed=8):
     look_nodes()
     try: sc.view_settings.look = 'AgX - Medium High Contrast'
     except Exception: pass
-    sc.view_settings.exposure = .50
+    sc.view_settings.exposure = SUN['expo']
     return ter
 
 

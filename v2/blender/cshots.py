@@ -3,6 +3,7 @@ import sys, os
 from pshots import *
 import numpy as np
 import jungle2
+from pack import Raptor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -123,23 +124,27 @@ def _crash(C):
 
 
 # ====================================================================== 2 two big heads slide in behind him
-def rex(name, ter, xy, hd, s):
-    x, y = xy; r = PlushRex(name, (x, y, place_on(ter, x, y)[2]), hd, s); r.xyz = (x, y, place_on(ter, x, y)[2]); r.hd = hd
+def rex(name, ter, xy, hd, s, pal='rust'):
+    x, y = xy; z = place_on(ter, x, y)[2]; r = Raptor(name, (x, y, z), hd, s, pal); r.xyz = (x, y, z); r.hd = hd
     return r
 
 
 def rex_move(r, N, fwd, up, roll=0, bp=0, npit=0, nyaw=0, hr=0, hp=0, hy=0, jaw=0, seed=0):
     h = R(r.hd); x, y, z = r.xyz; q = lambda v: np.broadcast_to(np.asarray(v, float), (N,)); fwd, up = q(fwd), q(up)
-    fcurves(r.root, 'location', np.stack([x + math.cos(h) * fwd, y + math.sin(h) * fwd, z + up], 1))
+    v_ = np.gradient(gauss(fwd, 1.0)); ph = np.cumsum(np.abs(v_)) / (.62 * r.k * .17 * 2); gait = np.clip(np.abs(v_) / (.02 * r.k * .17 * 2), 0, 1)
+    fcurves(r.root, 'location', np.stack([x + math.cos(h) * fwd, y + math.sin(h) * fwd, z + up + gait * np.abs(np.sin(ph * np.pi * 2)) * .012 * r.k], 1))
+    for sd, (piv, ft) in r.legs.items():
+        w = 30 * gait * np.sin((ph + (.5 if sd < 0 else 0)) * np.pi * 2); fcurves(piv, 'rotation_euler', np.radians(np.stack([w * 0, -w, w * 0], 1))); fcurves(ft, 'rotation_euler', np.radians(np.stack([w * 0, w * .8, w * 0], 1)))
+    for i_, e_ in enumerate([r.tail] + r.tail_segs): fcurves(e_, 'rotation_euler', np.radians(np.stack([w * 0, NZ(N, 4, 23, seed + i_), NZ(N, 11, 27, seed + .6 * i_)], 1)))
     f3 = lambda o, a, b, c: fcurves(o, 'rotation_euler', np.radians(np.stack([q(a), q(b), q(c)], 1)))
     f3(r.body, q(roll) + NZ(N, 3, 26, seed + 1), q(bp) + NZ(N, 2, 21, seed + 2), 0); f3(r.neck, 0, npit, q(nyaw) + NZ(N, 5, 33, seed + 3)); f3(r.head, q(hr) + NZ(N, 3, 19, seed + 4), q(hp) + NZ(N, 3, 17, seed + 5), q(hy) + NZ(N, 5, 29, seed + 6))
     f3(r.jaw, 0, np.clip(q(jaw), 0, 50), 0)
 
 
-def drool(r, N, f0, x=.29, y=.03, L=.24, sd=''):
-    m = pbr('drool', '#dff2f4', rough=.08, spec=.8); e = empty(r.name + '_drool' + sd, (x, y, -.012), r.jaw)
-    limb_ = cone(e.name + '_m', .0035, .0095, 1.0, (0, 0, -1.0), m, e, 10); d = sphere(e.name + '_d', (0, 0, -1.0), (.013,) * 3, m, e, 12)
-    v = T(N, (f0, .02), (f0 + 10, L * .5), (f0 + 26, L), (N, L * 1.15)) + NZ(N, .012, 9, 2)
+def drool(r, N, f0, x=.092, y=.012, L=.075, sd=''):
+    m = pbr('drool', '#dff2f4', rough=.08, spec=.8); e = empty(r.name + '_drool' + sd, (x, y, -.006), r.jaw)
+    limb_ = cone(e.name + '_m', .0010, .0030, 1.0, (0, 0, -1.0), m, e, 10); d = sphere(e.name + '_d', (0, 0, -1.0), (.0042,) * 3, m, e, 12)
+    v = T(N, (f0, .006), (f0 + 10, L * .5), (f0 + 26, L), (N, L * 1.15)) + NZ(N, .004, 9, 2)
     fcurves(limb_, 'scale', [[1, 1, -max(.001, q)] for q in v]); fcurves(limb_, 'location', [[0, 0, 0]] * N); fcurves(d, 'location', [[0, 0, -max(.001, q)] for q in v])
     return e
 
@@ -149,12 +154,13 @@ def S_c2_locals(C):
     lo, lk, hi, li, br = words(C, 'locals look him like bread')
     beg(a, -6, hi - 1, .8); a.tr('bz', [(hi - 2, 0), (hi + 1, .024)]); a.tr('bp', [(hi - 2, 0), (hi + 1, 9)]); a.tr('ws', [(hi - 2, 0), (hi + 1, -26)]); a.tr('es', [(hi - 2, 0), (hi + 2, -.16)])
     a.look(0, 6, 0, 3, 16); a.look(lk - 2, 8, 0, 4, -14); a.look(hi, 20, -4, 3); a.look(li, 78, -20, 9, 6); a.step('hd', li + 1, 20, 8)                       # slow look back over the shoulder
-    a.look(br + 1, 4, 6, 4); a.step('hd', br, -20, 5); a.tr('nz', [(br + 3, 0), (br + 5, .022), (br + 8, -.020), (br + 11, 0)]); a.pulse('np', br + 4, 16, 2, 0, 3)                       # gulp
+    a.look(br + 1, 4, 6, 4); a.step('hd', br, -20, 5); a.tr('es', [(br, 0), (br + 3, .34), (N, .26)]); a.tr('lid', [(br, 0), (br + 2, -.42)]); a.tr('cx', [(br, 0), (br + 4, 20)]); a.tr('sq', [(br, 0), (br + 2, .20), (br + 5, -.12), (N, -.14)]); a.tr('nz', [(br + 3, 0), (br + 5, .022), (br + 8, -.020), (br + 11, 0)]); a.pulse('np', br + 4, 16, 2, 0, 3)                       # gulp
     a.tremble(li + 3, N + 6, .9, 4); finish(a, ter)
-    x, y, _ = at(a, 0, -1.02, -.50); r1 = rex('lurker', ter, (x, y), a.HD[0] + 22, 1.15); x, y, _ = at(a, 0, -1.02, .52); r2 = rex('lurker2', ter, (x, y), a.HD[0] - 24, .98)
-    rex_move(r1, N, T(N, (0, -.75), (lo + 8, .10), (li, .16), (N, .24)), T(N, (0, -.30), (lo + 8, 0)), hr=T(N, (hi, 0), (li + 4, 13), (N, 10)), bp=T(N, (0, -4), (li, 10), (N, 16)), npit=T(N, (0, 0), (li, 8), (N, 13)), hp=T(N, (0, 4), (N, 6)), jaw=T(N, (lo + 6, 3), (lo + 11, 22), (li, 12), (br - 2, 12), (br + 2, 32), (N, 22)), seed=1)
-    rex_move(r2, N, T(N, (6, -.85), (lk + 6, .06), (N, .20)), T(N, (6, -.4), (lk + 6, 0)), hr=T(N, (hi, 0), (li + 6, -15), (N, -10)), bp=T(N, (0, -4), (li, 10), (N, 15)), npit=T(N, (0, 0), (li, 9), (N, 14)), hp=T(N, (0, 3), (N, 7)), jaw=T(N, (lk + 3, 3), (lk + 8, 20), (li + 4, 10), (br, 14), (br + 5, 30), (N, 20)), seed=7)
-    drool(r1, N, lo + 9); drool(r2, N, lk + 8, L=.18)
+    K = 2.15; x, y, _ = at(a, 0, -1.12, -.42); r1 = rex('lurker', ter, (x, y), a.HD[0] + 20, K * 1.08, 'rust'); x, y, _ = at(a, 0, -1.12, .46); r2 = rex('lurker2', ter, (x, y), a.HD[0] - 22, K * .96, 'olive'); x, y, _ = at(a, 0, -1.72, .02); r3 = rex('lurker3', ter, (x, y), a.HD[0], K * 1.2, 'ash')
+    rex_move(r1, N, T(N, (0, -.75), (lo + 8, .04), (li, .12), (N, .22)), 0, hr=T(N, (hi, 0), (li + 4, 15), (N, 11)), bp=T(N, (0, -4), (li, 8), (N, 15)), npit=T(N, (0, -8), (li, 6), (N, 16)), hp=T(N, (0, 8), (li, 14), (N, 10)), jaw=T(N, (lo + 6, 3), (lo + 11, 26), (li, 14), (br - 2, 12), (br + 2, 38), (N, 26)), seed=1)
+    rex_move(r2, N, T(N, (6, -.85), (lk + 6, .02), (N, .18)), 0, hr=T(N, (hi, 0), (li + 6, -17), (N, -11)), bp=T(N, (0, -4), (li, 8), (N, 14)), npit=T(N, (0, -6), (li, 7), (N, 16)), hp=T(N, (0, 8), (li, 14), (N, 10)), jaw=T(N, (lk + 3, 3), (lk + 8, 24), (li + 4, 12), (br, 16), (br + 5, 36), (N, 24)), seed=7)
+    rex_move(r3, N, T(N, (0, -.5), (hi, .0), (N, .16)), T(N, (0, -.2), (lk, .0)), hr=T(N, (li, 0), (br, 9), (N, -6)), npit=T(N, (0, -22), (N, -10)), hp=T(N, (0, 24), (N, 22)), jaw=T(N, (li, 4), (br + 1, 8), (br + 5, 30), (N, 22)), seed=4)
+    drool(r1, N, lo + 9); drool(r2, N, lk + 8, L=.06)
     mid = lambda f: tuple(Vector(at(a, 0, -.55, 0)) + V(0, 0, .56))
     hero_cam(a, [(0, 10, .62, .06, .27, .06, 32), (lo + 8, 6, 1.24, -.06, .34, 0, 30), (hi, -2, 1.34, -.08, .34, 0, 30), (li + 8, -8, 1.26, -.08, .34, 0, 30), (br, -4, .98, -.02, .34, .05, 32), (N, 2, .62, .0, .34, .1, 37)],
              extra=[(mid, [(0, .15), (lo + 6, .55), (li + 4, .55), (br + 3, .22), (N, .05)])])
@@ -163,7 +169,7 @@ def S_c2_locals(C):
 # ====================================================================== 3 grows, grows, stops at turkey; Hollywood zooms
 def S_c3_size(C):
     N, ter, p, a = begin(C, seed=3)
-    g1, g2, st, tu, th, vr, ho, zo, inn = words(C, "grows grows:2 stops turkey that's velociraptor hollywood zoomed in")
+    g1, g2, st, tu, th, vr, ho, zo, inn = words(C, "grows grows:2 stops turkey real velociraptor hollywood zoomed in")
     a.look(1, 10, 10, 3); a.tr('lid', [(0, 0), (g1 - 3, .55), (g1, .55), (g1 + 2, -.42), (g1 + 9, 0), (g2 - 3, .55), (g2, .55), (g2 + 2, -.42), (g2 + 12, -.1)])
     for f, to, q in ((g1, 1.85, .2), (g2, RAPTOR_S, .26)):
         a.tremble(f - 6, f, 1.4, 3); a.tr('sq', [(f - 6, 0), (f - 1, -.2), (f + 2, q), (f + 6, -.09), (f + 11, .02), (f + 15, 0)]); a.tr('bz', [(f - 6, 0), (f - 1, -.04), (f + 1, 0)]); a.grow(f, to, 4, 1.16, 7)
@@ -201,26 +207,32 @@ def S_c4_teeth(C):
     a.look(0, 26, 0, 3); a.tr('bp', [(0, -8), (di - 6, -8), (di - 3, 0)]); a.look(di - 8, -50, -4, 5); a.tr('es', [(di - 8, 0), (di - 5, .2), (di + 10, 0)]); a.tr('lid', [(di - 9, 0), (di - 6, -.42), (di + 16, -.1), (so := di + 13, 0)])
     a.hop(di, .10, 7, .34, crouch=4, sq=.74); a.pulse('fp', di, -36, 2, 4, 6); a.look(di + 9, 8, 0, 4); a.walk(di + 8, bk - 1, 7, 28, 1.2, True)
     a.tremble(bk - 5, be, 2.0, 3); a.tr('lid', [(bk - 5, 0), (bk - 1, .6), (be, .6), (be + 3, -.42), (be + 14, 0)]); a.tr('bz', [(bk - 5, 0), (be - 1, -.035), (be + 2, 0)])
-    a.pop('beak', be, .001, 2); a.pop('snout', be + 1, 1.0, 3, 1.4, 9); a.pulse('jw', be + 1, 48, 2, 4, 4); a.pulse('bp', be + 1, -13, 2, 1, 7); a.pulse('hp', be + 1, -18, 2, 3, 6)
+    a.tr('es', [(be - 3, 0), (be + 1, .22), (sn + 6, .22), (sn + 12, 0)]); a.tr('cx', [(be - 2, 0), (be + 2, 26), (sn, 26), (sn + 4, 0)])                       # it grows in three pumps while he squints at his own nose
+    MO = (be + 1, be + 6, sn - 1); a.pop('beak', MO[1], .001, 2)
+    for f, v_, o_ in zip(MO, (.42, .68, 1.0), (1.25, 1.25, 1.35)): a.pop('snout', f, v_, 3, o_, 6 if v_ < 1 else 10); a.pulse('bp', f, -8 - 6 * v_, 2, 0, 3); a.pulse('hp', f, -9, 2, 0, 3); a.pulse('sq', f, .10, 2, 0, 3)
+    a.pulse('jw', MO[2], 50, 2, 5, 4)
     a.look(sn + 1, 34, 6, 4); a.look(fu, -6, 2, 4); a.tr('jw', [(fu - 1, 0), (fu + 3, 13), (ja - 3, 13), (ja, 0)]); a.osc('hr', fu + 2, ja, 8, 10)                       # big grin, shows both sides
     for f in (te, te + 5): a.pulse('jw', f, 26, 2, 0, 2); a.pulse('hp', f, -8, 2, 0, 3)
     # saws the loaf-shaped rock
     a.look(ja, 0, 0, 4); a.tr('bp', [(ja, 0), (ja + 3, -8), (ja + 9, 30), (kn + 5, 28), (kn + 11, 0)]); a.tr('np', [(ja, 0), (ja + 9, 36), (kn + 5, 32), (kn + 11, 0)]); a.tr('hp', [(ja, 0), (ja + 9, 14), (kn + 5, 14), (kn + 11, 0)]); a.tr('jw', [(ja + 2, 0), (ja + 6, 34), (ja + 9, 34), (ja + 11, 9), (kn + 5, 9), (kn + 8, 0)])
     a.osc('rx', ja + 10, kn + 6, .035, 6); a.osc('bp', ja + 10, kn + 6, 4, 6, .2); a.osc('br', ja + 10, kn + 6, 6, 12); a.osc('ty', ja + 10, kn + 6, 16, 6); a.osc('hr', ja + 10, kn + 6, 6, 6, .1); a.tr('lid', [(ja + 8, 0), (ja + 11, .35), (kn + 5, .35), (kn + 9, 0)])
     # still no bread: long look at us
-    a.look(kn + 9, 16, 22, 4); a.look(sl + 1, 34, 0, 5); a.tr('lid', [(sl, 0), (sl + 4, .26), (N, .28)]); a.blink(b2 + 6); a.tr('hr', [(b2, 0), (b2 + 6, 9), (N, 9)]); a.tr('np', [(b2, 0), (b2 + 8, 9), (N, 10)])
+    a.look(kn + 9, 16, 22, 4); a.look(sl + 1, 34, 0, 5); a.tr('lid', [(sl, 0), (sl + 4, .16), (N, .18)]); a.tr('hp', [(b2, 0), (b2 + 5, -16), (N, -16)]); a.tr('bz', [(b2, 0), (b2 + 5, -.045), (N, -.05)]); a.tr('sq', [(b2 - 1, 0), (b2 + 4, -.12), (N, -.10)]); a.tr('ws', [(b2, 0), (b2 + 5, 30), (N, 26)]); a.tr('wf', [(b2, 0), (b2 + 5, -34), (N, -30)]); a.blink(b2 + 6); a.tr('hr', [(b2, 0), (b2 + 6, 9), (N, 9)]); a.tr('np', [(b2, 0), (b2 + 8, 9), (N, 10)])
     finish(a, ter)
-    x, y, _ = at(a, 0, -.80, -.06); r = rex('lurker', ter, (x, y), a.HD[0] + 4, 2.5)
-    rex_move(r, N, T(N, (0, -.75), (di - 13, -.05), (di - 5, .12), (di + 2, .66), (di + 9, .68), (di + 16, .45), (di + 32, -3.0)), T(N, (0, -.5), (di - 9, .0), (di - 4, .06), (di + 2, -.58), (di + 9, -.52), (di + 17, -.2)), bp=T(N, (di - 6, 0), (di + 2, 24), (di + 8, 20), (di + 16, 0)), npit=T(N, (di - 6, 0), (di + 2, 16), (di + 14, 0)), hp=T(N, (di - 4, -14), (di + 2, 6), (di + 12, 0)),
-             jaw=T(N, (0, 4), (di - 6, 8), (di - 1, 48), (di + 1, 46), (di + 3, 0), (di + 7, 0), (di + 10, 16), (di + 14, 4)), seed=3)
+    x, y, _ = at(a, 0, -1.10, .13); r = rex('lurker', ter, (x, y), a.HD[0] - 3, 5.7, 'rust')
+    rex_move(r, N, T(N, (0, -1.0), (di - 13, -.10), (di - 5, .10), (di + 2, .62), (di + 9, .60), (di + 16, .1), (di + 36, -5.0)), T(N, (di - 6, 0), (di - 1, .12), (di + 2, 0)), bp=T(N, (0, 0), (di - 6, -8), (di + 2, 34), (di + 9, 28), (di + 16, 0)), npit=T(N, (0, 0), (di - 6, -20), (di + 2, 40), (di + 9, 34), (di + 15, 0)), hp=T(N, (0, 10), (di - 4, 14), (di + 2, -26), (di + 9, -20), (di + 14, 0)),
+             jaw=T(N, (0, 4), (di - 6, 14), (di - 1, 50), (di + 1, 50), (di + 3, 0), (di + 7, 0), (di + 10, 20), (di + 14, 4)), seed=3)
+    for nm, dx, dy, dh, k_, pal, sd_ in (('lurker2', -1.15, .86, -20, 4.6, 'olive', 5), ('lurker3', -1.15, -.60, 16, 4.8, 'ash', 9)):          # the rest of the pack closes in, then thinks again
+        x, y, _ = at(a, 0, dx, dy); q_ = rex(nm, ter, (x, y), a.HD[0] + dh, k_, pal)
+        rex_move(q_, N, T(N, (0, -.9), (di - 4 + sd_, .25), (di + 12, .35), (di + 18, .25), (di + 38, -4.8)), 0, bp=T(N, (0, 4), (di + 12, 9), (di + 18, -4)), npit=T(N, (0, 4), (di + 10, 16), (di + 18, -14)), hp=T(N, (0, 6), (di + 10, 2)), hr=NZ(N, 9, 17, sd_), jaw=T(N, (di - 8 + sd_, 4), (di - 2 + sd_, 30), (di + 6, 14), (di + 14, 26), (di + 20, 4)), seed=sd_)
     x, y, z = at(a, ja + 14, .30); m = pbr('slab_m', '#a98a63', rough=.9); lf = sphere('slab', (x, y, z + .10), (.19, .36, .20), m, None, 32, rot=(0, 0, R(a.HD[int(ja + 14)] + 12))); displace_mesh(lf, .02, 9, 2)
     for k in range(4): sphere(f'slab_c{k}', (0, -.20 + .135 * k, .185 - .012 * abs(k - 1.5)), (.13, .022, .018), pbr('slab_d', '#6b5236', rough=1), lf, 14, rot=(0, 0, .5))          # loaf slashes
     kick(ter, a, di + 1, 60, -.3, seed=50, big=8, power=1.2); kick(ter, a, di + 8, 30, seed=51)
     for k in range(4): kick(ter, a, ja + 12 + 6 * k, 22, .30, seed=52 + k, big=2, power=.9)
-    tail = lambda f: at(a, min(f, di), -.44, 0, .54); print('W', dict(di=di, bk=bk, be=be))
-    hero_cam(a, [(0, 40, 1.30, 0, .25, .03, 28), (di - 14, 48, 2.05, -.08, .26, 0, 26), (di, 54, 2.20, -.06, .26, 0, 26), (di + 9, 54, 2.20, -.06, .25, 0, 26), (bk - 2, 50, .72, 0, .26, .06, 32), (be, 46, .54, .02, .32, .10, 36), (sn, 40, .50, -.02, .34, .12, 38), (fu + 2, 22, .50, -.02, .35, .12, 38), (te + 6, 8, .44, -.03, .36, .13, 40),
+    tail = lambda f: at(a, min(f, di), -.34, 0, .36); print('W', dict(di=di, bk=bk, be=be))
+    hero_cam(a, [(0, 10, 1.12, -.02, .29, .03, 28), (di - 14, 14, 1.36, -.08, .36, 0, 27), (di, 24, 1.44, -.04, .33, 0, 27), (di + 9, 28, 1.46, -.04, .31, 0, 27), (bk - 2, 50, .72, 0, .26, .06, 32), (be, 46, .54, .02, .32, .10, 36), (sn, 40, .50, -.02, .34, .12, 38), (fu + 2, 22, .50, -.02, .35, .12, 38), (te + 6, 8, .44, -.03, .36, .13, 40),
                  (ja + 2, 56, .62, .04, .27, .14, 34), (ja + 14, 74, .66, .02, .19, .20, 32), (kn, 86, .62, .0, .18, .20, 34), (kn + 10, 64, .72, 0, .27, .10, 32), (sl + 4, 44, .60, 0, .34, .1, 35), (N, 34, .50, 0, .35, .1, 38)],
-             extra=[(tail, [(0, .5), (di - 13, .85), (di - 1, .85), (di + 6, .55), (di + 15, 0)])], shakes=((di + 3, .03, 6), (be + 1, .012, 5)))
+             extra=[(tail, [(0, .35), (di - 13, .55), (di - 1, .6), (di + 6, .45), (di + 15, 0)])], shakes=((di + 3, .03, 6), (be + 1, .012, 5)))
 
 
 # ====================================================================== 5 runaway sofa -> go-kart
@@ -232,19 +244,22 @@ def bush(name, loc, s, seed=5):
 
 def S_c5_tail(C):
     N, ter, p, a = begin(C, -1.9, 1.0, seed=6)
-    tk, co, sf, so, gr, lo, tl, stf, bo, ro, no, he, ste, gk = words(C, 'takes corners sofa so:2 grows long tail stiffened bony rods now he:3 steers go-kart')
+    tk, co, sf, so, gr, lo, tl, stf, bo, ro, no, he, ste, gk = words(C, 'takes corners sofa so:2 grows stiff tail with bony rods now he:3 steers go-kart')
     # sprints, turns his body, keeps going the old way, into the fern
     a.walk(0, co + 1, 7, 34, 1.2, True); a.tr('bp', [(0, 12), (co, 12), (co + 4, -14), (sf - 1, -10), (sf + 2, 20), (sf + 6, 6), (so, 0)]); a.osc('wf', 0, co, 26, 6)
     a.tr('hd', [(co - 1, 0), (co + 7, 84), (sf, 96), (gr - 5, 96), (gr + 1, 30)]); a.tr('rx', [(co, 0), (co + 8, .52), (sf - 1, 1.06), (sf + 2, 1.10)]); a.osc('br', co + 5, sf, 9, 8); a.tr('br', [(co, 0), (co + 6, 16), (sf - 1, 20), (sf + 3, -16), (sf + 8, 0)])
     a.tr('ws', [(co, 0), (co + 4, 84), (sf, 84), (sf + 6, 20), (so, 0)]); a.osc('wf', co + 3, sf + 2, 46, 5); a.tr('lid', [(co, 0), (co + 4, -.42), (sf, -.42), (sf + 2, .6), (sf + 9, .6), (sf + 12, -.2), (gr, 0)]); a.osc('ll', co + 4, sf, 30, 5); a.osc('lr', co + 4, sf, 30, 5, .5); a.tr('jw', [(co + 3, 0), (co + 6, 40), (sf, 44), (sf + 3, 0)])
-    a.look(co + 2, -60, 0, 5); a.look(sf - 1, 0, 10, 3); a.tr('sq', [(sf - 1, 0), (sf + 1, -.24), (sf + 5, .08), (sf + 9, 0)]); a.hop(so - 1, .09, 8, -.62, crouch=4, sq=.76); a.shake_off(so + 8, 16, 2)
-    a.tremble(gr - 5, gr + 5, 1.8, 3); G = lo - 1
-    a.tr('bp', [(G - 5, 0), (G - 1, 20), (G + 2, -15), (G + 8, 6), (G + 13, 0)]); a.tr('lid', [(G - 5, 0), (G - 1, .6), (G + 2, -.42), (G + 14, 0)]); a.pop('fan', G, .001, 2); a.pop('tail', G + 1, 1.0, 4, 1.3, 9)
-    a.look(G + 6, 74, 0, 5); a.step('hd', G + 6, 26, 6); a.osc('ty', tl, stf + 4, 32, 14); a.step('hd', stf - 2, -26, 5); a.look(stf - 2, 60, 4, 5); a.osc('fp', bo - 3, ro + 9, 26, 10); a.look(ro + 2, 0, 0, 4); a.tr('lid', [(ro + 4, 0), (ro + 8, .24), (gk + 8, .24)])
+    a.look(co + 2, -60, 0, 5); a.look(sf - 1, 0, 10, 3); a.tr('sq', [(sf - 1, 0), (sf + 1, -.24), (sf + 5, .08), (sf + 9, 0)]); a.hop(so - 1, .09, 8, -.62, crouch=4, sq=.76); G = gr + 2; PU = (G + 1, lo, tl)
+    a.tremble(gr - 3, gr + 3, 1.8, 3)
+    a.tr('bp', [(G - 5, 0), (G - 1, 20), (G + 2, -15), (G + 8, 6), (G + 13, 0)]); a.tr('lid', [(G - 5, 0), (G - 1, .6), (G + 2, -.42), (G + 14, 0)]); a.pop('fan', G, .001, 2); a.pop('tail', G + 1, 1.0, 3, 1.3, 8)                      # like a telescope: clack, clack, clack
+    for f in PU[1:]: a.pulse('bp', f, -11, 2, 0, 4); a.pulse('rx', f, .03, 2, 0, 4); a.pulse('sq', f, .10, 2, 0, 4)
+    a.tr('es', [(G, 0), (G + 3, .28), (tl + 6, .24), (tl + 12, 0)])
+    a.look(G + 6, 74, 0, 5); a.step('hd', G + 6, 26, 6); a.osc('ty', tl, stf + 4, 32, 14); a.step('hd', stf - 2, -26, 5); a.look(stf - 2, 60, 4, 5); a.osc('fp', bo - 3, ro + 9, 26, 10); a.look(ro + 2, 0, 0, 4); a.tr('lid', [(ro + 4, 0), (ro + 8, .24), (gk + 8, .24)]); a.tr('hr', [(ste - 2, 0), (ste + 4, -16), (N, -14)]); a.tr('brow', [(ste - 2, 0), (ste + 3, 16)]); a.tr('jw', [(gk - 2, 0), (gk + 2, 24), (N, 18)])
     # go-kart: tight drift, tail as the counterweight
     a.tr('bp', [(no - 6, 0), (no - 2, 14), (ste - 2, 14), (gk, 4), (N, 0)]); a.walk(no - 4, N + 4, 7, 33, 1.0, True); a.tr('path', [(he - 1, 0), (N - 4, 178)]); a.tr('br', [(he - 4, 0), (he + 1, -24), (N - 7, -22), (N, -4)]); a.tr('hd', [(he - 3, 0), (he + 3, 20), (N - 8, 18), (N, 0)])
     a.tr('ty', [(he - 4, 0), (he + 2, 40), (N - 9, 34), (N - 2, -10)]); a.tr('ws', [(he - 4, 0), (he, 50), (N - 6, 40), (N, 10)]); a.tr('wf', [(he - 4, 0), (he, 30), (N - 6, 20), (N, 0)])
     finish(a, ter, .7)
+    for e_, f in zip(p.tail_segs, PU[1:]): fcurves(e_, 'scale', [[max(.001, q)] * 3 for q in T(N, (f - 1, .001), (f + 2, 1.35), (f + 5, .92), (f + 8, 1))])
     q = at(a, sf + 1, 0, 0); h = R(a.HD[int(sf)]); bx, by = q[0] + math.cos(h) * .42, q[1] + math.sin(h) * .42; bz = place_on(ter, bx, by)[2]
     for k, (dx, dy, s) in enumerate(((0, .15, 2.0), (.45, 1.0, 1.6), (.7, -.7, 1.8))):
         X, Y = bx + math.cos(h) * dx - math.sin(h) * dy, by + math.sin(h) * dx + math.cos(h) * dy; o = bush('bush' + str(k), (X, Y, bz - .04), s, 5 + k)
@@ -256,8 +271,8 @@ def S_c5_tail(C):
     for k in range(5): kick(ter, a, he + 1 + 5 * k, 34, -.05, seed=64 + k, big=5, power=1.0)
     crash = lambda f: (bx, by, bz + .7)
     A = 0
-    hero_cam(a, [(0, 40, .84, -.04, .22, .05, 28), (co, 34, .96, -.08, .22, .03, 27), (co + 10, 52, 1.08, -.06, .22, .02, 27), (sf, 72, 1.12, -.02, .22, .02, 28), (sf + 9, 84, .96, 0, .22, 0, 30), (so + 2, 90, .98, .02, .23, .03, 29), (G - 2, 100, 1.02, 0, .22, .05, 28), (G + 6, 112, 1.24, -.02, .20, -.14, 27), (tl + 6, 100, 1.34, .04, .20, -.16, 28), (stf + 4, 112, 1.18, .02, .20, -.16, 30), (bo + 3, 122, 1.02, .08, .20, -.22, 32),
-                 (ro + 6, 104, 1.18, .02, .21, -.10, 30), (no - 2, 66, .98, -.08, .22, .02, 28), (he + 4, 40, 1.00, -.12, .22, 0, 26), (ste + 6, -10, 1.04, -.10, .22, 0, 26), (gk + 4, -60, 1.0, -.04, .23, .02, 27), (N, -110, .92, 0, .24, .04, 29)],
+    hero_cam(a, [(0, 40, .84, -.04, .22, .05, 28), (co, 34, .96, -.08, .22, .03, 27), (co + 10, 52, 1.08, -.06, .22, .02, 27), (sf, 72, 1.12, -.02, .22, .02, 28), (sf + 9, 84, .96, 0, .22, 0, 30), (so + 2, 104, 1.0, .02, .23, .02, 29), (G - 1, 128, 1.10, .04, .22, -.06, 28), (lo, 138, 1.40, .08, .21, -.20, 28), (tl + 3, 146, 1.58, .10, .21, -.26, 28), (stf + 4, 144, 1.52, .10, .21, -.26, 29), (bo + 4, 136, 1.42, .12, .21, -.26, 30),
+                 (ro + 6, 112, 1.24, .02, .21, -.10, 29), (no - 2, 66, .98, -.08, .22, .02, 28), (he + 4, 40, 1.00, -.12, .22, 0, 26), (ste + 6, -10, 1.04, -.10, .22, 0, 26), (gk + 4, -60, 1.0, -.04, .23, .02, 27), (N, -110, .92, 0, .24, .04, 29)],
              extra=[(crash, [(sf - 6, 0), (sf + 2, .35), (sf + 9, .3), (so + 2, 0)])], shakes=((sf + 1, .05, 8), (he + 2, .012, 5)))
 
 
@@ -282,10 +297,10 @@ def S_c6_arms(C):
     a.tr('bp', [(fl - 2, 0), (fl + 2, 34), (so, 30), (so + 5, -8), (so + 9, 0)]); a.tr('bz', [(fl, 0), (fl + 2, -.062), (so, -.058), (so + 5, 0)]); a.tr('ws', [(fl, 0), (fl + 3, 86), (so, 80), (so + 5, 0)]); a.tr('wf', [(fl, 0), (fl + 2, 26), (fl + 5, -8), (so + 4, 0)]); a.tr('sq', [(fl, 0), (fl + 2, -.24), (fl + 5, .05), (fl + 9, 0)]); a.osc('br', fl + 4, so, 6, 8); a.osc('ty', fl + 2, so, 16, 8)
     a.look(so + 2, 30, 6, 4); a.look(wi, -30, 6, 4)
     a.look(gr - 3, 0, 8, 3); a.tremble(gr - 7, gr + 1, 2.2, 3); a.tr('sq', [(gr - 7, 0), (gr - 1, -.18), (gr + 2, .15), (gr + 6, 0)]); a.tr('lid', [(gr - 7, 0), (gr - 1, .6), (gr + 2, -.42), (fi + 12, -.1), (gt, 0)])
-    a.pop('wings', gr, .001, 2); a.pop('arms', gr + 1, 1.0, 3, 1.35, 9); a.pulse('bp', gr + 1, -13, 2, 1, 7)
+    a.pop('wings', gr, .001, 2); a.pop('arms', gr + 1, .55, 3, 1.3, 3); a.pop('arms', gr + 5, 1.0, 3, 1.35, 9); a.tr('es', [(gr - 1, 0), (gr + 2, .30), (fi + 6, .24), (fi + 14, 0)]); a.pulse('bp', gr + 1, -13, 2, 1, 7)
     a.tr('ap', [(gr + 2, 0), (gr + 6, -52), (fi + 14, -52), (gt - 3, -20), (gt + 2, -44), (br - 2, -46), (br + 2, -36), (N, -30)]); a.look(th - 2, 22, 16, 3); a.look(ho - 1, 10, 16, 3); a.look(fi + 5, 30, 6, 4); a.osc('ay', fi + 3, gt - 4, 12, 6)
     for f in (th, ho, fi): a.pulse('ap', f, -16, 2, 0, 4); a.pulse('hp', f, -8, 2, 0, 4)
-    a.look(gt + 2, 0, 14, 4); a.tr('jw', [(gt, 0), (gt + 4, 18), (br - 2, 16), (br + 3, 34), (bg + 2, 26), (bg + 7, 0)]); a.osc('ar', op, br, 7, 5); a.tremble(op, br, 1.4, 3); a.tr('ar', [(br - 3, 0), (br + 1, 44), (N, 36)]); a.tr('lid', [(op, 0), (op + 4, .3), (br, .3), (br + 3, -.3), (bg + 7, .2)])
+    a.look(gt + 2, 0, 14, 4); a.tr('jw', [(gt, 0), (gt + 4, 18), (br - 2, 16), (br + 3, 34), (bg + 2, 26), (bg + 7, 0)]); a.osc('ar', op, br, 7, 5); a.tremble(op, br, 1.4, 3); a.tr('ar', [(br - 3, 0), (br + 1, 44), (N, 36)]); a.tr('lid', [(op, 0), (op + 4, .3), (br, .3), (br + 3, -.42), (bg + 4, -.42), (bg + 9, .26)]); a.tr('es', [(br, 0), (br + 3, .28), (bg + 5, .24), (bg + 10, 0)]); a.tr('sq', [(bg + 4, 0), (bg + 9, -.10)])
     a.look(br + 4, 0, 26, 3); a.look(bg + 6, 26, 0, 4); a.tr('hr', [(bg + 6, 0), (bg + 11, 10)])
     finish(a, ter)
     HAND = Vector((.112, 0, -.052)); D = bpy.data.objects
@@ -320,12 +335,12 @@ def fluff(p, v):
 
 def S_c7_feathers(C):
     N, ter, p, a = begin(C, -.5, .3, seed=8)
-    sty, re, ha, ar, st, bu, wh, pl, no, an, du = words(C, 'stay real had arm still bumps where plugged now angry duster')
+    sty, re, ha, ar, st, bu, wh, pl, no, an, du = words(C, 'stay real had arm have bumps like charger now angry duster')
     a.osc('hr', 2, sty, 9, 12); a.look(1, 40, 14, 3); a.osc('ap', 1, sty, 40, 7); a.tr('ap', [(0, -40), (sty, -30), (re, 0)]); a.tr('ar', [(0, 36), (sty, 30), (re, 0)]); a.osc('hd', 1, re, 9, 9)                  # admires his feathers
     a.walk(re - 2, ha, 13, 22); a.look(re, 22, 0, 4)
     a.tr('apl', [(ha, 0), (ha + 7, -70), (ar + 6, -46), (no - 4, -42), (no + 2, 0)]); a.tr('arl', [(ha, 0), (ha + 7, 40), (ar + 6, 30), (no - 4, 30), (no + 2, 0)]); a.osc('ayl', ha + 6, ar + 4, 20, 10); a.osc('ayl', ar + 6, no - 4, 9, 21); a.look(ha + 3, 44, 20, 5); a.osc('hr', ar, bu, 10, 16)
     a.tr('lid', [(st - 2, 0), (st + 2, -.42), (bu + 8, -.3), (wh, 0)]); a.tr('np', [(ar, 0), (ar + 6, 13), (pl + 6, 13), (no, 0)])
-    on = [wh + 3 * k for k in range(5)]
+    on = [wh + 1 + 3 * k for k in range(5)]
     for k, f in enumerate(on): a.pulse('hp', f, -7, 1, 0, 2); a.pulse('br', f, 5 if k % 2 else -5, 1, 0, 2); a.pulse('lid', f, .5, 1, 0, 2)
     # poof: every feather stands up
     P = an - 1; a.look(no + 1, 10, 0, 4); a.tremble(no + 2, P, 1.6, 3); a.tr('sq', [(no + 1, 0), (P - 1, -.16), (P + 2, .12), (P + 6, -.04), (P + 10, 0)]); a.tr('bz', [(no + 1, 0), (P - 1, -.035), (P + 1, 0), (P + 8, -.03), (N, -.035)]); a.tr('lid', [(no + 1, 0), (P - 2, .6), (P + 1, -.42), (P + 6, .02), (du, .24), (N, .26)]); a.tr('brow', [(P, 0), (P + 5, 24), (N, 26)])
@@ -338,7 +353,7 @@ def S_c7_feathers(C):
         v = T(N, (off, 1), (off + 2, .001), (on[k], .001), (on[k] + 2, 1.35), (on[k] + 6, 1)); d = T(N, (off, 0), (off + 3, .05), (on[k] - 1, .05), (on[k] + 2, 0))
         fcurves(q, 'scale', [[max(w, .001) * c for c in s0] for w in v]); fcurves(q, 'location', [(l0[0], l0[1] + w, l0[2] - w * .4) for w in d])
         x = .018 + .0205 * k; r_ = np.interp(x, (0, .05, .105), (.027, .0185, .0125)); b_ = sphere(f'{ar_.name}_kn{k}', (x, .2 * x + .80 * r_, np.interp(x, (0, .05, .105), (0, -.04, -.05)) - .45 * r_), (.0054,) * 3, kn, ar_, 12)
-        u = T(N, (bu - 3 + 2 * k, .001), (bu - 1 + 2 * k, 1.6), (bu + 3 + 2 * k, 1), (on[k], 1), (on[k] + 4, .001)); fcurves(b_, 'scale', [[max(w, .001)] * 3 for w in u])
+        u = T(N, (bu - 9 + 2 * k, .001), (bu - 7 + 2 * k, 1.6), (bu - 3 + 2 * k, 1), (on[k], 1), (on[k] + 4, .001)); fcurves(b_, 'scale', [[max(w, .001)] * 3 for w in u])
     kick(ter, a, P + 1, 50, seed=81, big=6)
     hero_cam(a, [(0, 32, .78, 0, .24, .04, 30), (sty, 44, .70, -.02, .25, .05, 32), (re + 4, 34, .78, -.05, .24, .03, 30), (ha + 2, 46, .60, 0, .27, .08, 34), (ar, 60, .44, .04, .25, .12, 40), (st, 70, .30, .06, .215, .12, 48), (bu + 4, 60, .245, .05, .205, .108, 50), (wh, 74, .26, .06, .205, .108, 50), (pl + 1, 60, .30, .05, .21, .108, 46),
                  (no, 40, .60, 0, .28, .08, 34), (P - 1, 24, .62, -.02, .26, .05, 33), (P + 4, 14, .86, -.05, .24, .03, 28), (du, 4, .74, -.03, .26, .03, 30), (N, -6, .54, 0, .30, .04, 34)], shakes=((P + 1, .016, 6),))
@@ -376,6 +391,14 @@ def S_c8_claw(C):
 
 # ====================================================================== 9 + 10 the neighbour, the dune, the stone
 GAP, SP = 1.02, 1.9
+
+
+def golden(expo=.42, e=5.6):
+    """Late sun and dust in the air: the forest turns to sand before the dune arrives."""
+    jungle2.SKY[:] = [(-.10, '#b58a52'), (.04, '#d9ab66'), (.20, '#e8bf7c'), (.36, '#edcb92'), (.55, '#d9c9a6'), (.85, '#a9b9bb')]
+    jungle2.SUN.update(az=40, el=27, e=e, col='#ffc27a', fe=1.3, fcol='#ffd9a8', shaft='#ffd998', expo=expo)
+
+
 HOLD = dict(bp=-26, np=22, hp=4, hy=14, jw=26, ll=-70, lr=8, apl=-58, arl=6, ayl=-10, apr=-30, arr=24, skl=-12, hr=8)        # his last pose: claw at the neck, left arm in the beak
 PRO = dict(br=-7, bp=-9, hr=-10, hp=-2, hy=12, fr=(-14, 10, 12, -8))
 
@@ -421,8 +444,9 @@ def neighbour(a, ter, hx, hy, px, N, J, frz, stomp, fight, turn=0.0, hold=0.0):
 
 
 def S_c9_fight(C):
-    N = C.N; ter = world(); blur(); p = hero(ter, C.id, -1.7, 0.0, 0); a = act(p, C.id, N, 10)
-    wd, nb, pr, go, nk, n2, bi, am, tn, pb, sa, du, fa, bo = words(C, 'word neighbor protoceratops goes neck neighbor:2 bites arm then probably sand dune falls both')
+    N = C.N; golden(); ter = world(); blur(); p = hero(ter, C.id, -1.7, 0.0, 0); a = act(p, C.id, N, 10)
+    wd, nb, pr, go, nk, n2, bi, am, tn, pb, sa, du, fa, bo = words(C, 'fight neighbor protoceratops goes neck neighbor:2 bites arm then probably sand dune falls both'); pk = words(C, 'picks')[0]
+    a.pulse('apl', 6, -70, 3, 3, 4); a.pulse('apr', 11, -70, 3, 3, 4); a.osc('hd', 3, wd, 9, 9); a.tr('brow', [(0, 0), (4, 22), (nb, 22), (nb + 8, 6)])                # shadow boxing
     a.walk(0, wd + 2, 12, 26); a.tr('bp', [(0, 9), (wd, 9), (wd + 5, 0)]); a.osc('hy', 2, wd, 10, 14); a.look(wd - 2, 30, 2, 4); a.look(nb, 0, 0, 4)
     for f in (nb + 2, nb + 9): a.pulse('apl', f, -58, 2, 1, 4); a.pulse('hp', f, -8, 2, 0, 4); a.pulse('jw', f, 22, 2, 1, 3)                    # ahem
     a.look(pr + 3, 34, 0, 4); a.pulse('hr', pr + 6, 10, 4, 8, 5); a.look(go - 6, 0, -2, 4); a.tr('lid', [(nb, 0), (pr, -.1), (go - 6, .25), (go, .1), (nk, -.2), (bi - 1, 0), (bi + 2, -.42), (N, -.42)])
@@ -432,7 +456,7 @@ def S_c9_fight(C):
     a.tr('jw', [(J - 2, 0), (J + 1, 36), (L + 3, 30), (bi - 1, 0)]); a.osc('skl', L, bi, 20, 6)
     fight = (T(N, (L - 1, 0), (L + 2, 1), (am + 6, 1), (tn - 1, .25), (sa, .12), (N, .10)))
     for ch, m, per, sd in (('br', 9, 9, 1), ('hd', 8, 12, 2), ('hy', 12, 8, 3), ('apr', 26, 7, 4), ('rx', .015, 10, 5), ('bp', 5, 8, 6)): a.c(ch)[:] += fight * NZ(N, m, per, sd)
-    a.pulse('hp', bi, -26, 2, 5, 6); a.pulse('sq', bi, .10, 2, 3, 5); a.osc('hy', bi + 1, am + 3, 16, 4)                                       # YOW
+    a.tr('es', [(bi, 0), (bi + 2, .42), (am + 8, .30), (tn, .12)]); a.pulse('hp', bi, -26, 2, 5, 6); a.pulse('sq', bi, .10, 2, 3, 5); a.osc('hy', bi + 1, am + 3, 16, 4)                                       # YOW
     a.tr('gx', [(tn, 0), (tn + 3, .8), (pb - 1, .8), (pb + 2, 0)]); a.tr('hp', [(pb - 2, 0), (pb + 5, -34), (N, -38)]); a.tr('np', [(pb - 2, 0), (pb + 5, -20), (N, -22)]); a.tr('gz', [(pb - 2, 0), (pb + 3, 1), (N, 1)]); a.tremble(sa, fa + 6, 1.2, 4)          # looks up
     finish(a, ter, .8, .8)
     hx, hy, _ = at(a, L + 4); px = T(N, (0, .28), (go, .26), (J, .22), (L - 1, .08), (L + 2, .02), (N, 0)); stomp = T(N, (pr + 5, 0), (pr + 8, 1), (pr + 10, 0), (pr + 14, 1), (pr + 16, 0))
@@ -456,14 +480,14 @@ def S_c9_fight(C):
 
 def S_c10_fossil(C):
     """Same knot of arms and beak, now stone, in the sand that fell on them. Only his eye has not given up."""
-    N = C.N; ter = world(); blur(); p = hero(ter, C.id, 0.0, 0.0, 0); a = act(p, C.id, N, 11)
+    N = C.N; golden(.16, 5.0); ter = world(); blur(); p = hero(ter, C.id, 0.0, 0.0, 0); a = act(p, C.id, N, 11)
     re, hp_, we, lk, tg, se, yr, no, br = words(C, 'really happened we locked together seventy years no bread')
     for k_, v in HOLD.items(): a.c(k_)[:] += v
     a.c('lid')[:] += T(N, (no - 3, .58), (no + 2, -.42), (br + 2, -.42), (br + 4, .58), (br + 6, .58), (br + 8, .10), (N, .10)); a.tr('gx', [(no + 1, 0), (no + 3, -.9), (br - 1, -.9), (br + 2, .5)]); a.tr('es', [(no - 2, 0), (no + 2, .18)])
     a.bake(gz(ter)); clear_path(a, .8)
     hx, hy, _ = at(a, 0); O = np.zeros(N); pro = neighbour(a, ter, hx, hy, O, N, 0, lambda v: v, O, O, hold=1.0); fcurves(pro.head, 'rotation_euler', np.radians(np.array([[PRO['hr'], PRO['hp'], PRO['hy']]] * N)))
     st = pbr('stone', '#b39a78', rough=.95, spec=.15); nt = st.node_tree; bsdf = nt.nodes['Principled BSDF']
-    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 9; ns.inputs['Detail'].default_value = 8; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .3; rp.color_ramp.elements[1].position = .7; rp.color_ramp.elements[0].color = (*lin('#6f6353')[:3], 1); rp.color_ramp.elements[1].color = (*lin('#b9ab94')[:3], 1)
+    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 9; ns.inputs['Detail'].default_value = 8; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .3; rp.color_ramp.elements[1].position = .7; rp.color_ramp.elements[0].color = (*lin('#575049')[:3], 1); rp.color_ramp.elements[1].color = (*lin('#a39b8c')[:3], 1)
     ge = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(ge.outputs['Position'], ns.inputs['Vector']); nt.links.new(ns.outputs['Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], bsdf.inputs['Base Color']); bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = .35; bm_.inputs['Distance'].default_value = .02; nt.links.new(ns.outputs['Fac'], bm_.inputs['Height']); nt.links.new(bm_.outputs[0], bsdf.inputs['Normal'])
     live = {o for g_ in p.gaze for o in [g_] + list(g_.children_recursive)}
     for root in (p.root, pro.root):

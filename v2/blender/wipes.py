@@ -17,6 +17,7 @@ rcore.sun(-60, 45, 5.5, '#ffe9c4', 3)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
 cam.sensor_fit = 'VERTICAL'; cam.type = 'PERSP'; cam.lens = 30; co.location = (0, -2.2, 0); co.rotation_euler = (R(90), 0, 0)
 VH = 2.2 * 24 / 30 if False else 2 * 2.2 * math.tan(cam.angle_y / 2); VW = VH * 9 / 16
+if kind == 'log': VH, VW = VW, VH                                           # a fallen log: same trunk, lying down, rolls past from above
 g = empty('g'); rng = random.Random(5); G, T_ = C3('#5fae48'), C3('#b9e070')
 if kind == 'fern':
     m = jungle2.M(); half = .92 * VW
@@ -29,11 +30,11 @@ if kind == 'fern':
     c = raw('core', V_, [(k, k + 1, k + 22, k + 21) for k in range(20)], [C3('#4a8a3c')] * 42, vmat('wc', rough=.9), None); c.parent = g
     ext = 1.36 * VW
 else:
-    Rr = .92 * VW; V_, F_, C_ = [], [], []; nz, na = 150, 220; B1, B2, MO = C3('#b07a55'), C3('#6a4530'), C3('#7ea645')
+    Rr = .92 * VW; V_, F_, C_ = [], [], []; nz, na = (110, 330) if kind == 'log' else (150, 220); B1, B2, MO = C3('#b07a55'), C3('#6a4530'), C3('#7ea645')
     for k in range(nz + 1):
         z = (k / nz - .5) * VH * 1.6
         for j in range(na + 1):
-            a = math.pi * j / na; q = Vector((a * 7, z * .55, 2.0)); r1 = noise.noise(q); r2 = noise.noise(Vector((a * 22, z * 1.3, 7)))
+            a = math.pi * j / na; q = Vector((a * (11 if kind == 'log' else 7), z * .55, 2.0)); r1 = noise.noise(q); r2 = noise.noise(Vector((a * 22, z * 1.3, 7)))
             gr = abs(r1 + .5 * r2); rib = ss(.0, .30, gr); r_ = Rr * (1 + .035 * rib + .010 * r2); mo = ss(.12, .34, noise.noise(Vector((a * 3.2, z * 1.4, 11))))
             V_.append((-math.cos(a) * r_, Rr * .93 - math.sin(a) * r_, z)); C_.append(mix(mix(B2, B1, rib * (.8 + .35 * r2)), MO * (.8 + .5 * abs(r2)), mo * .8))
     F_ = [(k * (na + 1) + j, k * (na + 1) + j + 1, (k + 1) * (na + 1) + j + 1, (k + 1) * (na + 1) + j) for k in range(nz) for j in range(na)]
@@ -48,6 +49,8 @@ sc.frame_start, sc.frame_end = 0, N - 1
 for o in bpy.data.objects: o.hide_render = o.hide_viewport = False
 X = ext + VW * .55
 for f in (-1, N): key(g, 'location', f, (X * (1 - 2 * (f + .5) / N), 0, 0), 'LINEAR')
+if kind == 'log':
+    up = empty('up', (0, 0, 0)); g.parent = up; up.rotation_euler = (0, R(-90), 0)                         # sweep axis x -> up
 key(g, 'rotation_euler', -1, (0, 0, R(9 if kind == 'trunk' else 0)), 'LINEAR'); key(g, 'rotation_euler', N, (0, R(-6 if kind == 'fern' else 0), R(-9 if kind == 'trunk' else 0)), 'LINEAR')
 os.makedirs(f'{HERE}/../wipes/{kind}', exist_ok=True); sc.render.filepath = f'{HERE}/../wipes/{kind}/'; sc.render.use_overwrite = True
 sc.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(animation=True)
