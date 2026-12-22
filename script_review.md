@@ -1,4 +1,4 @@
-# Could a Duck Become a Spinosaurus? 🦆 — script for review (round 3)
+# Could a Duck Become a Spinosaurus? 🦆 — script for review (round 4)
 
 Stand-alone Short that loops. Same format as the approved pigeon Short. 195 words, voiced and measured: 59.17 s.
 Frame-1 hook text: DUCK TO SPINOSAURUS?
@@ -10,7 +10,7 @@ Why viewers stay: (1) danger at 0:06, (2) a promise at 0:07 ("Soon, he'll be lon
    - visual: frame 1: a tiny duck in a rubber ring throws the shadow of a full Spinosaurus on the sand; he belly-flops into a puddle that is one inch deep; looks up at giant ferns. Light: bright sunny noon. SFX: splat on "pond", record scratch on "early". Badge: 95 MILLION YEARS EARLY.
 2. `d2_river` 0:04.2-0:10.5: He finds a river. The river has teeth. Soon, he'll be longer than a T. rex. Right now, he's a snack.
    - visual: he slides in, happy. The "rocks" around him are the open jaws of a giant crocodile; the teeth fill more than half of the frame, close to the lens. Smash zoom out: tiny duck on its tongue; he tiptoes off. A dotted-line outline of a huge Spinosaurus appears behind him on "longer than a T. rex", then pops. Light: cold teal mist. SFX: music stops before "teeth", low rumble, tiny gulp on "snack".
-3. `d3_snout` 0:10.5-0:19.8: And his own lunch is a fish who thinks he's lunch. His flat bill can't hold that. So it becomes a long crocodile snout, with teeth like traffic cones. Now he's mostly face.
+3. `d3_snout` 0:10.5-0:19.8: And his own lunch is a fish bigger than he is. His flat bill can't hold that. So it becomes a long crocodile snout, with teeth like traffic cones. Now he's mostly face.
    - visual: giant fish drives past, looks him over like a menu, car-horn honk; bill squeaks off it; the bill stretches on camera in three pumps, cone teeth pop in like popcorn; then a slow pull-back shows that the snout is longer than the rest of his head; he goes cross-eyed trying to see the end of it. Light: warm morning river bank. SFX: honk, squeak, three pumps, slide whistle, low boing on "face". Pointer: CONE TEETH: GRAB, DON'T CHEW.
 4. `d4_bones` 0:19.8-0:26.9: But he floats like a marshmallow. Lunch just swims under him. So his bones grow thick and heavy. Now he sinks like a piano.
    - visual: he bobs, only his bottom above water, paddling hard; the fish waves from below; X-ray flash shows thin bones swelling to thick ones; he drops straight down, standing upright, not blinking; thud on the river floor. Light: deep blue underwater with sun rays. SFX: squeaky toy, bone creaks, long whistle, smashed piano chord on "piano". Badge: DENSE BONES = LESS FLOAT.

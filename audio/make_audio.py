@@ -80,7 +80,7 @@ A(s_splash(.9, 1.2), 2, 148, .9); A(s_bubbles(.5), 2, 149, .7); A(s_splash(.8, 1
 rustle(3, 222); A(under(s_whoosh(.7)), 4, 161, .95); A(under(t_rumble(.5)), 4, 163, .6); A(s_bubbles(.6), 5, 2, .5)      # behind the palm; the big fish swims past
 A(s_bubbles(.6), 5, 66, .8); A(s_splash(1.0, 1.2), 5, 76, .85)                                             # up through the surface
 A(s_growl(.8), 6, 137, .8); A(t_rumble(.7), 6, 138, .8); A(s_whoosh(.5), 6, 139, .6); A(s_splash(.8, .9), 7, 3, .6)      # the teeth glide past the lens
-rustle(8, 0); A(s_whirr(.35, 150), 8, 117, .45); A(s_whoosh(.4), 8, 118, .8); A(s_gulp(.8), 8, 124, .6); A(s_whoosh(.4, False), 9, 0, .6)      # into his eye and out again
+rustle(8, 0); A(t_rumble(2.4), 8, 64, .55); A(s_whirr(.35, 150), 8, 117, .45); A(s_whoosh(.4), 8, 118, .8); A(s_gulp(.8), 8, 124, .6); A(s_whoosh(.4, False), 9, 0, .6)      # into his eye and out again
 A(t_insects(1.2), 9, 60, .5); A(s_ding(1046), 9, 73, .35)                                                  # night, morning
 for d, f in ((1, 62), (3, 163), (3, 168), (4, 96), (6, 125), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
 S0 = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * S0)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-47)

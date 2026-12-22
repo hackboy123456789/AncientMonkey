@@ -6,7 +6,7 @@ SR, FPS, LEAD = 24000, 24, .5
 S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.2, heavy .76, reveal .78-.85
  'd1_pond': [("This duck just wants a pond.", .96, .4, 1.45, .14), ("But he's ninety five million years early!", 1.14, 1.2, 1.55, .16)],
  'd2_river': [("He finds a river.", .92, 0, 1.4, .3), ("The river has teeth.", .77, -2.2, 1.2, .3), ("Soon, he'll be longer than a T. rex!", 1.05, 1.4, 1.55, .14), ("Right now, he's a snack.", .94, -1.2, 1.35, .18)],
- 'd3_snout': [("And his own lunch is a fish who thinks he's lunch!", 1.103, 1.4, 1.55, 0.076), ("His flat bill can't hold that.", 1.1, -.2, 1.45, .12), ("So it becomes a long crocodile snout, with teeth like traffic cones!", 1.16, 1.2, 1.55, .16), ("Now he's mostly face.", .9, -1, 1.4, .24)],
+ 'd3_snout': [("And his own lunch is a fish bigger than he is!", 0.963, 1.4, 1.55, 0.129), ("His flat bill can't hold that.", 1.1, -.2, 1.45, .12), ("So it becomes a long crocodile snout, with teeth like traffic cones!", 1.16, 1.2, 1.55, .16), ("Now he's mostly face.", .9, -1, 1.4, .24)],
  'd4_bones': [("But he floats like a marshmallow.", 1.097, 1.2, 1.5, 0.079), ("Lunch just swims under him.", 1.06, .2, 1.45, .14), ("So his bones grow thick and heavy.", .88, -1, 1.35, .16), ("Now he sinks like a piano.", 0.783, -2.2, 1.25, 0.274)],
  'd5_tail': [("But a piano can't steer.", 1.132, .2, 1.45, 0.109), ("So he grows a tail like a giant rudder!", 1.171, 1.4, 1.55, 0.163), ("Now he's a boat!", 1.16, 2.2, 1.55, .18)],
  'd6_sail': [("And a boat needs a sail.", 1.04, .4, 1.45, .12), ("So up it goes, taller than your mom!", .90, 1.4, 1.55, 0.297), ("What was it for?", 1.0, .8, 1.5, .18), ("To cool down. Or to look hot.", 1.10, -.8, 1.4, 0.225)],
