@@ -6,3 +6,4 @@ __pycache__/
 .gitlock
 frames_rough
 tracks
+frames_full

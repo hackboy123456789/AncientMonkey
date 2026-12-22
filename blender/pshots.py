@@ -2,14 +2,15 @@
 Each shot rebuilds the set, sets the morph state reached so far, animates this beat's change, and covers it with
 camera beats (cut at each beat; anything over SEG frames is split into a punch-in)."""
 import bpy, math, random
+import numpy as np
 from mathutils import Vector
 import rcore
 from rcore import *
 from rcast import TRex, Trike, rock
 from tri_shots import env_day, place_on
-from look2 import Pigeon2 as PigeonRaptor
-from pcast2 import PlushProto
-from look2 import Rex2 as PlushRex
+from look3 import Pigeon3 as PigeonRaptor
+from look3 import Proto3 as PlushProto
+from look3 import Rex3 as PlushRex
 import jungle2
 
 SEG = 60
@@ -723,7 +724,7 @@ def S_b8_quill(C):
         off, on = li + 1 + k, fe + 4 * k
         v = T(N, (off, 1), (off + 2, 0.001), (on, 0.001), (on + 2, 1.35), (on + 6, 1)); d = T(N, (off, 0), (off + 3, 0.05), (on - 1, 0.05), (on + 2, 0))
         fcurves(q, 'scale', [[max(w, 0.001) * c for c in s0] for w in v]); fcurves(q, 'location', [(l0[0], l0[1] + w, l0[2] - w * 0.4) for w in d])
-        b_ = sphere(f'{ar.name}_kn{k}', (0.02 + 0.02 * k, 0.019, -0.018 - 0.006 * k), (0.0065,) * 3, kn, ar, 12)
+        b_ = sphere(f'{ar.name}_kn{k}', (lambda x: (x, 0.2 * x + 0.80 * np.interp(x, (0, .05, .105), (.027, .0185, .0125)), np.interp(x, (0, .05, .105), (0, -.04, -.05)) - 0.45 * np.interp(x, (0, .05, .105), (.027, .0185, .0125))))(0.018 + 0.0205 * k), (0.0054,) * 3, kn, ar, 12)
         u = T(N, (bu + 2 * k, 0.001), (bu + 2 * k + 2, 1.6), (bu + 2 * k + 6, 1), (on, 1), (on + 5, 0.001)); fcurves(b_, 'scale', [[max(w, 0.001)] * 3 for w in u])
     kick(ter, a, fl, 40, seed=81); kick(ter, a, fl + 11, 90, 0.05, seed=82, big=10, power=1.2)
     mac = (0.105, 0.075)
@@ -781,7 +782,7 @@ def S_b10_fight(C):
     a.bake(gz(ter)); clear_path(a, 0.8)
     sP = 1.9
     hx, hy, _ = at(a, ex + 4, 0.0); D = 1.02
-    px = T(N, (0, 1.9), (pr - 2, 1.5), (pr + 8, 0.6), (we, 0.5), (J, 0.45), (J + 9, 0.0), (stk, 0.05)) + (NZ(N, 0.05, 9, 1) * (np.arange(N) > ex) * (np.arange(N) < stk))
+    px = T(N, (0, 1.9), (pr - 2, 1.35), (pr + 6, 0.22), (we, 0.2), (J, 0.2), (J + 9, 0.0), (stk, 0.05)) + (NZ(N, 0.05, 9, 1) * (np.arange(N) > ex) * (np.arange(N) < stk))
     pro = PlushProto('proto', (hx + D, hy, 0), 180, sP)
     frz = lambda v: np.concatenate([v[:stk], np.full(N - stk, v[stk])])
     F = np.arange(N); fight = (F > J + 8).astype(float)
@@ -798,10 +799,10 @@ def S_b10_fight(C):
     for k, f in enumerate((pr + 14, pr + 20, pr + 26, J + 9, ex + 6, bo - 4, stk)):
         x = hx + D + px[int(f)] - 0.3
         burst(ter, x if k < 3 else hx + D * 0.5, hy, int(f), n=30 if k < 3 else 70, up=(0.8, 2.4), out=(0.4, 1.8), r0=0.16, green=0.1, seed=100 + k, big=6, name='dust', k=1.8)
-    mid = lambda f: tuple(Vector((a.X[f] * 0.62 + 0.38 * (hx + D + px[f]), hy, a.G[f] + 0.80)))
+    mid = lambda f: tuple(Vector((a.X[f] * 0.5 + 0.5 * (hx + D + px[f]), hy, a.G[f] + 0.80)))
     hd = lambda f: (hx + D + px[f] - 0.55, hy, a.G[f] + 0.62)
-    hero_cam(a, [(0, 48, 0.72, -0.04, 0.22, 0.05, 28), (fi, 34, 0.60, -0.06, 0.26, 0.07, 30), (pr, 62, 1.2, -0.06, 0.2, 0.0, 28), (pr + 14, 74, 1.25, -0.08, 0.2, 0.0, 28), (bad - 4, 60, 1.15, -0.05, 0.22, 0.0, 30), (bad + 2, 36, 0.36, 0.0, 0.36, 0.09, 42), (idea + 3, 28, 0.30, 0.0, 0.37, 0.1, 44), (we + 3, 66, 1.2, -0.06, 0.2, 0.0, 28), (J + 2, 82, 1.3, -0.14, 0.2, 0.0, 24),
-                 (ex, 70, 1.15, -0.08, 0.2, 0.0, 28), (th, 104, 0.76, 0.02, 0.22, 0.0, 32), (bo, 122, 0.90, 0.1, 0.2, 0.0, 30), (stk - 2, 98, 1.0, 0.04, 0.2, 0.0, 30), (stk + 5, 82, 0.82, -0.04, 0.2, 0.0, 32), (ev, 62, 0.96, 0.08, 0.2, 0.0, 32), (N, 40, 1.5, 0.45, 0.16, 0.0, 30)],
+    hero_cam(a, [(0, 48, 0.72, -0.04, 0.22, 0.05, 28), (fi, 34, 0.60, -0.06, 0.26, 0.07, 30), (pr, 66, 1.35, -0.02, 0.2, 0.0, 28), (pr + 14, 74, 1.4, -0.03, 0.2, 0.0, 28), (bad - 4, 66, 1.4, -0.02, 0.22, 0.0, 30), (bad + 2, 36, 0.36, 0.0, 0.36, 0.09, 42), (idea + 3, 28, 0.30, 0.0, 0.37, 0.1, 44), (we + 3, 72, 1.7, -0.03, 0.2, 0.0, 28), (J + 2, 84, 1.75, -0.08, 0.2, 0.0, 26),
+                 (ex, 74, 1.5, -0.04, 0.2, 0.0, 28), (th, 98, 1.25, 0.04, 0.22, 0.0, 32), (bo, 110, 1.4, 0.1, 0.2, 0.0, 30), (stk - 2, 94, 1.45, 0.04, 0.2, 0.0, 30), (stk + 5, 84, 1.25, -0.02, 0.2, 0.0, 32), (ev, 70, 1.35, 0.06, 0.2, 0.0, 32), (N, 56, 1.75, 0.45, 0.16, 0.0, 30)],
              extra=[(mid, [(fi, 0), (pr + 3, 0.85), (bad - 4, 0.7), (bad + 2, 0), (idea + 4, 0), (we + 4, 0.85), (ex, 1), (N, 1)]), (hd, [(pr + 8, 0), (pr + 14, 0.25), (pr + 24, 0.25), (bad - 2, 0)])], shakes=((pr + 14, 0.02, 4), (pr + 20, 0.02, 4), (J + 9, 0.05, 8)))
 
 

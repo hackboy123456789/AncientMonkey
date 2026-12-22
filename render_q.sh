@@ -12,7 +12,7 @@ if ! ldconfig -p | grep -q libEGL.so.1; then apt-get install -y -q libegl1 libeg
 which ffmpeg >/dev/null || (apt-get install -y -q ffmpeg >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1; apt-get install -y -q ffmpeg >/dev/null 2>&1))
 mkdir -p logs clips
 MSG_TAIL="
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TpUM27udPYaXkLyEqrb9Qt"
 push_clip() {   # serialized across lanes with flock on fd 9
   (

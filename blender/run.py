@@ -197,13 +197,18 @@ else:
         if os.path.exists(q) and os.path.getsize(q) == 0 and time.time() - os.path.getmtime(q) > 180:
             os.remove(q)
     step = sc.frame_step
-    miss = [f for f in range(0, N, step) if not have(f)]
+    want = range(0, N, step)
+    if '--range' in opts:                         # only part of the shot, e.g. for a transition preview
+        r0, r1 = map(int, opts['--range'].split(',')); want = [f for f in want if r0 <= f < r1]
+    miss = [f for f in want if not have(f)]
     if miss and '--chunk' in opts:
         sc.frame_start = miss[0]
         sc.frame_end = min(miss[0] + (int(opts['--chunk']) - 1) * step, N - 1)
+    if miss and '--range' in opts:
+        sc.frame_start, sc.frame_end = miss[0], min(sc.frame_end, want[-1])
     if miss:
         bpy.ops.render.render(animation=True)
-    if any(not have(f) for f in range(0, N, step)):
+    if any(not have(f) for f in want):
         print('CHUNK', shot_id, sc.frame_start, sc.frame_end)
         sys.exit(0)
 print('DONE', shot_id)
