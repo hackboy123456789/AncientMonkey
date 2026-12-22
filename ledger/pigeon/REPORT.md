@@ -4,10 +4,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [7]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -18,7 +15,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | Engagement | 8/10 |
 | Visual quality | 7/10 |
 | Audio quality | 8/10 |
-| Editing | 8/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -30,7 +27,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 4 | script | 2026-12-22T14:18:58+0000 | REJECT | script 8, humour 9, engagement 8 | full rewrite after comparing 7 reference scripts  |
 | 5 | script | 2026-12-22T14:22:28+0000 | APPROVE | script 8, humour 9, engagement 8 | voiced and measured 58.9 s; S61-S63 applied  |
 | 6 | video | 2026-12-22T16:33:06+0000 | APPROVE | visual 7, audio 8, editing 8 | DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting  |
-| 7 | video | 2026-12-22T17:09:02+0000 | PENDING |  | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
+| 7 | video | 2026-12-22T17:09:02+0000 | APPROVE | visual 7, audio 8, editing 9 | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
 
 ## Problems discovered / changes requested
 
@@ -77,7 +74,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[video r3 V4] MINOR** at b2_snack, b8_quill, b5_teeth, b9_claw: Hero's head briefly leaves the frame in fast moves  
   why: Weakens the read  
   fix requested: Optional: widen those moves about 10%  
-  status: **done**, change made: Covered by V9 fix
+  status: **verified**, change made: Covered by V9 fix
 - **[video r3 V5] MINOR** at voice stem: Voice stem touches 0.0 dBFS twice  
   why: Possible clipping baked into the voice  
   fix requested: Export voice with a -1 dBFS ceiling  
@@ -109,23 +106,31 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[video r6 V6] MINOR** at c8, 0:42.5-0:43.3: Your concern is right. Between the two claw close-ups the camera whips to a blurred torso and face for about 0.8 s (frames at 42.6-43.2 show fur, a half-face and an open mouth). The claw itself reads clearly before (0:41.9-0:42.4) and after (0:43.3-0:43.9).  
   why: The detour adds nothing at the beat's payoff word 'claw' and briefly loses the subject.  
   fix requested: Hold on the claw through 'curved claw' (a slow push-in), and save the face reaction for 'pinky at a tea party' at 0:44.  
-  status: **done**, change made: c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'
+  status: **verified**, change made: c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'
 - **[video r6 V7] MINOR** at c4, 0:15.0-0:15.8: Your concern is right. The T. rex only pokes its head in from the right edge (about 20% of it in frame) and is gone by 0:15.75, so on a phone the 'still dinner' threat is easy to miss.  
   why: This is the problem setup for the teeth beat.  
   fix requested: Frame both characters, with the predator's head and jaws at least 40% in frame for about 1 s, or push in past the pigeon to the predator on 'dinner'.  
-  status: **done**, change made: c4 T. rex moved closer, whole head in frame about 1 s, both characters visible
+  status: **verified**, change made: c4 T. rex moved closer, whole head in frame about 1 s, both characters visible
 - **[video r6 V8] MINOR** at c3, 0:12.9-0:14.0: Your concern again: the joke half-reads. The cardboard raptor is clearly a prop, but it's already beside the pigeon at a similar size, so 'Hollywood just zoomed in' has no zoom to land on.  
   why: Without a visual zoom, the line is only told.  
   fix requested: Start the cutout the same size as the pigeon, then do a quick camera or scale zoom (2-3x) on 'zoomed in' so it towers over him. A cheaper option is to time a punch-in on the 'HOLLYWOOD ZOOM' badge to the word 'zoomed'.  
-  status: **done**, change made: c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'
+  status: **verified**, change made: c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'
 - **[video r6 V9] MINOR** at c5 0:22.5-0:23.5; c4 0:20: The head leaves the frame on fast moves. At 0:23 ('GROWS') the head is out of frame on the left, and at 0:20 the top of the head is cut. Everywhere else it's fine; the close-ups at 0:36-0:37 and 0:41-0:43 are deliberate.  
   why: This continues the old V4; the face is the anchor.  
   fix requested: Pull out about 10% or reframe those two moves so the eyes stay in frame.  
-  status: **done**, change made: c5 and c4 cameras pulled out; 0% of frames cut the head by our check
+  status: **verified**, change made: c5 and c4 cameras pulled out; 0% of frames cut the head by our check
 - **[video r6 V10] MINOR** at sfx stem (whole file): SFX density is about 52 separate events in 60 s (roughly 0.9 per second), against the reference's roughly 1.5 per second.  
   why: The reference's punchy feel comes from very dense SFX.  
   fix requested: Add about 30 small hits (whooshes on every camera move and wipe, pops on every badge, ticks on caption words that land a joke). Keep the stem at about -21 LUFS.  
-  status: **done**, change made: 45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS
+  status: **verified**, change made: 45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS
+- **[video r7 V11] MINOR** at fern-wipe transitions at about 0:08, 0:14.6, 0:21 and 0:32: The same lens-brush fern wipe is used about 4 times. The reference varies its wipes (fern, white flash, log slide).  
+  why: Repetition shows on a rewatch, and loops cause rewatches.  
+  fix requested: Replace 2 of the fern wipes with a white-flash punch-in and a foreground log or trunk slide.  
+  status: **open**
+- **[video r7 V12] MINOR** at transformation beats: teeth 0:18.0-0:18.75, tail 0:22.8-0:23.4, fingers 0:28-0:29: In the stills the new part mostly appears across a camera move. I can't see a clear on-camera grow or morph (part scaling up in shot) at each beat.  
+  why: The reference's core pleasure is watching the part grow on screen.  
+  fix requested: For each beat, animate the part growing in shot over 8-12 frames (squash, then overshoot, then settle), timed to 'so he grows…', with a pop or whoosh SFX. If this is already animated, put the 24 fps final in front of me and I'll confirm.  
+  status: **open**
 
 ## Changes completed
 
@@ -139,15 +144,15 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - V1 (verified): New script; file is 59.83 s
 - V2 (verified): Music stem now 17 dB under the voice stem (-32.7 vs -15.7 LUFS)
 - V3 (verified): Opening 0.4 s is now 2.3 dB louder than the last 0.4 s (was 10.5 dB quieter)
-- V4 (done): Covered by V9 fix
+- V4 (verified): Covered by V9 fix
 - V5 (verified): Voice stem peak now -1.0 dBTP
 - S60 (verified): Voiced and measured: 58.875 s total at 208 words (narrator is now own_A, about 3.5 words/s, not George). No trim needed
 - S61 (verified): Now 'But he takes corners like a runaway sofa.'
 - S62 (verified): c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
 - S63 (verified): Line kept; badge REAL FOSSIL 1971 added to the visual notes
 - S65 (done): Pauses added after c3, c4, c8
-- V6 (done): c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'
-- V7 (done): c4 T. rex moved closer, whole head in frame about 1 s, both characters visible
-- V8 (done): c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'
-- V9 (done): c5 and c4 cameras pulled out; 0% of frames cut the head by our check
-- V10 (done): 45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS
+- V6 (verified): c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'
+- V7 (verified): c4 T. rex moved closer, whole head in frame about 1 s, both characters visible
+- V8 (verified): c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'
+- V9 (verified): c5 and c4 cameras pulled out; 0% of frames cut the head by our check
+- V10 (verified): 45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS

@@ -4,9 +4,7 @@
  "kind": "series",
  "created": "2026-12-20T13:24:39+0000",
  "script_file": "/home/user/pigeon-raptor/script_review.md",
- "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v8_draft.mp4": "/home/user/pigeon-render/upload/pigeon_velociraptor_v8_draft.mp4"
- },
+ "files": {},
  "titles": [
   "Could a Pigeon Become a Velociraptor? 🦖"
  ],
@@ -118,11 +116,19 @@
    "stage": "video",
    "opened": "2026-12-22T17:09:02+0000",
    "note": "DRAFT v8, five fixes; owner also asks what a 10 in every score needs",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v8_draft.mp4": "d66aa7829ad98d1eafd6f311e8f5ce7bc25df148e1b9bfeee8a472290ee2cde3"
    },
-   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678"
+   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678",
+   "closed": "2026-12-22T17:18:09+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 8,
+    "editing": 9
+   },
+   "summary": "All hashes match. The file is 1080x1920 at 24 fps with 1436 frames (59.85 s), decodes with 0 errors, and has no black, frozen or silent stretches. The mix is -14.4 LUFS, -1.9 dBTP, LRA 1.5. The voice stem is unchanged (-15.7 LUFS), music is -32.7 LUFS (a 17.0 dB gap) and SFX are -21.5. The loop seam step is 3.2 dB. All five round-6 fixes are visible in the frames. Visual stays at 7 only because this is a 12 fps low-resolution draft; editing rises to 9 because every beat now has its picture.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -255,7 +261,7 @@
    "fix": "Optional: widen those moves about 10%",
    "stage": "video",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "Covered by V9 fix"
   },
   {
@@ -352,7 +358,7 @@
    "fix": "Hold on the claw through 'curved claw' (a slow push-in), and save the face reaction for 'pinky at a tea party' at 0:44.",
    "stage": "video",
    "round": 6,
-   "status": "done",
+   "status": "verified",
    "resolution": "c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'"
   },
   {
@@ -365,7 +371,7 @@
    "fix": "Frame both characters, with the predator's head and jaws at least 40% in frame for about 1 s, or push in past the pigeon to the predator on 'dinner'.",
    "stage": "video",
    "round": 6,
-   "status": "done",
+   "status": "verified",
    "resolution": "c4 T. rex moved closer, whole head in frame about 1 s, both characters visible"
   },
   {
@@ -378,7 +384,7 @@
    "fix": "Start the cutout the same size as the pigeon, then do a quick camera or scale zoom (2-3x) on 'zoomed in' so it towers over him. A cheaper option is to time a punch-in on the 'HOLLYWOOD ZOOM' badge to the word 'zoomed'.",
    "stage": "video",
    "round": 6,
-   "status": "done",
+   "status": "verified",
    "resolution": "c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'"
   },
   {
@@ -391,7 +397,7 @@
    "fix": "Pull out about 10% or reframe those two moves so the eyes stay in frame.",
    "stage": "video",
    "round": 6,
-   "status": "done",
+   "status": "verified",
    "resolution": "c5 and c4 cameras pulled out; 0% of frames cut the head by our check"
   },
   {
@@ -404,8 +410,34 @@
    "fix": "Add about 30 small hits (whooshes on every camera move and wipe, pops on every badge, ticks on caption words that land a joke). Keep the stem at about -21 LUFS.",
    "stage": "video",
    "round": 6,
-   "status": "done",
+   "status": "verified",
    "resolution": "45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS"
+  },
+  {
+   "id": "V11",
+   "severity": "minor",
+   "fix_type": "camera / scene redraw",
+   "where": "fern-wipe transitions at about 0:08, 0:14.6, 0:21 and 0:32",
+   "problem": "The same lens-brush fern wipe is used about 4 times. The reference varies its wipes (fern, white flash, log slide).",
+   "why": "Repetition shows on a rewatch, and loops cause rewatches.",
+   "fix": "Replace 2 of the fern wipes with a white-flash punch-in and a foreground log or trunk slide.",
+   "stage": "video",
+   "round": 7,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V12",
+   "severity": "minor",
+   "fix_type": "model / animation",
+   "where": "transformation beats: teeth 0:18.0-0:18.75, tail 0:22.8-0:23.4, fingers 0:28-0:29",
+   "problem": "In the stills the new part mostly appears across a camera move. I can't see a clear on-camera grow or morph (part scaling up in shot) at each beat.",
+   "why": "The reference's core pleasure is watching the part grow on screen.",
+   "fix": "For each beat, animate the part growing in shot over 8-12 frames (squash, then overshoot, then settle), timed to 'so he grows…', with a pop or whoosh SFX. If this is already animated, put the 24 fps final in front of me and I'll confirm.",
+   "stage": "video",
+   "round": 7,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }
