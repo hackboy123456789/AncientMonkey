@@ -73,7 +73,7 @@ A(s_vineboom(1.3), 9, 66, .8); A(s_wind(2.4), 9, 66, .55); A(s_tick(), 9, 101, .
 # camera cuts, badges
 cuts = [(1, 50, 0), (2, 0, 1), (2, 34, 0), (2, 75, 0), (2, 120, 0), (3, 0, 1), (3, 60, 0), (3, 97, 0), (3, 146, 0), (3, 187, 0), (4, 0, 1), (4, 38, 0), (4, 73, 0), (4, 123, 0), (5, 0, 1), (5, 32, 0), (5, 76, 1), (6, 31, 0), (6, 85, 0), (7, 0, 1), (7, 47, 0), (7, 108, 0), (7, 166, 0), (7, 251, 0), (8, 0, 1), (8, 45, 0), (8, 86, 0), (9, 0, 1), (9, 45, 0)]
 for d, f, big in cuts: A(s_whoosh(.45 if big else .22, d % 2 == 0), d, f - (6 if big else 3), .55 if big else .32)
-for d, f in ((1, 83), (3, 161), (4, 97), (6, 113), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
+for d, f in ((1, 62), (3, 163), (3, 168), (4, 96), (6, 113), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
 S0 = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * S0)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-47)
 put(SFX, t_insects(DUR), 0, .07)
 
@@ -116,6 +116,16 @@ MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single st
 SFX *= dbg(-23 - integrated(SFX))
 t_ = np.arange(n_total) / SR; SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1))[None, :]      # full sound from the first sample, so the loop has no dip
 qk = SHOT[P[6]]['start'] + 204 / 24; hush = 1 - np.clip(np.minimum((t_ - qk - .62) / .04, (qk + 1.94 - t_) / .06), 0, 1) * .93; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence around the quack
+# effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+def env(x, w): return np.sqrt(uniform_filter1d(x ** 2, ns(w)) + 1e-12)
+lowS = np.stack([lp(c, 200, 2) for c in SFX]); lowM = np.stack([lp(c, 200, 2) for c in MUS]); hiS, hiM = SFX - lowS, MUS - lowM
+talk = np.zeros(n_total)
+for q in TL['shots']:
+    for l in q['lines']:
+        for w in l['words']: talk[max(0, ns(w[1] - .03)):ns(w[2] + .02)] = 1
+ve = maximum_filter1d(env(Vx, .06), ns(.12)); be = maximum_filter1d(env((hiS + hiM).mean(0), .03), ns(.05)); gb = np.where(talk > 0, np.clip(ve * dbg(-7) / be, .10, 1), 1.0); gb = uniform_filter1d(gb, ns(.035)); gl = uniform_filter1d(np.where(talk > 0, .62, 1.0), ns(.06))
+SFX = lowS * gl[None, :] + hiS * gb[None, :]; MUS = lowM * gl[None, :] + hiM * gb[None, :]
 mix = st(Vx) + MUS + SFX
 mix *= dbg(-14 - integrated(mix))
 mix = np.tanh(mix / 0.95) * 0.95
