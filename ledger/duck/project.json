@@ -31,6 +31,14 @@
    },
    "summary": "All round-1 issues are resolved. S1: 'Into a Spinosaurus' gives the climax its spoken reveal, and the hand-set SPY-nuh-SOR-us is right (good catch on the G2P). S2: 'mostly face' plus the cross-eyed pull-back lands instantly and replaces the weakest joke. S3: 'Go ahead. Ask him.' with the eye push-in gives the post-climax lull a hit. S4 is done. S5 is intentionally unchanged. S6: the narrower speed jumps are the right move, and the owner's listen will confirm them. On your questions: the name line helps d7 rather than slowing it, because it is the reveal the three 'And grows' pumps build to, and the 'Quack' subversion still lands since 'He opens his giant jaws to roar' plus the 0.5 s silence keep the setup intact. d3 is no longer a clear swipe point: at 9.3 s with an instant payoff it is now in line with the other beats, so no cut is needed. Total 59.17 s, at or under the 59.5 s limit. Facts unchanged and correct.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-22T23:43:49+0000",
+   "note": "Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new",
+   "status": "PENDING",
+   "script_sha": "dc9ad99b265c8ffe856b192fb55ba724ffeb472a979e37c1ce7beeadb72c9ea2"
   }
  ],
  "issues": [
