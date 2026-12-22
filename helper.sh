@@ -3,7 +3,7 @@
 cd "$(dirname "$(readlink -f "$0")")"; M=$1; shift; B=/opt/blender-dl/blender-4.2.23-linux-x64/blender; BR=duck-render
 if [ ! -x $B ]; then mkdir -p /opt/blender-dl; curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz | tar xJ -C /opt/blender-dl; fi
 ldconfig -p | grep -q libEGL.so.1 && which ffmpeg >/dev/null || { apt-get update -q >/dev/null 2>&1; apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 ffmpeg >/dev/null 2>&1; }
-[ ${M:0:5} = draft ] && A=".35 6" X="--step 2 --draft" R=12 || { A=".6667 16"; X=""; R=24; }
+[ ${M:0:5} = draft ] && A=".35 6" X="--step 2 --draft" R=12 || { A=".6667 16"; X="--blur"; R=24; }
 mkdir -p logs parts/$M frames_$M; export M B A X R BR; exec 9>.lock
 one() { c=$1; O=$PWD/frames_$M/$c; mkdir -p $O
   for t in 1 2 3 4 5 6; do (cd blender; $B -b --factory-startup -P crun.py -- $c $A $O $X > ../logs/h_$c.log 2>&1); grep -q "DONE $c" logs/h_$c.log && break; sleep 3; done
