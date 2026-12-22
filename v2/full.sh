@@ -8,7 +8,7 @@ need=""; ldconfig -p | grep -q libEGL.so.1 || need="libegl1 libegl-mesa0 libgl1-
 [ -z "$need" ] || apt-get install -y -q $need >/dev/null 2>&1 || { apt-get update -q >/dev/null 2>&1; apt-get install -y -q $need >/dev/null 2>&1; }
 cd "$(dirname "$0")"; mkdir -p logs full; export B
 one() {
-  IFS=: read S A E <<< "$1"; J=${S}_$(printf %04d $A); O=$PWD/frames_full/$J; mkdir -p $O; n=$((E-A))
+  IFS=: read S A E <<< "$1"; J=${S}_$(printf %04d $A); O=$PWD/frames_final9/$J; mkdir -p $O; n=$((E-A))
   for i in $(seq 1 20); do
     find $O -size 0 -name '*.png' -delete
     $B -b --factory-startup -P blender/run.py -- $S --range $A,$E --res 0.6667 --samples 8 --chunk 24 --out $O > logs/full_$J.log 2>&1
