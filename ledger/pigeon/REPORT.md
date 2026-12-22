@@ -4,7 +4,11 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 ## Final approval status
 
-**APPROVED: publishing allowed**
+**BLOCKED**
+
+- script: changed since approval -> needs re-review
+- rounds still pending: [8]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -28,6 +32,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 5 | script | 2026-12-22T14:22:28+0000 | APPROVE | script 8, humour 9, engagement 8 | voiced and measured 58.9 s; S61-S63 applied  |
 | 6 | video | 2026-12-22T16:33:06+0000 | APPROVE | visual 7, audio 8, editing 8 | DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting  |
 | 7 | video | 2026-12-22T17:09:02+0000 | APPROVE | visual 7, audio 8, editing 9 | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
+| 8 | script | 2026-12-22T17:21:02+0000 | PENDING |  | path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack  |
 
 ## Problems discovered / changes requested
 
@@ -98,7 +103,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[script r4 S64] MINOR** at c4: 'bread' twice in one sentence pair  
   why: Watch over-use  
   fix requested: Optional: 'Nothing to cut.'  
-  status: **open**
+  status: **done**, change made: kept, bread is the running gag
 - **[script r5 S65] MINOR** at c3, c4, c8, c10 punchlines: Only ~0.16 s after each punchline  
   why: Laugh beat gets stepped on  
   fix requested: Insert ~0.35 s after c3, c4 and c8 (total ~59.9 s); leave c10 tight for the loop  
@@ -150,6 +155,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - S61 (verified): Now 'But he takes corners like a runaway sofa.'
 - S62 (verified): c7 'Now he's an angry feather duster.' c8 'But no feather duster ever won a fight.'
 - S63 (verified): Line kept; badge REAL FOSSIL 1971 added to the visual notes
+- S64 (done): kept, bread is the running gag
 - S65 (done): Pauses added after c3, c4, c8
 - V6 (verified): c8 camera stays on the claws from 'grows' to 'ground'; face only at 'pinky'
 - V7 (verified): c4 T. rex moved closer, whole head in frame about 1 s, both characters visible
