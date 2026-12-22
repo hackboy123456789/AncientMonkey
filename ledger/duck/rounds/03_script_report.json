@@ -1,0 +1,40 @@
+{
+ "reviewer": "agent2-script",
+ "project": "duck",
+ "round": 3,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 8,
+  "humour": 9,
+  "engagement": 8
+ },
+ "summary": "The originality swaps are mostly upgrades. 'Floats like a marshmallow', then 'sinks like a piano' with a smashed chord, then 'a piano can't steer' is a better chain than before. 'Giant rudder' fits the steering problem more exactly. 'Taller than your mom' is accurate enough (spines ≥1.65 m, about adult height) and funny. 'To cool down. Or to look hot.' is clean wordplay, fine for 13+, and better than 'Probably showing off'. The frame-1 Spinosaurus shadow is a great visual promise. One regression blocks approval. d3's 'a fish who thinks he's lunch' is ambiguous by ear: 'he' can be heard as the fish itself, so the joke needs a second listen. It also removes the SIZE, which is the reason 'His flat bill can't hold that' makes sense, so the beat's problem-to-change logic is broken. d3 sits at 10.5-19.8 s, the retention zone, so it is worth one re-voiced line.",
+ "issues": [
+  {
+   "id": "S9",
+   "severity": "major",
+   "where": "d3_snout 'And his own lunch is a fish who thinks he's lunch. His flat bill can't hold that.'",
+   "problem": "(1) On first listen 'he' is ambiguous (the fish, or the duck?). The visual of the fish staring helps, but the line still has to land by ear in about 2 s. (2) Without a size, 'can't hold that' has nothing to refer to, so the reason for the snout change disappears.",
+   "why": "This is the problem setup for the first transformation, in the 10-20 s retention zone. A confused setup is exactly where people swipe.",
+   "fix": "\"And his own lunch is a fish bigger than he is. His flat bill can't hold that.\" (the same length, roughly ±0 s; our own wording, and the size is back). If you want to keep the eat-or-be-eaten gag: \"And his own lunch is a fish that's bigger than him. And hungrier.\" (needs a time check)."
+  },
+  {
+   "id": "S10",
+   "severity": "minor",
+   "where": "d6_sail 'To cool down. Or to look hot.'",
+   "problem": "It is family-friendly and funny. On facts, display is the leading idea and cooling is a weaker, older hypothesis, so presenting them as equal slightly overweights cooling.",
+   "why": "A pedantic point only, since the line is clearly a joke.",
+   "fix": "none required. Optional: order them as 'To look hot. Or maybe to cool down.' Not worth a re-voice."
+  },
+  {
+   "id": "S11",
+   "severity": "minor",
+   "where": "Swipe spot (as you asked, named even when approving)",
+   "problem": "After S9 is fixed, the most likely swipe is d8 at about 48.8-51 s, the 'So, can our giant duck still swim?' setup right after the Quack climax, before 'Go ahead. Ask him.' lands.",
+   "why": "Post-climax energy dips are typical. The eye push-in helps.",
+   "fix": "none required in the script. For the picture: start the push-in and a low rumble on 'fighting about it' rather than on 'Ask him', so the scene builds instead of resetting."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}

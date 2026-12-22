@@ -6,17 +6,17 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [3]
+- script: no APPROVE (latest REJECT)
+- rounds still pending: [4]
 - video: no APPROVE
 
 ## Scores (latest completed round)
 
 | | score |
 |---|---|
-| Script | 9/10 |
+| Script | 8/10 |
 | Humour | 9/10 |
-| Engagement | 9/10 |
+| Engagement | 8/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
 | Editing | n/a |
@@ -27,7 +27,8 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-22T20:33:17+0000 | FAILED |  |  issue 4 missing fix |
 | 2 | script | 2026-12-22T20:36:44+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
-| 3 | script | 2026-12-22T23:43:49+0000 | PENDING |  | Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new  |
+| 3 | script | 2026-12-22T23:43:49+0000 | REJECT | script 8, humour 9, engagement 8 | Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new  |
+| 4 | script | 2026-12-22T23:51:03+0000 | PENDING |  | S9 fixed: size is back in the fish line  |
 
 ## Problems discovered / changes requested
 
@@ -39,7 +40,19 @@ Project `duck` · created 2026-12-22T20:33:17+0000
   why: This is optional headroom, not a problem.  
   fix requested: none required. Optional: "So it becomes a crocodile snout, with teeth like traffic cones." (about −0.3 s), only if re-voicing d3 for another reason.  
   status: **open**
+- **[script r3 S9] MAJOR** at d3_snout 'And his own lunch is a fish who thinks he's lunch. His flat bill can't hold that.': (1) On first listen 'he' is ambiguous (the fish, or the duck?). The visual of the fish staring helps, but the line still has to land by ear in about 2 s. (2) Without a size, 'can't hold that' has nothing to refer to, so the reason for the snout change disappears.  
+  why: This is the problem setup for the first transformation, in the 10-20 s retention zone. A confused setup is exactly where people swipe.  
+  fix requested: "And his own lunch is a fish bigger than he is. His flat bill can't hold that." (the same length, roughly ±0 s; our own wording, and the size is back). If you want to keep the eat-or-be-eaten gag: "And his own lunch is a fish that's bigger than him. And hungrier." (needs a time check).  
+  status: **done**, change made: Line is now: And his own lunch is a fish bigger than he is. Voice redone, 59.17 s
+- **[script r3 S10] MINOR** at d6_sail 'To cool down. Or to look hot.': It is family-friendly and funny. On facts, display is the leading idea and cooling is a weaker, older hypothesis, so presenting them as equal slightly overweights cooling.  
+  why: A pedantic point only, since the line is clearly a joke.  
+  fix requested: none required. Optional: order them as 'To look hot. Or maybe to cool down.' Not worth a re-voice.  
+  status: **open**
+- **[script r3 S11] MINOR** at Swipe spot (as you asked, named even when approving): After S9 is fixed, the most likely swipe is d8 at about 48.8-51 s, the 'So, can our giant duck still swim?' setup right after the Quack climax, before 'Go ahead. Ask him.' lands.  
+  why: Post-climax energy dips are typical. The eye push-in helps.  
+  fix requested: none required in the script. For the picture: start the push-in and a low rumble on 'fighting about it' rather than on 'Ask him', so the scene builds instead of resetting.  
+  status: **open**
 
 ## Changes completed
 
-_none yet_
+- S9 (done): Line is now: And his own lunch is a fish bigger than he is. Voice redone, 59.17 s
