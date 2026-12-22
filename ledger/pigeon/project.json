@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-20T13:24:39+0000",
  "script_file": "/home/user/pigeon-raptor/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor.mp4": "/home/user/pigeon-render/upload/pigeon_velociraptor.mp4"
+ },
  "titles": [
   "Could a Pigeon Become a Velociraptor? 🦖"
  ],
@@ -145,6 +147,17 @@
    },
    "summary": "All path-to-10 changes landed and the trims hold up. c9 is motivated, c7 has its everyday comparison, the feathered raptor pack fixes the 75 Ma accuracy risk. 'Fight' in c8, c9, c10 works as a deliberate chain.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 9,
+   "stage": "video",
+   "opened": "2026-12-22T19:56:13+0000",
+   "note": "",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor.mp4": "ba52103d451762d0acf928b38b32ca96645a3615602156fbe1a43372358295b4"
+   },
+   "script_sha": "84d2650378e755beb8478311a3aeccd6ffadf96b43af94aee3646c62c0243245"
   }
  ],
  "issues": [

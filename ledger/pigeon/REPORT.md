@@ -6,6 +6,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 **BLOCKED**
 
+- rounds still pending: [9]
 - video: files changed or added since approval -> needs re-review
 - video: built from a different script version than the approved one -> needs re-review
 
@@ -32,6 +33,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 6 | video | 2026-12-22T16:33:06+0000 | APPROVE | visual 7, audio 8, editing 8 | DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting  |
 | 7 | video | 2026-12-22T17:09:02+0000 | APPROVE | visual 7, audio 8, editing 9 | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
 | 8 | script | 2026-12-22T17:21:02+0000 | APPROVE | script 9, humour 9, engagement 9 | path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack  |
+| 9 | video | 2026-12-22T19:56:13+0000 | PENDING |  |   |
 
 ## Problems discovered / changes requested
 
