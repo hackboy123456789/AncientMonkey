@@ -4,3 +4,10 @@ logs/
 voice/seg/
 look/*
 !look/duck_*.png
+prev/
+out/
+audio/*.wav
+frames_*/
+parts/
+.lock
+wipes/

@@ -14,6 +14,7 @@ MOOD = {
  'morning': dict(sky=[(-.10, '#f3c27a'), (.04, '#ffdc9c'), (.18, '#ffd0a0'), (.45, '#a9cbd6'), (.85, '#6ba6cf')], key=(75, 22, 5.2, '#ffc878'), fill=(1.2, '#a9c9f0'), water=('#5f9a9a', 1.0), sand=('#e0b678', '#a87848'), fog=(7, 60, .70), expo=.15, cloud=('#fff1d8', .7)),
  'sunset': dict(sky=[(-.10, '#c8486a'), (.02, '#ff9a5c'), (.12, '#ff7f7a'), (.32, '#c85fa6'), (.60, '#6a4bb0'), (.95, '#2f2f80')], key=(158, 13, 5.5, '#ff9550'), fill=(2.3, '#ffc9b8'), water=('#3a3470', 1.0), sand=('#c58068', '#7a4a55'), fog=(8, 60, .72), expo=.25, cloud=('#ffc08a', .95)),
  'storm':  dict(sky=[(-.10, '#2c3d4e'), (.03, '#6f8d98'), (.14, '#48606f'), (.4, '#283849'), (.9, '#141d2b')], key=(140, 38, 3.6, '#bfe0ff'), fill=(1.35, '#9fbce6'), water=('#24404c', 1.0), sand=('#6d6a62', '#43433f'), fog=(7, 45, .80), expo=.35, cloud=('#0f1722', .95)),
+ 'evening': dict(sky=[(-.10, '#4f6fa0'), (.03, '#f0b9a0'), (.12, '#b99cc8'), (.35, '#5f7fc4'), (.9, '#24407f')], key=(65, 26, 3.8, '#ffd2a6'), fill=(1.8, '#8fb0ff'), water=('#3f5f9c', 1.0), sand=('#a99a9c', '#6a6478'), fog=(8, 60, .72), expo=.25, cloud=('#ffd9cc', .8)),
  'desert': dict(sky=[(-.10, '#e58b3c'), (.03, '#ffd08a'), (.16, '#ffb765'), (.45, '#f08c48'), (.9, '#c45a34')], key=(70, 30, 5.6, '#ffd9a0'), fill=(1.2, '#ffa870'), water=None, sand=('#f0a856', '#c06f30'), fog=(9, 70, .80), expo=.1, cloud=('#ffe2b0', .25)),
  'deep':   dict(sky=[(-.30, '#052a4c'), (-.05, '#0a4a78'), (.15, '#1577a8'), (.45, '#3fb6cf'), (.9, '#c6fbf2')], key=(30, 70, 3.4, '#bff6ff'), fill=(1.9, '#a8dcf0'), water=None, sand=('#7fa89a', '#3f6f78'), fog=(2.6, 17, .93), expo=.25, cloud=('#ffffff', 0)),
 }
@@ -35,7 +36,7 @@ def make(mood, half=3.2, near=-8, bend=0.0, seed=3, plants=1.0, ws=1.0, pond=Non
     q = MOOD[mood]; sc = bpy.context.scene; rng = random.Random(seed); jungle2.SKY[:] = q['sky']; az, el, e, col = q['key']
     jungle2.sky2(); cl = [n for n in sc.world.node_tree.nodes if n.type == 'MIX'][0]; cl.inputs[7].default_value = lin(q['cloud'][0]); mu = [n for n in sc.world.node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY'][0]
     k = sc.world.node_tree.nodes.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = q['cloud'][1]; sc.world.node_tree.links.new(mu.outputs[0], k.inputs[0]); sc.world.node_tree.links.new(k.outputs[0], cl.inputs[0])
-    s = sun(az, el, e, col, 3.0); fill(az + 180, 30, *q['fill']); S1, S2 = C3(q['sand'][0]), C3(q['sand'][1])
+    s = sun(az, el, e, col, 3.0); s.name = 'keysun'; fill(az + 180, 30, *q['fill']).name = 'fillsun'; S1, S2 = C3(q['sand'][0]), C3(q['sand'][1])
     fb = lambda x, y, f, o=3: noise.fractal(Vector((x * f, y * f, seed)), 1.0, 2.0, o); mid = lambda y: bend * math.sin(y * .10) * 3
     def H(x, y):
         if pond: r = math.hypot(x, y); return .035 * fb(x, y, .8) * ss(pond, pond * 3, r) + .10 * ss(2, 8, r) * (fb(x, y, .25) + .6) - .035 * (1 - ss(pond * .55, pond * 1.05, r))
@@ -101,9 +102,9 @@ def ripples(x, y, z, radii, col='#ffffff', a=.7, sq=1.0, seed=1):
         i0 = len(V_)
         for i in range(n):
             t = i / n * math.tau; b = 1 + .05 * noise.noise(Vector((math.cos(t) * 2, math.sin(t) * 2, seed + r * 9))); k = a * (.45 + .55 * ss(-.2, .3, noise.noise(Vector((math.cos(t) * 3, math.sin(t) * 3, seed + r * 5)))))
-            for d, o in ((-1, 0), (0, k), (1, 0)): q = r * b + d * w; V_.append((x + q * math.cos(t), y + q * math.sin(t) * sq, z + .004)); C_.append((o,) * 3)
+            for d, o in ((-1, 0), (0, k), (1, 0)): q = r * b + d * w; V_.append((q * math.cos(t), q * math.sin(t) * sq, 0)); C_.append((o,) * 3)
         F_ += [(i0 + i * 3 + j, i0 + ((i + 1) % n) * 3 + j, i0 + ((i + 1) % n) * 3 + j + 1, i0 + i * 3 + j + 1) for i in range(n) for j in (0, 1)]
-    noshadow(raw(f'fx_rip{x:.2f}{y:.2f}', V_, F_, C_, glow('foam', col, 1.0), None))
+    o = noshadow(raw(f'fx_rip{x:.2f}{y:.2f}{seed}', V_, F_, C_, glow('foam', col, 1.0), None)); o.location = (x, y, z + .004); return o
 
 
 def rays(at, n, L_, spread, wd, col, k, lean=(.25, .1), seed=2, name='ray'):
@@ -116,4 +117,4 @@ def rays(at, n, L_, spread, wd, col, k, lean=(.25, .1), seed=2, name='ray'):
 
 
 def balls(name, pts, mat, seg=10):
-    for i, (p, r) in enumerate(pts): noshadow(sphere(f'fx_{name}{i}', p, (r,) * 3 if not isinstance(r, tuple) else r, mat, None, seg))
+    return [noshadow(sphere(f'fx_{name}{i}', p, (r,) * 3 if not isinstance(r, tuple) else r, mat, None, seg)) for i, (p, r) in enumerate(pts)]

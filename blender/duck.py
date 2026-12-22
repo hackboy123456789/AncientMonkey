@@ -46,7 +46,7 @@ def sailcol(u, v):
 
 
 # ------------------------------------------------------------------ head (shared by both forms)
-def head(name, par, snout=0.0, jaw=4.0):
+def head(name, par, snout=0.0, jaw=4.0, both=False):
     """snout 0: duck bill. >0: crocodile snout of that length factor (1 = 'mostly face'). Returns dict of pivots."""
     SK, HR = skinm(), hornm(); out = {}
     h = par
@@ -59,15 +59,16 @@ def head(name, par, snout=0.0, jaw=4.0):
     paint(sk, hc)
     coat(name + '_hc', [sk], h, hc, (-1, 0, -.35), L=.0165, W=.0064, gap=.0043, lift=5, curl=.2, seed=12, tip=.10, mat=irimat(), keep=lambda p: p.x < .040 and not (p.x > -.016 and abs(p.y) > .027 and p.z > -.010))
     NO = pbr('nostril', '#2a1a10', rough=.5)
-    if not snout:
+    if not snout or both:
         bk = empty(name + '_bill', (.043, 0, -.013), h); lo = empty(name + '_billlo', (0, 0, -.006), bk); lo.rotation_euler = (0, R(jaw), 0)
         up = limb(name + '_bup', [(-.012, 0, .008), (.016, 0, .003), (.045, 0, -.007), (.074, 0, -.0065), (.088, 0, -.003)], [(.0225, .0165), (.0205, .0108), (.0245, .0066), (.0275, .0056), (.0200, .0044)], HR, bk, seg=36)
         bc = lambda p: mix(mix(BILL, C3('#ffd45c'), ss(.02, .07, p.x) * .5), BILL2, ss(-.001, -.010, p.z + .11 * p.x) * .6)
         paint(up, lambda p: C3('#3a3226') if p.x > .083 and abs(p.y) < .0085 and p.z > -.006 else bc(p))
         paint(limb(name + '_blo', [(-.010, 0, -.002), (.020, 0, -.004), (.050, 0, -.0095), (.078, 0, -.008)], [(.0185, .006), (.0170, .0050), (.0215, .0040), (.0190, .0032)], HR, lo, seg=30), lambda p: mix(BILL2, ORNG, .5) if p.z < -.002 - .09 * p.x else MOUTH)
         for sd in (1, -1): sphere(f'{name}_nos{sd}', (.026, .0092 * sd, .0085), (.0058, .0021, .0026), NO, bk, 14, rot=(0, R(16), 0))
-        out['bill'], out['jaw'] = bk, lo; tipx = .13
-    else:
+        out['bill'], out['billjaw'] = bk, lo
+        if not snout: out['jaw'] = lo
+    if snout:
         L_ = .30 * snout; sn = empty(name + '_snout', (.030, 0, -.010), h); q = lambda x: x * L_ / .30
         up_ = [(-.014, .010, .046, .038), (.040, .010, .034, .028), (.110, .003, .0235, .0185), (.185, -.001, .0185, .0150), (.225, .001, .0195, .0155), (.262, .002, .0265, .0185), (.292, -.003, .0180, .0130)]
         lo_ = [(-.014, -.010, .042, .019), (.040, -.012, .031, .0145), (.110, -.012, .0205, .0110), (.185, -.013, .0160, .0095), (.225, -.014, .0180, .0100), (.262, -.014, .0235, .0110), (.284, -.012, .0140, .0080)]
@@ -90,7 +91,11 @@ def head(name, par, snout=0.0, jaw=4.0):
                 if x2 < .272:
                     y2 = float(np.interp(x2, [r[0] for r in lo_], [r[2] for r in lo_])) * .86; big = 1 + .6 * math.exp(-((x2 - .262) / .02) ** 2); cone(f'{name}_tl{sd}{k}', .0040 * big ** .6, .0004, .0145 * big * rng.uniform(.88, 1.1), (q(x2), y2 * sd, float(np.interp(x2, [r[0] for r in lo_], [r[1] + r[3] for r in lo_])) - .0045), IV, jw, 10, rot=(R(-14 * sd), 0, 0))
             sphere(f'{name}_nos{sd}', (q(.128), .0150 * sd, .0155), (.0075, .0030, .0036), NO, sn, 14, rot=(R(-25 * sd), 0, 0))
-        out['snout'], out['jaw'] = sn, jw; tipx = .33 * snout
+        out['snout'], out['jaw'] = sn, jw; CO, CW = pbr('tcone', '#ff6a13', rough=.4, spec=.4), pbr('tconew', '#fbfbf6', rough=.5); out['cones'] = []          # the traffic-cone gag, hidden until asked for
+        for sd in (1, -1):
+            for k in range(6):
+                x = .075 + .036 * k; e = empty(f'{name}_tc{sd}{k}', (q(x), float(np.interp(x, [r[0] for r in lo_], [r[2] for r in lo_])) * .80 * sd, -.001), jw); e.scale = (.001,) * 3; h_ = .040
+                box(e.name + 'b', (.024, .024, .003), (0, 0, .0015), CO, e); cone(e.name + 'c', .0095, .0022, h_, (0, 0, .002), CO, e, 18); cone(e.name + 'w', .0073, .0052, h_ * .26, (0, 0, .002 + h_ * .36), CW, e, 18); out['cones'].append(e)
     LID = pbr(name + '_lidm', '#0f5a3f', rough=.5, spec=.35); out['gaze'], out['lids'], out['eyes'] = [], [], []
     for sd in (1, -1):
         e = empty(f'{name}_eye{sd}', (.0130, .0325 * sd, .0190), h); e.scale = (1.28,) * 3
@@ -128,7 +133,7 @@ def webfoot(name, par, size=1.0, claws=False):
 
 # ------------------------------------------------------------------ small duck, may already own a snout / tail / sail
 class Duck(Look):
-    def __init__(s, name='dk', loc=(0, 0, 0), heading=0, snout=0.0, tail=0.0, sail=0.0, jaw=4.0, scale=1.0):
+    def __init__(s, name='dk', loc=(0, 0, 0), heading=0, snout=0.0, tail=0.0, sail=0.0, jaw=4.0, scale=1.0, both=False):
         SK = skinm(); s.name = name; s.root = empty(name, loc, rot=(0, 0, R(heading))); s.root.scale = (scale,) * 3; s.body = b = empty(name + '_body', (0, 0, .145), s.root)
         def field(p):
             c = mix(GREY, PALE, ss(-.01, -.07, p.z)); c = mix(c, BACK, ss(.045, .085, p.z) * ss(.09, .03, p.x)); c = mix(c, c * .86, ss(.3, .8, math.sin((p.x + .4 * p.z) * 330) * .5 + .5) * ss(-.05, .0, p.z) * .7)
@@ -150,7 +155,7 @@ class Duck(Look):
             blades(w.name + '_prim', w, [((-.095 + .008 * k, sd * (.034 - .0016 * k), -.026 + .009 * k), (-1, -.16 * sd, .10 + .05 * k), (0, sd, .05), .098 - .007 * k, .022, lambda t, k=k: mix(mix(BACK, BLACK, .35), BLACK, ss(.3, .9, t) * .7)) for k in range(6)]); s.wings.append(w)
         # rump: white fan + the two famous curls
         s.fan = empty(name + '_fan', (-.195, 0, .058), b)
-        if not tail:
+        if not tail or both:
             blades(name + '_fan_m', s.fan, [((-.005, .004 * k, -.002 * abs(k)), (-math.cos(R(9 * k)), math.sin(R(9 * k)), .22), (0, 0, 1), .085 - .004 * abs(k), .024, lambda t: mix(PALE, GREY, t * .5)) for k in sorted(range(-4, 5), key=lambda q: -abs(q))])
             for sd in (1, -1):
                 a0 = [(-.004 - .030 * math.sin(a), .010 * sd, .012 + .022 - .024 * math.cos(a)) for a in [i / 15 * R(300) for i in range(16)]]
@@ -159,7 +164,7 @@ class Duck(Look):
         s.neck = empty(name + '_neck', (.108, 0, .052), b); off = Vector((.108, 0, .052)); nf = lambda p: field(p + off)
         nk = limb(name + '_neckm', [(-.030, 0, -.035), (.004, 0, .000), (.026, 0, .055), (.030, 0, .110)], [(.058, .058), (.056, .055), (.038, .038), (.037, .036)], SK, s.neck, seg=40, n_per=9); paint(nk, nf)
         coat(name + '_nc', [nk], s.neck, nf, lambda p: (-.30 if p.x < .02 else .1, 0, -1), L=.026, W=.0085, gap=.0058, lift=7, curl=.14, seed=9, keep=lambda p: p.z < .118, tip=.10, mat=irimat())
-        s.head = empty(name + '_head', (.040, 0, .138), s.neck); s.hd = head(name, s.head, snout, jaw)
+        s.head = empty(name + '_head', (.040, 0, .138), s.neck); s.hd = head(name, s.head, snout, jaw, both); s.bz = .145
         # legs
         s.legs = {}
         for sd in (1, -1):
@@ -193,7 +198,7 @@ class Spino(Look):
             n = p.x * .75 + p.z * .66; c = mix(c, CHEST2, ss(.62, .70, n)); c = mix(c, RING, ss(.725, .735, n)); return mix(c, mix(GREEN, GREEN2, .3), ss(.785, .795, n))
         tor = limb(name + '_torso', [(-.46, 0, .02), (-.22, 0, .02), (.05, 0, .0), (.32, 0, .0), (.54, 0, .06), (.70, 0, .19), (.79, 0, .36), (.86, 0, .50)], [(.10, .125), (.165, .195), (.205, .235), (.190, .215), (.135, .155), (.095, .105), (.072, .078), (.062, .064)], SK, b, seg=48, n_per=8); paint(tor, field)
         coat(name + '_bc', [tor], b, field, lambda p: (-1, 0, -.35) if p.x < .5 else (-.6, 0, -1), L=.072, W=.034, gap=.0195, lift=6, curl=.35, seed=2, edge=.16, keep=lambda p: p.x < .85)
-        s.neck = empty(name + '_neck', (.84, 0, .47), b); s.head = empty(name + '_head', (.045, 0, .085), s.neck); s.head.scale = (1.72,) * 3; s.hd = head(name, s.head, 1.0, jaw)
+        s.neck = empty(name + '_neck', (.84, 0, .47), b); s.head = empty(name + '_head', (.045, 0, .085), s.neck); s.head.scale = (1.72,) * 3; s.hd = head(name, s.head, 1.0, jaw); s.bz = .50
         s.tail = paddle(name, b, (-.42, 0, .02), 1.40, .135, .27)
         zb = lambda x: float(np.interp(x, (-.46, -.22, .05, .32, .54), (.13, .20, .225, .205, .205)))
         fin(name + '_sail_m', b, lambda u: Vector((-.40 + .90 * u, 0, zb(-.40 + .90 * u) - .03)), lambda u: .50 * (.22 + .78 * math.sin(math.pi * min(1, max(0, (u + .08) / 1.13))) ** .75), 15, sailcol, spine=.0105, lean=-.05, wave=.016, per=10, nv=26)
@@ -253,7 +258,7 @@ class Croc:
             for v in p_.data.vertices: q = v.co.normalized(); t = q - d.normalized() * q.dot(d.normalized()); side = Vector((-d.y, d.x, 0)).normalized(); v.co = (d.normalized() * q.dot(d.normalized()) + t - side * t.dot(side) * .62).normalized() * .0614
             look2.cap(e.name + '_g', .0630, d + Vector((.0, -.1 * sd, .38)), 7, emission('eye_hl2', '#ffffff', 2.2), e, 14, 3); lid = look2.cap(e.name + '_lid', .0650, (-.35, .1 * sd, .95), 72, pbr('crocbrow', '#4a5630', rough=.45, spec=.45), e, 32, 10)
             sphere(f'{name}_nos{sd}', (1.17, .055 * sd, .105), (.045, .036, .032), pbr('crocbrow', '#4a5630', rough=.45, spec=.45), u, 18); sphere(f'{name}_noh{sd}', (1.185, .060 * sd, .128), (.020, .015, .012), pbr('nostril', '#2a1a10', rough=.5), u, 14)
-        s.body = empty(name + '_bd', (0, 0, 0), s.root); BM = scale_mat('crocbody', '#56633a', cells=11)                                                                  # long back with two rows of plates
+        s.body = empty(name + '_bd', (0, 0, 0), s.root); s.eyes = [bpy.data.objects[f'{name}_eye{q}'] for q in (1, -1)]; s.brow = [bpy.data.objects[f'{name}_eye{q}_lid'] for q in (1, -1)]; BM = scale_mat('crocbody', '#56633a', cells=11)                                                                  # long back with two rows of plates
         prof = [(-.05, .27, .20), (-.5, .36, .27), (-1.1, .42, .30), (-1.8, .36, .27), (-2.5, .22, .20), (-3.3, .10, .14), (-4.1, .02, .04)]; limb(name + '_trunk', [(x, 0, -.04) for x, _, _ in prof], [(a, c) for _, a, c in prof], BM, s.body, seg=34, n_per=8)
         for k in range(34):
             x = -.30 - .108 * k; w, z = [float(np.interp(-x, [-q[0] for q in prof], [q[j] for q in prof])) for j in (1, 2)]
@@ -293,3 +298,89 @@ def ring(name, par, loc, R_=.14, r=.040, rot=(0, 0, 0)):
         for j in range(m): b = j / m * math.tau; V_.append(((R_ + r * math.cos(b)) * math.cos(a), (R_ + r * math.cos(b)) * math.sin(a), r * math.sin(b))); C_.append(c)
     F_ = [(i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m) for i in range(n) for j in range(m)]
     o = raw(name, V_, F_, C_, vmat('rubber', rough=.22, spec=.6), par); o.location = loc; o.rotation_euler = [R(a) for a in rot]; return o
+
+
+# ------------------------------------------------------------------ bones: hang on the same pivots, so they move with him. shape key 'thick'
+def skeleton(d, mat, big=False, thick=0.0, sail=1.0, tail=1.0, snout=.9):
+    n = d.name; out = []; k_ = 1.0 if big else .33
+    def bone(nm, pts, r, par, seg=10):
+        o = tube(f'{n}_B{nm}', [tuple(p) for p in pts], [r * (1.35 if i in (0, len(pts) - 1) else .9) for i in range(len(pts))], mat, par, seg); o.shape_key_add(name='Basis'); kb = o.shape_key_add(name='thick'); me = o.data
+        for v, q in zip(me.vertices, kb.data): q.co = v.co + v.normal * r * 1.35
+        kb.value = thick; out.append(o); return o
+    b = d.body; r0 = .021 * k_
+    if big: sp = [(-.46, 0, .06), (-.22, 0, .12), (.05, 0, .12), (.32, 0, .11), (.54, 0, .14), (.70, 0, .24), (.79, 0, .38), (.88, 0, .53)]; ribs = [(x, .145, .20, .11) for x in np.linspace(-.10, .52, 9)]; L_, H_, tz, tx = 1.40, .50, .02, -.42
+    else: sp = [(-.17, 0, .042), (-.08, 0, .050), (.02, 0, .050), (.10, 0, .058)]; ribs = [(x, .068, .060, .046) for x in np.linspace(-.075, .085, 8)]; L_, H_, tz, tx = .46 * tail, .185 * sail, .035, -.17
+    cp = catmull(sp, 7); bone('spine', cp, r0 * 1.2, b, 12)
+    for i, p in enumerate(cp[::2]): out.append(sphere(f'{n}_Bv{i}', tuple(p), (r0 * 1.1, r0 * 1.75, r0 * 1.75), mat, b, 12))
+    for i, (x, ry, rz, z0) in enumerate(ribs):
+        for sd in (1, -1): a_ = [R(80 - 150 * j / 9) for j in range(10)]; bone(f'rib{i}{sd}', [(x - .25 * rz * j / 9, math.cos(a) * ry * sd, z0 - rz * .95 + math.sin(a) * rz) for j, a in enumerate(a_)], r0 * .55, b, 8)
+    if tail:
+        zt = lambda x: -.05 * math.sin(math.pi * x / L_) * L_ * 1.2 + .10 * L_ * (x / L_) ** 2; m = 17
+        for i in range(m):
+            u = i / (m - 1); x = L_ * u; out.append(sphere(f'{n}_Bt{i}', (tx - x, 0, tz + zt(x)), (L_ / m * .40, r0 * (1.8 - 1.3 * u), r0 * (1.8 - 1.3 * u)), mat, b, 10)); h = (.27 if big else .11) * (.1 + .9 * math.sin(math.pi * min(1, .08 + .86 * u))) * .85
+            if 1 < i < m - 1: bone(f'tn{i}', [(tx - x, 0, tz + zt(x)), (tx - x - h * .3, 0, tz + zt(x) + h)], r0 * .42, b, 7); bone(f'tc{i}', [(tx - x, 0, tz + zt(x)), (tx - x - h * .25, 0, tz + zt(x) - h * .7)], r0 * .38, b, 7)
+    if sail:
+        X = np.linspace(-.40, .50, 13) if big else np.linspace(-.165, .09, 10)
+        for i, x in enumerate(X):
+            u = i / (len(X) - 1); h = H_ * (.26 + .74 * math.sin(math.pi * min(1, max(0, (u + .09) / 1.14))) ** .78); z = float(np.interp(x, [p.x for p in cp], [p.z for p in cp])); bone(f'sl{i}', [(x, 0, z), (x - .02 * h, 0, z + h * .5), (x - .05 * h, 0, z + h)], r0 * .62, b, 8)
+    if not big: bone('neck', catmull([(-.01, 0, .004), (.006, 0, .03), (.026, 0, .075), (.034, 0, .125)], 5), r0 * 1.1, d.neck, 10)
+    h = d.head; sk = sphere(n + '_Bskull', (-.004, 0, .002), (.046, .036, .037), mat, h, 28); out.append(sk); q = .30 * snout; j = d.hd['jaw'] if 'snout' in d.hd else h
+    out.append(limb(n + '_Bup', [(.02, 0, .0), (.07 + .1 * q, 0, -.002), (.03 + q * .75, 0, -.008), (.03 + q, 0, -.012)], [(.028, .019), (.017, .012), (.013, .009), (.015, .010)], mat, h, seg=18)); jj = empty(n + '_Bjaw', (.03, 0, -.022), h); d.bjaw = jj
+    for sd in (1, -1): out.append(limb(f'{n}_Blo{sd}', [(-.03, .026 * sd, .0), (q * .35, .014 * sd, -.010), (q * .92, .006 * sd, -.010)], [(.005, .009), (.0045, .007), (.0065, .006)], mat, jj, seg=12)); out.append(sphere(f'{n}_Bso{sd}', (.012, .0275 * sd, .014), (.018, .012, .018), pbr('socket', '#1b120c', rough=1) if big else pbr('socketx_nofog', '#04203a', rough=1), h, 20))
+    for sd in (1, -1):
+        for i in range(11): x = .05 + (q - .04) * i / 10; out.append(cone(f'{n}_Bq{sd}{i}', .0036, .0004, .015 * (1.5 if i > 8 else 1), (x, .0125 * sd, -.010), mat, h, 8, rot=(R(180), 0, 0))); out.append(cone(f'{n}_Bw{sd}{i}', .0032, .0004, .012, (x - .02, .0095 * sd, -.006), mat, jj, 8))
+    for sd, (pv, ft) in d.legs.items():
+        P = [(0, 0, .04), (.07, .02 * sd, -.19), (-.01, .02 * sd, -.33), (.03, .02 * sd, -.45)] if big else [(0, 0, .01), (.004, 0, -.038), (.002, 0, -.094)]
+        for i in range(len(P) - 1): bone(f'lg{sd}{i}', [Vector(P[i]).lerp(Vector(P[i + 1]), t) for t in (0, .15, .5, .85, 1)], r0 * (1.5 - .25 * i), pv, 12)
+        for i, a in enumerate((-.58, 0, .58)): l_ = .22 if big else .060; bone(f'to{sd}{i}', [(0, 0, .004), (math.cos(a) * l_ * .5, math.sin(a) * l_ * .5, .006 * (3 if big else 1)), (math.cos(a) * l_, math.sin(a) * l_, .002)], r0 * .8, ft, 8)
+    if big:
+        for sd, a in zip((1, -1), d.arms): bone(f'ar{sd}', [(-.02, 0, .03), (0, .01 * sd, -.06), (.03, .03 * sd, -.17), (.11, .03 * sd, -.25)], r0 * 1.0, a, 10); [bone(f'fi{sd}{i}', [(.10, .03 * sd + dy * .5, -.245), (.17, .03 * sd + dy, -.29), (.20, .03 * sd + dy, -.38)], r0 * .6, a, 8) for i, dy in enumerate((-.03, 0, .03))]
+    d.bones = out; d.thick = [o.data.shape_keys.key_blocks['thick'] for o in out if o.data.shape_keys]; return out
+
+
+def flesh(d):
+    """Every mesh of the living animal (not the bones)."""
+    B = {o.name for o in getattr(d, 'bones', [])}; return [o for o in d.root.children_recursive if o.type == 'MESH' and o.name not in B]
+
+
+# ------------------------------------------------------------------ frog scientist: lab coat, round glasses, a paper to throw
+class Frog:
+    def __init__(s, name, loc=(0, 0, 0), heading=0, col='#6fae3c', scale=1.0):
+        SK = vmat('frogskin', rough=.35, spec=.5, fine=.3, fscale=90); G, G2, W_ = C3(col), C3(col) * .55, C3('#f0ecc8'); CT = pbr('labcoat', '#f7f7f4', rough=.8); s.root = empty(name, loc, rot=(0, 0, R(heading))); s.root.scale = (scale,) * 3; s.body = b = empty(name + '_body', (0, 0, .10), s.root)
+        fc = lambda p: mix(mix(G, W_, ss(-.01, -.045, p.z)), G2, ss(.35, .45, noise.noise(p * 38) + .1) * ss(.0, .02, p.z)); paint(limb(name + '_t', [(0, 0, -.05), (0, 0, .0), (.006, 0, .055)], [(.058, .052), (.064, .060), (.044, .044)], SK, b, seg=28, up=(1, 0, 0)), lambda p: mix(G, W_, ss(.01, .04, p.x)))
+        V_, F_ = [], []; n = 40                                                                        # open coat, lapels
+        for i, (z, r, o_) in enumerate(((.060, .052, 24), (.03, .066, 26), (-.02, .078, 30), (-.075, .092, 36))):
+            for j in range(n + 1): a = R(o_ + (360 - 2 * o_) * j / n); V_.append((math.cos(a) * r * .95, math.sin(a) * r, z + .004 * math.sin(a * 7) * (i > 2)))
+        F_ = [(i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j + 1, (i + 1) * (n + 1) + j) for i in range(3) for j in range(n)]; raw(name + '_coat', V_, F_, [(1, 1, 1)] * len(V_), CT, b)
+        for sd in (1, -1): box(f'{name}_lap{sd}', (.004, .020, .040), (.050, .024 * sd, .038), CT, b, rot=(R(18 * sd), R(-18), R(20 * sd)))
+        box(name + '_pen', (.004, .004, .022), (.058, -.040, .012), pbr('pen', '#d23a2e', rough=.4), b); s.head = h = empty(name + '_head', (.010, 0, .078), b)
+        hd = sphere(name + '_h', (.008, 0, .014), (.062, .070, .040), SK, h, 36); paint(hd, fc); tube(name + '_lip', [(.008 + .0625 * math.cos(a), .0705 * math.sin(a), .008 - .010 * math.sin(abs(a)) ** 2) for a in [R(-88 + 176 * i / 24) for i in range(25)]], [.0022] * 25, pbr('froglip', '#2f4a1a', rough=.5), h, 8); s.mouth = sphere(name + '_mo', (.058, 0, .000), (.014, .030, .016), pbr('mouthd', '#5a1220', rough=.5), h, 20); s.mouth.scale = (.001,) * 3
+        s.eyes = []; GL = pbr('specs', '#1a1a1c', rough=.25, spec=.6)
+        for sd in (1, -1):
+            e = empty(f'{name}_eye{sd}', (.018, .036 * sd, .050), h); g, l = look2.eyeball(e.name, e, .024, sd, '#e2b22c', pbr(name + '_lidm', col, rough=.4, spec=.5), turn=20); l.rotation_euler = (0, R(float(lid_ang(.35))), 0); s.eyes.append(e); rr = .027
+            tube(e.name + '_gl', [(.022, math.cos(a) * rr, math.sin(a) * rr) for a in [i / 28 * math.tau for i in range(29)]], [.0024] * 29, GL, e, 8, rot=(0, 0, R(12 * sd)))
+        tube(name + '_br', [(.043, -.010, .052), (.045, 0, .055), (.043, .010, .052)], [.0022] * 3, GL, h, 8); s.arms = []
+        for sd in (1, -1):
+            a = empty(f'{name}_arm{sd}', (.004, .056 * sd, .030), b); paint(limb(a.name + '_s', [(0, 0, 0), (.02, .010 * sd, -.030), (.052, .010 * sd, -.040)], [.021, .020, .018], vmat('coatv', rough=.8), a, seg=16), lambda p: C3('#f7f7f4')); paint(limb(a.name + '_h', [(.050, .010 * sd, -.040), (.070, .010 * sd, -.040)], [.0095, .0105], SK, a, seg=12), lambda p: G)
+            for k in (-1, 0, 1): paint(limb(f'{a.name}_f{k}', [(.070, .010 * sd, -.040), (.088, .010 * sd + .013 * k, -.038)], [.0050, .0066], SK, a, seg=10), lambda p: G)
+            s.arms.append(a); paint(limb(f'{name}_leg{sd}', [(0, .040 * sd, .060), (.030, .062 * sd, .040), (.004, .056 * sd, .010), (.050, .066 * sd, .006)], [.024, .019, .011, .012], SK, s.root, seg=16), lambda p: G)
+
+
+def paper(name, txt, col, par=None, w=.16, h=.115):
+    e = empty(name, (0, 0, 0), par); raw(name + '_p', [(x * w / 8 - w / 2, .006 * math.sin(x * .8), y * h / 4 - h / 2) for y in range(5) for x in range(9)], [(y * 9 + x, y * 9 + x + 1, y * 9 + x + 10, y * 9 + x + 9) for y in range(4) for x in range(8)], [(1, 1, 1)] * 45, pbr('sheet', '#fffdf4', rough=.8), e)
+    import os
+    for sd in (1, -1):
+        cu = bpy.data.curves.new(name + f'_x{sd}', 'FONT'); cu.body = txt; cu.size = h * .66; cu.align_x = cu.align_y = 'CENTER'; cu.font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Inter-Black.otf'), check_existing=True); o = bpy.data.objects.new(cu.name, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(pbr('ink' + col, col, rough=.6)); o.parent = e; o.location = (0, -.012 * sd, -.004); o.rotation_euler = (R(90), 0, 0 if sd > 0 else R(180))
+    return e
+
+
+def bigleg(name, loc):
+    """One leg of a passing long-necked giant (they lived by the same rivers)."""
+    e = empty(name, loc); limb(name + '_m', [(.20, 0, 9.0), (.10, 0, 4.0), (.04, 0, 2.2), (-.03, 0, 1.15), (0, 0, .32), (.02, 0, .10)], [(.85, .85), (.66, .66), (.48, .48), (.33, .34), (.31, .33), (.40, .42)], scale_mat('longneck', '#8a7a64', cells=7), e, seg=40, up=(1, 0, 0))
+    for k in range(5): a = R(-130 + 20 * k * 1.0 + 0); sphere(f'{name}_n{k}', (.02 + math.cos(a) * .37, math.sin(a) * .37, .075), (.085, .085, .085), pbr('toenail', '#d9cba6', rough=.4, spec=.5), e, 20)
+    return e
+
+
+def captain(par, loc=(-.012, 0, .044), sc=1.25):
+    hat = empty('hat', loc, par, rot=(0, R(-8), 0)); hat.scale = (sc,) * 3; W_ = pbr('hatw', '#fbfaf5', rough=.6); N_ = pbr('hatn', '#16264a', rough=.4); G_ = pbr('hatg', '#e8b530', rough=.25, metal=.8)
+    cone('hat_b', .036, .037, .018, (0, 0, .004), N_, hat, 32); sphere('hat_t', (0, 0, .034), (.050, .050, .017), W_, hat, 32); cone('hat_b2', .0375, .0375, .003, (0, 0, .019), G_, hat, 32); sphere('hat_v', (.030, 0, .006), (.024, .030, .004), N_, hat, 24, (0, R(14), 0)); sphere('hat_a', (.038, 0, .024), (.004, .008, .008), G_, hat, 14); return hat
