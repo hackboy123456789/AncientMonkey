@@ -62,6 +62,53 @@ sc.frame_start = 0
 sc.frame_end = N - 1
 import pshots as rshots
 getattr(rshots, 'S_' + shot_id)(C)
+if 'fog' in sc:
+    import jungle2
+    jungle2.fogify()
+
+
+def autoframe():
+    """Pan the frame (lens shift) so the hero's head never slides out, then save screen positions of labelled parts."""
+    import numpy as np
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    from act import fcurves, gauss
+    O = bpy.data.objects
+    if 'pr_skull' not in O or sc.camera is None or 'macro' not in sc:
+        return
+    cam = sc.camera
+    at = lambda n, v=(0, 0, 0): O[n].matrix_world @ Vector(v)
+    P, T_, BX = [], {k: [] for k in ('teeth', 'tail', 'knob', 'claw')}, []
+    for f in range(N):
+        sc.frame_set(f)
+        bk = 'pr_snout' if O['pr_snout'].matrix_world.to_scale().x > O['pr_beakr'].matrix_world.to_scale().x else 'pr_beakr'
+        S = O['pr_size'].matrix_world.to_scale().x
+        c = at('pr_head'); tip = at(bk, (0.11, 0, -0.004) if bk == 'pr_snout' else (0.056, 0, -0.004))
+        q = [w2c(sc, cam, v) for v in (c, tip, c + Vector((0, 0, 0.06 * S)))]
+        rad = abs(q[2].y - q[0].y) * 1920 / 1080 * 1.15
+        P.append((min(q[0].x - rad, q[1].x), max(q[0].x + rad, q[1].x), q[2].y))
+        for k, v in (('teeth', at('pr_snout', (0.075, 0, -0.006))), ('tail', at('pr_tail_s1', (-0.03, 0, 0.0))), ('knob', at('pr_arm1', (0.06, 0.019, -0.03))), ('claw', at('pr_leg1_ft_sickle', (0.018, 0, 0.018)))):
+            w = w2c(sc, cam, v); T_[k].append([w.x, 1 - w.y])
+    P = np.array(P); m = np.array(list(sc['macro']))
+    lo, hi = 0.08 - P[:, 0], 0.92 - P[:, 1]                      # allowed move range of the picture, in frame widths
+    dx = np.where(lo > hi, (lo + hi) / 2, np.clip(0, lo, hi)); dy = np.minimum(0, 0.92 - P[:, 2])
+    dx, dy = [np.clip(v * (1 - m), -lim, lim) for v, lim in ((dx, 0.34), (dy, 0.25))]
+    pad = lambda v: np.pad(v, 4, mode='edge')
+    env = lambda v: gauss(np.array([w[np.argmax(np.abs(w))] for w in (pad(v)[i:i + 9] for i in range(N))]), 3.0)
+    dx, dy = env(dx), env(dy)
+    out0 = float(((P[:, 0] < 0.0) | (P[:, 1] > 1.0))[m < 0.5].mean() * 100)
+    a, b = P[:, 0] + dx, P[:, 1] + dx
+    out1 = float(((a < 0.0) | (b > 1.0))[m < 0.5].mean() * 100)
+    fcurves(cam.data, 'shift_x', -dx * 1080 / 1920); fcurves(cam.data, 'shift_y', -dy)
+    os.makedirs(os.path.join(ROOT, 'tracks'), exist_ok=True)
+    json.dump({k: [[round(x + dx[i], 4), round(y - dy[i], 4)] for i, (x, y) in enumerate(v)] for k, v in T_.items()}, open(os.path.join(ROOT, 'tracks', shot_id + '.json'), 'w'))
+    print(f'AUTOFRAME {shot_id}: head cut off {out0:.0f}% -> {out1:.0f}% of frames, max pan {np.abs(dx).max():.2f}, worst frames {[int(i) for i in np.where(((a < 0) | (b > 1)) & (m < 0.5))[0]][:12]}', flush=True)
+    if '--tracks-only' in sys.argv:
+        sys.exit(0)
+
+
+if shot_id != 'b1_drop':
+    autoframe()
 
 
 def clear_sightline():
@@ -75,7 +122,7 @@ def clear_sightline():
     for f in sorted(set(list(range(0, max(N, 1), 6)) + [max(N - 1, 0)])):
         sc.frame_set(f)
         samples.append((rig.matrix_world.translation.copy(), tgt.matrix_world.translation.copy()))
-    rad = {'tree': 4.5, 'palm': 2.5, 'cyc': 1.5, 'fern': 0.9, 'rock': 1.8}
+    rad = {'tree': 0.5, 'palm': 0.5, 'cyc': 1.0, 'fern': 0.6, 'rock': 0.4, 'shrub': 0.7}
     hidden = 0
     for o in bpy.data.objects:
         if o.parent is not None:
@@ -100,7 +147,7 @@ def clear_sightline():
                 hidden += 1
                 break
     # anything top-level the camera sits inside (or within 0.6 m of) gets hidden too
-    cast = ('pr', 'lurker', 'proto', 'fry', 'theri', 'dad', 'mom', 'kid', 'tarbo', 'fluffy', 'table', 'plate', 'cam', 'sun', 'terrain', 'ground', 'pond', 'turtle', 'lizard', 'friend', 'liz_rock', 'sapling', 'dream', 'slab', 'free', 'tape', 'branch', 'falling', 'towel', 'cucumber', 'puff', 'voice_bush')
+    cast = ('pr', 'crater', 'chunk', 'dust', 'clod', 'dirt', 'lurker', 'proto', 'fry', 'theri', 'dad', 'mom', 'kid', 'tarbo', 'fluffy', 'table', 'plate', 'cam', 'sun', 'terrain', 'ground', 'pond', 'turtle', 'lizard', 'friend', 'liz_rock', 'sapling', 'dream', 'slab', 'free', 'tape', 'branch', 'falling', 'towel', 'cucumber', 'puff', 'voice_bush')
     cams = [c for c, t in samples]
     for o in bpy.data.objects:
         if o.parent is not None or o.type not in ('MESH', 'EMPTY') or o.name.startswith(cast):
@@ -135,19 +182,28 @@ if '--still' in opts:
 else:
     outdir = os.path.join(ROOT, 'frames', shot_id)
     os.makedirs(outdir, exist_ok=True)
+    if '--out' in opts:
+        outdir = opts['--out']; os.makedirs(outdir, exist_ok=True)
+    sc.frame_step = int(opts.get('--step', 1))
     sc.render.filepath = os.path.join(outdir, '')
     sc.render.use_overwrite = False
     sc.render.use_placeholder = True
     # --chunk K: render only the next K missing frames, then quit (Blender leaks memory across
     # long animation renders); the caller loops until DONE is printed.
     have = lambda f: os.path.exists(os.path.join(outdir, f'{f:04d}.png')) and os.path.getsize(os.path.join(outdir, f'{f:04d}.png')) > 0
-    miss = [f for f in range(N) if not have(f)]
+    import time
+    for f in range(N):                            # empty placeholder left by a crashed worker blocks the frame: drop it
+        q = os.path.join(outdir, f'{f:04d}.png')
+        if os.path.exists(q) and os.path.getsize(q) == 0 and time.time() - os.path.getmtime(q) > 180:
+            os.remove(q)
+    step = sc.frame_step
+    miss = [f for f in range(0, N, step) if not have(f)]
     if miss and '--chunk' in opts:
         sc.frame_start = miss[0]
-        sc.frame_end = min(miss[0] + int(opts['--chunk']) - 1, N - 1)
+        sc.frame_end = min(miss[0] + (int(opts['--chunk']) - 1) * step, N - 1)
     if miss:
         bpy.ops.render.render(animation=True)
-    if any(not have(f) for f in range(N)):
+    if any(not have(f) for f in range(0, N, step)):
         print('CHUNK', shot_id, sc.frame_start, sc.frame_end)
         sys.exit(0)
 print('DONE', shot_id)

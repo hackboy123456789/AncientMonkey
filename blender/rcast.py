@@ -381,10 +381,17 @@ def terrain(size=500, res=160, amp=6.0, flat_r=35, seed=1, mat=None, center=(0, 
     return o
 
 
+_BVH = {}
+
+
 def ground_z(o, x, y):
     """Raycast down onto terrain object o."""
-    ok, loc, nrm, idx = o.ray_cast(Vector((x, y, 500)), Vector((0, 0, -1)))
-    return loc.z if ok else 0.0
+    from mathutils.bvhtree import BVHTree
+    t = _BVH.get(o.name)
+    if t is None:
+        t = _BVH[o.name] = BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(f.vertices) for f in o.data.polygons])
+    loc = t.ray_cast(Vector((x, y, 500)), Vector((0, 0, -1)))[0]
+    return loc.z if loc is not None else 0.0
 
 
 def _fern_mesh(name, fronds=9, length=1.3, seed=0):

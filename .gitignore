@@ -4,3 +4,5 @@ stills/
 __pycache__/
 *.pyc
 .gitlock
+frames_rough
+tracks

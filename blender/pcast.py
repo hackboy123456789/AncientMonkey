@@ -79,6 +79,11 @@ class PigeonRaptor:
             sphere(w.name + '_m', (-0.04, 0, -0.01), (0.12, 0.022, 0.05), G2, w, 18, rot=(0, R(10), 0))
             for k in range(2):
                 sphere(f'{w.name}_bar{k}', (-0.02 - 0.05 * k, 0.012 * sd, 0.0), (0.03, 0.006, 0.035), pbr('wingbar', '#3a3f4a', rough=0.7), w, 10)
+            for k in range(6):          # flight feathers: fan out at the tip, tucked along the flank when folded
+                a = R(178 + 17 * k)
+                L = 0.062 - 0.004 * k
+                cx, cz = -0.115 + 0.022 * k + math.cos(a) * L * 0.55, -0.008 + math.sin(a) * L * 0.55
+                sphere(f'{w.name}_pr{k}', (cx, 0.004 * sd * (k % 2), cz), (L, 0.007, 0.0165), G2 if k % 2 else FE, w, 12, rot=(0, -a, 0))
             self.wings.append(w)
         # tail fan (pigeon)
         self.fan = empty(name + '_fan', (-0.12, 0, 0.04), b)
@@ -86,22 +91,32 @@ class PigeonRaptor:
         sphere(self.fan.name + '_band', (-0.14, 0, -0.012), (0.025, 0.045, 0.011), pbr('tailband', '#30343d', rough=0.7), self.fan, 12)
         # long raptor tail (grows): stiff, slightly upturned
         self.tail = empty(name + '_tail', (-0.12, 0, 0.04), b)
-        limb(self.tail.name + '_m', [(0.02, 0, 0), (-0.18, 0, 0.01), (-0.38, 0, 0.0), (-0.55, 0, 0.0)],
-             [(0.05, 0.055), (0.035, 0.03), (0.02, 0.018), (0.006, 0.006)], G, self.tail, seg=16)
-        for k in range(6):
-            sphere(f'{self.tail.name}_f{k}', (-0.12 - 0.07 * k, 0, 0.0), (0.03, 0.05 - 0.006 * k, 0.006), FE, self.tail, 8)
+        self.tail_segs = []
+        par, x0 = self.tail, 0.0
+        prof = [(0.0, 0.05, 0.055), (0.1, 0.044, 0.044), (0.2, 0.034, 0.03), (0.3, 0.026, 0.023), (0.4, 0.019, 0.017), (0.5, 0.012, 0.011), (0.57, 0.004, 0.004)]
+        for i in range(3):
+            if i:
+                e = empty(f'{self.tail.name}_s{i}', (-0.2, 0, 0), par)
+                self.tail_segs.append(e); par = e
+            q = prof[2 * i:2 * i + 3]
+            limb(f'{self.tail.name}_m{i}', [(-(r_[0] - 0.2 * i) + (0.02 if k == 0 else 0), 0, 0.0) for k, r_ in enumerate(q)], [(r_[1], r_[2]) for r_ in q], G, par, seg=16)
+            for k in range(4):
+                xx = 0.03 + 0.05 * k + 0.2 * i
+                if xx > 0.12 and xx < 0.56:
+                    for sd in (1, -1):       # frond feathers along both sides, swept back
+                        sphere(f'{self.tail.name}_f{i}{k}{sd}', (-(xx - 0.2 * i) - 0.02, 0.024 * sd, 0.0), (0.042, 0.011, 0.005), FE if k % 2 else G2, par, 10, rot=(0, 0, R(28 * sd)))
         self.tail.scale = (0.001, 1, 1)
         # neck + head
         self.neck = empty(name + '_neckr', (0.11, 0, 0.07), b)
-        limb(name + '_neckm', [(0, 0, 0), (0.035, 0, 0.06), (0.05, 0, 0.11)], [(0.06, 0.058), (0.048, 0.046), (0.04, 0.04)], NK, self.neck, seg=18)
-        sphere(name + '_neckp', (0.035, 0.0, 0.07), (0.045, 0.05, 0.03), NK2, self.neck, 14)
+        limb(name + '_neckm', [(0, 0, 0), (0.035, 0, 0.06), (0.05, 0, 0.11)], [(0.06, 0.058), (0.048, 0.046), (0.04, 0.04)], NK, self.neck, seg=48)
+        sphere(name + '_neckp', (0.035, 0.0, 0.07), (0.045, 0.05, 0.03), NK2, self.neck, 48)
         self.head = empty(name + '_head', (0.055, 0, 0.13), self.neck)
         h = self.head
         sphere(name + '_skull', (0, 0, 0), (0.06, 0.052, 0.054), G, h, 22)
         # beak (pigeon)
         self.beak = empty(name + '_beakr', (0.05, 0, -0.008), h)
-        cone(self.beak.name + '_m', 0.012, 0.002, 0.04, (0, 0, 0), BK, self.beak, 10, rot=(0, R(95), 0))
-        sphere(self.beak.name + '_cere', (0.004, 0, 0.008), (0.012, 0.01, 0.007), CERE, self.beak, 10)
+        cone(self.beak.name + '_m', 0.017, 0.002, 0.056, (0, 0, 0), BK, self.beak, 10, rot=(0, R(95), 0))
+        sphere(self.beak.name + '_cere', (0.004, 0, 0.011), (0.015, 0.014, 0.009), CERE, self.beak, 10)
         # toothy snout (grows)
         self.snout = empty(name + '_snout', (0.03, 0, -0.012), h)
         limb(self.snout.name + '_up', [(0, 0, 0.01), (0.06, 0, 0.004), (0.11, 0, -0.004)], [(0.032, 0.03), (0.022, 0.02), (0.011, 0.01)], G, self.snout)
@@ -117,15 +132,17 @@ class PigeonRaptor:
         W = pbr('eye_white', '#fbfaf6', rough=0.12, spec=0.7)
         IR = pbr(name + '_iris', '#f08a24', rough=0.1, spec=0.8)
         PU = pbr('eye_pupil', '#090807', rough=0.05, spec=0.9)
-        self.eyes = []
+        self.eyes, self.gaze, self.lids = [], [], []
         for sd in (1, -1):
             e = empty(f'{name}_eye{sd}', (0.014, 0.043 * sd, 0.022), h)
             e.scale = (1.35, 1.35, 1.35)
             sphere(e.name + '_w', (0, 0, 0), (0.024, 0.02, 0.026), W, e, 18)
-            sphere(e.name + '_i', (0.008, 0.012 * sd, 0.0), (0.016, 0.012, 0.017), IR, e, 14)
-            sphere(e.name + '_p', (0.013, 0.016 * sd, 0.0), (0.01, 0.008, 0.011), PU, e, 12)
-            sphere(e.name + '_h', (0.018, 0.019 * sd, 0.008), (0.004,) * 3, emission('eye_hl', '#ffffff', 6), e, 8)
-            sphere(e.name + '_lid', (0.0, 0.0, 0.012), (0.0262, 0.0222, 0.016), G, e, 18)
+            g = empty(e.name + '_g', (0, 0, 0), e)
+            self.gaze.append(g)
+            sphere(e.name + '_i', (0.008, 0.012 * sd, 0.0), (0.016, 0.012, 0.017), IR, g, 14)
+            sphere(e.name + '_p', (0.013, 0.016 * sd, 0.0), (0.01, 0.008, 0.011), PU, g, 12)
+            sphere(e.name + '_h', (0.018, 0.019 * sd, 0.008), (0.004,) * 3, emission('eye_hl', '#ffffff', 6), g, 8)
+            self.lids.append(sphere(e.name + '_lid', (0.0, 0.0, 0.012), (0.0262, 0.0222, 0.016), G, e, 18))
             self.eyes.append(e)
         # raptor arms (grow out of the wings)
         self.arms = []
@@ -141,8 +158,9 @@ class PigeonRaptor:
             self.arms.append(a)
         # legs + feet, with the sickle claw on toe II (grows)
         self.legs, self.sickles = {}, []
+        self.stance = empty(name + '_stance', (0, 0, 0.17), self.size)
         for sd in (1, -1):
-            piv = empty(f'{name}_leg{sd}', (0.0, 0.04 * sd, -0.06), b)
+            piv = empty(f'{name}_leg{sd}', (0.0, 0.04 * sd, -0.06), self.stance)
             limb(piv.name + '_th', [(0, 0, 0.02), (0.01, 0, -0.03)], [0.045, 0.03], G, piv)
             limb(piv.name + '_sh', [(0.01, 0, -0.03), (-0.005, 0, -0.07), (0.0, 0, -0.108)], [0.014, 0.012, 0.011], LEG, piv)
             ft = empty(piv.name + '_ft', (0.0, 0, -0.108), piv)
@@ -200,11 +218,37 @@ class PigeonRaptor:
     def jaw_open(self, f, ang=20):
         key(self.jaw, 'rotation_euler', f, (0, R(ang), 0))
 
-    def blink(self, f):
+    def lid(self, f, v, ip='BEZIER'):
+        """Eyelids: 0 = wide open, 0.5 = rest (half lid), 1 = shut."""
+        A = ((0, 0, 0.027), (0.8, 0.8, 0.5)); B = ((0, 0, 0.012), (1, 1, 1)); S = ((0.001, 0, 0.0), (1.27, 1.55, 1.95))
+        a, b, u = (A, B, v * 2) if v < 0.5 else (B, S, v * 2 - 1)
+        import bpy
         for e in self.eyes:
-            for ff, s in ((f - 1, 1.0), (f + 2, 0.1), (f + 4, 1.0)):
-                e.scale = (1, 1, s)
-                e.keyframe_insert('scale', frame=ff, index=2)
+            o = bpy.data.objects[e.name + '_lid']
+            key(o, 'location', f, tuple(x + (y - x) * u for x, y in zip(a[0], b[0])), ip)
+            key(o, 'scale', f, tuple(x + (y - x) * u for x, y in zip(a[1], b[1])), ip)
+
+    def eye_size(self, f, k=1.0, ip='BEZIER'):
+        for e in self.eyes:
+            key(e, 'scale', f, (1.35 * k,) * 3, ip)
+
+    def blink(self, f, rest=0.5):
+        self.lid(f - 2, rest); self.lid(f, 1.0); self.lid(f + 1, 1.0); self.lid(f + 4, rest)
+
+    def wing(self, f, flap=0, spread=0, sd=None, ip='BEZIER'):
+        """Open wings: spread 0 folded .. 90 straight out; flap + is up."""
+        for i, w in enumerate(self.wings):
+            side = 1 if i == 0 else -1
+            if sd is not None and sd != side:
+                continue
+            k = min(1.0, spread / 40.0)
+            key(w, 'rotation_euler', f, (R(80 * k), R(flap), R(-spread * side)), ip)
+            key(w, 'scale', f, (1 + 0.6 * k, 1 + 0.2 * k, 1 + 0.35 * k), ip)
+
+    def leg(self, f, a, b=None, ip='BEZIER'):
+        """Leg pitch in degrees for (+1, -1) sides; + swings the foot back."""
+        for sd, v in ((1, a), (-1, a if b is None else b)):
+            key(self.legs[sd][0], 'rotation_euler', f, (0, R(v), 0), ip)
 
 
 def add_fuzz(p, length=0.012, count=2500, children=12):
@@ -245,11 +289,11 @@ def tufts(p, seed=3):
     spots = [(p.head, (-0.02, 0, 0.05), 0.022, (R(-40), R(-60))), (p.head, (-0.035, 0, 0.04), 0.02, (0, R(-75))),
              (p.head, (0.0, 0, 0.055), 0.018, (0, R(-30)))]
     for sd in (1, -1):
-        spots += [(p.head, (-0.01, 0.05 * sd, -0.015), 0.016, (R(70 * sd), R(-20)))]
+        pass
     for k in range(10):     # chest ruff + back ridge
         a = k / 9
         spots.append((p.body, (0.14 - 0.02 * a, 0.0, 0.0 + 0.08 * a), 0.045, (0, R(70 - 20 * a))))
-        spots.append((p.body, (-0.12 + 0.2 * a, 0.0, 0.115 + 0.01 * math.sin(a * 3)), 0.04, (0, R(-80 + 60 * a))))
+        spots.append((p.body, (-0.12 + 0.2 * a, 0.0, 0.115 + 0.01 * math.sin(a * 3)), 0.036, (0, R(-84 + 20 * a))))
     for (par, loc, r, (rx, ry)) in spots:
         for j in range(3):
             o = cone(f'{p.name}_tuft_{len(par.children)}_{j}', r * 0.45, 0.0, r * rnd.uniform(1.4, 2.0),
