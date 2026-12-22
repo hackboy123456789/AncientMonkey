@@ -135,8 +135,16 @@
    "stage": "script",
    "opened": "2026-12-22T17:21:02+0000",
    "note": "path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack",
-   "status": "PENDING",
-   "script_sha": "84d2650378e755beb8478311a3aeccd6ffadf96b43af94aee3646c62c0243245"
+   "status": "APPROVE",
+   "script_sha": "84d2650378e755beb8478311a3aeccd6ffadf96b43af94aee3646c62c0243245",
+   "closed": "2026-12-22T17:22:16+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "All path-to-10 changes landed and the trims hold up. c9 is motivated, c7 has its everyday comparison, the feathered raptor pack fixes the 75 Ma accuracy risk. 'Fight' in c8, c9, c10 works as a deliberate chain.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -444,6 +452,30 @@
    "fix": "For each beat, animate the part growing in shot over 8-12 frames (squash, then overshoot, then settle), timed to 'so he grows…', with a pop or whoosh SFX. If this is already animated, put the 24 fps final in front of me and I'll confirm.",
    "stage": "video",
    "round": 7,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "S66",
+   "severity": "minor",
+   "where": "c9 'So he picks the neighbor, a Protoceratops.'",
+   "problem": "'picks the neighbor' reads as 'chooses' rather than 'picks a fight with'.",
+   "why": "A half-beat of clarity is lost on the climax setup.",
+   "fix": "Optional, only on a re-voice: 'So he picks on the neighbor', paid for by 'Hollywood zoomed in.'",
+   "stage": "script",
+   "round": 8,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "S67",
+   "severity": "minor",
+   "where": "c10 end badges",
+   "problem": "Two text elements in the last 1.5 s can crowd each other and ride over the loop seam.",
+   "why": "Readability and loop seam.",
+   "fix": "Show the question on its own and clear it before frame 0.",
+   "stage": "script",
+   "round": 8,
    "status": "open",
    "resolution": ""
   }

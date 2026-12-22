@@ -6,17 +6,16 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [8]
 - video: files changed or added since approval -> needs re-review
+- video: built from a different script version than the approved one -> needs re-review
 
 ## Scores (latest completed round)
 
 | | score |
 |---|---|
-| Script | 8/10 |
+| Script | 9/10 |
 | Humour | 9/10 |
-| Engagement | 8/10 |
+| Engagement | 9/10 |
 | Visual quality | 7/10 |
 | Audio quality | 8/10 |
 | Editing | 9/10 |
@@ -32,7 +31,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 5 | script | 2026-12-22T14:22:28+0000 | APPROVE | script 8, humour 9, engagement 8 | voiced and measured 58.9 s; S61-S63 applied  |
 | 6 | video | 2026-12-22T16:33:06+0000 | APPROVE | visual 7, audio 8, editing 8 | DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting  |
 | 7 | video | 2026-12-22T17:09:02+0000 | APPROVE | visual 7, audio 8, editing 9 | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
-| 8 | script | 2026-12-22T17:21:02+0000 | PENDING |  | path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack  |
+| 8 | script | 2026-12-22T17:21:02+0000 | APPROVE | script 9, humour 9, engagement 9 | path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack  |
 
 ## Problems discovered / changes requested
 
@@ -135,6 +134,14 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[video r7 V12] MINOR** at transformation beats: teeth 0:18.0-0:18.75, tail 0:22.8-0:23.4, fingers 0:28-0:29: In the stills the new part mostly appears across a camera move. I can't see a clear on-camera grow or morph (part scaling up in shot) at each beat.  
   why: The reference's core pleasure is watching the part grow on screen.  
   fix requested: For each beat, animate the part growing in shot over 8-12 frames (squash, then overshoot, then settle), timed to 'so he grows…', with a pop or whoosh SFX. If this is already animated, put the 24 fps final in front of me and I'll confirm.  
+  status: **open**
+- **[script r8 S66] MINOR** at c9 'So he picks the neighbor, a Protoceratops.': 'picks the neighbor' reads as 'chooses' rather than 'picks a fight with'.  
+  why: A half-beat of clarity is lost on the climax setup.  
+  fix requested: Optional, only on a re-voice: 'So he picks on the neighbor', paid for by 'Hollywood zoomed in.'  
+  status: **open**
+- **[script r8 S67] MINOR** at c10 end badges: Two text elements in the last 1.5 s can crowd each other and ride over the loop seam.  
+  why: Readability and loop seam.  
+  fix requested: Show the question on its own and clear it before frame 0.  
   status: **open**
 
 ## Changes completed
