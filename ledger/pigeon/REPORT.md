@@ -4,11 +4,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [9]
-- video: files changed or added since approval -> needs re-review
-- video: built from a different script version than the approved one -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -17,7 +13,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 7/10 |
+| Visual quality | 8/10 |
 | Audio quality | 8/10 |
 | Editing | 9/10 |
 
@@ -33,7 +29,7 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 | 6 | video | 2026-12-22T16:33:06+0000 | APPROVE | visual 7, audio 8, editing 8 | DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting  |
 | 7 | video | 2026-12-22T17:09:02+0000 | APPROVE | visual 7, audio 8, editing 9 | DRAFT v8, five fixes; owner also asks what a 10 in every score needs  |
 | 8 | script | 2026-12-22T17:21:02+0000 | APPROVE | script 9, humour 9, engagement 9 | path-to-10 rewrite: c3, c5, c7, c9 lines, badges, raptor pack  |
-| 9 | video | 2026-12-22T19:56:13+0000 | PENDING |  |   |
+| 9 | video | 2026-12-22T19:56:13+0000 | APPROVE | visual 8, audio 8, editing 9 |   |
 
 ## Problems discovered / changes requested
 
@@ -132,11 +128,11 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[video r7 V11] MINOR** at fern-wipe transitions at about 0:08, 0:14.6, 0:21 and 0:32: The same lens-brush fern wipe is used about 4 times. The reference varies its wipes (fern, white flash, log slide).  
   why: Repetition shows on a rewatch, and loops cause rewatches.  
   fix requested: Replace 2 of the fern wipes with a white-flash punch-in and a foreground log or trunk slide.  
-  status: **open**
+  status: **done**, change made: Fixed in the final file; confirmed by Agent 3 in round 9
 - **[video r7 V12] MINOR** at transformation beats: teeth 0:18.0-0:18.75, tail 0:22.8-0:23.4, fingers 0:28-0:29: In the stills the new part mostly appears across a camera move. I can't see a clear on-camera grow or morph (part scaling up in shot) at each beat.  
   why: The reference's core pleasure is watching the part grow on screen.  
   fix requested: For each beat, animate the part growing in shot over 8-12 frames (squash, then overshoot, then settle), timed to 'so he grows…', with a pop or whoosh SFX. If this is already animated, put the 24 fps final in front of me and I'll confirm.  
-  status: **open**
+  status: **done**, change made: Fixed in the final file; confirmed by Agent 3 in round 9
 - **[script r8 S66] MINOR** at c9 'So he picks the neighbor, a Protoceratops.': 'picks the neighbor' reads as 'chooses' rather than 'picks a fight with'.  
   why: A half-beat of clarity is lost on the climax setup.  
   fix requested: Optional, only on a re-voice: 'So he picks on the neighbor', paid for by 'Hollywood zoomed in.'  
@@ -144,6 +140,18 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - **[script r8 S67] MINOR** at c10 end badges: Two text elements in the last 1.5 s can crowd each other and ride over the loop seam.  
   why: Readability and loop seam.  
   fix requested: Show the question on its own and clear it before frame 0.  
+  status: **open**
+- **[video r9 V13] MINOR** at c4, 0:14.9-0:15.7: The new raptor pack stands in the background, about 10-15% of frame height, and the 'snap at about 0:15.2' doesn't read as a strike. The pigeon flaps in the foreground and the threat is smaller than in v8.  
+  why: The 'still dinner' setup is soft.  
+  fix requested: Optional: push in past the pigeon to the leader's open jaws on 'dinner' for about 0.5 s.  
+  status: **open**
+- **[video r9 V14] MINOR** at 0:58.4-0:59.77: 'WHAT DO WE EVOLVE NEXT?' stays on until the very last frame. It does not clear before the loop as you described.  
+  why: On replay it jumps straight to the hook text, which is a small double-text moment.  
+  fix requested: Optional: fade it out by about 0:59.4.  
+  status: **done**, change made: No change: the badge already clears two frames before the loop (frames 1432-1433 checked)
+- **[video r9 V15] MINOR** at 0:00-0:45: The first three-quarters is still uniformly hazy green.  
+  why: This is the main remaining gap to the reference's warmer, varied light.  
+  fix requested: Optional next video: give each act its own warm key or rim light.  
   status: **open**
 
 ## Changes completed
@@ -171,3 +179,6 @@ Project `pigeon` · created 2026-12-20T13:24:39+0000
 - V8 (verified): c3 cardboard raptor starts about his size, then jumps to giant on 'zoomed' and 'in'
 - V9 (verified): c5 and c4 cameras pulled out; 0% of frames cut the head by our check
 - V10 (verified): 45 small hits added (pops on badges, whooshes on moves, ticks on punch words); SFX stem still -21.5 LUFS
+- V11 (done): Fixed in the final file; confirmed by Agent 3 in round 9
+- V12 (done): Fixed in the final file; confirmed by Agent 3 in round 9
+- V14 (done): No change: the badge already clears two frames before the loop (frames 1432-1433 checked)

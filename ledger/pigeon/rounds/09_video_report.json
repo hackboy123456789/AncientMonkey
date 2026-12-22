@@ -1,0 +1,55 @@
+{
+ "reviewer": "agent3-video",
+ "project": "pigeon",
+ "round": 9,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 8,
+  "editing": 9
+ },
+ "summary": "The final file is publish-ready. All hashes match. It is 1080x1920 at 24 fps with 1434 frames (59.77 s), decodes with 0 errors, and has no black, frozen or silent stretches; 0.0% of frames are near-still (YDIF<0.25). The mix is -14.4 LUFS, -1.9 dBTP, LRA 1.5. Stems: voice -15.7 LUFS (peak -1.0), music -32.8 (a 17.1 dB gap), SFX -21.6. A rise-based count gives 78 SFX events, 1.31 per second. The loop seam step is 2.4 dB. The hook is on screen at frame 0. One-word captions sit at about 66% height, nothing is in the bottom 20%, and the badges are short-lived. The 24 fps render is sharp. The five on-camera growths now read as real transformations, the raptor pack and the golden fight light are clear upgrades, and the ending payoff and loop work.",
+ "files_checked": {
+  "pigeon_velociraptor.mp4": "ba52103d451762d0acf928b38b32ca96645a3615602156fbe1a43372358295b4",
+  "stems/v9/voice.flac": "ab7c19582f1718acea6abdb50f74868356898eaada3cc53b53b4042de64497c7",
+  "stems/v9/music.flac": "fbad86d554c373241d708b08d67ccb7d47c8db92a6b1899639470fb998a43028",
+  "stems/v9/sfx.flac": "348d1bc02d13fc44c9d68b03791b645e564d3d1046eda0ca86603ca8c31c0b4f"
+ },
+ "verified_fixed": [
+  "V11 FIXED: the transitions are now varied. White-flash punch-ins at 0:07.7 and 0:26.3 show as brightness spikes (YDIF 33-50); log and trunk wipes at 0:14.4, 0:20.8, 0:38.6 and 0:45.6; fern only twice; and a sand flash at 0:53.8. All are clean, with no torn frames.",
+  "V12 FIXED. I checked every growth at 8 fps: the snout grows in pumps with the jaw opening (0:16.3-0:17.4); the tail telescopes out (0:23.3-0:24.3, BONY RODS label on it); the arms grow and fingers splay (0:28.3-0:29.6); the quill bumps pop one by one (0:34.7-0:35.6, from 1 up to 6 dots); and the claw grows in 2 steps (0:41.1-0:42.3). The rebuilt claw tip is a clean, smooth curve with no pinching at 0:41-0:43.7."
+ ],
+ "joins_checked": "I stepped through 6 frames around each of 0:02.9, 11.0, 16.6, 18.7, 23.5, 29.0, 33.9, 36.2, 40.2, 42.1, 43.0, 43.8, 48.3, 51.1 and 56.8. None shows a lighting step or pose pop. Every frame-to-frame change is continuous camera or character motion, and no part disappears or reverts.",
+ "style_rules": "All PASS (hook, camera moves and wipes, -14 LUFS at ≤ -1 dBTP with a 17 dB music gap, one-word captions above the bottom 20%, loop, 1080x1920, plays clean). Reference format: PASS (growth on screen at each beat, hero over 40% in most shots, readable faces, original character).",
+ "issues": [
+  {
+   "id": "V13",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "c4, 0:14.9-0:15.7",
+   "problem": "The new raptor pack stands in the background, about 10-15% of frame height, and the 'snap at about 0:15.2' doesn't read as a strike. The pigeon flaps in the foreground and the threat is smaller than in v8.",
+   "why": "The 'still dinner' setup is soft.",
+   "fix": "Optional: push in past the pigeon to the leader's open jaws on 'dinner' for about 0.5 s."
+  },
+  {
+   "id": "V14",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "0:58.4-0:59.77",
+   "problem": "'WHAT DO WE EVOLVE NEXT?' stays on until the very last frame. It does not clear before the loop as you described.",
+   "why": "On replay it jumps straight to the hook text, which is a small double-text moment.",
+   "fix": "Optional: fade it out by about 0:59.4."
+  },
+  {
+   "id": "V15",
+   "severity": "minor",
+   "fix_type": "scene redraw (lighting)",
+   "where": "0:00-0:45",
+   "problem": "The first three-quarters is still uniformly hazy green.",
+   "why": "This is the main remaining gap to the reference's warmer, varied light.",
+   "fix": "Optional next video: give each act its own warm key or rim light."
+  }
+ ],
+ "path_to_10_update": "Visual is now 8: the final render plus the growth animations closed the biggest gaps. What's left is lighting variety (V15) and finish on the secondary characters, for an estimated 9 to 9.5. Audio stays at 8 because everything measurable is on target; the owner needs to listen on a phone for a 9-10. Editing is 9; V13 and V14 would make it about 9.5.",
+ "not_verified": "Anything that depends on hearing: voice performance, joke timing by ear, music mood."
+}
