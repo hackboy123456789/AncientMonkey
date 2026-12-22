@@ -5,7 +5,7 @@
  "created": "2026-12-20T13:24:39+0000",
  "script_file": "/home/user/pigeon-raptor/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v5.mp4": "/home/user/pigeon-render/upload/pigeon_velociraptor_v5.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v7_draft.mp4": "/home/user/pigeon-render/upload/pigeon_velociraptor_v7_draft.mp4"
  },
  "titles": [
   "Could a Pigeon Become a Velociraptor? 🦖"
@@ -93,6 +93,17 @@
    },
    "summary": "All round-4 issues resolved; measured 58.9 s fits. Originality against MS3VDmc7a5g judged from the creator's summary of its transcript. Could not listen to the MP3; pace judged from timings. [Condensed from Agent 2's message]",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 6,
+   "stage": "video",
+   "opened": "2026-12-22T16:33:06+0000",
+   "note": "DRAFT render v7 of the new script (owner asked for an early look); final render needs its own round before posting",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/pigeon-render/upload/pigeon_velociraptor_v7_draft.mp4": "3639291915b9a272f2f53db49a9355a8f2f1dbeac5fdf7e40e4140554ebdea6a"
+   },
+   "script_sha": "53b09274208fa3b86e3872a25ac4d861fe811a8da21bcc3f3dbf7ef6cd490678"
   }
  ],
  "issues": [
@@ -189,8 +200,8 @@
    "fix": "Owner waives in writing, or trim about 4.2 s",
    "stage": "video",
    "round": 3,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "New script; file is 59.83 s"
   },
   {
    "id": "V2",
@@ -201,8 +212,8 @@
    "fix": "Owner waives, or lower music about 4 dB and remaster to -14 LUFS",
    "stage": "video",
    "round": 3,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Music stem now 17 dB under the voice stem (-32.7 vs -15.7 LUFS)"
   },
   {
    "id": "V3",
@@ -213,8 +224,8 @@
    "fix": "Start music and ambience at full level from sample 0",
    "stage": "video",
    "round": 3,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Opening 0.4 s is now 2.3 dB louder than the last 0.4 s (was 10.5 dB quieter)"
   },
   {
    "id": "V4",
@@ -237,8 +248,8 @@
    "fix": "Export voice with a -1 dBFS ceiling",
    "stage": "video",
    "round": 3,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Voice stem peak now -1.0 dBTP"
   },
   {
    "id": "S60",
