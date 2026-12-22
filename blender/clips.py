@@ -9,7 +9,7 @@ CL = [('d1a', 'd1_pond', 0, 50), ('d1b', 'd1_pond', 50, 101), ('d2a', 'd2_river'
  ('d5a', 'd5_tail', 0, 32), ('d5b', 'd5_tail', 32, 76), ('d5c', 'd5_tail', 76, 98), ('d6a', 'd6_sail', 0, 31), ('d6b', 'd6_sail', 31, 85), ('d6c', 'd6_sail', 85, 145),
  ('d7a', 'd7_quack', 0, 47), ('d7b', 'd7_quack', 47, 108), ('d7c', 'd7_quack', 108, 166), ('d7d', 'd7_quack', 166, 228), ('d7e', 'd7_quack', 228, 251), ('d7f', 'd7_quack', 251, 281),
  ('d8a', 'd8_argue', 0, 45), ('d8b', 'd8_argue', 45, 86), ('d8c', 'd8_argue', 86, 126), ('d9a', 'd9_sahara', 0, 45), ('d9b', 'd9_sahara', 45, 66), ('d9c', 'd9_sahara', 66, 124)]
-ARCS = dict(d2c=.36, d3c=-.28, d3e=-.42, d4b=-.18, d4c=-.38, d6c=.36, d7b=-.26, d7c=.36, d7d=.28, d7e=-.34, d8a=-.36, d9a=.80, d9b=.85, d9c=-.40)          # camera swing per clip, degrees per frame
+ARCS = dict(d1b=.40, d2c=.75, d3c=-.28, d3d=.40, d3e=-.42, d4b=-.18, d4c=-.38, d6c=.36, d7b=-.26, d7c=.36, d7d=.28, d7e=-.62, d8a=-.36, d8c=.35, d9a=1.10, d9b=1.35, d9c=-.72)          # camera swing per clip, degrees per frame
 FL = -.115                                                                                               # root height when he floats at z = 0
 def drops(): return pbr('dropm', '#dff6ff', rough=.05, spec=.9)
 def bubm(): return pbr('bubble', '#e8ffff', rough=.05, spec=.9, alpha=.35)
