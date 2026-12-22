@@ -97,11 +97,13 @@ def fish(k, f, x=0, y=0, z=0, hd=0, p=0, sw=1.0, s=None, wave=0):
     if s: k.root.scale = (s,) * 3
     for i, q in enumerate(k.fins): sd = 1 if i % 2 == 0 else -1; b = -118 if i < 2 else -140; q.rotation_euler = (R(b * sd + sd * (16 * math.sin(f * .33 + i) + wave * 55 * (1 + math.sin(f * .9)) * (i == 1 or i == 0))), R(-30), 0)
 
+ARC = [0.0, 0.0]                                                                                          # degrees per frame, middle frame: steady swing around the subject, so the picture never stands still
 class View:
     """Camera with a little hand shake, pushes and hits."""
     def __init__(s, lens=30, fstop=4.5, focus=None): s.c = Cam(lens, fstop, focus); EXTRA.append((s.c.cam.data, 'lens'))
     def __call__(s, f, pos, look, lens=30, roll=0, shake=0, hand=1.0):
         j = Vector((nz(f, .06, 21), nz(f, .07, 22), nz(f, .06, 23))) * .010 * hand * (Vector(pos) - Vector(look)).length; k = Vector((math.sin(f * 2.9), 0, math.cos(f * 3.7))) * shake
+        if ARC[0]: d = Vector(pos) - Vector(look); d.rotate(__import__('mathutils').Euler((0, 0, R(ARC[0] * (f - ARC[1]))))); pos = Vector(look) + d
         s.c.rig.location, s.c.tgt.location = Vector(pos) + j + k, Vector(look) + j * .4 + k * .7; s.c.cam.data.lens = lens; s.c.cam.rotation_euler = (0, 0, R(roll + shake * 60 * math.sin(f * 2.3)))
 
 class Splash:

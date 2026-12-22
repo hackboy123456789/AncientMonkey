@@ -9,6 +9,7 @@ CL = [('d1a', 'd1_pond', 0, 50), ('d1b', 'd1_pond', 50, 101), ('d2a', 'd2_river'
  ('d5a', 'd5_tail', 0, 32), ('d5b', 'd5_tail', 32, 76), ('d5c', 'd5_tail', 76, 98), ('d6a', 'd6_sail', 0, 31), ('d6b', 'd6_sail', 31, 85), ('d6c', 'd6_sail', 85, 145),
  ('d7a', 'd7_quack', 0, 47), ('d7b', 'd7_quack', 47, 108), ('d7c', 'd7_quack', 108, 166), ('d7d', 'd7_quack', 166, 228), ('d7e', 'd7_quack', 228, 251), ('d7f', 'd7_quack', 251, 281),
  ('d8a', 'd8_argue', 0, 45), ('d8b', 'd8_argue', 45, 86), ('d8c', 'd8_argue', 86, 126), ('d9a', 'd9_sahara', 0, 45), ('d9b', 'd9_sahara', 45, 66), ('d9c', 'd9_sahara', 66, 124)]
+ARCS = dict(d2c=.36, d3c=-.28, d3e=-.42, d4b=-.18, d4c=-.38, d6c=.36, d7b=-.26, d7c=.36, d7d=.28, d7e=-.34, d8a=-.36, d9a=.80, d9b=.85, d9c=-.40)          # camera swing per clip, degrees per frame
 FL = -.115                                                                                               # root height when he floats at z = 0
 def drops(): return pbr('dropm', '#dff6ff', rough=.05, spec=.9)
 def bubm(): return pbr('bubble', '#e8ffff', rough=.05, spec=.9, alpha=.35)
@@ -268,7 +269,7 @@ def d7c():
         w(f, 113, 139); S = pumps(f, .86, (113, 1.24), (139, 1.34)); j = hit(f, 113, 1, 14, .8) + .5 * hit(f, 139, 1, 12, .8); pose(g, f, -.25, 1.15, -.36, s=S, hd=tk(f, (108, -30), (166, -54)), sq=.07 * j, p=-6 * max(0, j), np_=tk(f, (108, 14), (116, -10), (166, -4)), hp=tk(f, (108, 14), (116, -16), (130, 4), (139, -8), (166, 6)), hy=tk(f, (108, 0), (150, -10)), jaw=tk(f, (108, 4), (115, 16), (124, 4), (139, 10), (150, 4)), lid=tk(f, (108, .9), (115, -.2), (126, .45), (166, .42)), gp=tk(f, (120, 0), (130, 14)), wag=(18 * math.sin(f * .13), -10), wl=20 * max(0, j), wr=20 * max(0, j), legs=(0, 0)); croc(c, f, .30 + .006 * math.sin(f * 1.9), -1.05, .035, -128, 5 + 1.5 * math.sin(f * 2.2), 2, scared=1, gy=tk(f, (120, 0), (132, 24), (160, 10)))
         for q in sp: q(f)
         for i, o in enumerate(rp): t = ((f + 7 * i) % 21) / 21; o.scale = (.8 + 1.6 * t,) * 2 + (1,)
-        v(f, tk(f, (108, (-.15, -2.75, 0.130)), (116, (-.10, -2.62, 0.130)), (138, (.20, -2.62, 0.220)), (144, (.30, -2.86, 0.240)), (166, (.75, -2.55, 0.330))), tk(f, (108, (-.10, .9, 0.450)), (116, (.10, .9, 0.690)), (166, (-.02, .8, 0.670))), 25, shake=.045 * abs(j))
+        v(f, tk(f, (108, (-.15, -2.75, 0.130)), (116, (-.10, -2.62, 0.130)), (138, (.20, -2.62, 0.220)), (144, (.30, -2.86, 0.240)), (166, (.75, -2.55, 0.330))), tk(f, (108, (-.10, .9, 0.450)), (116, (.16, .9, 0.690)), (166, (-.02, .8, 0.670))), 25, shake=.045 * abs(j))
     return st
 def d7d():
     w = storm(.42, rain=520, y0=-1.6); g = giant(); c = duck.Croc(scale=.5, teeth=1.2); v = View(27, 7, g.head); rr = random.Random(9); lf = [(raw(f'fx_lf{i}', [(-.03, 0, 0), (0, .012, .008), (.035, 0, 0), (0, -.012, .008)], [(0, 1, 2, 3)], [C3('#6f9a4a') * rr.uniform(.6, 1.2)] * 4, vmat('leafv', rough=.55), None), rr.uniform(-.8, .8), rr.uniform(.2, 1.9), rr.uniform(0, 14), rr.uniform(.09, .16)) for i in range(26)]
@@ -326,7 +327,7 @@ def d9a():
     def st(f):
         pose(g, f, tk(f, (0, -.55), (45, -.25)), 1.15, -.36, s=1.2, hd=tk(f, (0, -40), (45, -36)), walk=f / 9, amp=16, np_=-4, hp=tk(f, (0, -10), (20, -14), (45, -4)), hy=tk(f, (0, 26), (22, -16), (45, 6)), jaw=tk(f, (0, 6), (12, 14), (45, 10)), lid=tk(f, (0, .5), (45, .55)), wag=(20 * math.sin(f * .16), -10), wl=tk(f, (4, 0), (14, 40), (40, 30)), wr=tk(f, (4, 0), (14, 40), (40, 30))); u = (f - 10) / 22; fish(k, f, 1.4 - 1.1 * u, 2.2, -.3 + 3.0 * u * (1 - u) if 0 < u < 1 else -2, 180, p=-45 + 90 * u); sp(f)
         for i, o in enumerate(rp): t = ((f + 7 * i) % 21) / 21; o.location.x = g.root.location.x; o.scale = (.8 + 1.5 * t,) * 2 + (1,)
-        v(f, tk(f, (0, (-.35, -2.9, 0.250)), (45, (.35, -3.15, 0.450))), tk(f, (0, (-.15, .9, 0.570)), (45, (.0, .9, 0.690))), 25)
+        v(f, tk(f, (0, (-.10, -1.75, 0.200)), (45, (.10, -2.35, 0.420))), tk(f, (0, (-.15, .9, 0.570)), (45, (.0, .9, 0.690))), 25)
     return st
 def d9b():
     H = river.make('morning', half=6.0, plants=1.0, ws=.42, bank_h=.3); g = giant(); v = View(26, 9, None); wa = bpy.data.objects['water']; wa['mv'] = 1; S_ = bpy.data.objects['keysun']; F_ = bpy.data.objects['fillsun'].data; EXTRA.extend([(S_.data, 'energy'), (F_, 'energy')]); az = S_.rotation_euler[2]; tr = [o for o in bpy.data.objects if o.name.startswith(('pal', 'tf', 'fr', 'con')) and o.parent is None and not o.hide_render]
