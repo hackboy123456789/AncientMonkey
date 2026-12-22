@@ -260,9 +260,9 @@ def S_c5_tail(C):
              extra=[(crash, [(sf - 6, 0), (sf + 2, .35), (sf + 9, .3), (so + 2, 0)])], shakes=((sf + 1, .05, 8), (he + 2, .012, 5)))
 
 
-def leaves(x, y, z, f, n, N, seed=3, spread=1.4):
+def leaves(x, y, z, f, n, N, seed=3, spread=1.4, cols=('#4f9040', '#7fb04a', '#a3c257')):
     """Bits of fern knocked loose: pop up, then flutter down and stay."""
-    rng = random.Random(seed); ms = [pbr(f'leafbit{k}', c, rough=.7) for k, c in enumerate(('#4f9040', '#7fb04a', '#a3c257'))]
+    rng = random.Random(seed); ms = [pbr(f'leafbit{c}', c, rough=.7) for k, c in enumerate(cols)]
     for k in range(n):
         o = sphere(f'grain_leaf{seed}_{k}', (0, 0, 0), (rng.uniform(.05, .09), rng.uniform(.018, .03), .004), ms[k % 3], None, 8); a = rng.uniform(0, math.tau); v = rng.uniform(.3, 1) * spread; up = rng.uniform(.4, 1.3); T0 = rng.uniform(26, 46); ph = rng.uniform(0, 6)
         P, Q, S = [], [], []
@@ -311,9 +311,9 @@ def S_c6_arms(C):
 def fluff(p, v):
     """Feathers stand up: the coats swell around the body, neck, thighs and arms. v: 0..1 per frame."""
     D = bpy.data.objects
-    for nm, k, c in (('pr_coat_body', (.34, .52, .50), (-.03, 0, .03)), ('pr_coat_neck', (.55, .62, .16), (.02, 0, .03)), ('pr_leg1_thc', (.35, .40, .15), (0, 0, 0)), ('pr_leg-1_thc', (.35, .40, .15), (0, 0, 0)), ('pr_arm1_c', (.2, .5, .5), (.03, 0, 0)), ('pr_arm-1_c', (.2, .5, .5), (.03, 0, 0)), ('pr_coat_head', (.10, .16, .20), (0, 0, 0))):
+    for nm, k, c in (('pr_coat_body', (.32, .52, .40), (-.03, 0, .05)), ('pr_coat_neck', (.26, .55, -.20), (.0, 0, .0)), ('pr_leg1_thc', (.35, .40, .15), (0, 0, 0)), ('pr_leg-1_thc', (.35, .40, .15), (0, 0, 0)), ('pr_arm1_c', (.2, .5, .5), (.03, 0, 0)), ('pr_arm-1_c', (.2, .5, .5), (.03, 0, 0)), ('pr_coat_head', (.10, .16, .20), (0, 0, 0))):
         o = D[nm]; s = np.stack([1 + np.asarray(v) * q for q in k], 1); fcurves(o, 'scale', s); fcurves(o, 'location', (1 - s) * np.array(c))
-    for nm, k in (('pr_torso', (.22, .38, .36)), ('pr_neckm', (.4, .45, .1))):
+    for nm, k in (('pr_torso', (.22, .38, .36)), ('pr_neckm', (.2, .40, -.15))):
         fcurves(D[nm], 'scale', np.stack([1 + np.asarray(v) * q for q in k], 1))
 
 
@@ -328,7 +328,7 @@ def S_c7_feathers(C):
     for k, f in enumerate(on): a.pulse('hp', f, -7, 1, 0, 2); a.pulse('br', f, 5 if k % 2 else -5, 1, 0, 2); a.pulse('lid', f, .5, 1, 0, 2)
     # poof: every feather stands up
     P = an - 1; a.look(no + 1, 10, 0, 4); a.tremble(no + 2, P, 1.6, 3); a.tr('sq', [(no + 1, 0), (P - 1, -.16), (P + 2, .12), (P + 6, -.04), (P + 10, 0)]); a.tr('bz', [(no + 1, 0), (P - 1, -.035), (P + 1, 0), (P + 8, -.03), (N, -.035)]); a.tr('lid', [(no + 1, 0), (P - 2, .6), (P + 1, -.42), (P + 6, .02), (du, .24), (N, .26)]); a.tr('brow', [(P, 0), (P + 5, 24), (N, 26)])
-    a.tr('np', [(P, 0), (P + 6, 16), (N, 20)]); a.tr('nf', [(P, 0), (P + 6, -.02)]); a.tr('hp', [(P, 0), (P + 6, -8), (N, -8)]); a.look(P + 2, 4, 0, 4); a.osc('hd', P + 3, N + 4, 12, 7); a.osc('br', P + 3, N + 4, 5, 7, .25); a.tr('ap', [(P, 0), (P + 4, -20)]); a.tr('ar', [(P, 0), (P + 4, 48), (N, 44)]); a.tr('fp', [(P, 0), (P + 5, 26), (N, 22)]); a.osc('ty', P + 3, N + 4, 18, 9)
+    a.tr('np', [(P, 0), (P + 6, 16), (N, 20)]); a.tr('nf', [(P, 0), (P + 6, .022)]); a.tr('nz', [(P, 0), (P + 4, .026)]); a.tr('es', [(P, 0), (P + 3, .22), (P + 9, .12)]); a.tr('cx', [(P, 0), (P + 4, 16)]); a.tr('hp', [(P, 0), (P + 6, -8), (N, -8)]); a.look(P + 2, 4, 0, 4); a.osc('hd', P + 3, N + 4, 12, 7); a.osc('br', P + 3, N + 4, 5, 7, .25); a.tr('ap', [(P, 0), (P + 4, -20)]); a.tr('ar', [(P, 0), (P + 4, 48), (N, 44)]); a.tr('fp', [(P, 0), (P + 5, 26), (N, 22)]); a.osc('ty', P + 3, N + 4, 18, 9)
     finish(a, ter)
     fluff(p, T(N, (P - 1, 0), (P + 2, 1.25), (P + 6, .92), (P + 10, 1.0)) + (np.arange(N) > P + 8) * NZ(N, .07, 6, 2))
     kn = pbr('knob', '#f4ead0', rough=.5); ar_ = p.arms[0]
@@ -357,26 +357,20 @@ def S_c8_claw(C):
     a.tr('lid', [(gr - 3, 0), (gr - 1, .5), (gr + 2, -.3), (gi + 1, -.42), (cl + 8, -.1), (he, 0)]); a.pulse('hp', gi, -24, 2, 2, 5); a.look(cl - 3, -30, 32, 3); a.hop(cl, .03, 5); a.pop('sickler', cl + 1, 1.7, 3, 1.4, 9); a.pulse('jw', cl + 4, 26, 3, 3, 4)
     a.look(he - 1, 10, 26, 4); a.tr('skl', [(he - 2, 0), (he + 3, -34), (gd, -34), (gd + 3, 24), (gd + 6, -30), (N, -30)]); a.osc('skr', he, gd, 24, 7); a.tr('skr', [(gd, 0), (gd + 5, -28), (N, -28)])
     # tea party: chin up, eyes half shut, tiny steps on tiptoe, cup in hand
-    TP = gd + 8; a.look(TP - 2, 18, -10, 5); a.tr('np', [(TP - 2, 0), (TP + 4, -14), (N, -14)]); a.tr('lid', [(TP - 2, 0), (TP + 4, .30), (N, .30)]); a.tr('bp', [(TP - 2, 0), (TP + 4, -10), (N, -10)]); a.tr('sq', [(TP - 2, 0), (TP + 4, .10), (N, .10)])
-    a.walk(TP + 1, N + 4, 14, 15, 1.4); a.tr('apr', [(TP - 2, 0), (TP + 5, -66), (N, -66)]); a.tr('arr', [(TP - 2, 0), (TP + 5, 10)]); a.pulse('apr', te + 1, -22, 4, 6, 6); a.pulse('hp', te + 1, -12, 4, 6, 6); a.tr('apl', [(TP - 2, 0), (TP + 5, -20)]); a.tr('arl', [(TP - 2, 0), (TP + 5, 50)]); a.osc('arl', TP + 5, N + 4, 9, 14); a.look(te + 14, 34, 0, 4)
+    TP = gd + 8; a.tr('ap', [(ea - 3, 0), (ea + 5, -84), (gd + 2, -84), (TP + 2, 0)]); a.tr('ar', [(ea - 3, 0), (ea + 5, 46), (gd + 2, 46), (TP + 2, 0)]); a.osc('ap', ea + 6, gd + 2, 7, 9)      # arms up, out of the way of the feet
+    a.look(TP - 2, 18, -3, 5); a.tr('np', [(TP - 2, 0), (TP + 4, -5), (N, -5)]); a.tr('lid', [(TP - 2, 0), (TP + 4, .30), (N, .30)]); a.tr('bp', [(TP - 2, 0), (TP + 4, -6), (N, -6)]); a.tr('sq', [(TP - 2, 0), (TP + 4, .10), (N, .10)])
+    a.walk(TP + 1, N + 4, 14, 15, 1.4); a.tr('apr', [(TP - 2, 0), (TP + 5, -66), (N, -66)]); a.tr('arr', [(TP - 2, 0), (TP + 5, 10)]); a.pulse('apr', te + 1, -22, 4, 6, 6); a.pulse('hp', te + 1, -9, 4, 6, 6); a.tr('apl', [(TP - 2, 0), (TP + 5, -20)]); a.tr('arl', [(TP - 2, 0), (TP + 5, 50)]); a.osc('arl', TP + 5, N + 4, 9, 14); a.look(te + 14, 34, 0, 4)
     finish(a, ter)
     cm = pbr('cup_m', '#f7f3ea', rough=.18, spec=.7); gm = pbr('cup_g', '#d9a441', rough=.3, spec=.6); cup = empty('cup', (.150, -.020, -.030), p.arms[1])
     cone('cup_b', .013, .024, .030, (0, 0, -.012), cm, cup, 24); cone('cup_t', .0205, .0205, .003, (0, 0, .0165), pbr('cup_tea', '#7a3f18', rough=.1), cup, 20); cone('cup_r', .0242, .0242, .0022, (0, 0, .0175), gm, cup, 24)
     for k in range(9):
         q = k / 8 * math.pi; sphere(f'cup_h{k}', (0, -.021 - .012 * math.sin(q), .012 - .017 * k / 8), (.0028,) * 3, gm, cup, 8)
     fcurves(cup, 'scale', [[max(.001, q)] * 3 for q in T(N, (pk - 1, .001), (pk + 2, 1.5), (pk + 6, 1.15))]); fcurves(cup, 'rotation_euler', [(0, R(66 + (-26 if te + 3 < f < te + 13 else 0)), 0) for f in range(N)])
-    for k, f in enumerate((du - 7, du + 1, du + 9, wo + 3)): dustpuff(a, f, .34, .10 if k % 2 == 0 else -.10, .22, N, k)
+    for k, f in enumerate((du - 7, du + 1, du + 9, wo + 3)):                                                                    # all he does is lose feathers
+        x, y, z = at(a, f, .26, .08 if k % 2 == 0 else -.08, .24); leaves(x, y, z, f, 7, N, 20 + k, .9, ('#8a93a3', '#7f5590', '#1d7f8c'))
     kick(ter, a, gr, 20, .05, seed=91); kick(ter, a, gi + 1, 40, .05, seed=92); kick(ter, a, cl + 5, 40, seed=93); kick(ter, a, gd + 3, 20, .05, seed=94)
-    hero_cam(a, [(0, 26, .80, -.03, .24, .06, 30), (du + 2, 40, .86, -.08, .23, .06, 28), (wo + 4, 28, .78, -.04, .24, .06, 30), (fi + 3, 36, .58, 0, .29, .07, 34), (so + 2, 44, .70, -.02, .22, .06, 31), (ea + 4, 50, .50, .02, .11, .06, 35), (gr, 46, .30, .03, .07, .07, 44), (gi + 3, 40, .27, .02, .07, .07, 46), (cu + 2, 56, .32, .01, .07, .06, 42), (cl + 4, 32, .80, -.16, .20, .03, 25),
+    hero_cam(a, [(0, 26, .80, -.03, .24, .06, 30), (du + 2, 40, .86, -.08, .23, .06, 28), (wo + 4, 28, .78, -.04, .24, .06, 30), (fi + 3, 36, .58, 0, .29, .07, 34), (so + 2, 44, .70, -.02, .22, .06, 31), (ea + 4, 50, .50, .02, .11, .06, 35), (gr, 52, .32, .02, .06, .07, 44), (gi + 3, 46, .29, .01, .06, .07, 46), (cu + 2, 60, .33, .01, .06, .06, 42), (cl + 4, 32, .80, -.16, .20, .03, 25),
                  (he + 2, 42, .36, .02, .075, .05, 40), (gd + 3, 56, .32, .01, .06, .045, 41), (TP + 4, 34, .74, -.12, .22, .04, 27), (pk + 6, 24, .70, -.10, .25, .05, 28), (te + 5, 16, .60, -.05, .29, .07, 31), (N, 10, .56, -.02, .30, .07, 33)], shakes=((gi + 1, .010, 5), (cl + 5, .018, 5)))
-
-
-def dustpuff(a, f, fwd, left, up, N, k):
-    """A soft little cloud that swells and fades by shrinking; the only damage a feather duster does."""
-    m = pbr('grain_puff', '#e9dfcc', rough=1); x, y, z = at(a, f, fwd, left, up); s = a.sz[f]; rng = random.Random(k)
-    for j in range(7):
-        o = sphere(f'grain_puff{k}_{j}', (0, 0, 0), (1, 1, 1), m, None, 14); d = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-.4, 1))) * .055 * s; r = rng.uniform(.018, .034) * s
-        v = T(N, (f, .001), (f + 4, 1), (f + 8, .8), (f + 15, .001)); u = T(N, (f, 0), (f + 15, 1)); fcurves(o, 'scale', [[max(.001, q) * r] * 3 for q in v]); fcurves(o, 'location', [tuple(Vector((x, y, z)) + d * (1 + 1.4 * q)) for q in u])
 
 
 # ====================================================================== 9 + 10 the neighbour, the dune, the stone
