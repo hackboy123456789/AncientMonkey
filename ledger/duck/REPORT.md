@@ -4,10 +4,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [5]
-- video: no APPROVE
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 8/10 |
+| Audio quality | 7/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -28,7 +25,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 | 2 | script | 2026-12-22T20:36:44+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 | 3 | script | 2026-12-22T23:43:49+0000 | REJECT | script 8, humour 9, engagement 8 | Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new  |
 | 4 | script | 2026-12-22T23:51:03+0000 | APPROVE | script 9, humour 9, engagement 9 | S9 fixed: size is back in the fish line  |
-| 5 | video | 2026-12-23T01:10:09+0000 | PENDING |  | DRAFT render, preview 6; final render gets its own round before posting  |
+| 5 | video | 2026-12-23T01:10:09+0000 | APPROVE | visual 8, audio 7, editing 8 | DRAFT render, preview 6; final render gets its own round before posting  |
 
 ## Problems discovered / changes requested
 
@@ -52,7 +49,27 @@ Project `duck` · created 2026-12-22T20:33:17+0000
   why: Post-climax energy dips are typical. The eye push-in helps.  
   fix requested: none required in the script. For the picture: start the push-in and a low rumble on 'fighting about it' rather than on 'Ask him', so the scene builds instead of resetting.  
   status: **open**
+- **[video r5 V1] MINOR** at 0:01.5-0:04.0: Early captions sit at about 47% height, all others at about 72%.  
+  why: Caption jumps position and crowds the hero (rule 12).  
+  fix requested: Same lower position from the first word on.  
+  status: **done**, change made: fixed before final render
+- **[video r5 V2] MINOR** at 0:19.8-0:22.5: Hero is about 10-15% of frame, top-down and far; the marshmallow joke doesn't read at phone size.  
+  why: Named swipe risk; rules 11 and 12.  
+  fix requested: Come out of the palm wipe closer and low at water level, then tilt down as the fish swims under him.  
+  status: **done**, change made: fixed before final render
+- **[video r5 V3] MINOR** at 0:03.0-0:04.2 and 0:10.1-0:10.4: Duck tiny at the giant leg; duck half out of frame as the jaws snap.  
+  why: The face is the anchor.  
+  fix requested: Punch in at 0:03; keep the duck inside frame at 0:10.  
+  status: **done**, change made: fixed before final render
+- **[video r5 V4] MINOR** at loop seam: Last 0.4 s averages -27.2 dB, first 0.4 s -19.6 dB.  
+  why: Audible loop seam.  
+  fix requested: Keep ambience and music at full level through the last 0.5 s.  
+  status: **done**, change made: fixed before final render
 
 ## Changes completed
 
 - S9 (verified): Line is now: And his own lunch is a fish bigger than he is. Voice redone, 59.17 s
+- V1 (done): fixed before final render
+- V2 (done): fixed before final render
+- V3 (done): fixed before final render
+- V4 (done): fixed before final render

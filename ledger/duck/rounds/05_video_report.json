@@ -1,0 +1,54 @@
+{
+ "reviewer": "agent3-video",
+ "project": "duck",
+ "round": 5,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 8
+ },
+ "summary": "DRAFT approved to go ahead to the final render. All 11 scene changes happen inside the world, hook and loop work, audio on target (-14.4 LUFS, -3.1 dBFS). Four minors to fix before the final render. Swipe point named: 0:19.8-0:22.5. Voice not confirmed by a person, so audio is capped at 7. (Condensed by Agent 1 from the reviewer's message; verdict, scores and issues unchanged.)",
+ "files_checked": {
+  "duck_draft6.mp4": "b20fd7aec903cd46bdb1cf1d990235febd8b6004a41ccc7f73cb6dd91397e4b5"
+ },
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0:01.5-0:04.0",
+   "problem": "Early captions sit at about 47% height, all others at about 72%.",
+   "why": "Caption jumps position and crowds the hero (rule 12).",
+   "fix": "Same lower position from the first word on."
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "0:19.8-0:22.5",
+   "problem": "Hero is about 10-15% of frame, top-down and far; the marshmallow joke doesn't read at phone size.",
+   "why": "Named swipe risk; rules 11 and 12.",
+   "fix": "Come out of the palm wipe closer and low at water level, then tilt down as the fish swims under him."
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "0:03.0-0:04.2 and 0:10.1-0:10.4",
+   "problem": "Duck tiny at the giant leg; duck half out of frame as the jaws snap.",
+   "why": "The face is the anchor.",
+   "fix": "Punch in at 0:03; keep the duck inside frame at 0:10."
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "Last 0.4 s averages -27.2 dB, first 0.4 s -19.6 dB.",
+   "why": "Audible loop seam.",
+   "fix": "Keep ambience and music at full level through the last 0.5 s."
+  }
+ ],
+ "not_verified": "Voice quality and comedic timing by ear; whether SFX hit the joke words; final render image quality; music gap against the voice."
+}
