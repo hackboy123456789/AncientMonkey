@@ -112,7 +112,7 @@ class Pas:
             z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
             if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens
             else: o.location = (*(P + h * z)[:2], wl); wl = 0.0
-            if abs(q) >= .999: o.location.z = -9
+            if abs(q) >= .999 or (s.kind == 'water' and P.z > .055): o.location.z = -9                      # lens is out of the water: the sheet is gone
             under = 1.0 if s.kind == 'bubbles' else ss(.10, -.10, P.z)
             for b, x, d, r, z0, v, ph in s.bub:
                 k = (z0 + v * (f - s.fc) + .35) % .70 - .35; zz = P.z + k * (1.3 if s.kind == 'water' else 1.5); on = abs(q) < .999 and ((s.kind == 'water' and zz < -.012) or (s.kind == 'bubbles' and (abs(x) * 3 + abs(z0) < 1.9 * (1 + q) + .02))); p = P + h * (d if s.kind == 'bubbles' else z - .02 - .05 * (d - .2)) + rt * (x * (1.4 if s.kind == 'bubbles' else 1) + .006 * math.sin(f * .7 + ph)); b.location = (p.x, p.y, zz); b.scale = (r * (1.9 if s.kind == 'bubbles' else 1) if on else 1e-5,) * 3
