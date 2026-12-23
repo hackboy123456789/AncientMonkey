@@ -183,7 +183,7 @@ def g3c():
     def st(f):
         b = math.sin(f * .8) * math.exp(-max(0, f - 120) / 14) if f > 116 else 0; stuck(d, f, -.16, .10, 24, 1, wob=5 * b, lid=tk(f, (111, .1), (118, .5), (132, .45)) + blink(f, 124), gy=tk(f, (111, 0), (118, 16)), jaw=3, ears=(-4, 8), tw=30 * math.sin(f * .7), r=3 * b); grow(d.hd, horns=1.12, nose=1)
         for n, sd in enumerate((1, -1)): pv, kn, ft = d.legs[(0, sd)]; pv.rotation_euler.y = R(-62 + 26 * math.sin(f * .75 + math.pi * n)); kn.rotation_euler.y = R(30 + 24 * math.sin(f * .75 + 1 + math.pi * n))
-        v(f, tk(f, (111, (.20, -1.62, .20)), (146, (.10, -1.22, .18))), tk(f, (111, (.0, .1, .40)), (146, (.0, .1, .36))), 30)
+        v(f, tk(f, (111, (.20, -1.62, .20)), (146, (.10, -1.22, .18))), tk(f, (111, (.0, .1, .40)), (146, (.0, .1, .36))), 35)
     return st
 
 
@@ -334,7 +334,7 @@ def museum():
     c = goat.collar('mcol', empty('mcole', (H.x + .60, H.y - .32, .56), rot=(0, 0, R(-70))), (0, 0, 0), (.10, .09), (0, R(0), 0), bell=.045, th=.026);
     for k, (x, y, e, col) in enumerate(((.7, -2.2, 420, '#ffe6bb'), (-1.6, .4, 160, '#9fc0ff'))): spot(f'msp{k}', (H.x + x, H.y + y, 4.0), (H.x + .1, H.y, H.z), col, e, 34, .45, .12)
     spot('msp9', (H.x, 1.2, 3.6), (H.x + .1, 3.2, 1.2), '#7f9fd8', 240, 70, .9, .3)
-    river.noshadow(raw('fx_beam', [(math.cos(a) * r_ + H.x + .7 * (1 - t) + .1 * t, math.sin(a) * r_ + H.y - 2.2 * (1 - t), 4.0 + (H.z - .7 - 4.0) * t) for t, r_ in ((0, .10), (1, 1.05)) for a in [k / 40 * math.tau for k in range(40)]], [(k, (k + 1) % 40, 40 + (k + 1) % 40, 40 + k) for k in range(40)], [(.018,) * 3] * 40 + [(0.0,) * 3] * 40, river.glow('beam', '#ffe6bb', 1.0), None)); return g, H
+    river.noshadow(raw('fx_beam', [(math.cos(a) * r_ + H.x + .7 * (1 - t) + .1 * t, math.sin(a) * r_ + H.y - 2.2 * (1 - t), 4.0 + (H.z - .7 - 4.0) * t) for t, r_ in ((0, .10), (1, 1.05)) for a in [k / 40 * math.tau for k in range(40)]], [(k, (k + 1) % 40, 40 + (k + 1) % 40, 40 + k) for k in range(40)], [(0.0,) * 3] * 40 + [(0.0,) * 3] * 40, river.glow('beam', '#ffe6bb', 1.0), None)); return g, H
 def g7c():
     g, H = museum(); v = View(28, 8, g.head)
     def st(f): v(f, tk(f, (87, off(H, .70, -3.2, -.02)), (134, off(H, .30, -2.30, .24))), tk(f, (87, off(H, .08, 0, .05)), (134, off(H, .10, 0, .16))), tk(f, (87, 27), (134, 28)), hand=.6)

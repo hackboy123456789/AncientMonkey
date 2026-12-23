@@ -328,7 +328,7 @@ def rock(name, r=1.0, seed=2):
         n, m = 26, 44; V2, F2, C2 = [], [], []
         for a in range(n + 1):
             t = a / n; z = (-math.cos(min(1, t * 3.2) * math.pi / 2) * rr if t < .3125 else (t - .3125) / .6875 * L_) * r; w = (math.sin(min(1, t * 3.2) * math.pi / 2) if t < .3125 else (1 - (t - .3125) / .6875) ** .8) * rr * r
-            for b in range(m): an = b / m * math.tau; f = 1 + .16 * noise.noise(Vector((math.cos(an) * 2.2, math.sin(an) * 2.2, z * 1.1 + i * 7))); V2.append((math.cos(an) * w * f, math.sin(an) * w * f, z)); C2.append((al * (1 - ss(.35, 1, t)) * ss(0, .16, t) * (.65 + .5 * noise.noise(Vector((math.cos(an) * 3, math.sin(an) * 3, z * .8 + i)))),) * 3)
+            for b in range(m): an = b / m * math.tau; f = 1 + .16 * noise.noise(Vector((math.cos(an) * 2.2, math.sin(an) * 2.2, z * 1.1 + i * 7))); V2.append((math.cos(an) * w * f, math.sin(an) * w * f, z)); C2.append((al * (1 - ss(.35, 1, t)) * ss(.17, .33, t) * (.65 + .5 * noise.noise(Vector((math.cos(an) * 3, math.sin(an) * 3, z * .8 + i)))),) * 3)
         F2 = [(a * m + b, a * m + (b + 1) % m, (a + 1) * m + (b + 1) % m, (a + 1) * m + b) for a in range(n) for b in range(m)]; raw(f'{name}_f{i}', V2, F2, C2, river.glow(f'fire{i}', col, st), e).visible_shadow = False
     return e
 

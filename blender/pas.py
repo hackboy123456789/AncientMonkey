@@ -100,7 +100,7 @@ class Pas:
             k = -q * 9.5 * s.z; on = abs(q) < .999; s.obj.location = P0 + h0 * s.z + r0 * k; s.obj.location.z = P0.z - .41 + (L_ - P).normalized().z * s.z; s.obj.rotation_euler = (0, 0, math.atan2(-r0.y, -r0.x)); s.obj.scale = ((4.4, 2.9, 6.6) if on else (1e-4,) * 3)
             for n_, c in enumerate(s.cars): c.location = (-.36 * n_ + .02, 0, 0)
         elif s.kind == 'flank':
-            import gact; k = -q * 6.4 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - 1.52 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.8 if on else 1e-4))
+            import gact; k = -q * 6.4 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - 1.40 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.8 if on else 1e-4))
         elif s.kind in ('water', 'bubbles'):
             z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
             if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens
