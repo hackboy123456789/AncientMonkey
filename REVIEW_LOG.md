@@ -28,3 +28,6 @@ Checked: 6 pictures before and after all 10 cuts (cuts.sh) and every shot at 4-5
 - He shrank for a moment right after the third "grows": he now keeps his size into the name.
 - "Big, beautiful river" was the last slow spot: the camera now lifts over the river, then sinks as the water leaves.
 - Final checks on preview 6: still frames 2.7 % (limit 3.5), -14.4 LUFS, peak -3.1 dBFS, no freezes, all 10 scene changes covered.
+
+## Agent 3, round 5 (draft approved): four notes fixed before the final render
+- V1 captions stay at one height. V2 marshmallow part: camera close and low, fish part starts close and tilts down. V3 duck bigger at the giant leg, stays in frame when he jumps from the jaws. V4 last half second as loud as the first.

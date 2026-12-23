@@ -81,7 +81,7 @@ rustle(3, 222, 1.0); A(s_whoosh(.5), 3, 217, .8); A(under(s_whoosh(.7)), 4, 161,
 A(s_bubbles(.6), 5, 66, .8); A(s_splash(1.0, 1.2), 5, 76, .85)                                             # up through the surface
 A(s_growl(.8), 6, 137, .8); A(t_rumble(.7), 6, 138, .8); A(s_whoosh(.5), 6, 139, .6); A(s_splash(.8, .9), 7, 3, .6)      # the teeth glide past the lens
 rustle(8, 0, 1.1); A(s_whoosh(.5), 7, 274, .9); A(t_rumble(2.4), 8, 64, .55); A(s_whirr(.35, 150), 8, 117, .45); A(s_whoosh(.4), 8, 118, .8); A(s_gulp(.8), 8, 124, .6); A(s_whoosh(.4, False), 9, 0, .6)      # into his eye and out again
-A(t_insects(1.2), 9, 60, .5); A(s_ding(1046), 9, 73, .35); A(s_whoosh(.55), 9, 111, .8)                                                  # night, morning
+A(t_insects(1.2), 9, 60, .5); A(s_ding(1046), 9, 73, .35); A(s_whoosh(.55), 9, 111, .8); A(s_whoosh(.62), 9, 116, 1.0)                                                  # night, morning
 for d, f in ((1, 62), (3, 163), (3, 168), (4, 96), (6, 125), (7, 114), (7, 139), (9, 78)): A(s_pop(), d, f, .8)
 S0 = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * S0)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-47)
 put(SFX, t_insects(DUR), 0, .07)
@@ -123,7 +123,7 @@ MUS = 0.8 * MUS + 0.3 * convolve_st(MUS, ir)[:, :MUS.shape[1]]
 Vx *= dbg(-17 - integrated(st(Vx)))
 MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single stings may be louder
 SFX *= dbg(-23 - integrated(SFX))
-t_ = np.arange(n_total) / SR; SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1))[None, :]      # full sound from the first sample, so the loop has no dip
+t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1) + 12 * _e)[None, :]; MUS *= dbg(8 * _e)[None, :]      # full sound from the first sample, so the loop has no dip
 qk = SHOT[P[6]]['start'] + 204 / 24; hush = 1 - np.clip(np.minimum((t_ - qk - .62) / .04, (qk + 1.94 - t_) / .06), 0, 1) * .93; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence around the quack
 # effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
