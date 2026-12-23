@@ -14,9 +14,10 @@ anim.bake(N, lambda f: full(f + f0)); jungle2.fogify(); EX = sc.view_settings.ex
 if '--draft' in a: bpy.data.objects['keysun'].data.shadow_maximum_resolution = .008                       # same look, faster
 sc.frame_start, sc.frame_end = 0, N - 1
 os.makedirs(out, exist_ok=True); fr = [int(x) - f0 for x in opt('--frames', '').split(',') if x] or [f - f0 for f in range(f0, f1) if f % int(opt('--step', 1)) == 0]
+if '--onlyblur' in a: fr = [f for f in fr if ps.on and abs(f + f0 - ps.fc) < ps.n]                       # just the frames of a scene change
 for f in fr:
     p = os.path.join(out, f'{shot}_{f + f0:04d}.png')
     if os.path.exists(p) and os.path.getsize(p) > 0: continue
-    sc.view_settings.exposure = EX + pas.expo(cid, f + f0); sc.render.use_motion_blur = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n; sc.render.motion_blur_shutter = .5
+    sc.view_settings.exposure = EX + pas.expo(cid, f + f0); sc.render.use_motion_blur = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n; sc.render.motion_blur_shutter = .5; sc.eevee.motion_blur_steps = 8
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
 print('DONE', cid)
