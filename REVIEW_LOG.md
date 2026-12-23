@@ -22,3 +22,9 @@ Checked: 6 pictures before and after all 10 cuts (cuts.sh) and every shot at 4-5
 - -14.3 LUFS, peak 0.77, music 19 dB under the voice. A speech model understands every word through the full mix.
 - Tree passes were 10 dB softer than the other changes: louder. Swoosh added under the last camera move.
 - Captions sit clear of the shadow on frame 1 and above the bottom 20 %.
+
+## Round 5: full watch as a new viewer
+- d3 opening showed a flat brown bank as he rose from the water: camera moved back, clean rise.
+- He shrank for a moment right after the third "grows": he now keeps his size into the name.
+- "Big, beautiful river" was the last slow spot: the camera now lifts over the river, then sinks as the water leaves.
+- Final checks on preview 6: still frames 2.7 % (limit 3.5), -14.4 LUFS, peak -3.1 dBFS, no freezes, all 10 scene changes covered.

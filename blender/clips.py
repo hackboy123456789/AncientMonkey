@@ -339,7 +339,7 @@ def d9a():
     def st(f):
         pose(g, f, tk(f, (0, -.55), (45, -.25)), 1.15, -.36, s=1.2, hd=tk(f, (0, -40), (45, -36)), walk=f / 9, amp=16, np_=-4, hp=tk(f, (0, -10), (20, -14), (45, -4)), hy=tk(f, (0, 26), (22, -16), (45, 6)), jaw=tk(f, (0, 6), (12, 14), (45, 10)), lid=tk(f, (0, -.45), (10, -.3), (16, .5), (45, .55)), wag=(20 * math.sin(f * .16), -10), wl=tk(f, (4, 0), (14, 40), (40, 30)), wr=tk(f, (4, 0), (14, 40), (40, 30))); u = (f - 10) / 22; fish(k, f, 1.4 - 1.1 * u, 2.2, -.3 + 3.0 * u * (1 - u) if 0 < u < 1 else -2, 180, p=-45 + 90 * u); sp(f)
         for i, o in enumerate(rp): t = ((f + 7 * i) % 21) / 21; o.location.x = g.root.location.x; o.scale = (.8 + 1.5 * t,) * 2 + (1,)
-        v(f, tk(f, (0, (-.10, -1.75, 0.200)), (45, (.10, -2.35, 0.420))), tk(f, (0, (-.15, .9, 0.570)), (45, (.0, .9, 0.690))), tk(f, (0, 36), (13, 25)))
+        v(f, tk(f, (0, (.55, -1.55, 0.200)), (12, (.48, -1.85, .24)), (45, (.10, -3.55, 1.55), 'l')), tk(f, (0, (-.15, .9, 0.570)), (12, (-.12, .9, .60)), (45, (.0, 1.3, 0.420), 'l')), tk(f, (0, 36), (13, 25)))
     return st
 def d9b():
     H = river.make('morning', half=6.0, plants=1.0, ws=.42, bank_h=.3); g = giant(); v = View(26, 9, None); wa = bpy.data.objects['water']; wa['mv'] = 1; S_ = bpy.data.objects['keysun']; F_ = bpy.data.objects['fillsun'].data; EXTRA.extend([(S_.data, 'energy'), (F_, 'energy')]); az = S_.rotation_euler[2]; tr = [o for o in bpy.data.objects if o.name.startswith(('pal', 'tf', 'fr', 'con')) and o.parent is None and not o.hide_render]
@@ -348,7 +348,7 @@ def d9b():
     def st(f):
         u = tk(f, (45, 0), (63, 1, 'l')); wa.location.z = -.62 * u; S_.rotation_euler[2] = az + R(-150 * ((u * 3) % 1) + 60); S_.data.energy = 5.2 * (.35 + .65 * abs(math.sin(u * 3 * math.pi + .8))); pose(g, f, -.25, 1.15, -.36 - .20 * u, s=1.2, hd=-36, np_=tk(f, (45, 0), (52, 26)), hp=tk(f, (45, -4), (52, 24)), hy=-10 + 14 * math.sin(f * .8), jaw=tk(f, (45, 8), (52, 24)), lid=-.4, legs=(0, 0), wl=30, wr=30)
         for i, o in enumerate(tr): k = max(.02, 1 - 1.25 * max(0, u * 1.35 - .35 * ((i * 37) % 10) / 10)); o.scale = (s0[o][0], s0[o][1], s0[o][2] * k)
-        v(f, tk(f, (45, (.10, -2.35, .42)), (66, (.30, -2.75, .42))), tk(f, (45, (0, .9, .69)), (66, (0, .9, .56))), tk(f, (45, 25), (60, 26)), shake=.010)
+        v(f, tk(f, (45, (.10, -3.55, 1.55), 'l'), (62, (.30, -2.75, .46), 'l'), (66, (.30, -2.75, .42))), tk(f, (45, (0, 1.3, .42)), (62, (0, .9, .56), 'l'), (66, (0, .9, .56))), tk(f, (45, 25), (60, 26)), shake=.010)
     return st
 def d9c():
     H = river.make('desert'); g = giant(); ST = pbr('stone', '#fff4dc', rough=.7, spec=.3, emit='#fff0d8', emit_s=.12); duck.skeleton(g, ST, big=True, thick=.55)
