@@ -156,7 +156,7 @@ talk = np.zeros(n_total)
 for q in TL['shots']:
     for l in q['lines']:
         for w in l['words']: talk[max(0, ns(w[1] - .03)):ns(w[2] + .02)] = 1
-ve = maximum_filter1d(env(Vx, .06), ns(.12)); be = maximum_filter1d(env((hiS + hiM).mean(0), .03), ns(.05)); gb = np.where(talk > 0, np.clip(ve * dbg(-7) / be, .10, 1), 1.0); gb = uniform_filter1d(gb, ns(.035)); gl = uniform_filter1d(np.where(talk > 0, .62, 1.0), ns(.06))
+ve = maximum_filter1d(env(Vx, .06), ns(.12)); be = maximum_filter1d(env((hiS + hiM).mean(0), .03), ns(.05)); gb = np.where(talk > 0, np.clip(ve * dbg(-8) / be, .06, 1), 1.0); gb = uniform_filter1d(gb, ns(.035)); gl = uniform_filter1d(np.where(talk > 0, .40, 1.0), ns(.06))
 SFX = lowS * gl[None, :] + hiS * gb[None, :]; MUS = lowM * gl[None, :] + hiM * gb[None, :]
 mix = st(Vx) + MUS + SFX
 mix *= dbg(-14 - integrated(mix))
