@@ -92,11 +92,19 @@
    "stage": "video",
    "opened": "2026-12-23T06:04:34+0000",
    "note": "FINAL render; draft notes V1-V4 fixed, marshmallow water and quack camera improved",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/duck-render/upload/duck_spinosaurus.mp4": "c00d27487ffc6b6dbda40b32d5f5b96072c027ee2f757aee0e1c3f08e4467320"
    },
-   "script_sha": "6ef13109af3f282de5661fd2b230c0a3a99f8372e9cdbcb5f7c5d15053606f01"
+   "script_sha": "6ef13109af3f282de5661fd2b230c0a3a99f8372e9cdbcb5f7c5d15053606f01",
+   "closed": "2026-12-23T06:06:41+0000",
+   "scores": {
+    "visual": 9,
+    "audio": 7,
+    "editing": 9
+   },
+   "summary": "This exact file can be posted once a person confirms the voice. V1-V4 are fixed; no pops, square blur edges, ghost shapes, model intersections or grain at any scene change. Hash matches, 1080x1920, 24 fps, 1420 frames, -14.4 LUFS, peak -3.2 dBFS, loop seam 0.1 dB apart. Swipe point: 0:21.0-0:22.5. NOT VERIFIED: voice, comedic timing and SFX placement by ear; owner should listen once on a phone before booking. (Condensed by Agent 1 from the reviewer's message; verdict, scores, condition and issue unchanged.)",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -211,6 +219,19 @@
    "round": 5,
    "status": "done",
    "resolution": "fixed before final render"
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "fix_type": "none needed (watch item)",
+   "where": "0:10.84 (one frame)",
+   "problem": "At the surface exit, one frame shows a flat olive-green band across the top third. It's the underside of the water surface catching the beach colour.",
+   "why": "At 24 fps this is invisible; logged only because every pop was asked for.",
+   "fix": "None needed.",
+   "stage": "video",
+   "round": 6,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }

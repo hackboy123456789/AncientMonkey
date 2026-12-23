@@ -4,10 +4,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [6]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
+| Visual quality | 9/10 |
 | Audio quality | 7/10 |
-| Editing | 8/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -29,7 +26,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 | 3 | script | 2026-12-22T23:43:49+0000 | REJECT | script 8, humour 9, engagement 8 | Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new  |
 | 4 | script | 2026-12-22T23:51:03+0000 | APPROVE | script 9, humour 9, engagement 9 | S9 fixed: size is back in the fish line  |
 | 5 | video | 2026-12-23T01:10:09+0000 | APPROVE | visual 8, audio 7, editing 8 | DRAFT render, preview 6; final render gets its own round before posting  |
-| 6 | video | 2026-12-23T06:04:34+0000 | PENDING |  | FINAL render; draft notes V1-V4 fixed, marshmallow water and quack camera improved  |
+| 6 | video | 2026-12-23T06:04:34+0000 | APPROVE | visual 9, audio 7, editing 9 | FINAL render; draft notes V1-V4 fixed, marshmallow water and quack camera improved  |
 
 ## Problems discovered / changes requested
 
@@ -69,6 +66,10 @@ Project `duck` · created 2026-12-22T20:33:17+0000
   why: Audible loop seam.  
   fix requested: Keep ambience and music at full level through the last 0.5 s.  
   status: **done**, change made: fixed before final render
+- **[video r6 V5] MINOR** at 0:10.84 (one frame): At the surface exit, one frame shows a flat olive-green band across the top third. It's the underside of the water surface catching the beach colour.  
+  why: At 24 fps this is invisible; logged only because every pop was asked for.  
+  fix requested: None needed.  
+  status: **open**
 
 ## Changes completed
 
