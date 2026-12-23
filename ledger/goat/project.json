@@ -14,9 +14,86 @@
    "stage": "script",
    "opened": "2026-12-23T08:16:50+0000",
    "note": "",
+   "status": "APPROVE",
+   "script_sha": "1d41eba3a92254b320a037758f197c4774fa07b3e58cfcad619e3b782eb95338",
+   "closed": "2026-12-23T08:26:08+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 9
+   },
+   "summary": "Strong hook, countdown is the best retention device so far, clever loop. Small weak spots: 'table' is the softest joke and likeliest swipe spot, two claims safer hedged, 'Meh' set-up copies the duck's 'Quack' sentence shape.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-23T08:26:08+0000",
+   "note": "",
    "status": "PENDING",
-   "script_sha": "1d41eba3a92254b320a037758f197c4774fa07b3e58cfcad619e3b782eb95338"
+   "script_sha": "70424292c464e86fc5ec073ee8380802869eea34645204f9d9ca4f751c5b3ac7"
   }
  ],
- "issues": []
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "minor",
+   "where": "g4 'Now he's a table.' + g5",
+   "problem": "Table is the flattest image",
+   "why": "likely swipe spot at 23 s",
+   "fix": "Now he's a forklift / can't feed a forklift",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "S1 forklift, he lifts the five cars on his horns"
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "g8 roar set-up",
+   "problem": "Same sentence shape as the duck's Quack",
+   "why": "returning viewers notice the template",
+   "fix": "Our giant lets out his mightiest bleat. Meh.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "S2 mightiest bleat line used"
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "g5 eight hundred",
+   "problem": "top of the range stated as exact",
+   "why": "checkable number",
+   "fix": "So he grows hundreds of them",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "S3 hundreds of them"
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "g2 strongest bite ever",
+   "problem": "absolute claim",
+   "why": "it is an estimate",
+   "fix": "any land animal we know",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "S4 any land animal we know"
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "g6/g7 blind spot",
+   "problem": "attacker from behind can hardly bite a brow horn",
+   "why": "small logic wobble",
+   "fix": "With a blind spot. / Guess who's in it. and lunge past the side of the frill",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "S5 blind spot lines used, bite comes round the side of the frill"
+  }
+ ]
 }

@@ -1,0 +1,56 @@
+{
+ "reviewer": "agent2-script",
+ "project": "goat",
+ "round": 1,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 8,
+  "humour": 8,
+  "engagement": 9
+ },
+ "summary": "Strong hook, countdown is the best retention device so far, clever loop. Small weak spots: 'table' is the softest joke and likeliest swipe spot, two claims safer hedged, 'Meh' set-up copies the duck's 'Quack' sentence shape.",
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "minor",
+   "where": "g4 'Now he's a table.' + g5",
+   "problem": "Table is the flattest image",
+   "why": "likely swipe spot at 23 s",
+   "fix": "Now he's a forklift / can't feed a forklift"
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "g8 roar set-up",
+   "problem": "Same sentence shape as the duck's Quack",
+   "why": "returning viewers notice the template",
+   "fix": "Our giant lets out his mightiest bleat. Meh."
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "g5 eight hundred",
+   "problem": "top of the range stated as exact",
+   "why": "checkable number",
+   "fix": "So he grows hundreds of them"
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "g2 strongest bite ever",
+   "problem": "absolute claim",
+   "why": "it is an estimate",
+   "fix": "any land animal we know"
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "g6/g7 blind spot",
+   "problem": "attacker from behind can hardly bite a brow horn",
+   "why": "small logic wobble",
+   "fix": "With a blind spot. / Guess who's in it. and lunge past the side of the frill"
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
