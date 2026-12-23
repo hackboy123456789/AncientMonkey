@@ -1,10 +1,10 @@
 #!/bin/bash
-# go.sh <res> <samples> shots...
-cd /home/user/goat1/blender; r=$1; n=$2; shift 2
-printf '%s\n' "$@" | xargs -P2 -I{} bash -c "/opt/blender-dl/blender-4.2.23-linux-x64/blender -b --factory-startup -P look.py -- {} $r $n > ../logs/{}.log 2>&1; grep -h 'Error\|line [0-9]' ../logs/{}.log | grep -v EGL | tail -4"
-cd ../look; python3 - <<'P'
-from PIL import Image; import os
-f=[f's{i}.png' for i in range(1,8) if os.path.exists(f's{i}.png')]; o=Image.new('RGB',(300*len(f),533))
-for k,x in enumerate(f): o.paste(Image.open(x).convert('RGB').resize((300,533)),(300*k,0))
+# go.sh <res> <samples> shots... : test pictures side by side in look/all.jpg
+cd /home/user/goat1/blender; r=$1; n=$2; shift 2; L="$*"; for x in $L; do rm -f ../look/$x.png; done
+printf '%s\n' $L | xargs -P3 -I{} bash -c "/opt/blender-dl/blender-4.2.23-linux-x64/blender -b --factory-startup -P look.py -- {} $r $n > ../logs/{}.log 2>&1; grep -h 'Error\|line [0-9]' ../logs/{}.log | grep -v EGL | tail -5"
+cd ../look; python3 - $L <<'P'
+from PIL import Image; import os, sys
+f=[f'{i}.png' for i in sys.argv[1:] if os.path.exists(f'{i}.png')]; w,h=Image.open(f[0]).size; o=Image.new('RGB',(w*len(f),h))
+for k,x in enumerate(f): o.paste(Image.open(x).convert('RGB'),(w*k,0))
 o.save('all.jpg',quality=90); print(f)
 P
