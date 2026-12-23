@@ -58,7 +58,7 @@ class Pas:
         s.on = cid in XF; s.f0, s.f1, s.base = f0, f1, None
         if not s.on: return
         s.side, s.kind, s.o = XF[cid]; s.n = s.o['n']; s.out = s.side == 'out'; s.fc = f1 - .5 if s.out else f0 - .5; s.obj = None; s.k = {}
-        if s.kind in ('moss', 'pine', 'palm'): s.z = s.o['z']; s.obj = bark('trunk', s.z * .60, s.z * 7, s.kind)
+        if s.kind in ('moss', 'pine', 'palm'): s.z = s.o['z']; s.obj = bark('trunk', s.z * .60, s.z * 7, s.kind); [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]
         elif s.kind == 'leg': s.z = s.o['z']; s.obj = goat.rexpass('fx_passleg'); s.obj.location.z = -9; [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]     # its shadow would switch on in one frame
         elif s.kind == 'car': s.z = s.o['z']; s.obj = empty('fx_cars'); s.cars = [goat.car(f'fx_pc{k}', c, s.obj) for k, c in enumerate(('#e23b2e', '#f2c12e'))]
         elif s.kind == 'flank': s.z = s.o['z']; s.ani = goat.Big('pk', frill=False, horns=True)
@@ -97,10 +97,10 @@ class Pas:
         if s.kind in ('moss', 'pine', 'palm'): far = .11 * max(0, abs(f - s.fc) - .75 * s.n) * s.z / .6; s.obj.location = P0 + h0 * s.z + r0 * (far if s.out else -far); s.obj.rotation_euler = (0, .05, .6)          # passed trees keep leaving, so they never drift back over the hero
         elif s.kind == 'leg': k = -q * 1.75 * s.z; s.obj.location = (*(P0 + h0 * s.z + r0 * k)[:2], .05 + .55 * abs(q) ** 2 - .55); s.obj.rotation_euler = (0, 0, math.atan2(h0.y, h0.x)); s.obj.scale = (1.04,) * 3 if abs(q) < .999 else (1e-4,) * 3
         elif s.kind == 'car':                                                                            # a car brakes past the lens, a second one right behind it
-            k = -q * 5.0 * s.z; on = abs(q) < .999; s.obj.location = P0 + h0 * s.z + r0 * k; s.obj.location.z = P0.z - .20 + (L_ - P).normalized().z * s.z; s.obj.rotation_euler = (0, 0, math.atan2(-r0.y, -r0.x)); s.obj.scale = ((2.9,) * 3 if on else (1e-4,) * 3)
+            k = -q * 9.5 * s.z; on = abs(q) < .999; s.obj.location = P0 + h0 * s.z + r0 * k; s.obj.location.z = P0.z - .41 + (L_ - P).normalized().z * s.z; s.obj.rotation_euler = (0, 0, math.atan2(-r0.y, -r0.x)); s.obj.scale = ((4.4, 2.9, 6.6) if on else (1e-4,) * 3)
             for n_, c in enumerate(s.cars): c.location = (-.36 * n_ + .02, 0, 0)
         elif s.kind == 'flank':
-            import gact; k = -q * 3.9 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - .86 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.0 if on else 1e-4))
+            import gact; k = -q * 6.4 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - 1.52 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.8 if on else 1e-4))
         elif s.kind in ('water', 'bubbles'):
             z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
             if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens

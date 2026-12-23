@@ -322,7 +322,7 @@ def rock(name, r=1.0, seed=2):
             a = d.angle(q) / w
             if a < 1.25: k += -.11 * w * 2 * (1 - a * a) if a < 1 else .05 * w * 2 * (1 - abs(a - 1.1) / .15) if a > .95 else 0; c = c * (.65 + .35 * min(1, a))
         ck = max(0, 1 - abs(noise.noise(d * 3.4 + Vector((9, 2, 4)))) * 11); H_.append(ck * ss(.5, -.7, d.z)); v.co = d * k * r; C_.append(c)
-    V_ = [tuple(v.co) for v in bm.verts]; F_ = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free(); raw(name + '_m', V_, F_, C_, vmat('rockast', rough=.9, spec=.2, fine=.8, fscale=9), e)
+    V_ = [tuple(v.co) for v in bm.verts]; F_ = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free(); raw(name + '_m', V_, F_, C_, vmat('rockast_nofog', rough=.9, spec=.2, fine=.8, fscale=9), e)
     import river; raw(name + '_g', [tuple(Vector(p) * 1.006) for p in V_], F_, [(min(1, h * 1.5),) * 3 for h in H_], river.glow('lava', '#ff6a1e', 7), e).visible_shadow = False
     for i, (rr, L_, col, st, al) in enumerate(((1.10, 3.6, '#ffc25a', 1.9, .55), (1.30, 5.4, '#ff8a2e', 1.7, .42), (1.62, 8.0, '#ff4f1e', 1.3, .28))):                      # fire around the front, long trail behind
         n, m = 26, 44; V2, F2, C2 = [], [], []
