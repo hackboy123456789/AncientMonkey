@@ -102,12 +102,12 @@ class Pas:
         P, L_ = C; h = (L_ - P); h = Vector((h.x, h.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0)); q = s.slide(f)
         if s.base is None: s.base = (P.copy(), h.copy(), rt.copy())
         P0, h0, r0 = s.base
-        if s.kind in ('moss', 'pine', 'palm'): s.obj.location = P0 + h0 * s.z; s.obj.rotation_euler = (0, .05, .6)
+        if s.kind in ('moss', 'pine', 'palm'): far = .11 * max(0, abs(f - s.fc) - .75 * s.n) * s.z / .6; s.obj.location = P0 + h0 * s.z + r0 * (far if s.out else -far); s.obj.rotation_euler = (0, .05, .6)          # passed trees keep leaving, so they never drift back over the hero
         elif s.kind == 'leg': k = -q * 1.75 * s.z; s.obj.location = (*(P0 + h0 * s.z + r0 * k)[:2], .05 + .55 * abs(q) ** 2 - .55); s.obj.rotation_euler = (0, 0, math.atan2(h0.y, h0.x)); s.obj.scale = (1.04,) * 3 if abs(q) < .999 else (1e-4,) * 3
         elif s.kind == 'fish':
             k = -q * 4.4 * s.z; p = P0 + h0 * s.z + r0 * (k + .02); hd = math.degrees(math.atan2(-r0.y, -r0.x)); on = abs(q) < .999; anim.fish(s.ani, f, p.x, p.y, P0.z - .02 + (L_ - P).normalized().z * s.z, hd, sw=.6, s=(1.55 if on else 1e-4))
         elif s.kind == 'croc':
-            k = -q * 5.4 * s.z; hd = math.degrees(math.atan2(-r0.y, -r0.x)); p = P0 + h0 * s.z + r0 * (k - .42); on = abs(q) < .999; anim.croc(s.ani, f, p.x, p.y, P0.z + (L_ - P).normalized().z * s.z - .12 + .25 * max(0, 1 - 2 * abs(q)) - 1.9 * max(0, q) ** 1.8, hd, 4, 2, s=((1.75, .72) if on else 1e-4))
+            k = -q * 5.4 * s.z; hd = math.degrees(math.atan2(-r0.y, -r0.x)); p = P0 + h0 * s.z + r0 * (k - (.70 if s.out else .42)); on = abs(q) < .999; anim.croc(s.ani, f, p.x, p.y, P0.z + (L_ - P).normalized().z * s.z - .12 + .25 * max(0, 1 - 2 * abs(q)) - 1.9 * max(0, q) ** 1.8, hd, 4, 2, s=((1.75, .72) if on else 1e-4))
         elif s.kind in ('water', 'bubbles'):
             z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
             if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens
