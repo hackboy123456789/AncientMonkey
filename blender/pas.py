@@ -67,7 +67,7 @@ class Pas:
         if not s.on: return
         s.side, s.kind, s.o = XF[cid]; s.n = s.o['n']; s.out = s.side == 'out'; s.fc = f1 - .5 if s.out else f0 - .5; s.obj = None; s.k = {}
         if s.kind in ('moss', 'pine', 'palm'): s.z = s.o['z']; s.obj = bark('trunk', s.z * .60, s.z * 7, s.kind)
-        elif s.kind == 'leg': s.z = s.o['z']; s.obj = duck.bigleg('fx_passleg', (0, 0, -9)); s.obj.scale = (.92,) * 3
+        elif s.kind == 'leg': s.z = s.o['z']; s.obj = duck.bigleg('fx_passleg', (0, 0, -9)); s.obj.scale = (.92,) * 3; [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]     # its shadow would switch on in one frame
         elif s.kind == 'fish': s.z = s.o['z']; s.ani = duck.Fish('pf', scale=1.0, fine=3)
         elif s.kind == 'croc': s.z = s.o['z']; s.ani = duck.Croc('pc', scale=1.0, teeth=1.2)
         elif s.kind in ('water', 'bubbles'):
