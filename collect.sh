@@ -5,7 +5,9 @@ import re, subprocess as sp, os, sys
 s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\n.*?\n.*?\n.*?\n.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='/home/user/duck1/out/dec'; os.makedirs(T,exist_ok=True); os.makedirs('prev',exist_ok=True)
 for n,shot,a,b in c:
     if n in sys.argv[1:]: continue
-    r=sp.run(['git','show',f'origin/pigeon-render:duckparts3/{n}.mp4'],capture_output=True)
+    for v in (6,5,4,3):                                                       # newest folder wins
+        r=sp.run(['git','show',f'origin/pigeon-render:duckparts{v}/{n}.mp4'],capture_output=True)
+        if not r.returncode: break
     if r.returncode: miss.append(n); continue
     open(f'{T}/{n}.mp4','wb').write(r.stdout); d=f'{T}/{n}'; os.makedirs(d,exist_ok=True); [os.remove(f'{d}/{x}') for x in os.listdir(d)]; sp.run(['ffmpeg','-v','error','-y','-i',f'{T}/{n}.mp4','-vsync','0',f'{d}/%04d.png'],check=True)
     F=[f for f in range(a,b) if f%2==0]; got=sorted(os.listdir(d))

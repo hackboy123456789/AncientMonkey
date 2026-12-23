@@ -230,15 +230,21 @@ def jawmesh(name, st, up, mat, par, colfn, bumps=.0, seg=30):
     o = raw(name, V_, F_, C_, mat, par); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
 
 
+def tint(o, fn):
+    """Vertex colours of a finished mesh from its own points."""
+    me = o.data; at = me.color_attributes.get('Col') or me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
+    for v, c in zip(me.vertices, at.data): c.color = (*fn(v.co), 1)
+
+
 class Croc:
     """Head 1.25 long, hinge at the origin of .head, faces +x. gape in degrees (upper jaw takes most of it)."""
     def __init__(s, name='cr', loc=(0, 0, 0), heading=0, gape=30, scale=1.0, lower=6, teeth=1.0, wide=1.0):
-        HD = vmat('crochide', rough=.42, spec=.5, fine=.9, fscale=36); IN = vmat('crocmouth', rough=.30, spec=.55, fine=.2, fscale=30); IV = pbr('crocivory', '#fbf3da', rough=.28, spec=.55, emit='#fff0cf', emit_s=.16)
+        HD = vmat('crochide', rough=.42, spec=.5, fine=.9, fscale=36); IN = vmat('crocmouth', rough=.30, spec=.55, fine=.2, fscale=30); IV = vmat('crocivory2', rough=.26, spec=.6, fine=.15, fscale=60); GM = pbr('crocgum', '#b8505c', rough=.3, spec=.6); I1, I2, I3 = C3('#fff6df'), C3('#e9cf94'), C3('#b98f55')
         O1, O2, O3 = C3('#5d6b3a'), C3('#38442a'), C3('#cfc08c'); PINK, PINK2 = C3('#d9808a'), C3('#a93c4e')
         s.root = empty(name, loc, rot=(0, 0, R(heading))); s.root.scale = (scale, scale * wide, scale); s.head = h = empty(name + '_head', (0, 0, 0), s.root); s.upper = u = empty(name + '_upper', (0, 0, .02), h); s.lower = lo = empty(name + '_lower', (0, 0, -.02), h)
         u.rotation_euler = (0, R(-gape), 0); lo.rotation_euler = (0, R(lower), 0)
         def cu(x, y, a, inn):
-            if inn: return mix(PINK, PINK2, ss(.5, .0, x) * .8 + .2 * abs(math.sin(x * 40)))
+            if inn: return mix(PINK, PINK2, min(1, ss(.45, .0, x) * .7 + .55 * ss(.35, .95, abs(math.sin(x * 26 + 2.2 * abs(y))))))
             c = mix(O1, O2, ss(-.1, .4, noise.noise(Vector((x * 7, y * 2.2, a * 3)))) * .8 + .2 * a); return mix(c, O3, ss(.42, .10, a) * .85)
         def cl(x, y, a, inn): return mix(PINK, PINK2, ss(.5, 0, x)) if inn else mix(O3, O1, ss(.75, .30, a) * .7)
         su = [(-.12, .30, .23, 0), (.12, .29, .235, 0), (.30, .225, .17, .0), (.55, .165, .115, 0), (.80, .140, .095, .0), (1.02, .150, .105, 0), (1.14, .165, .115, 0), (1.25, .130, .085, 0)]
@@ -246,12 +252,12 @@ class Croc:
         jawmesh(name + '_up', su, 1, HD, u, cu, .030); jawmesh(name + '_lo', sl, -1, HD, lo, cl, .008)
         limb(name + '_tongue', [(-.05, 0, .01), (.35, 0, .035), (.75, 0, .030), (.92, 0, .020)], [(.17, .035), (.125, .040), (.085, .030), (.045, .016)], pbr('croctongue', '#e58d95', rough=.28, spec=.55), lo, seg=26); sphere(name + '_throat', (-.02, 0, .0), (.10, .25, .20), pbr('throat', '#4a0f1c', rough=.5), h, 24)
         rng = random.Random(5)
-        for st, sg, par, nn in ((su, 1, u, 17), (sl, -1, lo, 15)):
+        for st, sg, par, nn in ((su, 1, u, 11), (sl, -1, lo, 10)):
             X = [q[0] for q in st]
             for sd in (1, -1):
                 for k in range(nn):
-                    x = .20 + (st[-1][0] - .24) * k / (nn - 1); y = float(np.interp(x, X, [q[1] for q in st])) * (.90 if x < st[-1][0] - .06 else .55); big = (1.0 + .9 * math.exp(-((x - 1.10) / .06) ** 2) + .75 * math.exp(-((x - .42) / .06) ** 2)) * rng.uniform(.75, 1.15); ln = .085 * big * teeth; big *= teeth
-                    pts = [(0, 0, sg * .02), (0, 0, -sg * ln * .35), (.004, -.004 * sd, -sg * ln * .7), (.012, -.012 * sd, -sg * ln)]; tube(f'{name}_t{sg}{sd}{k}', [(x + p[0], y * sd + p[1], p[2]) for p in pts], [.021 * big ** .55, .019 * big ** .55, .012 * big ** .55, .0012], IV, par, 14, side=(0, 1, 0))
+                    x = .20 + (st[-1][0] - .24) * k / (nn - 1); y = float(np.interp(x, X, [q[1] for q in st])) * (.90 if x < st[-1][0] - .06 else .55); big = (.62 + .46 * k / (nn - 1) + .9 * math.exp(-((x - 1.10) / .06) ** 2) + .75 * math.exp(-((x - .42) / .06) ** 2)) * rng.uniform(.75, 1.15); ln = .098 * big * teeth; big *= teeth * 1.12
+                    pts = [(0, 0, sg * .02), (0, 0, -sg * ln * .35), (.004, -.004 * sd, -sg * ln * .7), (.012, -.012 * sd, -sg * ln)]; tube(f'{name}_t{sg}{sd}{k}', [(x + p[0], y * sd + p[1], p[2]) for p in pts], [.021 * big ** .55, .019 * big ** .55, .012 * big ** .55, .0012], IV, par, 14, side=(0, 1, 0)); tint(bpy.data.objects[f'{name}_t{sg}{sd}{k}'], lambda p, z0=-sg * ln, w=random.Random(k * 7 + sd): mix(mix(I3, I2, ss(-.10, .12, p.z / z0)), I1, ss(.10, .52, p.z / z0))); sphere(f'{name}_g{sg}{sd}{k}', (x, y * sd, sg * .010), (.027 * big ** .5, .025 * big ** .5, .017), GM, par, 14)
         for sd in (1, -1):                                                                          # eye towers, slit pupils, heavy angry brow
             sphere(f'{name}_tow{sd}', (.10, .155 * sd, .205), (.115, .080, .075), pbr('crocbrow', '#4a5630', rough=.45, spec=.45), u, 24); e = empty(f'{name}_eye{sd}', (.135, .185 * sd, .240), u); sphere(e.name + '_w', (0, 0, 0), (.060,) * 3, pbr('croceye', '#f1c232', rough=.10, spec=.8, emit='#f1a512', emit_s=.35), e, 30)
             d = Vector((.86, .50 * sd, .10)); look2.cap(e.name + '_p', .0612, d, 23, pbr('crocpup', '#0a0806', rough=.08, spec=.8), e).scale = (1, 1, 1); p_ = bpy.data.objects[e.name + '_p']
