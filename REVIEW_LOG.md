@@ -37,4 +37,4 @@ Checked: 6 pictures before and after all 10 cuts (cuts.sh) and every shot at 4-5
 - After "Quack": camera nearly stood still (still frames 3.9 %) -> steady push in, now 3.4 % (limit 3.5).
 - Passing leg no longer darkens the picture in one frame; no foam flag after the water rise; hat falls sharp.
 - Agent 3: APPROVE, visual 9, audio 7 (until a person has listened), editing 9. Swipe point 0:21.0-0:22.5.
-- Buffer: saved as a draft for Dec 26 17:00 (UTC+2); booked only after the owner has listened to the voice.
+- Buffer: owner said to post it; booked for Dec 26 17:00 (UTC+2). Do not change upload/duck_spinosaurus.mp4 before then.
