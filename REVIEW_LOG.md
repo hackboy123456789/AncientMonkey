@@ -10,3 +10,15 @@ Checked: 6 pictures before and after all 10 cuts (cuts.sh) and every shot at 4-5
 - Crocodile teeth merged into a white wall: fewer, tapered, stained at the root, gums, ridged mouth.
 - Hero too small: camera closer in d2a, d3a, d3b, d6c, d8a. d3a restaged: he faces us, the fish passes behind him.
 - Duck too dark under water: warm light on him. Bones were as orange as the sand: now white.
+
+## Round 2: hook, first 3 seconds, swipe risk
+- Frame 1: big duck, Spinosaurus shadow on the sand, hook text, sound from the first tenth of a second.
+- Swipe spots: d8 opening (Agent 2) gets a rumble and a closer camera; the "grows" moment kept the same size on screen, now each pump is bigger until he leaves the frame.
+
+## Round 3: movement and models
+- Still frames 7.5 % (was 23.3 %, then 10.2 %). Calm shots d3d, d9a, d9b, d9c get stronger camera swings; d9a and d9b are now one continuous move.
+
+## Round 4: sound and captions
+- -14.3 LUFS, peak 0.77, music 19 dB under the voice. A speech model understands every word through the full mix.
+- Tree passes were 10 dB softer than the other changes: louder. Swoosh added under the last camera move.
+- Captions sit clear of the shadow on frame 1 and above the bottom 20 %.
