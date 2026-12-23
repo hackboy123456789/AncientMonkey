@@ -1,0 +1,22 @@
+{
+ "slug": "goat",
+ "title": "Could a Goat Become a Triceratops? (Short, 3D)",
+ "kind": "series",
+ "created": "2026-12-23T08:16:49+0000",
+ "script_file": "/home/user/goat1/script_review.md",
+ "files": {},
+ "titles": [
+  "Could a Goat Become a Triceratops? 🐐"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-23T08:16:50+0000",
+   "note": "",
+   "status": "PENDING",
+   "script_sha": "1d41eba3a92254b320a037758f197c4774fa07b3e58cfcad619e3b782eb95338"
+  }
+ ],
+ "issues": []
+}
