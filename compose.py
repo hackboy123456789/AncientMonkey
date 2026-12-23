@@ -144,7 +144,7 @@ TOTAL = round(TL['duration'] * FPS)
 def src(g):
     for f0, f1, sid in SHOTS:
         if f0 <= g < f1:
-            f = g - f0; p = os.path.join(ROOT, PREV or 'frames', f'{sid}_{f // 2 * 2 if PREV else f:04d}.png')
+            f = g - f0; p = os.path.join(ROOT, PREV or FRAMES, f'{sid}_{f // 2 * 2 if PREV else f:04d}.png')
             if not os.path.exists(p) and '--still' in sys.argv: return Image.new('RGB', (W, H), (120, 170, 190))
             return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
     raise SystemExit(f'no frame {g}')
