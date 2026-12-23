@@ -1,0 +1,17 @@
+__pycache__/
+logs/
+*.raw
+voice/seg/
+look/*
+!look/goat_*.png
+prev/
+out/
+audio/*.wav
+frames_*/
+parts/
+.lock
+wipes/
+full/
+fix/
+fix2/
+fixt/
