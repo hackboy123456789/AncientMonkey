@@ -31,3 +31,10 @@ Checked: 6 pictures before and after all 10 cuts (cuts.sh) and every shot at 4-5
 
 ## Agent 3, round 5 (draft approved): four notes fixed before the final render
 - V1 captions stay at one height. V2 marshmallow part: camera close and low, fish part starts close and tilts down. V3 duck bigger at the giant leg, stays in frame when he jumps from the jaws. V4 last half second as loud as the first.
+
+## Round 6 (final render)
+- Marshmallow shot: see-through water was grainy with a hard line -> solid turquoise water.
+- After "Quack": camera nearly stood still (still frames 3.9 %) -> steady push in, now 3.4 % (limit 3.5).
+- Passing leg no longer darkens the picture in one frame; no foam flag after the water rise; hat falls sharp.
+- Agent 3: APPROVE, visual 9, audio 7 (until a person has listened), editing 9. Swipe point 0:21.0-0:22.5.
+- Buffer: saved as a draft for Dec 26 17:00 (UTC+2); booked only after the owner has listened to the voice.
