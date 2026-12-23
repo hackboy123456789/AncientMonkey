@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-22T20:33:17+0000",
  "script_file": "/home/user/duck1/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/duck-render/preview/duck_draft6.mp4": "/home/user/duck1/preview/duck_draft6.mp4"
+ },
  "titles": [],
  "rounds": [
   {
@@ -63,6 +65,17 @@
    },
    "summary": "S9 is fixed. 'A fish bigger than he is' is clear on first listen, and it restores the size problem, so 'His flat bill can't hold that' sets up the snout change again. The speech-to-text check confirms the words come through. S10: no change needed, as agreed. S11: the rumble now builds from 'fighting about it', so d8 builds instead of resetting after the climax. The originality rewrites from round 3 (marshmallow, piano, rudder, taller than your mom, cool down or look hot) are all our own wording and stronger than before. The chain is complete, the frame-1 shadow promise pays off in d7, and the Sahara fact closes the loop. Total 59.17 s, at or under 59.5 s. Facts correct. Ready for render.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 5,
+   "stage": "video",
+   "opened": "2026-12-23T01:10:09+0000",
+   "note": "DRAFT render, preview 6; final render gets its own round before posting",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/duck-render/preview/duck_draft6.mp4": "b20fd7aec903cd46bdb1cf1d990235febd8b6004a41ccc7f73cb6dd91397e4b5"
+   },
+   "script_sha": "6ef13109af3f282de5661fd2b230c0a3a99f8372e9cdbcb5f7c5d15053606f01"
   }
  ],
  "issues": [

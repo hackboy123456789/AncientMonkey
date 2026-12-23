@@ -6,6 +6,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 
 **BLOCKED**
 
+- rounds still pending: [5]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -27,6 +28,7 @@ Project `duck` · created 2026-12-22T20:33:17+0000
 | 2 | script | 2026-12-22T20:36:44+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 | 3 | script | 2026-12-22T23:43:49+0000 | REJECT | script 8, humour 9, engagement 8 | Owner asked: compare with the channel and redo. 5 lines too close to the reference creator were rewritten; hook and scene changes are new  |
 | 4 | script | 2026-12-22T23:51:03+0000 | APPROVE | script 9, humour 9, engagement 9 | S9 fixed: size is back in the fish line  |
+| 5 | video | 2026-12-23T01:10:09+0000 | PENDING |  | DRAFT render, preview 6; final render gets its own round before posting  |
 
 ## Problems discovered / changes requested
 
