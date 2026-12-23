@@ -257,3 +257,85 @@ class Rex:
             for k, a_ in enumerate((-32, 0, 32, 180)):
                 L_ = (.150, .175, .150, .06)[k]; c_, s_ = math.cos(R(a_)), math.sin(R(a_)); paint(limb(f'{ft.name}_t{k}', [(0, 0, .006), (c_ * L_ * .5, s_ * L_ * .5, .010), (c_ * L_, s_ * L_, -.010)], [(.034, .030), (.030, .026), (.021, .018)], SM, ft, seg=18), lambda p: mix(RX2, RX1, .35)); tube(f'{ft.name}_c{k}', [tuple(q) for q in curve_pts((c_ * L_ * .97, s_ * L_ * .97, -.004), (c_ * (L_ + .062), s_ * (L_ + .062), -.030), bend=(0, 0, .016), n=9)], [.0165 * (1 - i / 8.7) + .0008 for i in range(9)], pbr('rexclaw', '#1d1a1a', rough=.3, spec=.5), ft, 14)
             s.legs[sd] = (pv, ft)
+
+
+# ------------------------------------------------------------------ props
+def bev(o, w, n=3): m = o.modifiers.new('b', 'BEVEL'); m.width = w; m.segments = n; m.limit_method = 'ANGLE'; o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); return o
+
+
+def car(name, col, par=None, s=1.0):
+    """Small rounded car, .34 long, facing +x, wheels on z=0."""
+    e = empty(name, (0, 0, 0), par); e.scale = (s,) * 3; P = pbr('paint' + col, col, rough=.22, spec=.6); GL = pbr('carglass', '#1c2a38', rough=.08, spec=.8); BK = pbr('tyre', '#17171a', rough=.7); CH = pbr('chrome', '#d9dde2', rough=.2, metal=.9)
+    bev(box(name + '_b', (.34, .150, .062), (0, 0, .062), P, e), .024, 5); c = box(name + '_c', (.19, .128, .062), (-.015, 0, .115), GL, e); [setattr(v.co, 'x', v.co.x * .68) for v in c.data.vertices if v.co.z > 0]; bev(c, .020, 4); r = box(name + '_r', (.128, .122, .012), (-.015, 0, .146), P, e); bev(r, .006, 3)
+    for x in (.105, -.105):
+        for sd in (1, -1): w = cone(f'{name}_w{x}{sd}', .034, .034, .030, (x, .066 * sd + .015 * sd, .034), BK, e, 24, rot=(R(90 * sd), 0, 0)); cone(f'{name}_h{x}{sd}', .018, .015, .008, (x, .066 * sd + .017 * sd, .034), CH, e, 18, rot=(R(-90 * sd), 0, 0))
+    for sd in (1, -1): sphere(f'{name}_l{sd}', (.166, .048 * sd, .070), (.008, .017, .013), emission('headl', '#fff3c4', 1.6), e, 14); sphere(f'{name}_t{sd}', (-.167, .050 * sd, .070), (.006, .015, .010), emission('taill', '#ff3a2a', 1.4), e, 12)
+    box(name + '_bp', (.012, .120, .012), (.172, 0, .045), CH, e); return e
+
+
+CARS = ('#e23b2e', '#2f7fd6', '#f2c12e', '#46a758', '#f28a2e')
+def txt(name, s, size, mat, par, loc=(0, 0, 0), rot=(90, 0, 0), ext=.002):
+    import os
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.size = size; cu.align_x = cu.align_y = 'CENTER'; cu.extrude = ext; cu.space_line = .85; cu.font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Inter-Black.otf'), check_existing=True); o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(mat); o.parent = par; o.location = loc; o.rotation_euler = [R(a) for a in rot]; return o
+
+
+def sign(name, words, loc, hd=0, s=1.0):
+    """Wooden board with a goat-sized bite missing. Text side looks to -y."""
+    e = empty(name, loc, rot=(0, R(-4), R(hd))); e.scale = (s,) * 3; WD = vmat('wood', rough=.8, spec=.15, fine=.5, fscale=50); n = 60; W2, H2 = .20, .125; pts = []
+    for (x0, z0), (x1, z1) in zip([(-W2, -H2), (W2, -H2), (W2, H2), (-W2, H2)], [(W2, -H2), (W2, H2), (-W2, H2), (-W2, -H2)]): pts += [(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n) for i in range(n)]
+    out = []
+    for x, z in pts:
+        dx, dz = x - .185, z - .125; r = math.hypot(dx, dz); a = math.atan2(dz, dx); rb = .088 + .008 * abs(math.sin(a * 7)); out.append((.185 + dx * rb / r, .125 + dz * rb / r) if 1e-6 < r < rb else (x, z))
+    V_ = [(x, sd * .010, z) for sd in (-1, 1) for x, z in out]; m = len(out); F_ = [tuple(range(m)), tuple(reversed(range(m, 2 * m)))] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)]
+    raw(name + '_bd', V_, F_, [mix(C3('#c08a50'), C3('#8a5a30'), .5 + .5 * math.sin(z * 60 + 2 * math.sin(x * 9))) for x, _, z in V_], WD, e, smooth=False).location = (0, 0, .40); paint(limb(name + '_post', [(-.02, .02, -.05), (-.015, .02, .2), (-.02, .02, .42)], [.017, .015, .015], WD, e, seg=12), lambda p: C3('#6d4726')); txt(name + '_t', words, .078, pbr('ink', '#2a1a12', rough=.7), e, (-.02, -.0125, .395)); return e
+
+
+def battery(d):
+    """Hundreds of teeth: stacked columns on both sides, above and below. Returns [(column pivot, order 0..1)]."""
+    IV = pbr('toothiv', '#f6efd8', rough=.28, spec=.55); n = d.name; h, j = d.head, d.hd['jaw']; out = []; N_ = 11
+    for sd in (1, -1):
+        for k in range(N_):
+            x = .036 + .0092 * k; y = (.0310 - .00085 * k) * sd; u = empty(f'{n}_bu{sd}{k}', (x, y * .86, -.0405 - .0016 * k), h); w = empty(f'{n}_bl{sd}{k}', (x - .016, y * .84, -.0010 - .0016 * k), j)
+            for r in range(3): bev(box(f'{u.name}_{r}', (.0086, .0072, .0190), (0, -.0042 * r * sd, -.0025 + .0034 * r), IV, u, rot=(R(14 * sd), 0, 0)), .0022); bev(box(f'{w.name}_{r}', (.0084, .0070, .0190), (0, -.0042 * r * sd, .0025 - .0030 * r), IV, w, rot=(R(-14 * sd), 0, 0)), .0022)
+            u.scale = w.scale = (.001,) * 3; out += [(u, k / N_ * .9 + (.05 if sd > 0 else 0)), (w, k / N_ * .9 + .10)]
+    return out
+
+
+def bones(d):
+    """Turns the big form's head into a museum skull; everything soft is hidden."""
+    BO = vmat('bonev', rough=.62, spec=.3, fine=.5, fscale=45); q = d.hd; soft = ('_hc', '_jc', '_roof', '_tg', '_beardm', '_mopm', '_chk', '_ear', '_eye', '_brow', '_nos')
+    for o in d.root.children_recursive:
+        if o.type != 'MESH': continue
+        if o.parent and not any(o.name.startswith(d.name + k) for k in ('_skull', '_muz', '_jm', '_hrn', '_stp', '_nosehorn', '_bku', '_bkl', '_frillm')): o.hide_render = True; continue
+        if any(k in o.name for k in soft) and '_nosehorn' not in o.name: o.hide_render = True; continue
+        o.data.materials.clear(); o.data.materials.append(BO); w = o.matrix_local.copy(); paint(o, lambda p: mix(C3('#d9c49a'), C3('#8a6a44'), ss(-.1, .5, noise.noise(p * 26) + .5 * noise.noise(p * 90))))
+    DK = pbr('socketd', '#120c08', rough=1)
+    for sd in (1, -1): sphere(f'{d.name}_so{sd}', (.036, .043 * sd, .024), (.022, .016, .022), DK, d.head, 28); t = tube(f'{d.name}_sr{sd}', [(.036 + .024 * math.cos(a), .050 * sd, .024 + .024 * math.sin(a)) for a in [i / 30 * math.tau for i in range(31)]], [.0062] * 31, BO, d.head, 10); paint(t, lambda p: C3('#c9b084')); sphere(f'{d.name}_nh{sd}', (.128, .024 * sd, -.012), (.017, .010, .012), DK, d.head, 22)
+
+
+def rock(name, r=1.0, seed=2):
+    """Falling asteroid: dark crater stone with glowing cracks. Travels along -z of its own empty; the tail points up."""
+    e = empty(name, (0, 0, 0)); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1); V_ = []; rng = random.Random(seed); cr = [(Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized(), rng.uniform(.16, .42)) for _ in range(26)]; C_ = []; H_ = []
+    for v in bm.verts:
+        d = v.co.normalized(); k = 1 + .20 * noise.noise(d * 1.6 + Vector((seed, 0, 0))) + .07 * noise.noise(d * 5); c = mix(C3('#6b5648'), C3('#2f2622'), noise.noise(d * 6) * .5 + .5)
+        for q, w in cr:
+            a = d.angle(q) / w
+            if a < 1.25: k += -.11 * w * 2 * (1 - a * a) if a < 1 else .05 * w * 2 * (1 - abs(a - 1.1) / .15) if a > .95 else 0; c = c * (.65 + .35 * min(1, a))
+        ck = max(0, 1 - abs(noise.noise(d * 3.4 + Vector((9, 2, 4)))) * 11); H_.append(ck * ss(.5, -.7, d.z)); v.co = d * k * r; C_.append(c)
+    V_ = [tuple(v.co) for v in bm.verts]; F_ = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free(); raw(name + '_m', V_, F_, C_, vmat('rockast', rough=.9, spec=.2, fine=.8, fscale=9), e)
+    import river; raw(name + '_g', [tuple(Vector(p) * 1.006) for p in V_], F_, [(min(1, h * 1.5),) * 3 for h in H_], river.glow('lava', '#ff6a1e', 7), e).visible_shadow = False
+    for i, (rr, L_, col, st, al) in enumerate(((1.10, 3.6, '#ffc25a', 1.9, .55), (1.30, 5.4, '#ff8a2e', 1.7, .42), (1.62, 8.0, '#ff4f1e', 1.3, .28))):                      # fire around the front, long trail behind
+        n, m = 26, 44; V2, F2, C2 = [], [], []
+        for a in range(n + 1):
+            t = a / n; z = (-math.cos(min(1, t * 3.2) * math.pi / 2) * rr if t < .3125 else (t - .3125) / .6875 * L_) * r; w = (math.sin(min(1, t * 3.2) * math.pi / 2) if t < .3125 else (1 - (t - .3125) / .6875) ** .8) * rr * r
+            for b in range(m): an = b / m * math.tau; f = 1 + .16 * noise.noise(Vector((math.cos(an) * 2.2, math.sin(an) * 2.2, z * 1.1 + i * 7))); V2.append((math.cos(an) * w * f, math.sin(an) * w * f, z)); C2.append((al * (1 - ss(.35, 1, t)) * ss(0, .16, t) * (.65 + .5 * noise.noise(Vector((math.cos(an) * 3, math.sin(an) * 3, z * .8 + i)))),) * 3)
+        F2 = [(a * m + b, a * m + (b + 1) % m, (a + 1) * m + (b + 1) % m, (a + 1) * m + b) for a in range(n) for b in range(m)]; raw(f'{name}_f{i}', V2, F2, C2, river.glow(f'fire{i}', col, st), e).visible_shadow = False
+    return e
+
+
+def rexpass(name):
+    """One T. rex leg for the scene change, thick enough to fill the lens."""
+    e = empty(name); f = lambda p: mix(mix(RX1, RX2, ss(.3, .7, math.sin(p.z * 9 + 2 * noise.noise(p * 3)) * .5 + .5) * .8), RX3, .25 * (noise.noise(p * 7) + .5)); hide_ = rexhide().copy(); hide_.name = 'rexvbig'; next(n for n in hide_.node_tree.nodes if n.type == 'TEX_VORONOI').inputs['Scale'].default_value = 17
+    paint(limb(name + '_m', [(.45, 0, 4.0), (.20, 0, 2.2), (.02, 0, 1.2), (-.10, 0, .55), (.0, 0, .10)], [(.8, .8), (.62, .62), (.42, .42), (.34, .36), (.36, .38)], hide_, e, seg=60, n_per=14, up=(1, 0, 0)), f)
+    for k in range(3): a = R(-34 + 34 * k); paint(limb(f'{name}_t{k}', [(0, 0, .12), (math.cos(a) * .4, math.sin(a) * .4, .12), (math.cos(a) * .72, math.sin(a) * .72, .06)], [(.19, .16), (.17, .13), (.11, .09)], hide_, e, seg=30), f); tube(f'{name}_c{k}', [tuple(q) for q in curve_pts((math.cos(a) * .72, math.sin(a) * .72, .08), (math.cos(a) * 1.0, math.sin(a) * 1.0, .0), bend=(0, 0, .07), n=9)], [.075 * (1 - i / 8.7) + .002 for i in range(9)], pbr('rexclaw', '#1d1a1a', rough=.3, spec=.5), e, 16)
+    return e

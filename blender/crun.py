@@ -7,10 +7,17 @@ _, shot, f0, f1 = next(c for c in clips.CL if c[0] == cid); sc = reset(1, smp); 
 anim.ARC[:] = [clips.ARCS.get(cid, 0.0), (f0 + f1) / 2]; step = getattr(clips, cid)(); N = f1 - f0; ps = pas.Pas(cid, f0, f1)
 if ps.on:
     bpy.data.objects['cam'].data.clip_start = .02; anim.PASS[0] = ps
-    if ps.kind == 'eye': bpy.data.objects['cam'].data.clip_start = .004; ps.eye = clips.EYE[0]; ps.ax = Vector((math.cos(R(50)), math.sin(R(50)) * clips.EYE[1], .03)).normalized(); ps.r = .0208
+    if ps.kind == 'mouth': bpy.data.objects['cam'].data.clip_start = .004; ps.eye = clips.EYE[0]; ps.ax = Vector((1, 0, .10)).normalized(); ps.r = .10
+    if ps.kind == 'eye': bpy.data.objects['cam'].data.clip_start = .004; ps.eye = clips.EYE[0]; ps.ax = Vector((math.cos(R(50)), math.sin(R(50)) * clips.EYE[1], .03)).normalized(); ps.r = clips.EYE[2]
     step(f1 - 1 if ps.out else f0); ps.place(f1 - 1 if ps.out else f0, anim.CAMNOW)                        # fixes the covering spot
 def full(f): step(f); ps.place(f, anim.CAMNOW)
 anim.bake(N, lambda f: full(f + f0)); jungle2.fogify(); EX = sc.view_settings.exposure
+for o in bpy.data.objects:                                                                              # grass and far trees throw no shadow: same look, a third faster
+    if o.name.startswith(('ground_', 'terrain')) or (o.name.startswith(('pal', 'con', 'far', 'tf', 'fr')) and ('--draft' in a or o.location.y > 14)): o.visible_shadow = False
+if '--draft' in a:
+    sc.eevee.shadow_ray_count = 1; sc.eevee.shadow_step_count = 2
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and len(o.data.polygons) > 3000 and any(m and m.name.startswith('furv') for m in o.data.materials): o.visible_shadow = False
 if '--draft' in a: bpy.data.objects['keysun'].data.shadow_maximum_resolution = .008                       # same look, faster
 sc.frame_start, sc.frame_end = 0, N - 1
 os.makedirs(out, exist_ok=True); fr = [int(x) - f0 for x in opt('--frames', '').split(',') if x] or [f - f0 for f in range(f0, f1) if f % int(opt('--step', 1)) == 0]
@@ -18,6 +25,6 @@ if '--onlyblur' in a: fr = [f for f in fr if ps.on and abs(f + f0 - ps.fc) < ps.
 for f in fr:
     p = os.path.join(out, f'{shot}_{f + f0:04d}.png')
     if os.path.exists(p) and os.path.getsize(p) > 0: continue
-    sc.view_settings.exposure = EX + pas.expo(cid, f + f0); sc.render.use_motion_blur = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n and not (cid == 'd5c' and f + f0 > 80); sc.render.motion_blur_shutter = .5; sc.eevee.motion_blur_steps = 8
+    sc.view_settings.exposure = EX + pas.expo(cid, f + f0); sc.render.use_motion_blur = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n; sc.render.motion_blur_shutter = .5; sc.eevee.motion_blur_steps = 8
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
 print('DONE', cid)

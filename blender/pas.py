@@ -4,28 +4,20 @@ Both halves share the same speed at the cut, so the eye reads one move."""
 import bpy, math, random
 from mathutils import Vector, noise
 from rcore import *
-import anim, duck
+import anim, goat
 from anim import tk, ease, EXTRA
 from look2 import C3, mix, ss, vmat, raw
 from jungle2 import M
 XF = dict(
- d1b=('out', 'leg', dict(z=.62, n=9)), d2a=('in', 'moss', dict(z=.42, n=10)),
- d2d=('out', 'water', dict(col='#17666b', n=9)), d3a=('in', 'water', dict(col='#17666b', n=9)),
- d3e=('out', 'palm', dict(z=.46, n=10)), d4a=('in', 'palm', dict(z=.46, n=10)),
- d4d=('out', 'fish', dict(z=.50, n=11)), d5a=('in', 'fish', dict(z=.50, n=11)),
- d5b=('out', 'bubbles', dict(col='#2b7fa3', n=10)), d5c=('in', 'water', dict(col='#2b7fa3', n=9)),
- d6c=('out', 'croc', dict(z=.62, n=12)), d7a=('in', 'croc', dict(z=.62, n=12)),
- d7f=('out', 'pine', dict(z=.95, n=10)), d8a=('in', 'pine', dict(z=.95, n=10)),
- d8c=('out', 'eye', dict(n=9)), d9a=('in', 'eye', dict(n=13)))
-NIGHT = dict(d9b=(-1, 65), d9c=(1, 66))                                                                    # clip: (side, cut frame): night falls over the river, morning shows the bones
-
-
-SHADE = dict(d8a=-2.2)                                                                                    # still behind the dark tree for a moment
-def expo(cid, f):
-    """extra exposure in stops for this frame"""
-    if cid in SHADE: return SHADE[cid] * max(0.0, 1 - f / 5)
-    if cid not in NIGHT: return 0.0
-    sd, c = NIGHT[cid]; k = max(0.0, 1 - abs(f - c) / (6 if sd < 0 else 8)); return -6.5 * k ** 1.3
+ g1c=('out', 'leg', dict(z=.75, n=9)), g2a=('in', 'leg', dict(z=.75, n=9)),
+ g2e=('out', 'moss', dict(z=.50, n=10)), g3a=('in', 'moss', dict(z=.50, n=10)),
+ g3c=('out', 'car', dict(z=.42, n=10)), g4a=('in', 'car', dict(z=.42, n=10)),
+ g4c=('out', 'palm', dict(z=.62, n=10)), g5a=('in', 'palm', dict(z=.62, n=10)),
+ g5d=('out', 'flank', dict(z=.95, n=11)), g6a=('in', 'flank', dict(z=.95, n=11)),
+ g6d=('out', 'eye', dict(n=9)), g7a=('in', 'eye', dict(n=11)),
+ g7e=('out', 'pine', dict(z=.80, n=10)), g8a=('in', 'pine', dict(z=.80, n=10)),
+ g8e=('out', 'mouth', dict(n=12)))
+def expo(cid, f): return tk(f, (139, 0), (156, -1.0)) if cid == 'g6d' else tk(f, (0, -1.0), (16, 0)) if cid == 'g7a' else tk(f, (201, 0), (206, -7)) if cid == 'g8e' else 0.0
 
 
 def bark(name, r, H, kind, seed=3):
@@ -63,13 +55,13 @@ def waterwall(col, w=1.0, h=1.1):
 
 class Pas:
     def __init__(s, cid, f0, f1):
-        s.on = cid in XF; s.night = cid in NIGHT; s.f0, s.f1, s.base = f0, f1, None
+        s.on = cid in XF; s.f0, s.f1, s.base = f0, f1, None
         if not s.on: return
         s.side, s.kind, s.o = XF[cid]; s.n = s.o['n']; s.out = s.side == 'out'; s.fc = f1 - .5 if s.out else f0 - .5; s.obj = None; s.k = {}
         if s.kind in ('moss', 'pine', 'palm'): s.z = s.o['z']; s.obj = bark('trunk', s.z * .60, s.z * 7, s.kind)
-        elif s.kind == 'leg': s.z = s.o['z']; s.obj = duck.bigleg('fx_passleg', (0, 0, -9)); s.obj.scale = (.92,) * 3; [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]     # its shadow would switch on in one frame
-        elif s.kind == 'fish': s.z = s.o['z']; s.ani = duck.Fish('pf', scale=1.0, fine=3)
-        elif s.kind == 'croc': s.z = s.o['z']; s.ani = duck.Croc('pc', scale=1.0, teeth=1.2)
+        elif s.kind == 'leg': s.z = s.o['z']; s.obj = goat.rexpass('fx_passleg'); s.obj.location.z = -9; [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]     # its shadow would switch on in one frame
+        elif s.kind == 'car': s.z = s.o['z']; s.obj = empty('fx_cars'); s.cars = [goat.car(f'fx_pc{k}', c, s.obj) for k, c in enumerate(('#e23b2e', '#f2c12e'))]
+        elif s.kind == 'flank': s.z = s.o['z']; s.ani = goat.Big('pk', frill=False, horns=True)
         elif s.kind in ('water', 'bubbles'):
             s.obj = waterwall(s.o['col']); rr = random.Random(7); bm = pbr('lensbub', '#f2ffff', rough=.05, spec=.9, alpha=.55); drop = pbr('dropm', '#dff6ff', rough=.05, spec=.9)
             s.bub = [(sphere(f'fx_lb{i}', (0, 0, -9), (1, 1, 1), bm, None, 14), rr.uniform(-.2, .2), rr.uniform(.20, .44), rr.uniform(.0016, .0065) * (2.4 if i % 11 == 0 else 1), rr.uniform(-.35, .35), rr.uniform(.018, .040), rr.uniform(0, 6)) for i in range(70)]
@@ -86,28 +78,29 @@ class Pas:
         if not s.on: return pos, look
         pos, look = Vector(pos), Vector(look); q = s.slide(f); fw = (look - pos); L_ = fw.length; h = Vector((fw.x, fw.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0))
         if s.kind in ('moss', 'pine', 'palm'): D_ = 1.55 * s.z; k = D_ * (1 + q) if s.out else -D_ * (1 - q); pos = pos + rt * k; look = look + rt * k * .72
-        elif s.kind in ('leg', 'fish', 'croc'): k = .16 * s.z * ((1 + q) if s.out else -(1 - q)); pos = pos + rt * k; look = look + rt * k
+        elif s.kind in ('leg', 'car', 'flank'): k = .16 * s.z * ((1 + q) if s.out else -(1 - q)); pos = pos + rt * k; look = look + rt * k
         elif s.kind == 'water':                                                                          # straight down through the surface / up out of it
             w = (1 + q) if s.out else (1 - q); d = (pos.z + .25) * w; pos.z -= d; look.z -= d * .80; pos = pos + h * .10 * w
         elif s.kind == 'bubbles': w = 1 + q; pos.z += .34 * w; look.z += .50 * w
-        elif s.kind == 'eye':
+        elif s.kind in ('eye', 'mouth'):
             w = (1 + q) if s.out else (1 - q)
             if w > 0:
                 bpy.context.view_layer.update(); m = s.eye.matrix_world; e = m.translation; ax = (m.to_quaternion() @ s.ax).normalized(); r = s.r * m.to_scale().x; w2 = w ** 1.35
-                d0 = (pos - e).length; d1 = r * 1.27; dd = math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * w2); dr = ((pos - e) / d0).lerp(ax, min(1, w2 * 1.5)).normalized(); pos = e + dr * dd; look = look.lerp(e, min(1, w * 1.8))
+                d0 = (pos - e).length; d1 = r * 1.27; dd = (math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * w2) if s.kind == 'eye' else d0 * (1 - w2) - r * .3 * w2); dr = ((pos - e) / d0).lerp(ax, min(1, w2 * 1.5)).normalized(); pos = e + dr * dd; look = look.lerp(e, min(1, w * 1.8))
         return pos, look
     def place(s, f, C):
         """C = camera (pos, look) of this frame; moving things keep to the camera of the cut frame."""
-        if not s.on or s.kind == 'eye': return
+        if not s.on or s.kind in ('eye', 'mouth'): return
         P, L_ = C; h = (L_ - P); h = Vector((h.x, h.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0)); q = s.slide(f)
         if s.base is None: s.base = (P.copy(), h.copy(), rt.copy())
         P0, h0, r0 = s.base
         if s.kind in ('moss', 'pine', 'palm'): far = .11 * max(0, abs(f - s.fc) - .75 * s.n) * s.z / .6; s.obj.location = P0 + h0 * s.z + r0 * (far if s.out else -far); s.obj.rotation_euler = (0, .05, .6)          # passed trees keep leaving, so they never drift back over the hero
         elif s.kind == 'leg': k = -q * 1.75 * s.z; s.obj.location = (*(P0 + h0 * s.z + r0 * k)[:2], .05 + .55 * abs(q) ** 2 - .55); s.obj.rotation_euler = (0, 0, math.atan2(h0.y, h0.x)); s.obj.scale = (1.04,) * 3 if abs(q) < .999 else (1e-4,) * 3
-        elif s.kind == 'fish':
-            k = -q * 4.4 * s.z; p = P0 + h0 * s.z + r0 * (k + .02); hd = math.degrees(math.atan2(-r0.y, -r0.x)); on = abs(q) < .999; anim.fish(s.ani, f, p.x, p.y, P0.z - .02 + (L_ - P).normalized().z * s.z, hd, sw=.6, s=(1.55 if on else 1e-4))
-        elif s.kind == 'croc':
-            k = -q * 5.4 * s.z; hd = math.degrees(math.atan2(-r0.y, -r0.x)); p = P0 + h0 * s.z + r0 * (k - (.70 if s.out else .42)); on = abs(q) < .999; anim.croc(s.ani, f, p.x, p.y, P0.z + (L_ - P).normalized().z * s.z - .12 + .25 * max(0, 1 - 2 * abs(q)) - 1.9 * max(0, q) ** 1.8, hd, 4, 2, s=((1.75, .72) if on else 1e-4))
+        elif s.kind == 'car':                                                                            # a car brakes past the lens, a second one right behind it
+            k = -q * 5.0 * s.z; on = abs(q) < .999; s.obj.location = P0 + h0 * s.z + r0 * k; s.obj.location.z = P0.z - .20 + (L_ - P).normalized().z * s.z; s.obj.rotation_euler = (0, 0, math.atan2(-r0.y, -r0.x)); s.obj.scale = ((2.9,) * 3 if on else (1e-4,) * 3)
+            for n_, c in enumerate(s.cars): c.location = (-.36 * n_ + .02, 0, 0)
+        elif s.kind == 'flank':
+            import gact; k = -q * 3.9 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - .86 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.0 if on else 1e-4))
         elif s.kind in ('water', 'bubbles'):
             z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
             if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens

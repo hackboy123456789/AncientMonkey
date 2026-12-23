@@ -1,4 +1,4 @@
-"""Compose the duck Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
+"""Compose the goat Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -81,6 +81,15 @@ def number_badge(top, bottom):
     return im
 
 
+@functools.lru_cache(None)
+def clock_img(n, hot):
+    """Small stopwatch with the seconds left."""
+    r = 78; im = Image.new('RGBA', (2 * r + 24, 2 * r + 46), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx, cy = r + 12, r + 34; ring = (226, 52, 40) if hot else (40, 34, 30)
+    d.rounded_rectangle((cx - 13, 2, cx + 13, 34), 6, fill=ring); d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255), outline=ring, width=12); a = 360 * n / 40
+    if n: d.pieslice((cx - r + 15, cy - r + 15, cx + r - 15, cy + r - 15), -90, -90 + a, fill=(255, 190, 170) if hot else (255, 222, 120))
+    t = outlined(str(n), 78, ring if hot else (30, 24, 20), stroke=0); im.alpha_composite(t, (cx - t.width // 2, cy - t.height // 2)); return im
+
+
 EV = []
 
 
@@ -101,17 +110,17 @@ def at(d, f):
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-ev('hook', 0.0, at(1, 49))
-badge(at(1, 62), '⏰', '95 MILLION YEARS EARLY', 39 / FPS)
-badge(at(3, 168), '🦷', "GRAB, DON'T CHEW", 19 / FPS)
-ev('pointer', at(3, 163), at(3, 184), text='CONE TEETH', tx=.80, ty=.515, cx=.72, cy=.600)
-badge(at(4, 96), '🦴', 'DENSE BONES = LESS FLOAT', 26 / FPS)
-badge(at(6, 125), '🔥', 'LOOKING HOT', 13 / FPS)
-badge(at(7, 114), '🦖', 'SPINOSAURUS', 24 / FPS)
-numb(at(7, 139), '14', 'METERS', 27 / FPS, x=.80, y=430)
-badge(at(9, 78), '❓', 'WHAT DO WE EVOLVE NEXT?', 34 / FPS)
+ev('hook', 0.0, at(1, 46))
+ev('clock', at(2, 117), at(8, 14))                                                   # the promise: 40 -> 0, T. rex runs on zero
+badge(at(3, 45), '🎁', 'FREE BONUS HORN', 24 / FPS)
+badge(at(4, 84), '⚖️', '6 TO 9 TONS', 32 / FPS)
+badge(at(5, 72), '🦷', 'TEETH IN STACKS', 30 / FPS)
+badge(at(6, 61), '🛡️', 'SOLID BONE', 32 / FPS)
+badge(at(7, 146), '🩹', 'HEALED BITE', 17 / FPS)
+badge(at(7, 231), '🦖', 'TRICERATOPS', 38 / FPS)
+numb(at(7, 247), '8', 'METERS', 22 / FPS, x=.80, y=430)
 C_ = lambda d, f=0: round(at(d, f) * FPS)
-POP = {C_(4, 77): .18, C_(4, 78): .40, C_(4, 119): .30, C_(7, 113): .35}      # X-ray on / off, lightning. Scene changes live in the 3D world (blender/pas.py)
+POP = {C_(7, 38): .55, C_(7, 39): .20, C_(7, 87): .60, C_(7, 88): .30}      # crunch, museum camera. Scene changes live in the 3D world (blender/pas.py)
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
@@ -132,7 +141,7 @@ _capcache = {}
 
 def cap_img(word):
     if word not in _capcache:
-        _capcache[word] = outlined(word.upper().strip('.,!?'), 150 if word.startswith('Quack') else 88, YEL if word.startswith('Quack') else (255, 255, 255), stroke=11)
+        _capcache[word] = outlined(word.upper().strip('.,!?'), 150 if word.startswith('Meh') else 88, YEL if word.startswith('Meh') else (255, 255, 255), stroke=11)
     return _capcache[word]
 
 
@@ -170,10 +179,16 @@ def render(g):
         elif e['kind'] == 'pointer':
             k = min(1.0, age / 0.2); lab = outlined(e['text'], 76, YEL, stroke=12); cx, cy = e['cx'] * W, e['cy'] * H; x0, y0 = cx, cy + (40 if e['ty'] * H > cy else -40); q = (x0, y0, x0 + (e['tx'] * W - x0) * k, y0 + (e['ty'] * H - y0) * k)
             d.line(q, fill=(0, 0, 0), width=14); d.line(q, fill=(255, 255, 255), width=7); fr.alpha_composite(lab, (int(cx - lab.width / 2), int(cy - lab.height / 2)))
-        elif e['kind'] == 'hook':                     # readable on frame 0; jumps when he hits the pond
-            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 35 / FPS; j = T0 <= t < T0 + .35
+        elif e['kind'] == 'clock':
+            left = max(0, math.ceil(40 - age - 1e-3)); beat = age % 1; u = min(1, max(0, (age - .75) / .35)); u = u * u * (3 - 2 * u); hot = left <= 5; k = 2.3 * (1 - u) + u; k *= min(1, age / .12) if age < .12 else 1; k *= 1 + (.16 if hot else .05) * max(0, 1 - beat / .2)
+            if left == 0: k *= 1 + .35 * max(0, 1 - (age - 40) / .25); k *= max(.02, 1 - max(0, (age - 40.42) / .16))
+            im = clock_img(left, hot); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC)
+            if left == 0 or hot: im = im.rotate(7 * math.sin(age * 40) * max(0, 1 - beat / .35), Image.BICUBIC)
+            x, y = W * (.5 + .37 * u), 560 - 395 * u; fr.alpha_composite(im, (int(min(W - im.width, max(0, x - im.width / 2))), int(max(0, y - im.height / 2))))
+        elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
+            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 28 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('DUCK TO', 120, 15, 130), ('SPINOSAURUS?', 118, 15, 262)):
+            for txt, sz, st, y in (('GOAT TO', 120, 15, 130), ('TRICERATOPS?', 118, 15, 262)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
@@ -202,7 +217,7 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('RANGE', name, g1 - g0); sys.exit(0)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/duck_short.mp4']
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/goat_short.mp4']
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(TOTAL):
         p.stdin.write(render(g).tobytes())

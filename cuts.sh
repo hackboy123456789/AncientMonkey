@@ -2,7 +2,7 @@
 # cuts.sh <out.jpg> : 5 pictures before and 5 after each scene change, from prev/ ; one row per change
 cd "$(dirname "$(readlink -f "$0")")"; python3 - "$1" <<'P'
 import re,sys,os; from PIL import Image, ImageDraw
-s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\n.*?\n.*?\n.*?\n.*?\)\])',s,re.S)[1]); sc=[]
+s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1]); sc=[]
 for n,sh,a,b in c:
     if not sc or sc[-1][0]!=sh: sc.append([sh,a,b])
     sc[-1][2]=b

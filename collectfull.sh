@@ -2,7 +2,7 @@
 # collectfull.sh: final clips from the helpers (duckfull1/2/4) and from here (parts/full) -> full/<scene>_<frame>.png ; lists what is missing
 cd /home/user/goat1; git fetch -q --depth 1 --filter=blob:limit=60m origin +pigeon-render:refs/remotes/origin/pigeon-render; python3 - <<'P'
 import re, subprocess as sp, os
-s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\n.*?\n.*?\n.*?\n.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='out/decfull'; os.makedirs(T,exist_ok=True); os.makedirs('full',exist_ok=True)
+s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='out/decfull'; os.makedirs(T,exist_ok=True); os.makedirs('full',exist_ok=True)
 for n,shot,a,b in c:
     if all(os.path.exists(f'full/{shot}_{f:04d}.png') for f in range(a,b)): continue
     p=f'parts/full/{n}.mp4'; d=open(p,'rb').read() if os.path.exists(p) else None

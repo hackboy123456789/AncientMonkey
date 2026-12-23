@@ -11,13 +11,14 @@ from jungle2 import M
 MOOD = {
  'noon':   dict(sky=[(-.10, '#9fd0d8'), (.03, '#cfe9e6'), (.18, '#8fd0ec'), (.45, '#3f9fe0'), (.85, '#1f6fc4')], key=(60, 52, 5.0, '#fff0cc'), fill=(1.3, '#bfe2ff'), water=('#3fb9b2', .55), sand=('#e3c78e', '#b8935c'), fog=(9, 60, .62), expo=.25, cloud=('#ffffff', .75)),
  'mist':   dict(sky=[(-.10, '#5f8f95'), (.05, '#8fb9b8'), (.25, '#7aa9ad'), (.6, '#4f7f8c'), (.9, '#34606f')], key=(150, 32, 2.6, '#d6fff2'), fill=(1.7, '#d8f0ea'), water=('#2f6f70', 1.0), sand=('#7f8a78', '#525f55'), fog=(3.4, 20, .92), expo=.15, cloud=('#c9e6e0', .4)),
- 'morning': dict(sky=[(-.10, '#f3c27a'), (.04, '#ffdc9c'), (.18, '#ffd0a0'), (.45, '#a9cbd6'), (.85, '#6ba6cf')], key=(75, 22, 5.2, '#ffc878'), fill=(1.2, '#a9c9f0'), water=('#5f9a9a', 1.0), sand=('#e0b678', '#a87848'), fog=(7, 60, .70), expo=.15, cloud=('#fff1d8', .7)),
+ 'morning': dict(sky=[(-.10, '#f3d6a8'), (.04, '#ffe6c0'), (.18, '#f7d6c0'), (.45, '#9fcbe0'), (.85, '#6ba6cf')], key=(75, 26, 4.6, '#ffe2b4'), fill=(1.2, '#a9c9f0'), water=('#5f9a9a', 1.0), sand=('#e2c79a', '#b0906a'), fog=(9, 60, .58), expo=.15, cloud=('#fff1d8', .7)),
  'sunset': dict(sky=[(-.10, '#c8486a'), (.02, '#ff9a5c'), (.12, '#ff7f7a'), (.32, '#c85fa6'), (.60, '#6a4bb0'), (.95, '#2f2f80')], key=(158, 13, 5.5, '#ff9550'), fill=(2.3, '#ffc9b8'), water=('#3a3470', 1.0), sand=('#c58068', '#7a4a55'), fog=(8, 60, .72), expo=.25, cloud=('#ffc08a', .95)),
- 'storm':  dict(sky=[(-.10, '#2c3d4e'), (.03, '#6f8d98'), (.14, '#48606f'), (.4, '#283849'), (.9, '#141d2b')], key=(140, 38, 3.6, '#bfe0ff'), fill=(1.35, '#9fbce6'), water=('#24404c', 1.0), sand=('#6d6a62', '#43433f'), fog=(7, 45, .80), expo=.35, cloud=('#0f1722', .95)),
+ 'dusk':   dict(sky=[(-.10, '#8a6a9a'), (.02, '#ffc09a'), (.12, '#f59aa0'), (.32, '#a878c0'), (.60, '#5f5fb4'), (.95, '#2f3a80')], key=(150, 20, 4.6, '#ffc49a'), fill=(2.0, '#c9bfff'), water=None, sand=('#b09488', '#75605f'), fog=(8, 60, .66), expo=.25, cloud=('#ffd0b0', .9), grass='#557f4a', grass2='#8fa860', hill='#6a5a94'),
+ 'storm':  dict(sky=[(-.10, '#2c3d4e'), (.03, '#6f8d98'), (.14, '#48606f'), (.4, '#283849'), (.9, '#141d2b')], key=(140, 38, 3.4, '#cfe6ff'), fill=(2.1, '#b4c8e8'), water=('#24404c', 1.0), sand=('#7d786c', '#504e48'), grass='#4d7048', grass2='#7f9560', fog=(7, 45, .80), expo=.45, cloud=('#0f1722', .95)),
  'evening': dict(sky=[(-.10, '#4f6fa0'), (.03, '#f0b9a0'), (.12, '#b99cc8'), (.35, '#5f7fc4'), (.9, '#24407f')], key=(65, 26, 3.8, '#ffd2a6'), fill=(1.8, '#8fb0ff'), water=('#3f5f9c', 1.0), sand=('#a99a9c', '#6a6478'), fog=(8, 60, .72), expo=.25, cloud=('#ffd9cc', .8)),
  'gold':   dict(sky=[(-.10, '#d9c98a'), (.03, '#f6e7b4'), (.16, '#f0d9a0'), (.42, '#9cc6c8'), (.85, '#5a9cc0')], key=(118, 26, 5.6, '#ffd98c'), fill=(1.4, '#cfe0d8'), water=None, sand=('#d6b478', '#9a7446'), fog=(8, 55, .74), expo=.15, cloud=('#fff6dc', .7), grass='#8aa03a', grass2='#d2c45c', hill='#7f9a6a'),
  'shade':  dict(sky=[(-.10, '#4f7688'), (.04, '#7fa6ae'), (.2, '#6a96a8'), (.5, '#3f6f8f'), (.9, '#2a4f74')], key=(150, 40, 2.4, '#d0ecff'), fill=(1.6, '#b8d8ee'), water=None, sand=('#86806a', '#575240'), fog=(5, 34, .85), expo=.2, cloud=('#c9dce6', .5), grass='#3f6f3f', grass2='#6f9a55', hill='#3f6a78'),
- 'red':    dict(sky=[(-.10, '#7a2430'), (.03, '#ff8a4a'), (.14, '#f0603a'), (.4, '#a83a44'), (.9, '#3a1a3a')], key=(200, 24, 5.0, '#ff9a5a'), fill=(2.0, '#ffb8a0'), water=None, sand=('#b0785a', '#6a4038'), fog=(9, 60, .70), expo=.2, cloud=('#ffb070', .9), grass='#6a7a34', grass2='#b0944a', hill='#6a3040'),
+ 'red':    dict(sky=[(-.10, '#7a2430'), (.03, '#ffa468'), (.14, '#ef7350'), (.4, '#9c4458'), (.9, '#3a2048')], key=(200, 26, 4.4, '#ffb888'), fill=(2.2, '#e0c4d8'), water=None, sand=('#b08a72', '#705048'), fog=(9, 60, .62), expo=.2, cloud=('#ffb070', .9), grass='#6a7a34', grass2='#b0944a', hill='#6a3040'),
  'desert': dict(sky=[(-.10, '#e58b3c'), (.03, '#ffd08a'), (.16, '#ffb765'), (.45, '#f08c48'), (.9, '#c45a34')], key=(70, 30, 5.6, '#ffd9a0'), fill=(1.2, '#ffa870'), water=None, sand=('#f0a856', '#c06f30'), fog=(9, 70, .80), expo=.1, cloud=('#ffe2b0', .25)),
  'deep':   dict(sky=[(-.30, '#052a4c'), (-.05, '#0a4a78'), (.15, '#1577a8'), (.45, '#3fb6cf'), (.9, '#c6fbf2')], key=(30, 70, 3.4, '#bff6ff'), fill=(1.9, '#a8dcf0'), water=None, sand=('#7fa89a', '#3f6f78'), fog=(2.6, 17, .93), expo=.25, cloud=('#ffffff', 0)),
 }
@@ -64,7 +65,7 @@ def make(mood, half=3.2, near=-8, bend=0.0, seed=3, plants=1.0, ws=1.0, pond=Non
         if pond: me = [(R0 * math.cos(a), R0 * math.sin(a), -.012) for a in [i / 60 * math.tau for i in range(60)]]; raw('water', me, [tuple(range(60))], [(1, 1, 1)] * 60, wm, None)
         else: raw('water', [(-80, near - 4, wl), (80, near - 4, wl), (80, 95, wl), (-80, 95, wl)], [(0, 1, 2, 3)], [(1, 1, 1)] * 4, wm, None)
     if trees and mood not in ('desert', 'deep'):
-        leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); src = dict(con=[jungle2.conifer(f'src_c{i}', 50 + i, 13 + 3 * i, leaf, .22, 17, 11) for i in range(2)], pal=[jungle2.palm(f'src_p{i}', 70 + i, 6.2 + i, leaf) for i in range(3)], tf=[jungle2.treefern(f'src_t{i}', 80 + i, 1.0 + .5 * i, leaf) for i in range(2)], fr=[jungle2.fernbush(f'src_f{i}', 90 + i, leaf) for i in range(3)])
+        leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); src = dict(con=[jungle2.conifer(f'src_c{i}', 50 + i, 13 + 3 * i, leaf, .22, 15, 8) for i in range(2)], far=[jungle2.conifer(f'src_d{i}', 50 + i, 13 + 3 * i, leaf, .22, 12, 6) for i in range(2)], pal=[jungle2.palm(f'src_p{i}', 70 + i, 6.2 + i, leaf) for i in range(3)], tf=[jungle2.treefern(f'src_t{i}', 80 + i, 1.0 + .5 * i, leaf) for i in range(2)], fr=[jungle2.fernbush(f'src_f{i}', 90 + i, leaf) for i in range(3)])
         done = []
         def put(kind, n, d0, d1, y0, y1, s0, s1, gap):
             c = 0
@@ -74,7 +75,7 @@ def make(mood, half=3.2, near=-8, bend=0.0, seed=3, plants=1.0, ws=1.0, pond=Non
                 if any((x - a) ** 2 + (y - b) ** 2 < (gap + g) ** 2 * .25 for a, b, g in done): continue
                 done.append((x, y, gap)); s_ = rng.uniform(s0, s1) * ws; o = inst(src[kind][c % len(src[kind])], f'{kind}{c}_{y0}', (x, y, H(x, y) - .02), (rng.uniform(-.05, .05), rng.uniform(-.05, .05), rng.uniform(0, 6.28)), s_); o.hide_render = False; o.hide_viewport = False; o.visible_shadow = y > 1.5 and mood in ('noon', 'morning'); c += 1
         P_ = plants
-        put('pal', int(14 * P_), .9, 3.5, 3, 14, .55, .95, 1.5 * ws); put('pal', int(26 * P_), 1.2, 8, 13, 38, .8, 1.4, 1.9 * ws); put('con', int(34 * P_), 4, 14, 14, 50, .7, 1.25, 2.4 * ws); put('con', int(40 * P_), 0, 24, 48, 78, 1.0, 1.7, 2.6 * ws)
+        put('pal', int(14 * P_), .9, 3.5, 3, 14, .55, .95, 1.5 * ws); put('pal', int(26 * P_), 1.2, 8, 13, 38, .8, 1.4, 1.9 * ws); put('con', int(34 * P_), 4, 14, 14, 50, .7, 1.25, 2.4 * ws); put('far', int(40 * P_), 0, 24, 48, 78, 1.0, 1.7, 2.6 * ws)
         put('tf', int(22 * P_), .5, 3.0, 1.5, 14, .5, 1.0, 1.0 * ws); put('fr', int(70 * P_), .35, 3.0, .2, 14, .35, .9, .5 * ws); put('fr', int(90 * P_), .4, 6, 12, 34, .9, 1.8, .9 * ws)
         reeds = M()
         for _ in range(int(260 * P_) if not land else 0):

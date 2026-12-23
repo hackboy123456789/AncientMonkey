@@ -2,7 +2,7 @@
 import re, os, json, numpy as np
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
-CL = eval(re.search(r'CL = (\[.*?\n.*?\n.*?\n.*?\n.*?\)\])', open('blender/clips.py').read(), re.S)[1]); F = [(c, s, f, f == a) for c, s, a, b in CL for f in range(a, b)]
+CL = eval(re.search(r'CL = (\[.*?\)\])', open('blender/clips.py').read(), re.S)[1]); F = [(c, s, f, f == a) for c, s, a, b in CL for f in range(a, b)]
 def rd(x):
     p = f'full/{x[1]}_{x[2]:04d}.png'
     return np.asarray(Image.open(p).convert('RGB').resize((72, 128), Image.BOX), 'f4') if os.path.exists(p) else None
