@@ -1,0 +1,4 @@
+{"reviewer":"agent2-script","project":"turtle","round":2,"verdict":"APPROVE","scores":{"script":9,"humour":9,"engagement":9},
+"summary":"All fixes landed. Total 59.25 s. Facts unchanged and correct. Ready for render.",
+"issues":[{"id":"S5","severity":"minor","where":"t7","problem":"'Bone' ends two sentences in a row.","why":"Small echo.","fix":"Optional: A swing like that could break it."}],
+"verified_fixed":["S1","S3","S4"],"reopened":[]}

@@ -1,0 +1,48 @@
+{
+ "reviewer": "agent2-script",
+ "project": "turtle",
+ "round": 1,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 8,
+  "humour": 9,
+  "engagement": 9
+ },
+ "summary": "One of the best in the series. Top-tier hook, three-tries counter is a fresh retention device, each change caused by the last one, facts correct and well hedged, cave loop closes perfectly. Minor: t2 is dense, and the channel starts to repeat its own Ankylosaurus material and its mouth-as-scenery gag.",
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "minor",
+   "where": "t2_tries",
+   "problem": "Densest stretch in the early retention zone.",
+   "why": "The promise line should arrive sooner.",
+   "fix": "And his shell is bone. His own ribs! ... On try three, something breaks."
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "t1/t8 vs duck d2",
+   "problem": "Same visual idea (scenery is jaws) two videos apart.",
+   "why": "Returning viewers notice repeated reveals.",
+   "fix": "None for this video. Retire the gag for the next 3+ Shorts."
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "t5, t7, t8",
+   "problem": "Great belly, shins and Zuul were used in the live Ankylosaurus video.",
+   "why": "A joke angle should not repeat.",
+   "fix": "t7: T. rex has a new least favourite bone."
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "t8 The neighbor",
+   "problem": "Two words arrive abruptly by ear.",
+   "why": "Small clarity dip before the loop.",
+   "fix": "BONK on neighbor, or: Then... the neighbor."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
