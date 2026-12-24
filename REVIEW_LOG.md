@@ -42,3 +42,8 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 - 58.50 s, 1080x1920, -14.4 LUFS, peak -2.9 dBFS, still 2.4 % (limit 3.5), no freeze, decodes clean.
 - One dark frame at the very end: the camera goes into the mouth, then the loop starts.
 - Contact sheets of all scenes looked at; no broken frame seen. No person has listened to the voice yet.
+
+## Agent 3, final video (round 4): APPROVE
+- Picture 9, sound 7, editing 9. Cars, caption and dig site fixed. Voice better, but Agent 3 asks that a person hears it ("bleat", "But").
+- Next video: bigger face poses on the two big payoffs.
+- Booked by the owner's OK: YouTube Short, Sun Dec 27 2026 17:00 (UTC+2), Buffer post 6b2da69b17c09749fe289da5. Do not change upload/goat_triceratops.mp4 before it posts.
