@@ -64,7 +64,7 @@ for k in range(3): A(s_revbeep(), 4, 97 + 12 * k, .75)
 # 5 mower
 A(s_munch(), 5, 4, .5); A(s_munch(), 5, 12, .45); A(s_tink(), 5, 20, .5); A(s_gulp(.6), 5, 26, .5); A(s_squeak(700), 5, 31, .3)
 A(s_creak(.3), 5, 46, .5)
-for k in range(17): A(s_pop(), 5, 51 + 1.85 * k, .50 + .02 * k, .5 * (-1) ** k); A(s_tick(), 5, 51.6 + 1.85 * k, .4)
+for k in range(17): A(s_pop(), 5, 48 + 1.85 * k, .50 + .02 * k, .5 * (-1) ** k); A(s_tick(), 5, 48.6 + 1.85 * k, .4)
 for f in (86.5, 93.5): A(s_snip(), 5, f, .95)
 A(s_creak(.2), 5, 103, .5); A(s_slap(), 5, 108, 1.0); A(s_pop(), 5, 108, .8); A(s_boing(280), 5, 109, .5)
 for f in (117, 123): A(s_snap(), 5, f, .8)

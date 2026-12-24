@@ -56,9 +56,9 @@ def outlined(text, size, fill=(255, 255, 255), path=F_CAP, stroke=10, stroke_fil
 
 def pill(icon, text):
     """Yellow rounded badge with a dark outline, an emoji icon and bold dark text (our own design)."""
-    t = outlined(text, 54, (40, 30, 10), stroke=0)
-    ic = emoji(icon, 58)
-    w, h = ic.width + t.width + 70, 96
+    t = outlined(text, 62, (40, 30, 10), stroke=0)
+    ic = emoji(icon, 64)
+    w, h = ic.width + t.width + 74, 108
     im = Image.new('RGBA', (w + 12, h + 12), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((6, 10, w + 6, h + 10), 48, fill=(60, 40, 10, 140))
@@ -97,8 +97,8 @@ def ev(kind, t0, t1, **kw):
     EV.append(dict(kind=kind, t0=t0, t1=t1, **kw))
 
 
-def badge(t0, icon, text, dur=1.7, y=300):
-    ev('img', t0, t0 + dur, im=pill(icon, text), x=0.5, y=y, pop=True)
+def badge(t0, icon, text, dur=1.7, y=300, x=.5):
+    ev('img', t0, t0 + dur, im=pill(icon, text), x=x, y=y, pop=True)
 
 
 def numb(t0, top, bottom, dur=1.8, x=0.78, y=420):
@@ -114,11 +114,11 @@ ev('hook', 0.0, at(1, 46))
 ev('clock', at(2, 117), at(8, 14))                                                   # the promise: 40 -> 0, T. rex runs on zero
 badge(at(3, 45), '🎁', 'FREE BONUS HORN', 24 / FPS)
 badge(at(4, 84), '⚖️', '6 TO 9 TONS', 32 / FPS)
-badge(at(5, 72), '🦷', 'TEETH IN STACKS', 30 / FPS)
+badge(at(5, 72), '🦷', 'TEETH IN STACKS', 30 / FPS, y=205, x=.41)
 badge(at(6, 61), '🛡️', 'SOLID BONE', 32 / FPS)
 badge(at(7, 146), '🩹', 'HEALED BITE', 17 / FPS)
 badge(at(7, 231), '🦖', 'TRICERATOPS', 38 / FPS)
-numb(at(7, 247), '8', 'METERS', 22 / FPS, x=.80, y=430)
+numb(at(7, 247), '8', 'METERS', 22 / FPS, x=.17, y=470)
 C_ = lambda d, f=0: round(at(d, f) * FPS)
 POP = {C_(7, 38): .55, C_(7, 39): .20, C_(7, 87): .60, C_(7, 88): .30}      # crunch, museum camera. Scene changes live in the 3D world (blender/pas.py)
 

@@ -11,3 +11,14 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 - Garden fork joke showed only his belly: now seen from the side, horns in the soil, legs kicking.
 - Museum sign too small to read ("NOM NOM VICTIM"): bigger. Grey dust balls: smaller, earth coloured. Hero bigger in 5 shots.
 - Voice was hidden under effects at three words: effects step back more.
+
+## Round 2: hook, first 3 seconds, words on screen, swipe risk (preview 2)
+- Still frames 5.0 % (was 17.8 %). Slow spots left: teeth close-up, museum opening. Teeth now pop from the word "hundreds" on, museum camera swings more.
+- Frame 1: goat eats a giant tail, sign DO NOT FEED, big hook text, slurp in the first tenth of a second. T. rex shown at 2.5 s, joke payoff at 4 s.
+- "8 METERS" sat on the clock, "TEETH IN STACKS" sat on his face: moved. Badges bigger for phones.
+- Car change went from nothing to full screen in one frame: slower, reads as a car now.
+- Asteroid hid behind his horn: higher, bigger.
+
+## Round 3: movement, every second frame of all shots
+- "He turns around": T. rex had his head behind the goat's bottom. Now an over-the-shoulder shot with the horn in his mouth.
+- Pink dust balls behind the running T. rex: smaller, earth coloured. Steam from the nose was blue blobs: fainter.
