@@ -195,7 +195,7 @@ def render(g):
     if c:
         im = cap_img(c[0]); a_ = t - c[1]; s = 1 + .16 * max(0, 1 - max(0, a_) / .10)
         if s > 1.01: im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
-        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.775 if t < at(1, 20) else .73) - im.height / 2)))
+        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.775 if t < at(1, 20) or at(5, 43) <= t < at(5, 103) else .73) - im.height / 2)))
     return fr.convert('RGB')
 
 

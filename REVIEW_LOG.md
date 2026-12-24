@@ -30,3 +30,9 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 ## Round 5: full watch as a new viewer (preview 5, two pictures per second plus the changed shots)
 - T. rex head left the frame at 0:04.5, goat head was cut on the seesaw, dirt balls too big at the garden fork: all three fixed.
 - Still frames 2.1 % (limit 3.5), -14.4 LUFS, peak -3.2 dBFS, no black or frozen parts, 58.5 s.
+
+## Agent 3, draft: APPROVE 8/7/9, four small notes, all fixed
+- Cars came from nowhere: they now roll in from the back of the garden fork shot, 0.6 s before they pass the lens.
+- Word sat on the tongue in the teeth close-up: jaw higher in the picture, word a little lower.
+- Dark museum was the swipe spot: gone. Now a dig spot in the jungle, skull pops out of a dirt heap under a sweeping brush, bright sign "NOM NOM VICTIM", push into the bite with the gold ring on "healed".
+- Voice: "But" louder, extra vowel after "Crunch" cut off (speech model now hears "Crunch").

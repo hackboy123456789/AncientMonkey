@@ -29,6 +29,7 @@ def s_bark(f0=90):
     n = ns(.13); t = np.arange(n) / SR; p = TAU * np.cumsum(f0 * (1.3 - 1.6 * t)) / SR; x = np.tanh(2.5 * (np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p + 1))) + .35 * bp(R.standard_normal(n), 300, 1500, 2); return norm_(x * np.sin(np.pi * t / .13) ** .5)
 def s_horn(m, d=.3): n = ns(d); t = np.arange(n) / SR; f = m2f(m); x = sum(np.tanh(3 * np.sin(TAU * f * r * t)) for r in (1, 1.26)); return norm_(lp(x, 2600, 2) * np.clip(t / .01, 0, 1) * np.clip((d - t) / .03, 0, 1))
 def s_revbeep(): n = ns(.24); t = np.arange(n) / SR; return norm_(np.tanh(2 * np.sin(TAU * 1240 * t)) * np.clip(t / .004, 0, 1) * np.clip((.24 - t) / .01, 0, 1)) * .5
+def s_scrub(): n = ns(.17); t = np.arange(n) / SR; return norm_(lp(hp(R.standard_normal(n), 1400, 2), 6000, 2) * np.sin(np.pi * np.clip(t / .17, 0, 1)) ** 1.5)
 def s_snip(): n = ns(.16); t = np.arange(n) / SR; return norm_(hp(R.standard_normal(n), 3500, 2) * (np.exp(-t / .012) + .9 * np.exp(-np.abs(t - .075) / .010)) + .3 * np.sin(TAU * 4200 * t) * np.exp(-np.abs(t - .08) / .02))
 def s_mower(d, f0, f1):
     n = ns(d); t = np.arange(n) / SR; f = np.interp(t, [0, d * .25, d], [f0 * .5, f0, f1]); p = np.cumsum(f) / SR; x = np.exp(-(p % 1) * 5) * (.7 + .3 * R.standard_normal(n)); return norm_((lp(x - x.mean(), 1800, 2) + .25 * bp(R.standard_normal(n), 900, 4000, 2) * np.exp(-(p % 1) * 3)) * np.clip(t / .05, 0, 1) * np.clip((d - t) / .15, 0, 1))
@@ -79,9 +80,9 @@ A(s_radio(1.5), 6, 100, .6);
 for k in range(4): A(s_beep(), 6, 103 + 8 * k, .22)
 A(s_squeak(600), 6, 140, .3); A(s_squeak(760), 6, 149, .3); A(t_insects(.8), 6, 139, .5); A(s_tick(), 6, 158, .8); A(s_growl(.7), 6, 159, .6); A(t_rumble(.9), 6, 154, .9)
 # 7 crunch
-A(t_rain(1.0), 7, 0, .01); A(t_rumble(1.5), 7, 0, .9); A(s_growl(1.2), 7, 8, .9); A(s_creak(.4), 7, 24, .4); A(s_celery(), 7, 38, 1.5); A(s_chomp(1.8), 7, 38, 1.1); A(s_snap(), 7, 39, 1.0); A(s_vineboom(1.6), 7, 39, .8); A(s_patter(), 7, 44, .6); A(s_bleat(.35, 640), 7, 46, .55)
+A(t_rain(1.0), 7, 0, .01); A(t_rumble(1.5), 7, 0, .9); A(s_growl(1.2), 7, 8, .9); A(s_creak(.4), 7, 24, .4); A(s_celery(), 7, 38, 1.5); A(s_chomp(1.8), 7, 38, 1.1); A(s_snap(), 7, 39, 1.0); A(s_vineboom(1.6), 7, 39, .8); A(s_patter(), 7, 44, .6); A(s_bleat(.35, 640), 7, 56, .5)
 for k in range(5): A(s_squeak(1500 + 200 * (k % 2)), 7, 63 + 4.6 * k, .28)
-A(s_tick(), 7, 78, .5); A(s_shutter(), 7, 87, 1.0); A(s_hum(1.6), 7, 88, .35); A(s_tink(), 7, 100, .3); A(s_whoosh(.4), 7, 132, .4); A(s_ding(1318), 7, 146, .6); A(s_pop(), 7, 146, .7)
+A(s_tick(), 7, 78, .5); A(s_shutter(), 7, 87, 1.0); [A(s_scrub(), 7, f, .5) for f in (88, 93, 103, 107, 119, 124, 129, 134)]; A(s_dirtrain(.6), 7, 96, .9); A(s_pop(), 7, 97, .7); A(s_dirtrain(.7), 7, 111, 1.0); A(s_thud(1.6), 7, 111, .8); A(s_pop(), 7, 112, .9); A(s_tink(), 7, 114, .3); A(s_whoosh(.4), 7, 132, .4); A(s_ding(1318), 7, 146, .6); A(s_pop(), 7, 146, .7)
 A(t_thunder(1.5, 1.0), 7, 163, .55)
 for k, f in enumerate((174, 186, 198, 210)): A(s_thud(1.7 + .2 * k), 7, f, 1.1); A(t_rumble(.5), 7, f, .6); A(s_dirtrain(.35), 7, f + 1, .4); A(s_tink(), 7, f + 2, .35)
 A(s_tink(), 7, 212, .5); A(s_gulp(1.2), 7, 216, .7); A(t_thunder(1.2, 1.0), 7, 196, .4); A(t_hit(1.8), 7, 231, 1.1); A(t_thunder(2.0, 1.0), 7, 231, .7); A(s_thud(2.4), 7, 231, 1.0); A(s_whoosh(.6), 7, 238, .5); A(t_thunder(1.0, 1.0), 7, 250, .35)
@@ -96,7 +97,7 @@ for d, f in ((1, 46), (2, 39), (2, 78), (3, 53), (3, 111), (4, 32), (5, 43), (5,
 # scene changes: the sound of the thing that hides the cut
 def rustle(d, f, g=.55): A(s_whoosh(.45), d, f - 7, .5); A(s_patter(), d, f - 5, g); A(s_dirtrain(.35), d, f - 3, g * .5)
 A(s_whoosh(.5), 1, 112, .7); A(s_thud(2.2), 1, 119, 1.2); rustle(2, 178, 1.0); A(s_whoosh(.5), 2, 174, .7)
-A(s_brake(.5), 3, 138, .45); A(s_engine(.8, 60, 120), 3, 137, .8); A(s_horn(65, .2), 4, 2, .4); rustle(4, 122, .6)
+A(s_brake(.5), 3, 138, .45); A(s_engine(1.1, 60, 120), 3, 128, .8); A(s_horn(65, .12), 3, 127, .3); A(s_horn(65, .2), 4, 2, .4); rustle(4, 122, .6)
 A(s_step(2.0), 5, 168, .7); A(s_whoosh(.6), 5, 169, .8); A(s_tink(), 5, 173, .4); A(s_whoosh(.5), 6, 166, .9); A(s_whoosh(.5, False), 7, 1, .7); rustle(7, 268, 1.1); A(s_whoosh(.5), 7, 263, .8)
 for d, f in ((3, 45), (4, 84), (5, 72), (6, 61), (7, 231), (7, 247)): A(s_pop(), d, f, .8)
 T0 = at(2, 117)                                                                                           # the clock ticks all the way, louder for the last seven seconds
@@ -133,6 +134,9 @@ Vx = np.zeros(n_total)
 Vx[:len(voice)] = voice[:n_total]
 Vx = hp(Vx, 70)
 Vx = peq(Vx, 3000, 2.0, 1.0)
+def word_gain(a, b, db):                                                                                # lift or fade one spoken word
+    q = np.clip(np.minimum((np.arange(n_total) / SR - a) / .015, (b - np.arange(n_total) / SR) / .03), 0, 1); return dbg(db * q)
+Vx = Vx * word_gain(24.08, 24.20, 4.5) * word_gain(40.64, 41.12, -45)                                   # clear 'But', short tail on 'Crunch'
 spans = [(l['start'], l['speech_end']) for l in TL['lines'] if l['text']]
 g = np.ones(n_total)
 for a, b in spans:
