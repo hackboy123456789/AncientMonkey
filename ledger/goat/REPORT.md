@@ -6,6 +6,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 
 **BLOCKED**
 
+- rounds still pending: [3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -25,6 +26,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-23T08:16:50+0000 | APPROVE | script 8, humour 8, engagement 9 |   |
 | 2 | script | 2026-12-23T08:26:08+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
+| 3 | video | 2026-12-24T00:32:45+0000 | PENDING |  |   |
 
 ## Problems discovered / changes requested
 

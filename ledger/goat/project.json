@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-23T08:16:49+0000",
  "script_file": "/home/user/goat1/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/goat-render/preview/goat_draft5.mp4": "/home/user/goat1/preview/goat_draft5.mp4"
+ },
  "titles": [
   "Could a Goat Become a Triceratops? 🐐"
  ],
@@ -40,6 +42,17 @@
    },
    "summary": "All five notes landed. Countdown is exact ('forty' at 0:09.9, payoff at 0:49.9). 58.5 s, 191 words. Facts correct. Ready for render. Note: judged from the summary of changes and the round-1 text; the linked file was not re-opened.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "video",
+   "opened": "2026-12-24T00:32:45+0000",
+   "note": "",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/goat-render/preview/goat_draft5.mp4": "eb0e74c4a6ec9f2de502fcbce7b7671a139dd10220ca807ba22d184091a89011"
+   },
+   "script_sha": "70424292c464e86fc5ec073ee8380802869eea34645204f9d9ca4f751c5b3ac7"
   }
  ],
  "issues": [
