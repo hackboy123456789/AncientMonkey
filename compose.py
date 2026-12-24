@@ -217,7 +217,7 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('RANGE', name, g1 - g0); sys.exit(0)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/goat_short.mp4']
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/turtle_short.mp4']
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(TOTAL):
         p.stdin.write(render(g).tobytes())

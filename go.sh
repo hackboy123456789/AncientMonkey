@@ -1,6 +1,6 @@
 #!/bin/bash
 # go.sh <res> <samples> shots... : test pictures side by side in look/all.jpg
-cd /home/user/goat1/blender; r=$1; n=$2; shift 2; L="$*"; for x in $L; do rm -f ../look/$x.png; done
+cd /home/user/turtle1/blender; r=$1; n=$2; shift 2; L="$*"; for x in $L; do rm -f ../look/$x.png; done
 printf '%s\n' $L | xargs -P3 -I{} bash -c "/opt/blender-dl/blender-4.2.23-linux-x64/blender -b --factory-startup -P look.py -- {} $r $n > ../logs/{}.log 2>&1; grep -h 'Error\|line [0-9]' ../logs/{}.log | grep -v EGL | tail -5"
 cd ../look; python3 - $L <<'P'
 from PIL import Image; import os, sys

@@ -1,6 +1,6 @@
 #!/bin/bash
 # sheet.sh <out.jpg> <clip> ... : one row per clip, 12 evenly spaced frames
-cd /home/user/goat1; O=$1; shift; python3 - $O "$@" <<'P'
+cd /home/user/turtle1; O=$1; shift; python3 - $O "$@" <<'P'
 import sys,re,os
 from PIL import Image, ImageDraw
 s=open('blender/clips.py').read(); c={x[0]:x for x in eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1])}; N=12; w,h=158,281; o=Image.new('RGB',(w*N,h*len(sys.argv[2:])))
