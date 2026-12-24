@@ -11,7 +11,7 @@ CL = [('g1a', 'g1_tail', 0, 46), ('g1b', 'g1_tail', 46, 75), ('g1c', 'g1_tail', 
  ('g6a', 'g6_frill', 0, 40), ('g6b', 'g6_frill', 40, 99), ('g6c', 'g6_frill', 99, 139), ('g6d', 'g6_frill', 139, 173), ('g7a', 'g7_crunch', 0, 34), ('g7b', 'g7_crunch', 34, 61), ('g7n', 'g7_crunch', 61, 87), ('g7c', 'g7_crunch', 87, 134), ('g7m', 'g7_crunch', 134, 163), ('g7d', 'g7_crunch', 163, 224), ('g7e', 'g7_crunch', 224, 270),
  ('g8a', 'g8_rock', 0, 30), ('g8b', 'g8_rock', 30, 51), ('g8c', 'g8_rock', 51, 98), ('g8d', 'g8_rock', 98, 127), ('g8f', 'g8_rock', 127, 183), ('g8e', 'g8_rock', 183, 207)]
 EYE = [None, 1, .036]                                                                                    # object the camera dives into, its side, its size
-ARCS = dict(g1a=.22, g1c=.45, g2a=.35, g2b=-.62, g2c=.40, g2e=-.50, g3a=-.30, g3b=.60, g3c=-.75, g4a=.30, g4b=.36, g4c=-.35, g5a=-.35, g5b=.75, g5c=-.60, g6a=.45, g6b=-.55, g6c=.40, g6d=.35, g7a=-.42, g7b=.30, g7n=.45, g7c=-1.0, g7d=.22, g7e=-.60, g8a=.35, g8b=.25, g8c=.35, g8d=-.75, g8f=-.28, g8e=.30)
+ARCS = dict(g1a=.22, g1c=.45, g2a=.35, g2b=-.62, g2c=.40, g2e=-.50, g3a=-.30, g3b=.60, g3c=-.75, g4a=.30, g4b=.28, g4c=-.35, g5a=-.35, g5b=.75, g5c=-.60, g6a=.45, g6b=-.55, g6c=.40, g6d=.35, g7a=-.42, g7b=.30, g7n=.45, g7c=-1.0, g7d=.22, g7e=-.60, g8a=.35, g8b=.25, g8c=.35, g8d=-.75, g8f=-.28, g8e=.30)
 def V2(a, b, u): return tuple(p + (q - p) * u for p, q in zip(a, b))
 def stage(mood='noon', **k): k = dict(dict(land=True, clear=1.6, plants=.7), **k); return river.make(mood, **k)
 def upd(): bpy.context.view_layer.update()
@@ -111,7 +111,7 @@ def g1c():
     def st(f):
         j = hit(f, 96, 1, 16, 1.4); k.value = 1.1 + .15 * math.sin(f * .5); giant1(r, f, ny=tk(f, (75, -28), (88, -48)), hy=tk(f, (75, -30), (90, -56, 'b')), np_=tk(f, (84, 0), (102, 30)), hp=tk(f, (75, 0), (90, 6), (102, 4)), jaw=tk(f, (75, 4), (92, 5), (97, 30, 'b'), (112, 20)) + 2 * j, lid=tk(f, (75, .3), (84, .95), (88, .95), (92, .12, 'b'), (120, .42)), look=tk(f, (90, 0), (96, -8)), lp=8, al=12 * j, ar=12 * j)
         G(d, f, hd=-50 + tk(f, (90, 0), (100, 8)), cheek=(1.2 + .1 * math.sin(f), 1.2), lid=tk(f, (75, -.2), (96, -.6)), ew=tk(f, (96, 1), (99, 1.12, 'b')), ny=tk(f, (84, 0), (98, 46)), hy=tk(f, (84, 0), (98, 50, 'b')), ears=tk(f, (92, 10), (98, -25)), jaw=3, tw=0)
-        v(f, tk(f, (75, (-.55, -2.35, .40)), (96, (-.42, -1.95, .34)), (120, (-.36, -1.72, .30))), tk(f, (75, (.62, 1.6, .98)), (92, (.68, 1.6, 1.10)), (120, (.56, 1.6, 1.12))), tk(f, (75, 33), (120, 34)), shake=.012 * abs(j))
+        v(f, tk(f, (75, (-.55, -2.35, .40)), (96, (-.44, -2.10, .34)), (120, (-.40, -1.98, .30))), tk(f, (75, (.62, 1.6, .98)), (92, (.72, 1.6, 1.12)), (120, (.86, 1.6, 1.16))), tk(f, (75, 33), (120, 34)), shake=.012 * abs(j))
     return st
 
 
@@ -171,7 +171,7 @@ def stuck(d, f, x, y, hd, t, wob=0, **k):
     if t > .02:
         upd(); z = min((o.matrix_world @ Vector((-.10 * .2, 0, .19))).z for o in d.hd['horns']); d.root.location.z = tk(t, (0, 0), (.45, .0), (1, -z - .075)) if t < 1 else -z - .075
 def g3b():
-    stage('morning'); d = goat.Goat(); v = View(28, 7, None); soil = pbr('soil', '#7a5a36', rough=1); sp = Splash('so', 46, soil, (0, 0, 0), 99, .030, .030, .016, .0045, life=26); pf = Puff('pa', 12, (0, 0, 0), 99, .06, .22, '#d9b98a')
+    stage('morning'); d = goat.Goat(); v = View(28, 7, None); soil = pbr('soil', '#7a5a36', rough=1); sp = Splash('so', 46, soil, (0, 0, 0), 99, .030, .030, .016, .0045, life=26); pf = Puff('pa', 20, (0, 0, 0), 99, .034, .24, '#c9a878')
     def st(f):
         s = math.sin((f - 60) * .33) * tk(f, (58, 0), (66, 1), (88, 1.4), (92, 0)); t = tk(f, (84, 0), (91, .10), (99, 1, 'in')); j = hit(f, 99, 1, 14, 1.3); stuck(d, f, -.30, 0, -18, t, wob=4 * j, lid=tk(f, (53, .2), (62, -.3), (86, -.2), (92, -.7), (102, .3)), jaw=tk(f, (60, 3), (74, 8), (92, 22), (99, 2)), ears=tk(f, (60, 6), (92, 50), (100, -10)), hr=16 * s, r=5 * s, ny=8 * s, brow=.6, ew=tk(f, (88, 1), (93, 1.15), (102, 1)), tw=30 * math.sin(f * .9)); grow(d.hd, horns=1.12, nose=1)
         if t < .1: d.head.rotation_euler.y += R(tk(f, (56, 0), (70, 24), (80, 10), (90, 30)))
@@ -215,7 +215,7 @@ def g4b():
         G(d, f, *p, hd=SWH + 180, p=-a, s=(q ** .55 if not big else Z), bs=(q ** .35, q ** .9, q ** .45), sq=.14 * J[0], hy=44, ny=20, lid=-.3, ears=30 * J[0] + 10, cheek=(1, 1), legs=(0, 0, 0, 0)); grow(d.hd, horns=1.12, nose=1)
         G(g, f, *p, hd=SWH + 180, p=-a * .8, s=S if big else Z, sq=.10 * (J[1] + J[2]) + .06 * J[3], hy=tk(f, (46, 34), (70, 30), (80, -6), (88, 38)), ny=tk(f, (46, 22), (96, 26)), hp=tk(f, (46, 4), (74, 6), (79, -16), (88, 4)), lid=tk(f, (46, -.4), (56, .2), (59, -.5), (70, .35), (79, -.4), (90, .5)), ears=26 * (J[1] + J[2]) + 6, jaw=tk(f, (46, 14), (54, 3), (59, 14), (68, 3)), brow=.6, legs=(0, 0, 0, 0)); grow(g.hd, horns=1, nose=1, beak=Z)
         [s(f) for s in pf]; j = sum(abs(x) for x in J)
-        v(f, tk(f, (32, (-.20, -2.45, 1.35)), (46, (-.20, -3.1, 1.35), 'out'), (62, (.10, -3.6, 1.30)), (78, (.15, -4.0, 1.20)), (96, (.05, -3.6, 1.05))), tk(f, (32, (-.14, .3, 1.02)), (62, (-.05, .3, 1.02)), (76, (-.05, .3, .98)), (86, (-.05, .3, 1.45)), (96, (-.10, .3, 1.15))), tk(f, (32, 26), (96, 27)), shake=.020 * j)
+        v(f, tk(f, (32, (-.20, -2.45, 1.35)), (46, (-.20, -3.1, 1.35), 'out'), (62, (.10, -3.6, 1.30)), (78, (.15, -4.0, 1.20)), (96, (.05, -3.6, 1.05))), tk(f, (32, (-.14, .3, 1.02)), (62, (-.05, .3, 1.02)), (72, (-.10, .3, .98)), (78, (-.24, .3, .98)), (86, (-.24, .3, 1.45)), (96, (-.26, .3, 1.15))), tk(f, (32, 26), (96, 27)), shake=.020 * j)
     return st
 def g4c():
     stage('noon', clear=2.4); g = goat.Big(frill=False); v = View(27, 9, None); pal = empty('mv_pal'); WD = vmat('plankv', rough=.75, spec=.2, fine=.5, fscale=40); cs = [goat.car(f'mv_car{k}', c, pal, 1.42) for k, c in enumerate(goat.CARS)]

@@ -10,7 +10,7 @@ one() { c=$1; O=$PWD/frames_$M/$c; mkdir -p $O
   grep -q "DONE $c" logs/h_$c.log || { echo "FAILED $c"; tail -3 logs/h_$c.log; return; }
   ffmpeg -v error -y -framerate $R -pattern_type glob -i "$O/*.png" -c:v libx264 -preset medium -crf 9 -pix_fmt yuv444p parts/$M/$c.mp4
   [ -n "$NOPUSH" ] && { echo "LOCAL $c"; return; }                  # helpers without push rights here: file stays in parts/<mode>/
-  ( flock 9; git add -f parts/$M/$c.mp4; git commit -q -m "Render duck clip $c ($M)
+  ( flock 9; git add -f parts/$M/$c.mp4; git commit -q -m "Render goat clip $c ($M)
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TpUM27udPYaXkLyEqrb9Qt"; for i in 1 2 3 4 5 6; do git pull -q --rebase origin $BR && git push -q origin HEAD:$BR && break; sleep $((i*3)); done )
