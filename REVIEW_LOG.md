@@ -36,3 +36,9 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 - Word sat on the tongue in the teeth close-up: jaw higher in the picture, word a little lower.
 - Dark museum was the swipe spot: gone. Now a dig spot in the jungle, skull pops out of a dirt heap under a sweeping brush, bright sign "NOM NOM VICTIM", push into the bite with the gold ring on "healed".
 - Voice: "But" louder, extra vowel after "Crunch" cut off (speech model now hears "Crunch").
+
+## Final render
+- 35 clips, 1404 frames at 24 fps with motion blur, none missing. Jump check: 3 hits, all planned (car wipe, two lightning flashes).
+- 58.50 s, 1080x1920, -14.4 LUFS, peak -2.9 dBFS, still 2.4 % (limit 3.5), no freeze, decodes clean.
+- One dark frame at the very end: the camera goes into the mouth, then the loop starts.
+- Contact sheets of all scenes looked at; no broken frame seen. No person has listened to the voice yet.
