@@ -26,3 +26,7 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 ## Round 4: sound and captions
 - -14.3 LUFS, music 19 dB under the voice, dead silence before "Meh". A speech model hears the whole script through the full mix; "Luckily" was hidden by the end swoosh: fixed.
 - Last half second as loud as the first (-18.5 / -17.6 dB), so the loop has no dip.
+
+## Round 5: full watch as a new viewer (preview 5, two pictures per second plus the changed shots)
+- T. rex head left the frame at 0:04.5, goat head was cut on the seesaw, dirt balls too big at the garden fork: all three fixed.
+- Still frames 2.1 % (limit 3.5), -14.4 LUFS, peak -3.2 dBFS, no black or frozen parts, 58.5 s.
