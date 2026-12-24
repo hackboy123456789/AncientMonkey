@@ -62,7 +62,7 @@ for k, m in enumerate((63, 67, 60)): A(s_horn(m, .28), 4, 80 + 5 * k, .6, .4 * (
 A(s_slide(500, 1500, .45), 4, 79, .35); A(s_engine(1.4, 48, 62), 4, 96, .55)
 for k in range(3): A(s_revbeep(), 4, 97 + 12 * k, .75)
 # 5 mower
-A(s_munch(), 5, 4, .5); A(s_munch(), 5, 12, .45); A(s_tink(), 5, 20, .5); A(s_gulp(.6), 5, 26, .5); A(s_squeak(700), 5, 31, .3)
+A(s_munch(), 5, 9, .4); A(s_munch(), 5, 12, .45); A(s_tink(), 5, 20, .5); A(s_gulp(.6), 5, 26, .5); A(s_squeak(700), 5, 31, .3)
 A(s_creak(.3), 5, 46, .5)
 for k in range(17): A(s_pop(), 5, 48 + 1.85 * k, .50 + .02 * k, .5 * (-1) ** k); A(s_tick(), 5, 48.6 + 1.85 * k, .4)
 for f in (86.5, 93.5): A(s_snip(), 5, f, .95)
@@ -90,13 +90,13 @@ A(s_ding(2093), 8, 0, 1.0); A(s_ding(2093), 8, 4, .9); A(s_tick(), 8, 10, .5); A
 for k in range(9): A(s_step(1.6), 8, 32 + 2.1 * k, .85 - .06 * k)
 A(s_whoosh(.6), 8, 33, .6); A(s_whoosh(1.5), 8, 57, .8); A(s_wind(1.8), 8, 55, .9); A(t_rustle(1.2), 8, 62, .7); A(s_creak(.8), 8, 68, .4)
 A(s_bleat(.30, 610), 8, 105, .9); A(s_squeak(1500), 8, 117, .25); A(t_chirp(), 8, 119, .35)
-A(s_slide(2200, 420, 2.3), 8, 129, .55); A(t_rumble(2.3), 8, 128, 1.0); A(s_growl(1.2), 8, 152, .4); A(s_whoosh(.9), 8, 160, .7); A(s_slurp(.35), 8, 186, .7); A(s_gulp(1.0), 8, 191, .3); A(s_creak(.25), 8, 194, .4); A(s_whoosh(.5), 8, 195, 1.0); A(s_slurp(.3), 8, 201, .8)
+A(s_slide(2200, 420, 2.3), 8, 129, .55); A(t_rumble(2.3), 8, 128, 1.0); A(s_growl(1.2), 8, 152, .4); A(s_whoosh(.9), 8, 160, .7); A(s_slurp(.35), 8, 184, .6); A(s_gulp(1.0), 8, 191, .15); A(s_creak(.25), 8, 194, .2); A(s_whoosh(.4), 8, 198, .8); A(s_slurp(.25), 8, 202, .8)
 # camera cuts
 for d, f in ((1, 46), (2, 39), (2, 78), (3, 53), (3, 111), (4, 32), (5, 43), (5, 130), (6, 40), (6, 99), (7, 61), (7, 224), (8, 30), (8, 51), (8, 127), (8, 183)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .32)
 # scene changes: the sound of the thing that hides the cut
 def rustle(d, f, g=.55): A(s_whoosh(.45), d, f - 7, .5); A(s_patter(), d, f - 5, g); A(s_dirtrain(.35), d, f - 3, g * .5)
 A(s_whoosh(.5), 1, 112, .7); A(s_thud(2.2), 1, 119, 1.2); rustle(2, 178, 1.0); A(s_whoosh(.5), 2, 174, .7)
-A(s_brake(.5), 3, 138, .45); A(s_engine(.8, 60, 120), 3, 137, .8); A(s_horn(65, .2), 4, 2, .4); rustle(4, 130, 1.0)
+A(s_brake(.5), 3, 138, .45); A(s_engine(.8, 60, 120), 3, 137, .8); A(s_horn(65, .2), 4, 2, .4); rustle(4, 122, .6)
 A(s_step(2.0), 5, 168, .7); A(s_whoosh(.6), 5, 169, .8); A(s_tink(), 5, 173, .4); A(s_whoosh(.5), 6, 166, .9); A(s_whoosh(.5, False), 7, 1, .7); rustle(7, 268, 1.1); A(s_whoosh(.5), 7, 263, .8)
 for d, f in ((3, 45), (4, 84), (5, 72), (6, 61), (7, 231), (7, 247)): A(s_pop(), d, f, .8)
 T0 = at(2, 117)                                                                                           # the clock ticks all the way, louder for the last seven seconds
@@ -146,7 +146,7 @@ MUS = 0.8 * MUS + 0.3 * convolve_st(MUS, ir)[:, :MUS.shape[1]]
 Vx *= dbg(-17 - integrated(st(Vx)))
 MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single stings may be louder
 SFX *= dbg(-23 - integrated(SFX))
-t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1) + 12 * _e)[None, :]; MUS *= dbg(8 * _e)[None, :]      # full sound from the first sample, so the loop has no dip
+t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1) + 7 * _e)[None, :]; MUS *= dbg(8 * _e)[None, :]      # full sound from the first sample, so the loop has no dip
 qa, qb = at(8, 93), at(8, 104.6); hush = 1 - np.clip(np.minimum((t_ - qa) / .06, (qb - t_) / .02), 0, 1) * .95; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence before the meh
 # effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
 from scipy.ndimage import maximum_filter1d, uniform_filter1d

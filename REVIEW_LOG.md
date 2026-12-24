@@ -22,3 +22,7 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 ## Round 3: movement, every second frame of all shots
 - "He turns around": T. rex had his head behind the goat's bottom. Now an over-the-shoulder shot with the horn in his mouth.
 - Pink dust balls behind the running T. rex: smaller, earth coloured. Steam from the nose was blue blobs: fainter.
+
+## Round 4: sound and captions
+- -14.3 LUFS, music 19 dB under the voice, dead silence before "Meh". A speech model hears the whole script through the full mix; "Luckily" was hidden by the end swoosh: fixed.
+- Last half second as loud as the first (-18.5 / -17.6 dB), so the loop has no dip.
