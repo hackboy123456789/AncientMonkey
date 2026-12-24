@@ -1,0 +1,59 @@
+{
+ "reviewer": "agent3-video",
+ "project": "goat",
+ "round": 3,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "Draft approved to go ahead to the final render. Every scene change happens inside the world, the 40-second countdown promise pays off on time (0:50), loop is clean (2.9 dB audio step). Swipe point: 0:41.5-0:45.0, the museum. 1405 frames, 58.54 s, 0 decode errors, -14.4 LUFS, peak -3.2 dBFS.",
+ "files_checked": {
+  "goat_draft5.mp4": "eb0e74c4a6ec9f2de502fcbce7b7671a139dd10220ca807ba22d184091a89011"
+ },
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "minor",
+   "fix_type": "scene redraw (staging)",
+   "where": "18.58 (cars past the lens)",
+   "problem": "The cars that wipe the lens are not in the shot before the pass, so it reads more like an inserted effect.",
+   "why": "Rule 9: real geometry that belongs to the scene on both sides.",
+   "fix": "Show the cars rolling into the back of the fork shot about 0.5 s before, then let them pass the lens."
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0:26.0-0:27.0 (HUNDREDS, STACKED)",
+   "problem": "Caption sits on the open jaw and tongue, over the part that is changing.",
+   "why": "Rule 12.",
+   "fix": "Move the caption for this close-up only, or pull the camera back."
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "fix_type": "camera / editing",
+   "where": "0:41.5-0:45.0 (museum)",
+   "problem": "Static plinth in a black void; swipe risk.",
+   "why": "Softest stretch, leaves the world.",
+   "fix": "Keep the camera moving: slow orbit, push into the bite mark at 'healed', gold ring timed to the word; or put the skull in the same jungle at dusk, half-buried with a dig flag."
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "voice",
+   "where": "0:24.1 (But goat teeth)",
+   "problem": "Speech model heard 'A goat teeth', 'crunchy', 'bleep'.",
+   "why": "Sound-on viewers need a clear first word.",
+   "fix": "Nudge 'But' and trim the tail of 'Crunch'. A person should confirm by ear."
+  }
+ ],
+ "path_to_10": {
+  "visual 8": "Final render +0.5, V1 and V3 +0.5, bigger face acting on MEH and Hello, Triceratops.",
+  "audio 7": "Capped until a person hears the voice; with V4 and sign-off 9.",
+  "editing 9": "V3 brings 9.5-10."
+ },
+ "not_verified": "The voice and comedic timing by ear; SFX placement (no stems); final image quality and grain."
+}

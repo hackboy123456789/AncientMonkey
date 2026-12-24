@@ -4,10 +4,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [3]
-- video: no APPROVE
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 8/10 |
+| Audio quality | 7/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -26,7 +23,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-23T08:16:50+0000 | APPROVE | script 8, humour 8, engagement 9 |   |
 | 2 | script | 2026-12-23T08:26:08+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
-| 3 | video | 2026-12-24T00:32:45+0000 | PENDING |  |   |
+| 3 | video | 2026-12-24T00:32:45+0000 | APPROVE | visual 8, audio 7, editing 9 |   |
 
 ## Problems discovered / changes requested
 
@@ -50,6 +47,22 @@ Project `goat` · created 2026-12-23T08:16:49+0000
   why: small logic wobble  
   fix requested: With a blind spot. / Guess who's in it. and lunge past the side of the frill  
   status: **verified**, change made: S5 blind spot lines used, bite comes round the side of the frill
+- **[video r3 V1] MINOR** at 18.58 (cars past the lens): The cars that wipe the lens are not in the shot before the pass, so it reads more like an inserted effect.  
+  why: Rule 9: real geometry that belongs to the scene on both sides.  
+  fix requested: Show the cars rolling into the back of the fork shot about 0.5 s before, then let them pass the lens.  
+  status: **done**, change made: cars roll in from the back of the shot before they pass the lens
+- **[video r3 V2] MINOR** at 0:26.0-0:27.0 (HUNDREDS, STACKED): Caption sits on the open jaw and tongue, over the part that is changing.  
+  why: Rule 12.  
+  fix requested: Move the caption for this close-up only, or pull the camera back.  
+  status: **done**, change made: jaw framed higher, word lower in that close-up only
+- **[video r3 V3] MINOR** at 0:41.5-0:45.0 (museum): Static plinth in a black void; swipe risk.  
+  why: Softest stretch, leaves the world.  
+  fix requested: Keep the camera moving: slow orbit, push into the bite mark at 'healed', gold ring timed to the word; or put the skull in the same jungle at dusk, half-buried with a dig flag.  
+  status: **done**, change made: museum replaced by a jungle dig spot, moving camera, ring on healed
+- **[video r3 V4] MINOR** at 0:24.1 (But goat teeth): Speech model heard 'A goat teeth', 'crunchy', 'bleep'.  
+  why: Sound-on viewers need a clear first word.  
+  fix requested: Nudge 'But' and trim the tail of 'Crunch'. A person should confirm by ear.  
+  status: **done**, change made: But lifted 4.5 dB, vowel after Crunch cut
 
 ## Changes completed
 
@@ -58,3 +71,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 - S3 (verified): S3 hundreds of them
 - S4 (verified): S4 any land animal we know
 - S5 (verified): S5 blind spot lines used, bite comes round the side of the frill
+- V1 (done): cars roll in from the back of the shot before they pass the lens
+- V2 (done): jaw framed higher, word lower in that close-up only
+- V3 (done): museum replaced by a jungle dig spot, moving camera, ring on healed
+- V4 (done): But lifted 4.5 dB, vowel after Crunch cut
