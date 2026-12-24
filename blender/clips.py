@@ -328,7 +328,7 @@ def g7n():
         k = math.sin(f * .95); rexbite(r, f, at, .72, hd=188, np_=2, hp=-10 + 3 * k, hr=8, jaw=15, lid=.62, look=18, al=95 + 16 * k, ar=20, idle=.5); m = r.head.matrix_world.copy(); upd(); m = r.head.matrix_world; pc.location = m @ Vector((.27 + .012 * k, .16, -.12)); pc.rotation_euler = (R(70), R(10 + 8 * k), R(170))
         v(f, tk(f, (61, off(H, .15, -2.25, .30)), (87, off(H, .20, -1.95, .22))), tk(f, (61, off(H, .20, 0, .30)), (87, off(H, .18, 0, .24))), tk(f, (61, 28), (87, 29)))
     return st
-def dig(sg=(.47, -.46)):
+def dig(sg=(.62, -.50)):
     """Dig spot in the jungle: the skull pops out of a dirt heap while a brush sweeps it clean. up(f) moves everything."""
     stage('evening', clear=2.4); g = goat.Big('sk'); X0, Y0 = -1.10, .90; G(g, 0, X0, Y0, .22, hd=-42, idle=0, hp=4); goat.bones(g); grow(g.hd, horns=(Z, 1), stump=(1, Z), nose=1, beak=1, frill=1); z1 = .22 - W(g.head).z + .47; G(g, 0, X0, Y0, z1, hd=-42, idle=0, hp=4); H = W(g.head).copy()
     EA = vmat('heapv', rough=.95, spec=.05, fine=.8, fscale=30); hp_ = sphere('mv_heap', (H.x - .05, H.y + .10, -.02), (1, 1, 1), EA, None, 72)
@@ -339,13 +339,13 @@ def dig(sg=(.47, -.46)):
     for i, (x, y) in enumerate(P):
         cone(f'dg_p{i}', .016, .018, .34, (x, y, .15), PW, None, 14); x2, y2 = P[(i + 1) % 4]; tube(f'dg_s{i}', [(x + (x2 - x) * t, y + (y2 - y) * t, .27 - .05 * math.sin(math.pi * t)) for t in [k / 12 for k in range(13)]], [.0055] * 13, SW, None, 8)
         raw(f'dg_f{i}', [(x, y, .33), (x + .17, y - .01, .385), (x, y, .44)], [(0, 1, 2)], [C3('#ff7a1f')] * 3, vmat('dgflag', rough=.7), None); cone(f'dg_q{i}', .006, .006, .16, (x, y, .38), PW, None, 8)
-    goat.sign('mv_sign', 'NOM NOM\nVICTIM', (H.x + sg[0], H.y + sg[1], .0), 6, 1.42); paint(bpy.data.objects['mv_sign_bd'], lambda p: mix(C3('#f0d29a'), C3('#d9ae6a'), .5 + .5 * math.sin(p.z * 60 + 2 * math.sin(p.x * 9)))); spot('dgsp', (H.x + .5, H.y - 3.4, 2.6), (H.x + .2, H.y, .4), '#ffe9cc', 230, 40, .8, .6)
+    goat.sign('mv_sign', 'NOM NOM\nVICTIM', (H.x + sg[0], H.y + sg[1], -.10), 6, 1.36); paint(bpy.data.objects['mv_sign_bd'], lambda p: mix(C3('#f0d29a'), C3('#d9ae6a'), .5 + .5 * math.sin(p.z * 60 + 2 * math.sin(p.x * 9)))); spot('dgsp', (H.x + .5, H.y - 3.4, 2.6), (H.x + .2, H.y, .4), '#ffe9cc', 230, 40, .8, .6)
     goat.collar('mcol', empty('mcole', (H.x + .22, H.y - .56, .07), rot=(0, 0, R(-70))), (0, 0, 0), (.10, .09), (0, R(0), 0), bell=.045, th=.026)
     br = empty('mv_brush'); tube('mv_bh', [(0, 0, .10), (0, .0, .24), (0, 0, .46)], [.020, .026, .016], pbr('brred', '#e23b2e', rough=.35), br, 18); goat.bev(box('mv_bf', (.12, .04, .07), (0, 0, .085), pbr('chrome', '#d9dde2', rough=.2, metal=.9), br), .008); bs = box('mv_bb', (.115, .034, .13), (0, 0, -.005), pbr('brist', '#f0dcae', rough=.9), br)
     F = [Puff(f'd{k}', 18, (H.x, H.y - .30, .12), t, .050, .60, '#8f6a45', up=.42, seed=k + 2) for k, t in enumerate((96, 111))] + [Puff(f'b{k}', 7, (0, 0, 0), t, .022, .16, '#c9a878', up=.10, life=9, seed=k + 8) for k, t in enumerate((119, 126, 133, 140))]
     def up(f):
         z = tk(f, (87, -.62), (95, -.60), (99, -.30, 'b'), (109, -.31), (114, 0, 'b')) + .012 * math.sin(f * 2.1) * (f < 96); G(g, f, X0, Y0, z1 + z, hd=-42, idle=0, hp=4); grow(g.hd, horns=(Z, 1), stump=(1, Z), nose=1, beak=1, frill=1); k = tk(f, (87, 1), (95, 1), (99, .84), (109, .84), (115, .52), (163, .50)); w = .02 * math.sin(f * 2.1) * (f < 96); hp_.scale = ((.80 + w) * (1.25 - .25 * k), .62 * (1.25 - .25 * k), .60 * k)
-        t = math.sin(f * .62); x = H.x + .16 + .15 * t; far = tk(f, (87, 0), (96, 0), (98, .5), (102, 0), (110, 0), (112, .6), (118, 0), (142, 0), (150, .9)); br.location = (x + far * .5, H.y - tk(f, (87, .40), (110, .44), (118, .30)), tk(f, (87, .56), (96, .52), (102, .44), (110, .44), (118, H.z + .20), (142, H.z + .16)) + .02 * abs(math.cos(f * .62)) + far * .6); br.rotation_euler = (R(-28), R(26 * math.cos(f * .62)), R(8))
+        t = math.sin(f * .62); x = H.x + .16 + .15 * t; far = tk(f, (87, 0), (96, 0), (98, .5), (102, 0), (110, 0), (112, .6), (118, 0), (142, 0), (150, 1.3), (154, 2.4)); br.location = (x + far * .5, H.y - tk(f, (87, .40), (110, .44), (118, .30)), tk(f, (87, .56), (96, .52), (102, .44), (110, .44), (118, H.z + .20), (142, H.z + .16)) + .02 * abs(math.cos(f * .62)) + far * .6); br.rotation_euler = (R(-28), R(26 * math.cos(f * .62)), R(8))
         for p in F[:2]: p(f)
         for p in F[2:]: p(f, (H.x + .16, H.y - .34, H.z + .10))
     return g, H, up
