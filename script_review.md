@@ -1,46 +1,48 @@
-# Could a Goat Become a Triceratops? 🐐 — script for review (round 2)
+# Could a Turtle Become an Ankylosaurus? 🐢 — script for review (round 1)
 
-Stand-alone Short that loops. Same format as the approved duck Short. 191 words, voiced and measured: 58.50 s.
-Frame-1 hook text: GOAT TO TRICERATOPS?
-Running gag: he eats everything. Loop: last line "Then a rock the size of a city falls from the sky. Luckily..." -> first line "This goat eats everything."
-Why viewers stay: (1) the tail he chews belongs to a T. rex at 0:03, (2) a promise with a clock at 0:09 ("in forty seconds, T. rex will run away from him") and a small countdown 40 -> 0 stays on screen until it is paid at 0:49, (3) "Guess who's in it" at 0:39, (4) "This really happened" at 0:42, (5) the tiny "Meh" at 0:54 and the rock. Each fix makes the next problem (horns -> head too heavy -> big body -> can't chew enough -> neck in danger -> blind spot).
+Stand-alone Short that loops. Same format as the approved duck and goat Shorts. 186 words, voiced and measured: 59.21 s.
+Frame-1 hook text: TURTLE TO ANKYLOSAURUS?
+Running gag: he only wants a nap. Loop: last line "So he finds a nice, quiet cave, because..." -> first line "This turtle just wants a nap. Nice cave!" (and the cave is T. rex's mouth again).
+Why viewers stay: (1) a twist at 0:04 (the cave breathes), (2) a promise at 0:10 ("T. rex only gets three tries. On the third one, something breaks. And it's not the turtle."),
+(3) an on-screen counter TRY 1/3, 2/3, 3/3 that must be finished, (4) one second of silence after "Try three", (5) a second danger at 0:53 (the neighbor), (6) the loop.
+The problem chain: bitten -> armor -> still fits in a mouth -> size -> soft belly -> width -> can't hit back -> hammer.
 
-1. `g1_tail` 0:00.0-0:05.0: This goat eats everything. Even this tail. It belongs to a T. rex.
-   - visual: frame 1: small goat with a bell collar, close to the lens, cheeks full, sucks in a green tail tip like spaghetti; the camera follows the tail up to a giant T. rex that slowly looks back over its shoulder. Light: bright sunny meadow. SFX: slurp on frame 1, music stops before "It belongs", low rumble.
-2. `g2_beard` 0:05.0-0:12.5: T. rex has the strongest bite of any land animal we know. The goat has a beard. But in forty seconds, T. rex will run away from him.
-   - visual: jaws close to the lens, teeth fill more than half of the frame, snap; smash cut to the goat's tiny beard waving in its breath; T. rex laughs, tiny arms on its belly; the goat stares into the lens, a countdown clock (40) pops up. Light: cold, in the shadow of the giant. SFX: bite like a car door, tiny "ting" on beard, clock tick.
-3. `g3_horns` 0:12.5-0:18.6: First, he grows horns. A meter long. But now his head weighs more than the rest of him. Now he's a garden fork.
-   - visual: two horns shoot up in two pumps, a third pops on his nose (badge: FREE BONUS HORN); proud look; the head tips slowly, falls, horns stick in the soil, back legs hang in the air and paddle. Light: warm early morning. SFX: two pumps, slide whistle down, "doing" of a stuck fork.
-4. `g4_table` 0:18.6-0:24.1: So his body grows. And grows. Until he's as heavy as five cars. Now he's a forklift.
-   - visual: seesaw: five small cars on one side; he grows in three pumps, the cars fly up out of frame; they land one by one on his two long horns, he carries them like a forklift, beeping as he backs up. Light: hard noon, white rocks. SFX: three pumps, car horns, three reverse beeps. Badge: 6 TO 9 TONS.
-5. `g5_teeth` 0:24.1-0:31.4: But goat teeth can't feed a forklift. So he grows hundreds of them, stacked like scissors, and a beak to match. Now he's a lawn mower with eyes.
-   - visual: he nibbles one leaf of a huge bush; close look into the mouth, teeth pop in row by row like popcorn; a parrot beak snaps over his lips; he drives through the ferns at full speed and leaves a clean mown stripe. Light: gold morning haze. SFX: pop-pop-pop, two snips, mower engine. Badge: TEETH IN STACKS.
-6. `g6_frill` 0:31.4-0:38.6: But T. rex goes for the neck. So a wall of solid bone grows behind his head. Now he's a satellite dish. With a blind spot.
-   - visual: T. rex shadow slides over his neck; the frill opens like a giant fan behind his head, clunk; small dino turns his horn like an antenna; he looks left, he looks right, sees only frill; in the dark corner two eyes open. Light: pink sunset going dark. SFX: stone slabs, radio tuning, silence.
-7. `g7_crunch` 0:38.6-0:49.9: Guess who's in it. Crunch. One horn, gone. This really happened. We found the skull. And the bite had healed. So he turns around. Slowly. Hello, Triceratops.
-   - visual: huge jaws come around the side of the frill, close, and clamp on the horn; crunch, one horn half gone, T. rex picks its teeth with it; quick museum: spotlight on a skull with a rounded horn stump, small goat-bell on the stand; back: he turns, step by step, ground shakes, the camera must look up, up; full hero shot. Light: dark storm, museum spotlight, lightning on the name. SFX: rumble, celery crunch, camera click, heavy steps, big hit on "Triceratops". Badge: HEALED BITE. Name badge: TRICERATOPS, 8 METERS.
-8. `g8_rock` 0:49.9-0:58.5: T. rex remembers he left the oven on. Our giant lets out his mightiest bleat. Meh. Then a rock the size of a city falls from the sky. Luckily...
-   - visual: clock hits 0; T. rex looks at its wrist, walks off backwards, then sprints; trees bend while he breathes in, half a second of silence; tiny "meh" and one leaf falls; the sky turns orange, the rock grows; everybody ducks, he licks his lips, opens his mouth and the camera goes in: dark -> frame 1. Light: red evening, glow from above. SFX: kitchen timer ding, running feet, wind, silence, tiny goat voice, falling whistle.
+1. `t1_cave` 0:00.0-0:05.6: This turtle just wants a nap. Nice cave! Warm. Wet. Breathing.
+   - visual: frame 1: tiny sleepy turtle with a pillow walks into a dark cave with big white pointed "rocks" in front and above, already large in frame. He fluffs the pillow, lies down on a soft red floor. Drip on "Wet". On "Breathing" the whole cave moves, his eyes open wide, and the camera pulls out: he is lying on the tongue of a T. rex. Light: warm red inside, cold blue outside. SFX: yawn, pillow puff, drip, deep breath, music stops. Badge: none (hook text only).
+2. `t2_tries` 0:05.6-0:15.0: T. rex can bite through bone. And a turtle's shell is bone. It's his own ribs! But T. rex only gets three tries. On the third one, something breaks. And it's not the turtle.
+   - visual: jaws snap, he shoots out like a bar of soap and lands on his back, spinning. Quick X-ray: the shell is joined to his backbone and ribs. He looks at the X-ray and is shocked. T. rex holds up its two tiny fingers and tries to show three. Light: bright noon. SFX: snap, pop, plates spinning, X-ray buzz, crack on "breaks". Badges: SHELL = RIBS + BACKBONE, then TRIES 0/3.
+3. `t3_plates` 0:15.0-0:20.9: Try one. So his skin grows bone, too! Even his eyelids! Now he's a garage that blinks.
+   - visual: big bite, a loud clang, one T. rex tooth wobbles. Bone plates pop out in rows from his skin like popcorn. Close on his face: bone eyelids drop like two garage doors, one gets stuck halfway. Light: golden morning. SFX: clang, pops with rising pitch, garage motor, clunk. Badge: TRY 1/3, then BONE EYELIDS.
+4. `t4_grow` 0:20.9-0:27.5: But he still fits in a mouth. So he grows! Heavy as an elephant! And as tall as a fridge. Now he's a speed bump.
+   - visual: T. rex measures him against its mouth like a sandwich. Growth pumps: he gets longer and heavier, the ground cracks, but he never gets taller; a fridge-high ruler. T. rex walks past, not looking, trips over him and flies out of frame. Light: warm late sun. SFX: pumps, ground crack, ding, trip, long whistle, far crash. Badge: ABOUT 6 TONS.
+5. `t5_belly` 0:27.5-0:36.8: Try two. T. rex goes for the soft belly. So he gets wide. Really wide! Scientists literally named him Great Belly. Now he's a pancake nobody can flip.
+   - visual: T. rex pushes its snout under him to turn him over. He puffs out to the sides with each word until he fills the frame from left to right. Offended look on "Great Belly". T. rex uses a log as a spatula; the log bends and breaks and throws T. rex backwards. Light: pink sunset. SFX: strain, two inflate pumps, offended huff, wood creak, snap, boing. Badges: TRY 2/3, then MAGNIVENTRIS = GREAT BELLY.
+6. `t6_hammer` 0:36.8-0:44.3: But all that armor, and he can't hit back. So his tail bones lock into a handle! And on the end, grows a hammer! Now he's a hammer that needs a nap.
+   - visual: he tries a tiny punch with a very short arm. X-ray of the tail: the last bones click together one by one like a ratchet; the club swells at the end, so heavy that his front feet leave the ground. He yawns and uses the club as a pillow. Light: deep blue dusk. SFX: squeaky punch, ratchet clicks, heavy swell, thud, yawn. Badge: LAST 7 TAIL BONES = HANDLE.
+7. `t7_shins` 0:44.3-0:52.0: Try three. ... T. rex just found out he has shins. A swing like that could break bone. Hello, Ankylosaurus!
+   - visual: T. rex charges. One full second of silence: he opens one garage eyelid. The tail swings past the lens in slow motion. Hit on the shin (cartoon, no blood); T. rex's whole body shakes from foot to head, eyes cross, it hops on one leg holding its shin with arms that are too short. Hero shot: huge, low, wide, storm light behind, club dropping like a full stop. Light: storm and lightning. SFX: charge, total silence, whoosh, gong, tiny "ow" squeak, big hit on the name. Badges: TRY 3/3, then ANKYLOSAURUS.
+8. `t8_neighbor` 0:52.0-0:59.2: Finally, peace and quiet. The neighbor. They probably hit each other, too. So he finds a nice, quiet cave, because...
+   - visual: he lies down, eyelids close. BONK. A second Ankylosaurus with a flower pot hat stands there and swings again, like a noisy neighbor. He takes his pillow and walks off in a huff into a dark cave with big white pointed "rocks"; the eyes above it open. Black -> frame 1. Light: calm moon night. SFX: crickets, gong bonk, offended huff, pillow drag, one deep breath. Badge: WHAT DO WE EVOLVE NEXT? alone, cleared half a second before the loop.
 
-## Voice: the speed follows the mood
-Easy opening 1.02, danger "It belongs to a T. rex" 0.80, excited promise 1.14, action (horns, teeth) 1.08-1.18, heavy "Now he's a forklift" 0.88, "Guess who's in it" 0.76, "Slowly." 0.78, reveal 1.0 with a big pitch rise, 0.5 s silence before "Meh.", last word left hanging so the loop closes the sentence.
+## Voice: the speed follows the mood (owner's request)
+Sleepy opening 1.0 that slows to 0.80 on "Breathing", promise 0.94-1.06, "Try one / two" 0.84, "Try three" 0.78 and one second of silence, growth lines 1.10-1.14, jokes 0.92-1.0, reveal 1.0 with a high pitch, calm ending 0.90.
+A speech model hears every word right.
 
-## Lessons from the duck reviews, built in
-- Hero stays big and the camera stays near his level (weak spot of the duck: small hero from above).
-- Broad face acting on every payoff. The threat fills the frame twice.
-- Each scene has its own light. No end badge at all, the clock is gone at 0:49, so the loop is clean.
-- Every change grows on camera, on its word, with a sound.
+## Lessons from the last reviews, built in
+- The template "lets out his mightiest roar -> tiny sound" is not used a third time. The end joke here is a noisy neighbor.
+- No "In X seconds" countdown again: a counter of three tries instead.
+- Agent 3's note on the goat: bigger face poses at the two big payoffs. Here: T. rex's hit reaction and the hero's offended look get 6-10 frames of strong pose each.
+- Known overlap, on purpose: the duck Short also had a mouth that looked like scenery. Here the mouth is the hook, the loop and the last picture, so it is the frame of the story and not one joke.
 
 ## Facts and sources
-- Triceratops: about 68-66 million years ago, North America, about 8-9 m long, roughly 6-9 tonnes (about five cars of 1.2-1.8 t). It lived beside T. rex.
-- Brow horns about 1 m long. Skull among the largest of all land animals, up to about 2.5 m.
-- Hundreds of teeth (estimates about 400-800) in stacked batteries that cut with a shearing, scissor-like action; a horny beak in front.
-- The frill was solid bone, unlike the frills with windows of most relatives.
-- T. rex: strongest bite of any known land animal, 35 000-57 000 N at the back teeth (Bates & Falkingham 2012, Biology Letters). The script says "we know".
-- T. rex and the neck: tooth marks on frills suggest it pulled the head to reach the neck muscles (Fowler et al. 2012, SVP talk, reported by Nature).
-- Healed bite: a Triceratops skull has a brow horn bitten off with tooth marks that match T. rex and new bone after the break (Happ 2008, in Tyrannosaurus rex, the Tyrant King).
-- The rock: Chicxulub asteroid, about 10 km wide, 66 million years ago; Triceratops was one of the last big dinosaurs.
-- Checked against the reference channel's goat and T. rex Shorts: no shared lines or jokes.
+- Turtle shell: grown from ribs and backbone, part of the skeleton (Hirasawa et al. 2013, Nature Communications).
+- T. rex could bite through bone (Gignac & Erickson 2017, Scientific Reports: crushed bone).
+- Ankylosaur armor: bones that form in the skin, called osteoderms, also on the skull (Natural History Museum, London). Bony eyelids are known from its close relative Euoplocephalus, so the script does not put a species name on that line.
+- Size: about 6-8 m long, about 1.7 m high at the hips, about 5-8 tons (Carpenter 2004; Arbour & Mallon 2017). An African elephant weighs about 4-7 tons. A tall fridge is about 1.7-1.8 m.
+- Full name Ankylosaurus magniventris: "magniventris" means "great belly", for the great width of the body (Brown 1908).
+- The last seven tail bones form the stiff "handle" of the club (Arbour & Mallon 2017).
+- Large clubs could hit hard enough to break bone (Arbour 2009, PLOS ONE), so the script says "could". T. rex lived at the same time and place, but no fossil shows this exact fight. That is cartoon.
+- "They probably hit each other, too": healed side injuries on the relative Zuul (Arbour, Zanno & Evans 2022, Biology Letters).
 
-## Scene changes
-All inside the 3D world: under the T. rex foot, past a mossy tree, behind the mown ferns, past the T. rex's flank, into the dark behind the frill, into his mouth (loop). Two neighbours never use the same trick.
+## Scene changes (rule 9: all inside the 3D world, no trick twice in a row)
+1->2 the jaws close around the lens and spit us out; 2->3 the spinning shell bounces into the lens; 3->4 a bone eyelid closes over the lens like a garage door and opens on the next place; 4->5 T. rex trips and its body falls past the lens; 5->6 the camera dives under his wide side, through the dark; 6->7 the club swings past the lens; 7->8 the shaken tree falls across the lens, night behind it; 8->1 into the black cave.
