@@ -1,23 +1,22 @@
-"""Scene changes that happen inside the 3D world. No overlays: the camera itself hides the cut.
+"""Scene changes that happen inside the 3D world. No overlays: a real thing covers the lens at the cut.
 XF: clip -> (side, kind, options). 'out' covers the lens at the clip's last frame, 'in' uncovers it from the first frame.
 Both halves share the same speed at the cut, so the eye reads one move."""
 import bpy, math, random
-from mathutils import Vector, noise
+from mathutils import Vector, Matrix, noise
 from rcore import *
-import anim, goat
+import anim, goat, turtle
 from anim import tk, ease, EXTRA
-from look2 import C3, mix, ss, vmat, raw
+from look2 import C3, mix, ss, vmat, raw, paint
 from jungle2 import M
 XF = dict(
- g1c=('out', 'leg', dict(z=.75, n=9)), g2a=('in', 'leg', dict(z=.75, n=9)),
- g2e=('out', 'moss', dict(z=.50, n=10)), g3a=('in', 'moss', dict(z=.50, n=10)),
- g3c=('out', 'car', dict(z=.42, n=10)), g4a=('in', 'car', dict(z=.42, n=10)),
- g4c=('out', 'palm', dict(z=.62, n=10)), g5a=('in', 'palm', dict(z=.62, n=10)),
- g5d=('out', 'flank', dict(z=.95, n=11)), g6a=('in', 'flank', dict(z=.95, n=11)),
- g6d=('out', 'eye', dict(n=9)), g7a=('in', 'eye', dict(n=11)),
- g7e=('out', 'pine', dict(z=.80, n=10)), g8a=('in', 'pine', dict(z=.80, n=10)),
- g8e=('out', 'mouth', dict(n=12)))
-def expo(cid, f): return tk(f, (139, 0), (156, -1.0)) if cid == 'g6d' else tk(f, (0, -1.0), (16, 0)) if cid == 'g7a' else tk(f, (201, 0), (206, -7)) if cid == 'g8e' else 0.0
+ t1d=('out', 'teeth', dict(z=.70, n=8)), t2a=('in', 'teeth', dict(z=.70, n=8)),
+ t2f=('out', 'shell', dict(z=.70, n=9)), t3a=('in', 'shell', dict(z=.70, n=8)),
+ t3d=('out', 'shutter', dict(z=.30, n=8)), t4a=('in', 'shutter', dict(z=.62, n=9)),
+ t4d=('out', 'rexfall', dict(z=.85, n=8)), t5a=('in', 'rexfall', dict(z=.85, n=9)),
+ t5e=('out', 'moss', dict(z=.62, n=10)), t6a=('in', 'moss', dict(z=.62, n=10)),
+ t6d=('out', 'club', dict(z=.80, n=9)), t7a=('in', 'club', dict(z=.80, n=8)),
+ t7e=('out', 'log', dict(z=.80, n=9)), t8a=('in', 'log', dict(z=.80, n=10)))
+def expo(cid, f): return tk(f, (168, 0), (177, -6.0)) if cid == 't8e' else 0.0
 
 
 def bark(name, r, H, kind, seed=3):
@@ -27,11 +26,8 @@ def bark(name, r, H, kind, seed=3):
         z = (k / nz_ - .5) * H
         for j in range(ns):
             a = j / ns * math.tau; u = Vector((math.cos(a), math.sin(a), 0)); q = z / r
-            if kind == 'palm':
-                t = (q * 2.1 + .10 * math.sin(3 * a + seed)) % 1.0; h = .10 * (1 - t) ** 1.4 + .03 * noise.noise(Vector((a * 9, q * 1.2, seed))); c = mix(A, B, min(1, t * 1.15)); fib = noise.noise(Vector((a * 24, q * 1.4, seed))); c = c * (1 + .28 * fib)
-            else:
-                g_ = noise.noise(Vector((math.cos(a) * 3.2, math.sin(a) * 3.2, q * .55 + seed))) + .45 * noise.noise(Vector((math.cos(a) * 8, math.sin(a) * 8, q * 1.5))); rid = abs(math.sin(a * 11 + 2.2 * g_)); h = .13 * rid + .08 * g_; c = mix(B, A, rid * .85 + .2 * g_)
-                m = ss(.05, .42, noise.noise(Vector((math.cos(a) * 1.6 + 5, math.sin(a) * 1.6, q * .6))) + .10 * rid + (.12 if kind == 'moss' else -.12)); c = mix(c, G * (.75 + .5 * rid), m * .9); h += .05 * m; c = c * (.80 + .45 * (noise.noise(Vector((a * 30, q * 9, seed))) * .5 + .5))
+            g_ = noise.noise(Vector((math.cos(a) * 3.2, math.sin(a) * 3.2, q * .55 + seed))) + .45 * noise.noise(Vector((math.cos(a) * 8, math.sin(a) * 8, q * 1.5))); rid = abs(math.sin(a * 11 + 2.2 * g_)); h = .13 * rid + .08 * g_; c = mix(B, A, rid * .85 + .2 * g_)
+            m = ss(.05, .42, noise.noise(Vector((math.cos(a) * 1.6 + 5, math.sin(a) * 1.6, q * .6))) + .10 * rid + (.12 if kind == 'moss' else -.12)); c = mix(c, G * (.75 + .5 * rid), m * .9); h += .05 * m; c = c * (.80 + .45 * (noise.noise(Vector((a * 30, q * 9, seed))) * .5 + .5))
             V_.append((u.x * r * (1 + h), u.y * r * (1 + h), z)); C_.append(c)
     F_ = [(k * ns + j, k * ns + (j + 1) % ns, (k + 1) * ns + (j + 1) % ns, (k + 1) * ns + j) for k in range(nz_) for j in range(ns)]
     o = raw('fx_' + name, V_, F_, C_, vmat('passbark', rough=.9, spec=.12, fine=.7, fscale=60), None); rng = random.Random(seed); m = M()
@@ -40,76 +36,65 @@ def bark(name, r, H, kind, seed=3):
     l = m.obj('fx_' + name + '_leaf', vmat('leafv', rough=.55, spec=.25, trans=.12)); l.parent = o; return o
 
 
-def waterwall(col, w=1.0, h=1.1):
-    """What the lens sees through the water once it goes under: a sheet with a real wavy edge that stays at the water line."""
-    A, B = C3(col), C3(col) * .45; W_ = C3('#e9fffb'); nx, ny = 200, 150; V_, F_, C_ = [], [], []
-    m = bpy.data.materials.new('wallwater_nofog'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; at, em, ou = N('ShaderNodeAttribute'), N('ShaderNodeEmission'), N('ShaderNodeOutputMaterial'); at.attribute_name = 'Col'; em.inputs[1].default_value = 1.15; L(at.outputs['Color'], em.inputs[0]); L(em.outputs[0], ou.inputs[0])
+def jawrow(name, up, w=1.0):
+    """A row of big T. rex teeth in red gum, seen from inside. Local x right, y up, z towards the lens; closed edge at y=0."""
+    s = 1 if up else -1; e = empty(name); IV = vmat('ptooth', rough=.28, spec=.55, fine=.25, fscale=40); GM = vmat('pgum', rough=.38, spec=.5, fine=.5, fscale=14); n, m = 80, 26; V_, C_ = [], []
+    for i in range(n + 1):
+        x = (i / n * 2 - 1) * w
+        for j in range(m + 1): v = j / m; y = -.01 + v * 1.7 + .045 * math.cos(x * math.pi * 7 + (0 if up else math.pi)) * (1 - v); V_.append((x, y * s, .06 * math.sin(math.pi * min(1, v * 2.2)) + .02 * noise.noise(Vector((x * 5, y * 6, 1))) - .05)); C_.append(mix(C3('#c4495a'), C3('#6d1626'), ss(0, .5, v)) * (1 + .25 * noise.noise(Vector((x * 7, y * 7, 3)))))
+    raw(name + '_g', V_, [(i * (m + 1) + j, i * (m + 1) + j + 1, (i + 1) * (m + 1) + j + 1, (i + 1) * (m + 1) + j) for i in range(n) for j in range(m)], C_, GM, e)
+    for k in range(-4, 5):
+        x = (k + (.0 if up else .5)) * w * .285; L_ = .46 + .05 * math.sin(k * 2.3); q = limb(f'{name}_t{k}', [(x, .30 * s, 0), (x, .12 * s, .02), (x + .01, (-.05) * s, .02), (x + .015, (.26 - L_) * s, .0)], [(.150 * w, .11), (.140 * w, .10), (.085 * w, .07), (.004, .004)], IV, e, seg=30, n_per=9, up=(0, 0, 1)); paint(q, lambda p: mix(C3('#fff6de'), C3('#cfa868'), ss(.05, .28, p.y * s)) * (1 + .05 * noise.noise(p * 30)))
+    return e
+
+
+def slats(name, C):
+    """Roller door of bone: x right, y up, z towards the lens. Lower edge at y=-.62."""
+    e = empty(name); bo, bd = C3(C['bone']), C3(C['plate2']); V_, F_, C_ = [], [], []; nx, ny = 60, 150
     for j in range(ny + 1):
-        v = (j / ny) ** 1.8
-        for i in range(nx + 1):
-            x = (i / nx - .5) * w; e = .014 * math.sin(x * 17) + .010 * math.sin(x * 37 + 1) + .008 * noise.noise(Vector((x * 9, 0, 2))); z = e * (1 - v) - v * h; y = .012 * math.sin(x * 23 + v * 9)
-            dz = -z; ray = max(0, noise.noise(Vector((x * 7 + z * 2.2, 3, 1))) + .25 * noise.noise(Vector((x * 19 + z * 6, 7, 1)))) ** 1.3 * math.exp(-dz * 5); cau = max(0, 1 - abs(noise.noise(Vector((x * 11 + .4 * math.sin(z * 30), z * 26, 5)))) * 7) * math.exp(-dz * 16); c = mix(A * 1.5, B, ss(0, .40, dz)); c = c + (W_ - c) * min(1, .50 * ray + .16 * cau); c = mix(W_, c, ss(.004, .012, dz + e)); V_.append((x, y, z)); C_.append(c)
-    F_ = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
-    o = raw('fx_wall', V_, F_, C_, m, None); o.visible_shadow = False; return o
+        y = -.62 + 1.9 * j / ny; s = ((y + .62) / .155) % 1; b = .045 * math.sin(math.pi * s) ** .5 + (.03 if y < -.57 else 0)
+        for i in range(nx + 1): x = (i / nx * 2 - 1) * .8; V_.append((x, y, b - .10 * x * x + .006 * noise.noise(Vector((x * 9, y * 5, 1))))); C_.append(mix(bd, bo, ss(.0, .20, min(s, 1 - s))) * (.90 + .25 * noise.noise(Vector((x * 5, y * 26, 2)))))
+    F_ = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]; raw(name + '_m', V_, F_, C_, vmat('pslat', rough=.5, spec=.4, fine=.5, fscale=30), e); tube(name + '_h', [(-.13, -.50, .04), (-.12, -.50, .11), (.12, -.50, .11), (.13, -.50, .04)], [.018] * 4, pbr('shandle', '#4a3a30', rough=.35, metal=.6), e, 12); return e
 
 
 class Pas:
     def __init__(s, cid, f0, f1):
         s.on = cid in XF; s.f0, s.f1, s.base = f0, f1, None
         if not s.on: return
-        s.side, s.kind, s.o = XF[cid]; s.n = s.o['n']; s.out = s.side == 'out'; s.fc = f1 - .5 if s.out else f0 - .5; s.obj = None; s.k = {}
-        if s.kind in ('moss', 'pine', 'palm'): s.z = s.o['z']; s.obj = bark('trunk', s.z * .60, s.z * 7, s.kind); [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]
-        elif s.kind == 'leg': s.z = s.o['z']; s.obj = goat.rexpass('fx_passleg'); s.obj.location.z = -9; [setattr(o_, 'visible_shadow', False) for o_ in [s.obj, *s.obj.children_recursive]]     # its shadow would switch on in one frame
-        elif s.kind == 'car': s.z = s.o['z']; s.obj = empty('fx_cars'); s.cars = [goat.car(f'fx_pc{k}', c, s.obj) for k, c in enumerate(('#e23b2e', '#f2c12e'))]
-        elif s.kind == 'flank': s.z = s.o['z']; s.ani = goat.Big('pk', frill=False, horns=True)
-        elif s.kind in ('water', 'bubbles'):
-            s.obj = waterwall(s.o['col']); rr = random.Random(7); bm = pbr('lensbub', '#f2ffff', rough=.05, spec=.9, alpha=.55); drop = pbr('dropm', '#dff6ff', rough=.05, spec=.9)
-            s.bub = [(sphere(f'fx_lb{i}', (0, 0, -9), (1, 1, 1), bm, None, 14), rr.uniform(-.2, .2), rr.uniform(.20, .44), rr.uniform(.0016, .0065) * (2.4 if i % 11 == 0 else 1), rr.uniform(-.35, .35), rr.uniform(.018, .040), rr.uniform(0, 6)) for i in range(70)]
-            s.dr = [(sphere(f'fx_ld{i}', (0, 0, -9), (1, 1, 1), drop, None, 10), rr.uniform(-.22, .22), rr.uniform(.34, .6), rr.uniform(.002, .007), rr.uniform(.012, .036)) for i in range(44)]
-            for q in s.bub + s.dr: q[0].visible_shadow = False
-    def u(s, f):
-        """-1 .. 0 before the cut (out), 0 .. 1 after it (in); 0 = lens fully covered"""
-        return max(-1.0, (f - s.fc) / s.n) if s.out else min(1.0, (f - s.fc) / s.n)
-    def slide(s, f):
-        """signed distance of the camera or animal from the covering spot: fast at the cut, soft at the far end"""
-        u = s.u(f); e = 1 - (1 - abs(u)) ** 1.9; return math.copysign(e, u) if u else 0.0
+        s.side, s.kind, s.o = XF[cid]; s.n = s.o['n']; s.out = s.side == 'out'; s.fc = f1 - .5 if s.out else f0 - .5; s.z = s.o['z']; k = s.z / .70; s.two = None
+        if s.kind == 'moss': s.obj = bark('trunk', s.z * .60, s.z * 7, 'moss')
+        elif s.kind == 'teeth': s.obj, s.two = jawrow('fx_jup', True), jawrow('fx_jlo', False); s.sc = .60 * k
+        elif s.kind == 'shell': s.obj = empty('fx_psh'); t = turtle.shellmesh('fx_pshm', s.obj, turtle.PAL['hero']); s.sc = 3.5 * k
+        elif s.kind == 'shutter': s.obj = slats('fx_slat', turtle.PAL['hero']); s.sc = 1.08 * k
+        elif s.kind == 'rexfall':
+            s.obj = empty('fx_rexf'); f = lambda p: mix(mix(mix(goat.RX1, goat.RX2, ss(.55, .8, math.sin(p.x * 11 + 2 * noise.noise(p * 3)) * .5 + .5) * .9), goat.RX3, .25 * (noise.noise(p * 7) + .5)), goat.RXB, ss(-.12, -.30, p.y)); hd = goat.rexhide().copy(); hd.name = 'rexvbig'; next(n for n in hd.node_tree.nodes if n.type == 'TEX_VORONOI').inputs['Scale'].default_value = 15
+            paint(limb('fx_rexfm', [(-1.7, .30, 0), (-.8, .05, 0), (0, 0, 0), (.8, .05, 0), (1.7, .30, 0)], [(.25, .25), (.60, .60), (.74, .74), (.62, .62), (.36, .36)], hd, s.obj, seg=70, n_per=14, up=(0, 1, 0)), f); s.sc = 1.0 * k
+        elif s.kind == 'club':
+            s.obj = empty('fx_clb'); a = turtle.Anky('fx_ck'); a.root.location.z = -40; [setattr(o, 'parent', s.obj) for o in []]; s.ani = a; a.club.parent = s.obj; a.club.matrix_parent_inverse.identity(); a.club.location = (.18, 0, 0); a.club.rotation_euler = (0, 0, 0); s.sc = 3.3 * k
+        elif s.kind == 'log': s.obj = empty('fx_lg'); b = bark('flog', .56, 5.0, 'pine', 5); b.parent = s.obj; b.rotation_euler = (0, R(90), 0); s.sc = 1.0 * k
+        for o in [s.obj, *s.obj.children_recursive] + ([*s.two.children_recursive] if s.two else []): o.visible_shadow = False
+    def u(s, f): return max(-1.0, (f - s.fc) / s.n) if s.out else min(1.0, (f - s.fc) / s.n)               # -1..0 before the cut, 0..1 after it; 0 = lens fully covered
+    def slide(s, f): u = s.u(f); e = 1 - (1 - abs(u)) ** 1.9; return math.copysign(e, u) if u else 0.0
     def cam(s, f, pos, look, lens):
         """Camera part of the move. Returns new pos, look."""
         if not s.on: return pos, look
-        pos, look = Vector(pos), Vector(look); q = s.slide(f); fw = (look - pos); L_ = fw.length; h = Vector((fw.x, fw.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0))
-        if s.kind in ('moss', 'pine', 'palm'): D_ = 1.55 * s.z; k = D_ * (1 + q) if s.out else -D_ * (1 - q); pos = pos + rt * k; look = look + rt * k * .72
-        elif s.kind in ('leg', 'car', 'flank'): k = .16 * s.z * ((1 + q) if s.out else -(1 - q)); pos = pos + rt * k; look = look + rt * k
-        elif s.kind == 'water':                                                                          # straight down through the surface / up out of it
-            w = (1 + q) if s.out else (1 - q); d = (pos.z + .25) * w; pos.z -= d; look.z -= d * .80; pos = pos + h * .10 * w
-        elif s.kind == 'bubbles': w = 1 + q; pos.z += .34 * w; look.z += .50 * w
-        elif s.kind in ('eye', 'mouth'):
-            w = (1 + q) if s.out else (1 - q)
-            if w > 0:
-                bpy.context.view_layer.update(); m = s.eye.matrix_world; e = m.translation; ax = (m.to_quaternion() @ s.ax).normalized(); r = s.r * m.to_scale().x; w2 = w ** 1.35
-                d0 = (pos - e).length; d1 = r * 1.27; dd = (math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * w2) if s.kind == 'eye' else d0 * (1 - w2) - r * .3 * w2); dr = ((pos - e) / d0).lerp(ax, min(1, w2 * 1.5)).normalized(); pos = e + dr * dd; look = look.lerp(e, min(1, w * 1.8))
+        pos, look = Vector(pos), Vector(look); q = s.slide(f); fw = (look - pos); h = Vector((fw.x, fw.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0)); w = (1 + q) if s.out else (1 - q)
+        if s.kind == 'moss': D_ = 1.55 * s.z; k = D_ * (1 + q) if s.out else -D_ * (1 - q); pos = pos + rt * k; look = look + rt * k * .72
+        elif s.kind in ('shell', 'club'): k = .14 * s.z * ((1 + q) if s.out else -(1 - q)); pos = pos + rt * k; look = look + rt * k
+        elif s.kind in ('rexfall', 'log'): look = look - Vector((0, 0, .10 * w * s.z * (1 if s.out else -1)))
         return pos, look
     def place(s, f, C):
         """C = camera (pos, look) of this frame; moving things keep to the camera of the cut frame."""
-        if not s.on or s.kind in ('eye', 'mouth'): return
-        P, L_ = C; h = (L_ - P); h = Vector((h.x, h.y, 0)).normalized(); rt = Vector((h.y, -h.x, 0)); q = s.slide(f)
-        if s.base is None: s.base = (P.copy(), h.copy(), rt.copy())
-        P0, h0, r0 = s.base
-        if s.kind in ('moss', 'pine', 'palm'): far = .11 * max(0, abs(f - s.fc) - .75 * s.n) * s.z / .6; s.obj.location = P0 + h0 * s.z + r0 * (far if s.out else -far); s.obj.rotation_euler = (0, .05, .6)          # passed trees keep leaving, so they never drift back over the hero
-        elif s.kind == 'leg': k = -q * 1.75 * s.z; s.obj.location = (*(P0 + h0 * s.z + r0 * k)[:2], .05 + .55 * abs(q) ** 2 - .55); s.obj.rotation_euler = (0, 0, math.atan2(h0.y, h0.x)); s.obj.scale = (1.04,) * 3 if abs(q) < .999 else (1e-4,) * 3
-        elif s.kind == 'car':                                                                            # a car brakes past the lens, a second one right behind it
-            k = -q * 6.6 * s.z; on = abs(q) < .999; s.obj.location = P0 + h0 * s.z + r0 * k; s.obj.location.z = P0.z - .41 + (L_ - P).normalized().z * s.z; s.obj.rotation_euler = (0, 0, math.atan2(-r0.y, -r0.x)); s.obj.scale = ((4.4, 2.9, 6.6) if on else (1e-4,) * 3)
-            for n_, c in enumerate(s.cars): c.location = (-.36 * n_ + .02, 0, 0)
-        elif s.kind == 'flank':
-            import gact; k = -q * 6.4 * s.z; on = abs(q) < .999; p = P0 + h0 * s.z + r0 * (k + .02); gact.goat(s.ani, f, p.x, p.y, P0.z - 1.40 + (L_ - P).normalized().z * s.z, math.degrees(math.atan2(-r0.y, -r0.x)), walk=f / 4, amp=22, s=(1.8 if on else 1e-4))
-        elif s.kind in ('water', 'bubbles'):
-            z = .25; o = s.obj; o.rotation_euler = (0, 0, math.atan2(h.y, h.x) - math.pi / 2); wl = 0.0; w = (1 + q) if s.out else (1 - q)
-            if s.kind == 'bubbles': a = tk(f, (s.f1 - 7, 0), (s.f1 - 1, 1, 's')); wl = P.z + .32 - .64 * a if a > 0 else -9; o.scale = (1.6, 1, -1); o.location = (*(P + h * .40)[:2], wl)                       # he reaches the surface: its bright underside comes down over the lens
-            else: o.location = (*(P + h * z)[:2], wl); wl = 0.0
-            if abs(q) >= .999 or (s.kind == 'water' and P.z > .055): o.location.z = -9                      # lens is out of the water: the sheet is gone
-            under = 1.0 if s.kind == 'bubbles' else ss(.10, -.10, P.z)
-            for b, x, d, r, z0, v, ph in s.bub:
-                k = (z0 + v * (f - s.fc) + .35) % .70 - .35; zz = P.z + k * (1.3 if s.kind == 'water' else 1.5); on = abs(q) < .999 and ((s.kind == 'water' and zz < -.012) or (s.kind == 'bubbles' and (abs(x) * 3 + abs(z0) < 1.9 * (1 + q) + .02))); p = P + h * (d if s.kind == 'bubbles' else z - .02 - .05 * (d - .2)) + rt * (x * (1.4 if s.kind == 'bubbles' else 1) + .006 * math.sin(f * .7 + ph)); b.location = (p.x, p.y, zz); b.scale = (r * (1.9 if s.kind == 'bubbles' else 1) if on else 1e-5,) * 3
-            cross = next((g for g in range(int(s.f0), int(s.f1)) if False), None)
-            t0 = s.f1 - 6 if s.out else s.f0 + 4                                                          # spray where the lens breaks the surface
-            for b, x, d, r, v in s.dr:
-                t = f - t0; zz = v * t - .0022 * t * t; p = P + h * d + rt * x * (1 + .03 * t); b.location = (p.x, p.y, zz + .01); b.scale = (r if s.kind == 'water' and 0 < t < 16 and zz > -.01 else 1e-5,) * 3
+        if not s.on: return
+        P, L_ = C; fw = (L_ - P).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); up = rt.cross(fw); q = s.slide(f); on = abs(q) < .999
+        if s.base is None: s.base = (P.copy(), fw.copy(), rt.copy(), up.copy())
+        P0, f0, r0, u0 = s.base; z = s.z; face = lambda: Matrix((r0, u0, -f0)).transposed(); sc = s.sc if s.kind != 'moss' else 1
+        def put(o, p, m, k=1.0): o.location = p; o.rotation_euler = m.to_euler(); o.scale = (sc * k if on else 1e-4,) * 3
+        if s.kind == 'moss': h0 = Vector((f0.x, f0.y, 0)).normalized(); far = .11 * max(0, abs(f - s.fc) - .75 * s.n) * z / .6; s.obj.location = P0 + h0 * z + r0 * (far if s.out else -far); s.obj.rotation_euler = (0, .05, .6)
+        elif s.kind == 'teeth':                                                                          # the T. rex bites the lens: both rows close, then open again. They stay with the camera
+            for o, sg in ((s.obj, 1), (s.two, -1)): o.location = P + fw * z + up * sg * (max(0, abs(q) - .16) / .84 * .95 - .035) * z; o.rotation_euler = Matrix((rt, up, -fw)).transposed().to_euler(); o.scale = (sc if on else 1e-4,) * 3
+        elif s.kind == 'shutter': o = s.obj; o.location = P + fw * z + up * abs(q) * 1.75 * z; o.rotation_euler = Matrix((rt, up, -fw)).transposed().to_euler(); o.scale = (sc if on else 1e-4,) * 3
+        elif s.kind == 'shell': m = face() @ Matrix.Rotation(f * .55, 3, 'Z') @ Matrix.Rotation(.18 * math.sin(f), 3, 'X'); put(s.obj, P0 + f0 * z + r0 * -q * 1.75 * z + u0 * .5 * abs(q) ** 2 * z, m)
+        elif s.kind == 'rexfall': m = face() @ Matrix.Rotation(.45 - .5 * q, 3, 'Z'); put(s.obj, P0 + f0 * (z + .35) + u0 * -q * 2.5 * z + r0 * q * .5 * z, m)
+        elif s.kind == 'club': m = face() @ Matrix.Rotation(-.55 * q, 3, 'Z'); put(s.obj, P0 + f0 * (z + .25) + r0 * -q * 3.0 * z + u0 * .35 * q * q * z, m)
+        elif s.kind == 'log': m = face() @ Matrix.Rotation(-.16 - .30 * q, 3, 'Z'); put(s.obj, P0 + f0 * (z + .25) + u0 * -q * 2.3 * z, m)

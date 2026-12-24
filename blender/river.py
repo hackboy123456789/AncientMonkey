@@ -93,6 +93,7 @@ def make(mood, half=3.2, near=-8, bend=0.0, seed=3, plants=1.0, ws=1.0, pond=Non
     peb = M()
     for i in range(260):
         x, y = rng.gauss(0, 1.6), rng.uniform(-1.6, 4.5); z = H(x, y); e_ = rng.uniform(.005, .022)
+        if HOLE and abs(x) < HOLE[0] and HOLE[1] < y < HOLE[2]: continue
         if (not pond and z < wl + .01 and mood != 'deep') or (pond and math.hypot(x, y) < pond * 1.2): continue
         i0 = len(peb.v); c = mix(S1 * 1.05, S2 * .6, rng.random()); ph = rng.uniform(0, 6)
         for k_, (zz, rr) in enumerate(((-.2, 1.0), (.25, 1.0), (.55, .72), (.68, .3))):
@@ -102,6 +103,7 @@ def make(mood, half=3.2, near=-8, bend=0.0, seed=3, plants=1.0, ws=1.0, pond=Non
     sc['fog'] = q['fog']; jungle2.look_nodes(); sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = q['expo']; return H
 
 
+HOLE = []                                   # (x half width, y0, y1): no grass, stones or leaves in there
 def meadow(H, q, rng, leaf, ws, flowers):
     """Thick short grass near the hero, taller tufts and flowers further out. One mesh."""
     m = M(); G1, G2 = C3(q.get('grass', '#6fa03c')), C3(q.get('grass2', '#9cc257')); pal = [C3(c) for c in q.get('flowers', ('#f7f3e6', '#f2c13a', '#d95f8a', '#8f6fd0'))]
@@ -109,11 +111,12 @@ def meadow(H, q, rng, leaf, ws, flowers):
     for i in range(5200):
         y = -2.2 + 13 * rng.random() ** 1.25; x = rng.gauss(0, 1.3 + .28 * max(0, y)); pa = path(x, y)
         if pa < 1.0 and rng.random() < .93: continue
+        if HOLE and abs(x) < HOLE[0] and HOLE[1] < y < HOLE[2]: continue
         r = math.hypot(x, y); h = rng.uniform(.035, .085) * (1 + .22 * min(6, max(0, r - 1.6))) * ws ** .5; z = H(x, y); g = mix(G1, G2, rng.random())
         for _ in range(5): b = rng.uniform(0, 6.28); m.leaf(Vector((x + rng.gauss(0, .022), y + rng.gauss(0, .022), z - .006)), Vector((math.cos(b) * .42, math.sin(b) * .42, 1)), Vector((math.cos(b), math.sin(b), 0)), h * rng.uniform(.7, 1.2), .012 * ws ** .5 * (1 + .1 * r), g * rng.uniform(.85, 1.1), mix(g, G2, .6), droop=.25)
     for i in range(int(260 * flowers)):
         y = -1.6 + 11 * rng.random() ** 1.2; x = rng.gauss(0, 1.5 + .28 * max(0, y))
-        if path(x, y) < 1.15: continue
+        if path(x, y) < 1.15 or (HOLE and abs(x) < HOLE[0] and HOLE[1] < y < HOLE[2]): continue
         z = H(x, y); h = rng.uniform(.06, .15) * ws ** .5; c = pal[int(rng.random() * 3.99)]; p = Vector((x, y, z)); t = p + Vector((rng.gauss(0, .01), rng.gauss(0, .01), h)); m.tube([p, t], [.0022, .0018], [G1] * 2, 4); s = rng.uniform(.013, .021) * ws ** .5
         for k in range(6): b = k / 6 * 6.28; m.leaf(t, Vector((math.cos(b), math.sin(b), .35)), Vector((0, 0, 1)), s, s * .8, c * .95, c)
         m.leaf(t + Vector((0, 0, .003)), Vector((0, .3, 1)), Vector((0, 1, 0)), s * .35, s * .5, C3('#e0a020'))

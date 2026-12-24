@@ -1,4 +1,4 @@
-"""Compose the goat Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
+"""Compose the turtle Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -82,12 +82,14 @@ def number_badge(top, bottom):
 
 
 @functools.lru_cache(None)
-def clock_img(n, hot):
-    """Small stopwatch with the seconds left."""
-    r = 78; im = Image.new('RGBA', (2 * r + 24, 2 * r + 46), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx, cy = r + 12, r + 34; ring = (226, 52, 40) if hot else (40, 34, 30)
-    d.rounded_rectangle((cx - 13, 2, cx + 13, 34), 6, fill=ring); d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255), outline=ring, width=12); a = 360 * n / 40
-    if n: d.pieslice((cx - r + 15, cy - r + 15, cx + r - 15, cy + r - 15), -90, -90 + a, fill=(255, 190, 170) if hot else (255, 222, 120))
-    t = outlined(str(n), 78, ring if hot else (30, 24, 20), stroke=0); im.alpha_composite(t, (cx - t.width // 2, cy - t.height // 2)); return im
+def tries_img(n):
+    """Score card: TRY n with three teeth marks, n of them crossed out."""
+    w, h = 520, 132; im = Image.new('RGBA', (w + 14, h + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 12, w + 8, h + 12), 40, fill=(30, 10, 10, 140)); d.rounded_rectangle((4, 4, w + 2, h + 2), 40, fill=(255, 255, 255), outline=(40, 24, 20), width=7)
+    t = outlined('TRIES' if not n else f'TRY {n}', 66, (40, 24, 20), stroke=0); im.alpha_composite(t, (34, (h - t.height) // 2 + 3))
+    for k in range(3):
+        x = 292 + 74 * k; d.rounded_rectangle((x, 38, x + 58, 98), 14, fill=(240, 232, 222) if k >= n else (255, 206, 46), outline=(40, 24, 20), width=5)
+        if k < n: d.line((x + 12, 50, x + 46, 86), fill=(214, 36, 30), width=13); d.line((x + 46, 50, x + 12, 86), fill=(214, 36, 30), width=13)
+    return im
 
 
 EV = []
@@ -110,17 +112,17 @@ def at(d, f):
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-ev('hook', 0.0, at(1, 46))
-ev('clock', at(2, 117), at(8, 14))                                                   # the promise: 40 -> 0, T. rex runs on zero
-badge(at(3, 45), '🎁', 'FREE BONUS HORN', 24 / FPS)
-badge(at(4, 84), '⚖️', '6 TO 9 TONS', 32 / FPS)
-badge(at(5, 72), '🦷', 'TEETH IN STACKS', 30 / FPS, y=205, x=.41)
-badge(at(6, 61), '🛡️', 'SOLID BONE', 32 / FPS)
-badge(at(7, 146), '🩹', 'HEALED BITE', 17 / FPS)
-badge(at(7, 231), '🦖', 'TRICERATOPS', 38 / FPS)
-numb(at(7, 247), '8', 'METERS', 22 / FPS, x=.17, y=470)
+ev('hook', 0.0, at(1, 50))
+badge(at(2, 76), '🩻', 'RIBS + BACKBONE', 22 / FPS, y=205)
+for n_, (a_, b_) in enumerate(((at(2, 126), at(2, 170)), (at(3, 2), at(3, 30)), (at(5, 2), at(5, 32)), (at(7, 2), at(7, 25)))): ev('tries', a_, b_, n=n_)
+badge(at(3, 77), '👁️', 'BONE EYELIDS', 17 / FPS, y=205)
+badge(at(4, 77), '⚖️', 'ABOUT 6 TONS', 28 / FPS, y=205)
+badge(at(5, 126), '📏', 'MAGNIVENTRIS', 19 / FPS, y=205)
+badge(at(6, 71), '🔨', '7 LOCKED BONES', 21 / FPS, y=205)
+badge(at(7, 144), '🦖', 'ANKYLOSAURUS', 28 / FPS, y=230)
+badge(at(8, 119), '👇', 'WHAT NEXT?', 26 / FPS, y=205)
 C_ = lambda d, f=0: round(at(d, f) * FPS)
-POP = {C_(7, 38): .55, C_(7, 39): .20, C_(7, 87): .60, C_(7, 88): .30}      # crunch, museum camera. Scene changes live in the 3D world (blender/pas.py)
+POP = {C_(2, 14): .40, C_(2, 72): .55, C_(2, 73): .25, C_(7, 46): .75, C_(7, 47): .35, C_(7, 94): .45, C_(7, 117): .45, C_(8, 57): .45}      # blows and X-ray switches. Scene changes live in the 3D world (blender/pas.py)
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
@@ -141,7 +143,7 @@ _capcache = {}
 
 def cap_img(word):
     if word not in _capcache:
-        _capcache[word] = outlined(word.upper().strip('.,!?'), 150 if word.startswith('Meh') else 88, YEL if word.startswith('Meh') else (255, 255, 255), stroke=11)
+        _capcache[word] = outlined(word.upper().strip('.,!?'), 88, (255, 255, 255), stroke=11)
     return _capcache[word]
 
 
@@ -179,23 +181,20 @@ def render(g):
         elif e['kind'] == 'pointer':
             k = min(1.0, age / 0.2); lab = outlined(e['text'], 76, YEL, stroke=12); cx, cy = e['cx'] * W, e['cy'] * H; x0, y0 = cx, cy + (40 if e['ty'] * H > cy else -40); q = (x0, y0, x0 + (e['tx'] * W - x0) * k, y0 + (e['ty'] * H - y0) * k)
             d.line(q, fill=(0, 0, 0), width=14); d.line(q, fill=(255, 255, 255), width=7); fr.alpha_composite(lab, (int(cx - lab.width / 2), int(cy - lab.height / 2)))
-        elif e['kind'] == 'clock':
-            left = max(0, math.ceil(40 - age - 1e-3)); beat = age % 1; u = min(1, max(0, (age - .75) / .35)); u = u * u * (3 - 2 * u); hot = left <= 5; k = 2.3 * (1 - u) + u; k *= min(1, age / .12) if age < .12 else 1; k *= 1 + (.16 if hot else .05) * max(0, 1 - beat / .2)
-            if left == 0: k *= 1 + .35 * max(0, 1 - (age - 40) / .25); k *= max(.02, 1 - max(0, (age - 40.42) / .16))
-            im = clock_img(left, hot); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC)
-            if left == 0 or hot: im = im.rotate(7 * math.sin(age * 40) * max(0, 1 - beat / .35), Image.BICUBIC)
-            x, y = W * (.5 + .37 * u), 560 - 395 * u; fr.alpha_composite(im, (int(min(W - im.width, max(0, x - im.width / 2))), int(max(0, y - im.height / 2))))
+        elif e['kind'] == 'tries':
+            n = e['n']; im = tries_img(n if age > .16 or n == 0 else n - 1); k = min(1, age / .12) * (1 + .18 * max(0, 1 - abs(age - .20) / .12)) * min(1, (e['t1'] - t) / .10 + .05); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC); im = im.rotate(5 * math.sin(age * 45) * max(0, 1 - age / .4), Image.BICUBIC, expand=True)
+            fr.alpha_composite(im, (int(W / 2 - im.width / 2), int(230 - im.height / 2)))
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
             sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 28 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('GOAT TO', 120, 15, 130), ('TRICERATOPS?', 118, 15, 262)):
+            for txt, sz, st, y in (('TURTLE TO', 120, 15, 130), ('ANKYLOSAURUS?', 118, 15, 262)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
     if c:
         im = cap_img(c[0]); a_ = t - c[1]; s = 1 + .16 * max(0, 1 - max(0, a_) / .10)
         if s > 1.01: im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
-        fr.alpha_composite(im, ((W - im.width) // 2, int(H * (.775 if t < at(1, 20) or at(5, 43) <= t < at(5, 103) else .73) - im.height / 2)))
+        fr.alpha_composite(im, ((W - im.width) // 2, int(H * .745 - im.height / 2)))
     return fr.convert('RGB')
 
 

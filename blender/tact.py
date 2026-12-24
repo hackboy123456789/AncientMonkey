@@ -10,7 +10,7 @@ def face(q, f, jaw=2, lid=.4, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0, tongue=0, 
     """lid 0 wide .5 sleepy 1 shut (number or pair); brow -1..1; ba angry(+) / worried(-); shut 0..1 bone shutters present."""
     q['jaw'].rotation_euler = (0, R(jaw), 0); l = lid if isinstance(lid, tuple) else (lid, lid); b_ = brow if isinstance(brow, tuple) else (brow, brow)
     for o, k in zip(q['lids'], l): o.rotation_euler = (0, R(float(np.interp(k, LX, LY))), 0)
-    for i, sd in enumerate((1, -1)): q['gaze'][i].rotation_euler = (0, R(gp), R(gy - cr * sd)); q['eyes'][i].scale = (ew,) * 3; w = q['brows'][i]; w.location.z = .064 + .011 * b_[i] + .06 * (ew - 1); w.rotation_euler = (R(-ba * sd), 0, 0)
+    for i, sd in enumerate((1, -1)): q['gaze'][i].rotation_euler = (0, R(gp), R(gy - cr * sd)); q['eyes'][i].scale = (ew,) * 3; w = q['brows'][i]; w.location.z = .056 + .011 * b_[i] + .06 * (ew - 1); w.rotation_euler = (R(-ba * sd), 0, 0)
     q['tongue'].scale = (1 + tongue, 1, 1)
     if shut is not None:
         for o, v in zip(q['shut'], shut if isinstance(shut, tuple) else (shut, shut)): o.scale = (max(Z, v),) * 3
@@ -24,7 +24,7 @@ def T(d, f, x=0, y=0, z=0, hd=0, p=0, r=0, bob=0, sq=0, ny=0, np_=0, hy=0, hp=0,
     kx, ky, kz = d.body.scale; m = 1 / max(.05, 1); inv = (1 / kx, 1 / ky, 1 / kz); d.neck.scale = inv; d.neck.location.x = d.nx - tuck * (.135 if not d.big else .28) + stretch; d.neck.rotation_euler = (0, R(np_ - 28 * tuck), R(ny)); d.head.rotation_euler = (R(hr), R(hp + 26 * tuck), R(hy))
     if d.big:
         n = len(d.tl); w = whip or [tail / n] * n; tw = 3 * i * nz(f, .06, seed + 9); d.tl[0].scale = inv
-        for e, a in zip(d.tl, w): e.rotation_euler = (0, R(tz / n), R(a + tw))
+        for e, a in zip(d.tl, w): e.rotation_euler = (0, R(-tz / n), R(a + tw))
         for (o, L, W, H, g), k in zip(d.P.o, range(99)):
             if g < 8: o.scale = (o.scale.x / 1, o.scale.y, o.scale.z)
     else: d.tail.rotation_euler = (0, 0, R(tail + 16 * i * nz(f, .14, seed + 9)))
@@ -39,7 +39,7 @@ def T(d, f, x=0, y=0, z=0, hd=0, p=0, r=0, bob=0, sq=0, ny=0, np_=0, hy=0, hp=0,
     if d.cap: a, t = d.cap; a.rotation_euler = (R(capr), R(-20 + cap_ * .4), 0); t.rotation_euler = (R(8 * nz(f, .12, seed + 20) * i - hy * .5 - sl), R(cap_ + 7 * nz(f, .15, seed + 22) * i), 0)
     face(d.hd, f, seed=seed, **fc)
 
-def X(d, f, cr=0, ew=1.0, **k):
+def X(d, f, *a, cr=0, ew=1.0, **k):
     """T. rex; cr crosses the eyes, ew makes them pop."""
-    gact.rex(d, f, **k)
+    gact.rex(d, f, *a, **k)
     for g, sd in zip(d.gaze, (1, -1)): g.rotation_euler.z += R(-cr * sd); g.parent.scale = (ew,) * 3

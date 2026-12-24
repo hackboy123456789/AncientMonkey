@@ -108,7 +108,7 @@ def head(name, h, C, big=False, cells=96):
     o['gaze'], o['lids'], o['eyes'], o['brows'], o['shut'] = [], [], [], [], []; r = .0300
     for sd in (1, -1):
         e = empty(f'{name}_eye{sd}', (.0360, .0395 * sd * k, .0315), h); g, lid, sh = eye(e.name, e, r, sd, C); o['gaze'].append(g); o['lids'].append(lid); o['eyes'].append(e); o['shut'].append(sh); sh.scale = (.001,) * 3
-        w = empty(f'{name}_brow{sd}', (.050, .038 * sd * k, .064), h); o['brows'].append(w); br = limb(w.name + '_m', [(-.026, .012 * sd, -.006), (-.006, .009 * sd, .001), (.012, .0 * sd, .001), (.022, -.012 * sd, -.003)], [(.0040, .0040), (.0078, .0062), (.0074, .0058), (.0036, .0034)], SK, w, seg=16); paint(br, lambda p: D * .8)
+        w = empty(f'{name}_brow{sd}', (.047, .034 * sd * k, .057), h); o['brows'].append(w); br = limb(w.name + '_m', [(-.026, .012 * sd, -.006), (-.006, .009 * sd, .001), (.012, .0 * sd, .001), (.022, -.012 * sd, -.003)], [(.0040, .0040), (.0078, .0062), (.0074, .0058), (.0036, .0034)], SK, w, seg=16); paint(br, lambda p: D * .8)
     o['P'] = Plates(name + 'P', C); P = o['P']                                                              # mosaic on the skull
     for i, (x, y, z, L_) in enumerate(((-.030, 0, .067, .020), (-.004, .017, .070, .015), (-.004, -.017, .070, .015), (-.052, .026, .052, .017), (-.052, -.026, .052, .017), (.050, 0, .042, .013), (.072, .012, .026, .010), (.072, -.012, .026, .010), (-.062, 0, .044, .015))): p = Vector((x, y * k, z)); P.add(h, p - Vector((0, 0, .002)), (p - Vector((.004, 0, -.01))), L=L_, W=L_ * .95, H=L_ * .55, kind=2, grp=i)
     o['horns'] = []

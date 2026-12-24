@@ -1,4 +1,4 @@
-"""Goat Short: comic SFX on the acted frames + short stings + the voice -> audio/mix.wav (48 kHz stereo, -14 LUFS)."""
+"""Turtle Short: comic SFX on the acted frames + short stings + the voice -> audio/mix.wav (48 kHz stereo, -14 LUFS)."""
 import os, sys
 import numpy as np
 from scipy import signal
@@ -40,90 +40,102 @@ def s_celery():
     for k in range(26): i = int(abs(R.normal(0, .10)) * SR); m = min(ns(.02), n - i); x[max(0, i):i + m] += bp(R.standard_normal(ns(.02)), 900, 6000, 2)[:m] * np.exp(-np.arange(m) / SR / .004) * R.uniform(.4, 1.4) if i < n - 10 else 0
     return norm_(x)
 
-# 1 tail
-for f, g in ((2, .9), (13, .8), (27, 1.0), (36, .8)): A(s_slurp(.32 if f != 27 else .5), 1, f, g)
-for k in range(3): A(s_munch(), 1, 7 + 7 * k, .45)
-A(s_tink(), 1, 6, .3); A(s_boing(300), 1, 30, .4); A(s_pop(), 1, 31, .5); A(s_twang(), 1, 40, .4)
-A(s_whoosh(.8), 1, 50, .7); A(s_creak(.5), 1, 60, .35); A(s_scratch(), 1, 74, .5); A(t_rumble(1.0), 1, 80, .9); A(s_growl(1.1), 1, 95, .95); A(s_vineboom(1.4), 1, 96, .9); A(s_gulp(1.0), 1, 105, .6); A(s_bleat(.25, 560), 1, 108, .3)
-# 2 bite
-A(s_growl(1.1), 2, 4, .8); A(s_creak(.5), 2, 14, .4); A(s_chomp(2.2), 2, 32, 1.1); A(s_thud(2.2), 2, 32, .9); A(s_vineboom(1.2), 2, 33, .6)
-A(s_creak(.45), 2, 44, .7); A(s_creak(.3), 2, 50, .6); A(s_snap(), 2, 55, 1.1); A(t_crunch(), 2, 55, 1.0); A(s_thud(1.4), 2, 56, .8); A(s_patter(), 2, 59, .5); A(s_munch(), 2, 66, .7); A(s_munch(), 2, 74, .6); A(s_thud(1.0), 2, 74, .5)
-A(s_wind(1.4), 2, 78, .55); A(s_ding(2093), 2, 92, .7); A(s_tink(), 2, 94, .5); A(s_bleat(.22, 600), 2, 100, .3)
-A(s_whoosh(.4), 2, 113, .5); A(s_pop(), 2, 117, .9); A(s_ding(880), 2, 117, .5)
-for k in range(1, 5): A(s_tick(), 2, 117 + 24 * k * .5, .6)
-for k in range(9): A(s_bark(82 + 14 * (k % 2)), 2, 143 + 2.75 * k, .75)
-# 3 horns
-A(s_munch(), 3, 3, .3); grow(3, 13, 22, 38, size=.65); A(s_ding(1568), 3, 15, .4); A(s_ding(2093), 3, 40, .45); A(s_pop(), 3, 45, 1.0); A(s_ding(2637), 3, 46, .5); A(s_boing(420), 3, 46, .35)
-A(s_creak(.8), 3, 60, .55); A(s_creak(.6), 3, 76, .5); A(s_slide(1100, 260, .55), 3, 86, .6); A(s_thud(1.8), 3, 99, 1.1); A(s_dirtrain(.6), 3, 100, .6); A(s_twang(), 3, 100, 1.0); A(s_boing(150), 3, 101, .6); A(s_twang(), 3, 108, .4)
-for k in range(6): A(s_squeak(900 + 180 * (k % 2)), 3, 113 + 4.2 * k, .25)
-A(s_bleat(.35, 470), 3, 134, .35)
-# 4 forklift
-A(s_creak(.5), 4, 5, .45); grow(4, 17, 35, 46, size=.9); A(s_pop(), 4, 58, .9); A(s_vineboom(1.2), 4, 58, .6); A(s_creak(.6), 4, 62, .8); A(s_creak(.4), 4, 70, .7); A(s_thud(2.4), 4, 78, 1.2); A(s_vineboom(1.6), 4, 78, .7); A(s_whoosh(.5), 4, 78, .9)
-for k, m in enumerate((63, 67, 60)): A(s_horn(m, .28), 4, 80 + 5 * k, .6, .4 * (k - 1))
-A(s_slide(500, 1500, .45), 4, 79, .35); A(s_engine(1.4, 48, 62), 4, 96, .55)
-for k in range(3): A(s_revbeep(), 4, 97 + 12 * k, .75)
-# 5 mower
-A(s_munch(), 5, 9, .4); A(s_munch(), 5, 12, .45); A(s_tink(), 5, 20, .5); A(s_gulp(.6), 5, 26, .5); A(s_squeak(700), 5, 31, .3)
-A(s_creak(.3), 5, 46, .5)
-for k in range(17): A(s_pop(), 5, 48 + 1.85 * k, .50 + .02 * k, .5 * (-1) ** k); A(s_tick(), 5, 48.6 + 1.85 * k, .4)
-for f in (86.5, 93.5): A(s_snip(), 5, f, .95)
-A(s_creak(.2), 5, 103, .5); A(s_slap(), 5, 108, 1.0); A(s_pop(), 5, 108, .8); A(s_boing(280), 5, 109, .5)
-for f in (117, 123): A(s_snap(), 5, f, .8)
-A(s_mower(.35, 60, 60), 5, 125, .5); A(s_mower(2.0, 85, 118), 5, 131, .85); A(s_boing(230), 5, 157, .4)
-for k in range(5): A(t_rustle(.4), 5, 131 + 8 * k, .5)
-# 6 frill
-A(s_step(2.0), 6, 7, .7); A(s_step(2.2), 6, 21, .8); A(t_rumble(1.5), 6, 6, .8); A(s_growl(.9), 6, 26, .85); A(s_munch(), 6, 4, .35)
-for k, f in enumerate((52, 60, 68)): A(s_slab(1 + .25 * k), 6, f, 1.0); A(s_boing(260 - 40 * k), 6, f + 1, .25)
-A(s_slab(1.8), 6, 77, 1.1); A(s_ding(392), 6, 77, .8); A(s_bark(150), 6, 79, .8); A(s_whoosh(.3), 6, 80, .5)
-for k in range(3): A(s_tink(), 6, 85 + 3 * k, .35)
-A(s_radio(1.5), 6, 100, .6); 
-for k in range(4): A(s_beep(), 6, 103 + 8 * k, .22)
-A(s_squeak(600), 6, 140, .3); A(s_squeak(760), 6, 149, .3); A(t_insects(.8), 6, 139, .5); A(s_tick(), 6, 158, .8); A(s_growl(.7), 6, 159, .6); A(t_rumble(.9), 6, 154, .9)
-# 7 crunch
-A(t_rain(1.0), 7, 0, .01); A(t_rumble(1.5), 7, 0, .9); A(s_growl(1.2), 7, 8, .9); A(s_creak(.4), 7, 24, .4); A(s_celery(), 7, 38, 1.5); A(s_chomp(1.8), 7, 38, 1.1); A(s_snap(), 7, 39, 1.0); A(s_vineboom(1.6), 7, 39, .8); A(s_patter(), 7, 44, .6); A(s_bleat(.35, 640), 7, 56, .5)
-for k in range(5): A(s_squeak(1500 + 200 * (k % 2)), 7, 63 + 4.6 * k, .28)
-A(s_tick(), 7, 78, .5); A(s_shutter(), 7, 87, 1.0); [A(s_scrub(), 7, f, .5) for f in (88, 93, 103, 107, 119, 124, 129, 134)]; A(s_dirtrain(.6), 7, 96, .9); A(s_pop(), 7, 97, .7); A(s_dirtrain(.7), 7, 111, 1.0); A(s_thud(1.6), 7, 111, .8); A(s_pop(), 7, 112, .9); A(s_tink(), 7, 114, .3); A(s_whoosh(.4), 7, 132, .4); A(s_ding(1318), 7, 146, .6); A(s_pop(), 7, 146, .7)
-A(t_thunder(1.5, 1.0), 7, 163, .55)
-for k, f in enumerate((174, 186, 198, 210)): A(s_thud(1.7 + .2 * k), 7, f, 1.1); A(t_rumble(.5), 7, f, .6); A(s_dirtrain(.35), 7, f + 1, .4); A(s_tink(), 7, f + 2, .35)
-A(s_tink(), 7, 212, .5); A(s_gulp(1.2), 7, 216, .7); A(t_thunder(1.2, 1.0), 7, 196, .4); A(t_hit(1.8), 7, 231, 1.1); A(t_thunder(2.0, 1.0), 7, 231, .7); A(s_thud(2.4), 7, 231, 1.0); A(s_whoosh(.6), 7, 238, .5); A(t_thunder(1.0, 1.0), 7, 250, .35)
-# 8 oven, meh, rock
-A(s_ding(2093), 8, 0, 1.0); A(s_ding(2093), 8, 4, .9); A(s_tick(), 8, 10, .5); A(s_tick(), 8, 15, .5); A(s_scratch(), 8, 21, .5); A(s_bark(170), 8, 23, .7); A(s_skid(.4), 8, 29, .4)
-for k in range(9): A(s_step(1.6), 8, 32 + 2.1 * k, .85 - .06 * k)
-A(s_whoosh(.6), 8, 33, .6); A(s_whoosh(1.5), 8, 57, .8); A(s_wind(1.8), 8, 55, .9); A(t_rustle(1.2), 8, 62, .7); A(s_creak(.8), 8, 68, .4)
-A(s_bleat(.30, 610), 8, 105, .9); A(s_squeak(1500), 8, 117, .25); A(t_chirp(), 8, 119, .35)
-A(s_slide(2200, 420, 2.3), 8, 129, .55); A(t_rumble(2.3), 8, 128, 1.0); A(s_growl(1.2), 8, 152, .4); A(s_whoosh(.9), 8, 160, .7); A(s_slurp(.35), 8, 184, .6); A(s_gulp(1.0), 8, 191, .15); A(s_creak(.25), 8, 194, .2); A(s_whoosh(.4), 8, 198, .8); A(s_slurp(.25), 8, 202, .8)
+def s_yawn(d=.9, f0=330):
+    n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (1 + .5 * np.sin(np.pi * u) - .45 * u); p = TAU * np.cumsum(f * (1 + .01 * np.sin(TAU * 5 * t))) / SR; x = sum(np.sin(k * p) / k ** 1.3 for k in range(1, 9)); return norm_((bp(x, 400, 1300, 2) + .5 * lp(x, 600, 2) + .10 * bp(R.standard_normal(n), 600, 3000, 2)) * np.sin(np.pi * u ** .7) ** .8)
+def s_breath(d=1.4, f=380): n = ns(d); u = np.arange(n) / n; return norm_((bp(R.standard_normal(n), f * .5, f * 1.6, 2) + .8 * lp(R.standard_normal(n), 150, 2)) * np.sin(np.pi * u ** .8) ** 1.4)
+def s_snore(d=.7): n = ns(d); t = np.arange(n) / SR; p = (t * (34 + 10 * t)) % 1; return norm_(bp(R.standard_normal(n) * np.exp(-p * 5) + .8 * np.exp(-p * 9), 120, 1100, 2) * np.sin(np.pi * t / d))
+def s_whistle(d=.5): n = ns(d); t = np.arange(n) / SR; return norm_(np.sin(TAU * np.cumsum(900 + 500 * np.sin(np.pi * t / d)) / SR) * np.sin(np.pi * t / d) ** 1.5)
+def s_gong(f=196, d=1.6): n = ns(d); t = np.arange(n) / SR; return norm_(sum(a * np.sin(TAU * f * r * t + k) * np.exp(-t / tau) for k, (r, a, tau) in enumerate(((1, 1, .7), (1.48, .7, .5), (2.09, .8, .45), (2.93, .6, .3), (4.1, .5, .16), (5.7, .4, .08)))) + .8 * lp(R.standard_normal(n), 900, 2) * np.exp(-t / .02))
+def s_bonk(f=520): n = ns(.35); t = np.arange(n) / SR; return norm_(np.sin(TAU * f * t * (1 - .25 * t)) * np.exp(-t / .07) + .6 * np.sin(TAU * f * 2.4 * t) * np.exp(-t / .03) + .5 * lp(R.standard_normal(n), 1500, 2) * np.exp(-t / .008))
+def s_garage(d=.35, f0=70): n = ns(d); t = np.arange(n) / SR; p = np.cumsum(f0 * (1 + .25 * t / d)) / SR; return norm_((lp(2 * (p % 1) - 1, 900, 2) + .5 * bp(R.standard_normal(n), 1200, 4500, 2) * ((p * .33) % 1 < .35)) * np.clip(t / .02, 0, 1) * np.clip((d - t) / .03, 0, 1))
+def s_clunk(): n = ns(.3); t = np.arange(n) / SR; return norm_(sum(a * np.sin(TAU * f * t) * np.exp(-t / tau) for f, a, tau in ((180, 1, .05), (430, .8, .05), (1130, .5, .04), (1910, .3, .03))) + .8 * bp(R.standard_normal(n), 400, 3500, 2) * np.exp(-t / .012))
+def s_inflate(d=.35, f0=120): n = ns(d); t = np.arange(n) / SR; u = t / d; return norm_((np.tanh(2 * np.sin(TAU * np.cumsum(f0 * (1 + 1.4 * u ** 2)) / SR)) * .7 + bp(R.standard_normal(n), 500, 2600, 2)) * np.clip(t / .02, 0, 1) * np.clip((d - t) / .03, 0, 1))
+def s_xray(d=1.0): n = ns(d); t = np.arange(n) / SR; return norm_((np.tanh(3 * np.sin(TAU * 100 * t)) * .5 + np.sin(TAU * (600 + 900 * t / d) * t) * .35 + .3 * bp(R.standard_normal(n), 2500, 7000, 2) * (R.random(n) > .5)) * np.clip(t / .05, 0, 1) * np.clip((d - t) / .15, 0, 1))
+def s_flutter(d=.5, f=180): n = ns(d); t = np.arange(n) / SR; return norm_(np.tanh(2 * np.sin(TAU * f * t + 3 * np.sin(TAU * 7 * t))) * np.sin(np.pi * t / d))
+def s_ow(f=700): n = ns(.32); t = np.arange(n) / SR; return norm_(bp(sum(np.sin(TAU * k * np.cumsum(f * (1.25 - 1.6 * t)) / SR) / k for k in range(1, 6)), 500, 2600, 2) * np.sin(np.pi * np.clip(t / .32, 0, 1)) ** .6)
+
+# 1 cave: steps, yawn, pillow, drop, one huge breath
+A(s_breath(1.6, 300), 1, 0, .8); A(s_patter(), 1, 1, .45); A(s_tink(), 1, 3, .5); A(s_wind(1.6), 1, 0, .5)
+for k in range(8): A(s_step(.7), 1, 3 + 6.2 * k, .5, .3 * (-1) ** k)
+A(s_yawn(.85), 1, 24, .75); A(s_whoosh(.3), 1, 50, .5); A(s_poof(), 1, 60, 1.0); A(s_thud(.7), 1, 60, .6); A(s_squeak(900), 1, 68, .3); A(s_snore(.5), 1, 76, .5)
+A(s_fallwhistle(.28), 1, 88, .5); A(s_splat(), 1, 95, .9); A(s_pop(), 1, 95, .7); A(s_scratch(), 1, 108, .5); A(s_breath(1.2, 240), 1, 109, 1.2); A(t_rumble(1.0), 1, 110, 1.0); A(s_vineboom(1.5), 1, 113, .9); A(s_gulp(1.0), 1, 125, .6)
+# 2 three tries
+A(s_growl(.5), 2, 2, .6); A(s_chomp(2.2), 2, 13, 1.1); A(s_clunk(), 2, 14, 1.0); A(s_pop(), 2, 16, 1.0); A(s_fallwhistle(.5), 2, 17, .6); A(s_thud(1.4), 2, 29, 1.0); A(s_whirr(.9, 300), 2, 30, .55)
+A(s_whirr(.7, 200), 2, 37, .6); A(s_whoosh(.25), 2, 50, .5); A(s_thud(1.0), 2, 55, .9); A(s_clunk(), 2, 61, .45); A(s_clunk(), 2, 66, .45)
+A(s_zap(.3), 2, 72, .55); A(s_xray(1.05), 2, 74, .40); A(s_ding(988), 2, 77, .4); A(s_vineboom(.9), 2, 85, .6); A(s_squeak(1200), 2, 87, .3)
+A(s_pop(), 2, 102, .9); A(s_pop(), 2, 112, .9); A(s_squeak(700), 2, 118, .35); A(s_creak(.3), 2, 122, .6); A(s_pop(), 2, 125, .9); A(s_boing(260), 2, 126, .5)
+for k in range(4): A(s_squeak(900 + 150 * (k % 2)), 2, 129 + 4 * k, .25)
+A(s_ding(2637), 2, 156, .45); A(s_whoosh(.35), 2, 164, .5); A(s_snap(), 2, 172, 1.2); A(s_thud(2.0), 2, 172, 1.0); A(s_patter(), 2, 174, .4); A(s_tink(), 2, 201, .4); A(s_boing(480), 2, 207, .3)
+# 3 plates and eyelids
+for k in range(4): A(s_creak(.25), 3, 1 + 7.5 * k, .35, .4 * (-1) ** k)
+A(s_growl(.6), 3, 8, .4); A(s_breath(.35, 900), 3, 14, .4)
+for k, f in enumerate((41, 46, 51, 56, 61)): A(s_pop(), 3, f, .75 + .06 * k); A(s_clunk(), 3, f + .6, .55); A(s_ding(m2f(76 + 2 * k)), 3, f, .25)
+A(s_garage(.24), 3, 70, .75); A(s_clunk(), 3, 76, .95); A(s_garage(.24, 80), 3, 80, .75); A(s_clunk(), 3, 86, .95)
+A(s_garage(.3, 78), 3, 95, .5); A(s_flutter(.75, 210), 3, 101, .40, -.4); A(s_garage(.2, 85), 3, 114, .6); A(s_clunk(), 3, 119, 1.0); A(s_bonk(1100), 3, 120, .7); A(s_slide(1300, 500, .5), 3, 124, .35)
+# 4 the growth
+for k in range(3): A(s_munch(), 4, 12 + 8 * k, .55)
+A(s_squeak(500), 4, 22, .25); A(s_gulp(.8), 4, 29, .4)
+for k, f in enumerate((41, 49, 58, 67, 76)): z = .8 + .4 * k; A(s_creak(.2), 4, f - 5, .4); A(s_pop(), 4, f, 1.0); A(s_boing(330 - 45 * k), 4, f + 1, .4); A(s_thud(z), 4, f, .6 + .1 * k)
+A(s_thud(2.6), 4, 76, 1.1); A(t_rumble(.6), 4, 76, .8); A(s_dirtrain(.6), 4, 77, .5); A(s_vineboom(1.3), 4, 77, .7)
+A(s_fallwhistle(.35), 4, 84, .6); A(s_clunk(), 4, 92, 1.1); A(s_thud(1.8), 4, 92, 1.0); [A(s_tick(), 4, 95 + 1.5 * k, .35) for k in range(8)]; A(s_creak(.3), 4, 102, .5); A(s_ding(1760), 4, 109, .5); A(s_breath(.6, 1500), 4, 106, .3)
+for k in range(5): A(s_step(2.0 + .1 * k), 4, 122 + 4 * k, .4 + .13 * k)
+A(s_thud(2.0), 4, 143, 1.2); A(s_boing(150), 4, 143, .8); A(s_whoosh(.5), 4, 144, .9); A(s_ow(560), 4, 146, .5)
+# 5 the belly
+A(s_dirtrain(.4), 5, 8, .5); A(s_pop(), 5, 16, .9); A(s_patter(), 5, 17, .4); A(s_growl(.5), 5, 24, .5); A(s_creak(.4), 5, 38, .5); A(s_whoosh(.35), 5, 43, .7); A(s_boing(210), 5, 48, .5); [A(s_squeak(600 + 90 * (k % 2)), 5, 51 + 4.5 * k, .28) for k in range(4)]
+for f, z, h in ((75, .9, .5), (81, 1.8, .9), (101, 2.6, 1.2)): A(s_inflate(.26, 110), 5, f - 5, .75); A(s_thud(z), 5, f, h); A(s_dirtrain(.35), 5, f + 1, .4)
+A(s_squeak(380), 5, 82, .8); A(s_splat(), 5, 81, .7); A(s_vineboom(1.4), 5, 101, .8); A(s_ow(820), 5, 103, .6); [A(s_slap(), 5, 87 + 4 * k, .18) for k in range(3)]
+A(s_zip(.35), 5, 115, .8); A(s_ding(1175), 5, 125, .4); A(s_zip(.18), 5, 138, .7); A(s_whoosh(.25), 5, 143, .6); A(s_slap(), 5, 149, 1.1); A(s_thud(.8), 5, 149, .6); A(s_breath(.4, 1000), 5, 155, .6)
+A(s_creak(.8), 5, 176, .6); A(s_creak(.6), 5, 192, .8); A(s_snore(.55), 5, 171, .35); A(s_snore(.55), 5, 193, .35); A(s_snap(), 5, 208, 1.3); A(t_crunch(), 5, 208, .9); A(s_whoosh(.4), 5, 209, .7); A(s_thud(2.0), 5, 217, .8)
+# 6 the hammer
+for f in (4, 9, 14): A(s_bonk(760), 6, f, .55); A(s_clunk(), 6, f, .3)
+A(s_whoosh(.3), 6, 25, .6); A(s_squeak(1700), 6, 33, .9); A(s_boing(620), 6, 34, .25)
+[A(s_bark(150 + 20 * (k % 2)), 6, 38 + 3 * k, .45) for k in range(3)]
+for k in range(7): A(s_clunk(), 6, 64 + 3 * k, .85); A(s_snap(), 6, 64 + 3 * k, .4); A(s_ding(m2f(72 + 2 * k)), 6, 64 + 3 * k, .25)
+A(s_ding(1318), 6, 84, .6)
+for k, f in enumerate((102, 110, 117)): A(s_inflate(.2, 90 - 8 * k), 6, f - 5, .6); A(s_pop(), 6, f, .9); A(s_boing(260 - 60 * k), 6, f, .4)
+A(s_thud(2.6), 6, 121, 1.2); A(s_gong(130, 1.2), 6, 121, .6); A(s_vineboom(1.4), 6, 121, .7); A(s_dirtrain(.5), 6, 122, .5)
+A(s_yawn(.85, 260), 6, 139, .8); A(s_poof(), 6, 163, 1.0); A(s_thud(1.2), 6, 163, .5); A(s_snore(.5), 6, 168, .4)
+# 7 the shins: charge, dead silence, gong
+A(t_thunder(1.2, 1.0), 7, 2, .7); A(t_roar(.9), 7, 4, .7)
+for k in range(5): A(s_step(2.4), 7, 1 + 5 * k, .7 + .12 * k)
+A(s_creak(.25), 7, 12, .4)
+A(s_whoosh(.16), 7, 42.5, .9); A(s_gong(165, 1.8), 7, 45.6, 1.4); A(s_thud(2.4), 7, 45.6, 1.3); A(s_clunk(), 7, 45.6, 1.0); A(s_vineboom(1.8), 7, 46, .7)
+A(s_ow(1050), 7, 57, .55); A(t_roar(.8, 190), 7, 62, .75); [A(s_step(1.7), 7, 66 + 7.5 * k, .6) for k in range(4)]; [A(s_squeak(1500 - 80 * k), 7, 64 + 5 * k, .25) for k in range(6)]; A(s_pop(), 7, 83, .7); A(s_boing(350), 7, 83, .3)
+A(s_xray(1.4), 7, 95, .30); A(s_slide(180, 60, .9), 7, 95, .5); A(s_whoosh(.5), 7, 106, .8); A(s_thud(2.4), 7, 117, 1.2); A(s_snap(), 7, 117.5, 1.2); A(t_crunch(), 7, 118, .9); A(s_gong(110, 1.0), 7, 117, .5)
+A(t_thunder(2.0, 1.0), 7, 143, .8); A(s_thud(2.4), 7, 144, 1.1); A(t_hit(1.8), 7, 144, 1.0); A(s_breath(.6, 700), 7, 149, .5); [A(s_squeak(1100), 7, 152 + 7 * k, .18, .6) for k in range(3)]; [A(s_step(1.2), 7, 153 + 7 * k, .25, .6) for k in range(3)]
+# 8 the neighbor
+A(s_poof(), 8, 12, 1.0); A(s_thud(1.4), 8, 12, .6); A(t_chirp(), 8, 8, .35); A(t_chirp(), 8, 22, .35); A(s_flutter(.7, 90), 8, 16, .15); A(s_snore(.65), 8, 25, .6); A(s_whistle(.4), 8, 41, .25); A(s_whoosh(.25), 8, 52, .6)
+A(s_gong(233, 1.0), 8, 57, 1.2); A(s_bonk(), 8, 57, 1.2); A(s_thud(1.6), 8, 57, .9); A(s_poof(), 8, 58, .7); A(s_boing(240), 8, 58, .5); A(s_scratch(), 8, 57, .5); A(s_squeak(1000), 8, 70, .4); A(s_squeak(1300), 8, 72, .35)
+for k, f in enumerate((90, 97, 104)): A(s_whoosh(.2), 8, f - 5, .5); A(s_gong((233, 196, 261)[k], .7), 8, f, .9); A(s_bonk((520, 440, 590)[k]), 8, f, 1.0)
+A(t_insects(1.6), 8, 113, .6); [A(s_step(1.2), 8, 114 + 7.5 * k, .4) for k in range(5)]; A(s_wind(1.4), 8, 114, .5); A(s_breath(1.5, 260), 8, 121, .8); A(s_creak(.4), 8, 137, .25)
+A(s_yawn(.55), 8, 159, .6); [A(s_step(.8), 8, 151 + 6 * k, .45) for k in range(4)]; A(s_breath(.9, 280), 8, 162, .8); A(s_tink(), 8, 169, .4)
 # camera cuts
-for d, f in ((1, 46), (2, 39), (2, 78), (3, 53), (3, 111), (4, 32), (5, 43), (5, 130), (6, 40), (6, 99), (7, 61), (7, 224), (8, 30), (8, 51), (8, 127), (8, 183)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .32)
+for d, f in ((1, 50), (1, 88), (2, 36), (2, 100), (2, 146), (2, 187), (3, 32), (3, 66), (4, 33), (4, 121), (5, 34), (5, 169), (6, 47), (6, 93), (6, 131), (7, 134), (8, 74), (8, 113)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .30)
 # scene changes: the sound of the thing that hides the cut
-def rustle(d, f, g=.55): A(s_whoosh(.45), d, f - 7, .5); A(s_patter(), d, f - 5, g); A(s_dirtrain(.35), d, f - 3, g * .5)
-A(s_whoosh(.5), 1, 112, .7); A(s_thud(2.2), 1, 119, 1.2); rustle(2, 178, 1.0); A(s_whoosh(.5), 2, 174, .7)
-A(s_brake(.5), 3, 138, .45); A(s_engine(1.1, 60, 120), 3, 128, .8); A(s_horn(65, .12), 3, 127, .3); A(s_horn(65, .2), 4, 2, .4); rustle(4, 122, .6)
-A(s_step(2.0), 5, 168, .7); A(s_whoosh(.6), 5, 169, .8); A(s_tink(), 5, 173, .4); A(s_whoosh(.5), 6, 166, .9); A(s_whoosh(.5, False), 7, 1, .7); rustle(7, 268, 1.1); A(s_whoosh(.5), 7, 263, .8)
-for d, f in ((3, 45), (4, 84), (5, 72), (6, 61), (7, 231), (7, 247)): A(s_pop(), d, f, .8)
-T0 = at(2, 117)                                                                                           # the clock ticks all the way, louder for the last seven seconds
-for k in range(1, 41): put(SFX, s_tick(), T0 + k, .16 if k < 33 else .30 + .09 * (k - 33), .3)
+A(s_whoosh(.4), 1, 126, .8); A(s_chomp(2.6), 1, 132, 1.2); A(s_thud(2.4), 1, 133, .9)
+A(s_whirr(.6, 160), 2, 213, .8); A(s_clunk(), 2, 219, .9); A(s_garage(.42, 58), 3, 131, 1.0); A(s_thud(1.8), 3, 138, 1.0); A(s_clunk(), 3, 138, .9); A(s_garage(.3, 74), 4, 1, .7)
+A(s_whoosh(.5), 4, 150, 1.0); A(t_roar(.5, 170), 4, 149, .5); A(s_thud(2.4), 4, 156, 1.1)
+A(s_whoosh(.5), 5, 217, .8); A(t_rustle(.6), 5, 217, .9); A(s_whoosh(.45), 6, 172, 1.0); A(s_thud(2.0), 6, 178, .9); A(s_creak(.5), 7, 168, .8); A(s_whoosh(.5), 7, 173, .9); A(s_thud(2.6), 7, 179, 1.2); A(s_dirtrain(.5), 7, 180, .7)
 S0 = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * S0)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-47)
 put(SFX, t_insects(DUR), 0, .07)
 
-# ================================================================ MUSIC: stings only (climb into every change, da-dum after jokes, scary swell on the river)
+# ================================================================ MUSIC: a lazy lullaby that every blow interrupts, stings on the changes
 FT = 53
-for d, f, dur, m0, m1 in ((3, 13, .4, 55, 70), (3, 38, .6, 60, 82), (4, 58, .8, 48, 67), (5, 108, .45, 58, 80), (6, 68, .8, 52, 74), (7, 231, .9, 45, 69)):
+def lull(t0, t1, g=.4, step=.36, oct_=24):
+    for i, t in enumerate(np.arange(t0, t1, step)): q = (0, 7, 4, 7, 2, 7, 5, 4)[i % 8]; M(glock(m2f(FT + oct_ + q), .6, R, .8), t, g); (i % 4 == 0) and M(pluck(m2f(FT - 12 + (0, 5)[(i // 4) % 2]), .9, R, .3, .4), t, g)
+lull(0, at(1, 92), .42); lull(at(6, 134), at(6, 176), .32); lull(at(8, 6), at(8, 55), .42); lull(at(8, 116), DUR, .34)
+for d, f, dur, m0, m1 in ((3, 41, .4, 55, 70), (4, 41, .4, 52, 68), (4, 76, .8, 48, 70), (5, 101, .5, 55, 74), (6, 64, .5, 58, 76), (6, 117, .8, 48, 72), (7, 144, .8, 45, 69)):
     t = at(d, f); M(riser(dur, m0, m1), t - dur * .9, .55)
     if d < 7:
         for k, q in enumerate((24, 28, 31)): M(glock(m2f(FT + q), .5, R, .9), t + .06 + .05 * k, .40)
-M(brass(m2f(29), 1.4, .95, R, 'tuba'), at(7, 231), .9); M(brass(m2f(36), 1.4, .85, R, 'tuba'), at(7, 231), .7); M(brass(m2f(48), 1.2, .8, R, 'horn') if False else brass(m2f(41), 1.2, .8, R, 'tuba'), at(7, 231), .6); M(pad([m2f(41), m2f(48), m2f(53), m2f(56)], 1.9, .7, R, .08, .8, 1100), at(7, 230), .9)      # he is a Triceratops: big low chord
-M(pad([m2f(38), m2f(39), m2f(45)], 1.5, .6, R, 1.1, .2, 800), at(8, 54), .9); M(riser(1.5, 38, 62), at(8, 56), .55)                                                         # drum up the bleat ... and nothing
-for d, f, dur in ((1, 80, 1.5), (2, 1, 1.3), (6, 4, 1.5), (6, 141, 1.4), (7, 2, 1.4), (7, 164, 2.4)): M(pad([m2f(41), m2f(47), m2f(48)], dur, .5, R, .35, .4, 750), at(d, f), .65)
-for k in range(4): M(timpani(m2f(41 - (k % 2)), .8, R, 1.0), at(7, (174, 186, 198, 210)[k]), .6)
-M(pad([m2f(q) for q in (53, 57, 60, 64)], 2.6, .5, R, .3, .8, 1600), at(7, 88), .55)
-for k, q in enumerate((29, 33, 36, 31)): M(glock(m2f(FT + q), .4, R, 1.2), at(7, 92) + .3 * k, .3)
-M(pad([m2f(q) for q in (41, 44, 48, 51)], 2.4, .7, R, 1.0, .3, 1000), at(8, 128), .9); M(riser(2.0, 40, 68), at(8, 136), .6)
-for i, (d, f) in enumerate(((2, 101), (3, 122), (4, 109), (5, 150), (6, 124), (7, 80), (8, 113))):
+M(brass(m2f(29), 1.4, .95, R, 'tuba'), at(7, 144), .9); M(brass(m2f(36), 1.4, .85, R, 'tuba'), at(7, 144), .7); M(brass(m2f(41), 1.2, .8, R, 'tuba'), at(7, 144), .6); M(pad([m2f(41), m2f(48), m2f(53), m2f(56)], 1.6, .7, R, .08, .6, 1100), at(7, 143), .9)
+for d, f, dur in ((1, 109, 1.0), (2, 0, .6), (2, 150, 1.0), (4, 122, .9), (5, 34, 1.4), (6, 2, 1.0), (7, 1, 1.0), (7, 95, 1.0)): M(pad([m2f(41), m2f(47), m2f(48)], dur, .5, R, .3, .4, 750), at(d, f), .65)
+for k in range(5): M(timpani(m2f(41 - (k % 2)), .7, R, 1.0), at(7, 1 + 5 * k), .55)
+for i, (d, f) in enumerate(((2, 60), (2, 136), (3, 126), (4, 112), (5, 156), (6, 37), (7, 86), (8, 70), (8, 109))):
     lo = (0, -5) if i % 2 else (7, 0)
     for k, q in enumerate(lo): t = at(d, f) + .16 * k; M(brass(m2f(FT - 12 + q), .13 + .12 * k, .6, R, 'tuba'), t, .55); M(pluck(m2f(FT + 12 + q), .6, R, .5, .5), t, .5)
-for k, q in enumerate((24, 28, 31, 36)): M(glock(m2f(FT + q), .5, R, 1.0), at(1, 30) + .06 * k, .4)
-for i in range(16):                                                                                        # sneaky plucks while the promise is made
-    M(pluck(m2f(FT - 12 + (0, 7, 3, 7)[i % 4]), .5, R, .35, .4), at(2, 84) + i * .25, .30)
+for d, f0, f1 in ((2, 187, 216), (3, 2, 30), (4, 2, 30), (5, 115, 145), (5, 176, 206)):
+    for i in range(int((f1 - f0) / 6)): M(pluck(m2f(FT - 12 + (0, 7, 3, 7)[i % 4]), .5, R, .35, .4), at(d, f0) + i * .25, .30)
 
 # ================================================================ MIX
 voice, vsr = read_wav(os.path.join(ROOT, 'voice', 'voice.wav'))
@@ -134,9 +146,6 @@ Vx = np.zeros(n_total)
 Vx[:len(voice)] = voice[:n_total]
 Vx = hp(Vx, 70)
 Vx = peq(Vx, 3000, 2.0, 1.0)
-def word_gain(a, b, db):                                                                                # lift or fade one spoken word
-    q = np.clip(np.minimum((np.arange(n_total) / SR - a) / .015, (b - np.arange(n_total) / SR) / .03), 0, 1); return dbg(db * q)
-Vx = Vx * word_gain(24.08, 24.20, 4.5) * word_gain(40.64, 41.12, -45)                                   # clear 'But', short tail on 'Crunch'
 spans = [(l['start'], l['speech_end']) for l in TL['lines'] if l['text']]
 g = np.ones(n_total)
 for a, b in spans:
@@ -151,7 +160,7 @@ Vx *= dbg(-17 - integrated(st(Vx)))
 MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single stings may be louder
 SFX *= dbg(-23 - integrated(SFX))
 t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(9 * np.clip((.45 - t_) / .2, 0, 1) + 7 * _e)[None, :]; MUS *= dbg(8 * _e)[None, :]      # full sound from the first sample, so the loop has no dip
-qa, qb = at(8, 93), at(8, 104.6); hush = 1 - np.clip(np.minimum((t_ - qa) / .06, (qb - t_) / .02), 0, 1) * .95; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence before the meh
+qa, qb = at(7, 27), at(7, 42); hush = 1 - np.clip(np.minimum((t_ - qa) / .05, (qb - t_) / .02), 0, 1) * .97; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence before the blow
 # effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 def env(x, w): return np.sqrt(uniform_filter1d(x ** 2, ns(w)) + 1e-12)

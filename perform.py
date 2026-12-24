@@ -10,7 +10,7 @@ S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.
  't4_grow': [("But he still fits in a mouth.", 1.06, -.4, 1.45, .12), ("So he grows!", 1.0, .8, 1.5, .14), ("Heavy as an elephant!", 1.12, 1.6, 1.55, .12), ("And as tall, as a fridge.", .98, -.4, 1.4, .22), ("Now he's a speed bump.", .92, -1.2, 1.35, .40)],
  't5_belly': [("Try two.", .84, -1.4, 1.3, .20), ("T. rex goes for the soft belly.", 1.0, -.8, 1.4, .14), ("So he gets wide.", 1.04, .8, 1.5, .10), ("Really wide!", 1.04, 1.6, 1.55, .14), ("Scientists literally named him, Great Belly.", 1.10, .8, 1.5, .22), ("Now he's a pancake nobody can flip.", 1.0, -.2, 1.45, .34)],
  't6_hammer': [("But all that armor, and he can't hit back.", 1.08, -.2, 1.45, .12), ("So his tail bones lock into a handle!", 1.14, 1.0, 1.55, .10), ("And on the end, grows a hammer!", 1.08, 1.6, 1.55, .20), ("Now he's a hammer that needs a nap.", .96, -.2, 1.4, .36)],
- 't7_shins': [("Try three.", .78, -2.0, 1.25, 1.00), ("T. rex has a new least favorite bone.", 1.04, .4, 1.5, .20), ("A swing like that could break bone.", 1.06, -.2, 1.4, .30), ("Hello, Ankylosaurus!", 1.0, 1.6, 1.55, .70)],
+ 't7_shins': [("Try three.", .78, -2.0, 1.25, 1.00), ("T. rex has a new least favorite bone.", 1.04, .4, 1.5, .20), ("A swing like that could break it.", 1.06, -.2, 1.4, .30), ("Hello, Ankylosaurus!", 1.0, 1.6, 1.55, .70)],
  't8_neighbor': [("Finally, peace and quiet.", .90, -.4, 1.4, .70), ("Then, the neighbor.", .90, -1.4, 1.35, .24), ("They probably hit each other, too.", 1.10, .4, 1.5, .16), ("So he finds a nice, quiet cave,", 1.0, .2, 1.45, .10), ("because,", .94, .8, 1.45, .08)],
 }
 A = [(sid, k, *r) for sid, rs in S.items() for k, r in enumerate(rs)]
