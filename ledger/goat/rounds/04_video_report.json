@@ -1,0 +1,33 @@
+{
+ "reviewer": "agent3-video",
+ "project": "goat",
+ "round": 4,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "APPROVE. This exact file can be posted once a person confirms the voice by ear. V1, V2 and V3 are fixed, V4 is improved, and the final picture is clean. The file is ready to post. The hash matches. It is 1080x1920 at 24 fps with 1404 frames (58.52 s) and decodes with 0 errors. No freezes or silences; the only black is 1 frame (0.042 s) at 58.44 inside the mouth, as intended. Loudness is -14.4 LUFS, peak -2.9 dBFS, LRA 1.8, and the loop seam step is 2.6 dB.",
+ "files_checked": {
+  "goat_triceratops.mp4": "e6aa1346a693c335a359a0be55a1239c085b08bcf88e0d7b81b63e55ce73a0d4"
+ },
+ "swipe_point": "0:45.0-0:47.5 ('So he turns around. Slowly.'), low risk.",
+ "issues": [
+  {
+   "id": "V5",
+   "severity": "minor",
+   "fix_type": "animation (next video)",
+   "where": "0:48 'Hello, Triceratops' and 0:54 'MEH'",
+   "problem": "The face acting on the two big payoffs is still modest (a small mouth open, no squash or stretch).",
+   "why": "It is the main gap to a 10 for visual.",
+   "fix": "Not required for this post. Next time, give each payoff a 6-10 frame exaggerated pose: a proud chest-out and smirk for 'Hello', and a full-body squash with a tiny mouth for 'MEH'."
+  }
+ ],
+ "path_to_10": {
+  "visual 9": "V5 is the remaining step to 10.",
+  "audio 7": "Capped until a person has listened. With the owner's confirmation on a phone (especially 'bleat' and 'But'), expect 9-10.",
+  "editing 9": "Only a retention curve after posting can confirm the 0:45 beat."
+ },
+ "not_verified": "The voice and comedic timing by ear; SFX placement (no stems were provided). Playback judged from frames, not by watching in real time."
+}

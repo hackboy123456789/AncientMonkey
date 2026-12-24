@@ -4,10 +4,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [4]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,7 +13,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
+| Visual quality | 9/10 |
 | Audio quality | 7/10 |
 | Editing | 9/10 |
 
@@ -27,7 +24,7 @@ Project `goat` · created 2026-12-23T08:16:49+0000
 | 1 | script | 2026-12-23T08:16:50+0000 | APPROVE | script 8, humour 8, engagement 9 |   |
 | 2 | script | 2026-12-23T08:26:08+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 | 3 | video | 2026-12-24T00:32:45+0000 | APPROVE | visual 8, audio 7, editing 9 |   |
-| 4 | video | 2026-12-24T03:13:36+0000 | PENDING |  |   |
+| 4 | video | 2026-12-24T03:13:36+0000 | APPROVE | visual 9, audio 7, editing 9 |   |
 
 ## Problems discovered / changes requested
 
@@ -67,6 +64,10 @@ Project `goat` · created 2026-12-23T08:16:49+0000
   why: Sound-on viewers need a clear first word.  
   fix requested: Nudge 'But' and trim the tail of 'Crunch'. A person should confirm by ear.  
   status: **done**, change made: But lifted 4.5 dB, vowel after Crunch cut
+- **[video r4 V5] MINOR** at 0:48 'Hello, Triceratops' and 0:54 'MEH': The face acting on the two big payoffs is still modest (a small mouth open, no squash or stretch).  
+  why: It is the main gap to a 10 for visual.  
+  fix requested: Not required for this post. Next time, give each payoff a 6-10 frame exaggerated pose: a proud chest-out and smirk for 'Hello', and a full-body squash with a tiny mouth for 'MEH'.  
+  status: **open**
 
 ## Changes completed
 
