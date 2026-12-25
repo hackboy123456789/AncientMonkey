@@ -79,7 +79,7 @@ def nightcap(name, par, at, s, rot=(0, 0, 0), droop=1.0):
 
 def pillow(name, s=1.0, par=None):
     """Fat white pillow with blue piping. Flat on z=0, about .30 x .20."""
-    e = empty(name, (0, 0, 0), par); e.scale = (s,) * 3; n = 44; V_, C_ = [], []; W, B = C3('#f7f3ea'), C3('#7fb2ea')
+    e = empty(name, (0, 0, 0), par); e.scale = (s,) * 3; n = 44; V_, C_ = [], []; W, B = C3('#ffd46a'), C3('#fff6dc')
     for sg in (1, -1):
         for i in range(n + 1):
             for j in range(n + 1):

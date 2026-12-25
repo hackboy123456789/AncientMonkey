@@ -14,8 +14,8 @@ XF = dict(
  t3d=('out', 'shutter', dict(z=.30, n=8)), t4a=('in', 'shutter', dict(z=.62, n=9)),
  t4d=('out', 'rexfall', dict(z=.85, n=8)), t5a=('in', 'rexfall', dict(z=.85, n=9)),
  t5e=('out', 'moss', dict(z=.62, n=10)), t6a=('in', 'moss', dict(z=.62, n=10)),
- t6d=('out', 'club', dict(z=.80, n=9)), t7a=('in', 'club', dict(z=.80, n=8)),
- t7e=('out', 'log', dict(z=.80, n=9)), t8a=('in', 'log', dict(z=.80, n=10)))
+ t6d=('out', 'club', dict(z=.80, n=9)), t7a=('in', 'club', dict(z=.80, n=10)),
+ t7e=('out', 'log', dict(z=.80, n=10)), t8a=('in', 'log', dict(z=.80, n=12)))
 def expo(cid, f): return tk(f, (168, 0), (177, -6.0)) if cid == 't8e' else 0.0
 
 
@@ -71,7 +71,7 @@ class Pas:
             paint(limb('fx_rexfm', [(-1.7, .30, 0), (-.8, .05, 0), (0, 0, 0), (.8, .05, 0), (1.7, .30, 0)], [(.25, .25), (.60, .60), (.74, .74), (.62, .62), (.36, .36)], hd, s.obj, seg=70, n_per=14, up=(0, 1, 0)), f); s.sc = 1.0 * k
         elif s.kind == 'club':
             s.obj = empty('fx_clb'); a = turtle.Anky('fx_ck'); a.root.location.z = -40; [setattr(o, 'parent', s.obj) for o in []]; s.ani = a; a.club.parent = s.obj; a.club.matrix_parent_inverse.identity(); a.club.location = (.18, 0, 0); a.club.rotation_euler = (0, 0, 0); s.sc = 3.3 * k
-        elif s.kind == 'log': s.obj = empty('fx_lg'); b = bark('flog', .56, 5.0, 'pine', 5); b.parent = s.obj; b.rotation_euler = (0, R(90), 0); s.sc = 1.0 * k
+        elif s.kind == 'log': s.obj = empty('fx_lg'); b = bark('flog', .66, 5.0, 'pine', 5); b.parent = s.obj; b.rotation_euler = (0, R(90), 0); s.sc = 1.0 * k
         for o in [s.obj, *s.obj.children_recursive] + ([*s.two.children_recursive] if s.two else []): o.visible_shadow = False
     def u(s, f): return max(-1.0, (f - s.fc) / s.n) if s.out else min(1.0, (f - s.fc) / s.n)               # -1..0 before the cut, 0..1 after it; 0 = lens fully covered
     def slide(s, f): u = s.u(f); e = 1 - (1 - abs(u)) ** 1.9; return math.copysign(e, u) if u else 0.0

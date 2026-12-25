@@ -23,10 +23,17 @@ def eyel(at, e=9, col=(1, .8, .5), size=.5, rot=(55, 0, 20)):
     al = bpy.data.lights.new('eyel', 'AREA'); al.energy = e; al.size = size; al.color = col; o = bpy.data.objects.new('eyel', al); bpy.context.scene.collection.objects.link(o); o.location = at; o.rotation_euler = [R(a) for a in rot]; return al
 
 
+def smoke(col):
+    """Soft dust: thick in the middle, fades to nothing at the edge, lit like everything else."""
+    nm = 'smoke' + col + '_nofog'; m = bpy.data.materials.get(nm)
+    if m: return m
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; lw, iv, pw, ml, df, tr, mx, ou = [N('ShaderNode' + k) for k in ('LayerWeight', 'Math', 'Math', 'Math', 'BsdfDiffuse', 'BsdfTransparent', 'MixShader', 'OutputMaterial')]
+    lw.inputs[0].default_value = .5; iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw.operation = 'POWER'; pw.inputs[1].default_value = 1.5; ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .95; df.inputs[0].default_value = lin(col)
+    L(lw.outputs['Facing'], iv.inputs[1]); L(iv.outputs[0], pw.inputs[0]); L(pw.outputs[0], ml.inputs[0]); L(ml.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(df.outputs[0], mx.inputs[2]); L(mx.outputs[0], ou.inputs[0]); m.surface_render_method = 'BLENDED'; m.use_backface_culling = True; return m
 class Puff:
-    """Cartoon dust: soft balls that pop out and shrink."""
+    """Cartoon dust: soft clouds that pop out and shrink."""
     def __init__(s, name, n, at, f0, r=.10, spread=.35, col='#e9dcc0', up=.25, life=16, seed=1):
-        g = random.Random(seed); m = pbr('puff' + col, col, rough=1, spec=.05); s.o = []; s.f0, s.life, s.at = f0, life, at
+        g = random.Random(seed); m = smoke(col); n = int(n * 1.5); r *= 1.35; s.o = []; s.f0, s.life, s.at = f0, life, at
         for i in range(n): a = i / n * math.tau + g.uniform(-.3, .3); q = sphere(f'fx_{name}{i}', (0, 0, -9), (1, 1, 1), m, None, 16); q.visible_shadow = False; s.o.append((q, math.cos(a) * spread * g.uniform(.6, 1.2), math.sin(a) * spread * g.uniform(.6, 1.2), up * g.uniform(.2, 1), r * g.uniform(.6, 1.3)))
     def __call__(s, f, at=None):
         t = (f - s.f0) / s.life; a = at or s.at

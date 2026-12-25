@@ -5,7 +5,7 @@ import clips_head as H_
 # ---------------------------------------------------------------- 1 the cave
 def cave(ro=1.15, mood='noon'):
     """Inside of a giant mouth that reads as a cave. Opening at y=+1.25 looks at the bright land; the lens stands at y<0. Returns the empty that breathes."""
-    H = stage(mood, clear=2.2, flowers=.4, hole=(1.6, -4, 1.45)); e = empty('mv_cave'); RD, DR, PK = C3('#7d1c30'), C3('#2a0811'), C3('#c2566a'); wm = vmat('cavev', rough=.36, spec=.5, fine=.35, fscale=9, trans=.05); V_, F_, C_ = [], [], []; na, ny = 90, 120
+    H = stage(mood, clear=2.2, flowers=.4, hole=(1.6, -4, 1.45)); e = empty('mv_cave'); F_L = bpy.data.objects['fillsun'].data; F_L.color = (1, .62, .50) if mood == 'noon' else F_L.color; F_L.energy *= .7; RD, DR, PK = C3('#5e1426'), C3('#1d050c'), C3('#94374b'); wm = vmat('cavev', rough=.36, spec=.5, fine=.35, fscale=9, trans=.05); V_, F_, C_ = [], [], []; na, ny = 90, 120
     for j in range(ny + 1):
         y = 1.30 - 4.2 * j / ny; r = ro * (1 + .10 * math.sin((y + 2) * 1.2)) * (1 - .55 * ss(-1.8, -2.9, y))
         for i in range(na + 1):
@@ -17,19 +17,19 @@ def cave(ro=1.15, mood='noon'):
     V_, F_, C_ = [], [], []; nx, ny = 80, 110                                                             # tongue floor
     for j in range(ny + 1):
         y = 1.18 - 3.9 * j / ny
-        for i in range(nx + 1): u = i / nx * 2 - 1; w = .92 * (1 - .5 * ss(.75, 1.2, y) ** 2); n = noise.noise(Vector((u * 5, y * 5, 2))); bump = .010 * max(0, noise.noise(Vector((u * 26, y * 26, 5)))); V_.append((u * w, y, .035 * (1 - u * u) - .035 * math.exp(-(u / .10) ** 2) - .10 * abs(u) ** 5 + .014 * n + bump - .10 * ss(1.0, 1.2, y))); C_.append(mix(C3('#cf4a62'), C3('#8f2440'), .5 + .6 * n) * (.72 + .35 * (1 - abs(u)) + 6 * bump))
+        for i in range(nx + 1): u = i / nx * 2 - 1; w = .92 * (1 - .5 * ss(.75, 1.2, y) ** 2); n = noise.noise(Vector((u * 5, y * 5, 2))); bump = .010 * max(0, noise.noise(Vector((u * 26, y * 26, 5)))); V_.append((u * w, y, .035 * (1 - u * u) - .035 * math.exp(-(u / .10) ** 2) - .10 * abs(u) ** 5 + .014 * n + bump - .10 * ss(1.0, 1.2, y))); C_.append(mix(C3('#a83048'), C3('#651528'), .5 + .6 * n) * (.72 + .35 * (1 - abs(u)) + 6 * bump))
     raw('mv_tong', V_, [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)], C_, vmat('tongv', rough=.30, spec=.55, fine=.4, fscale=30, trans=.08), e)
     IV = vmat('ctooth', rough=.30, spec=.5, fine=.35, fscale=22); rng = random.Random(5); tc = lambda s, L: lambda p: mix(C3('#c9a267'), C3('#fff4d8'), ss(.0, .40, (p.z if s > 0 else -p.z) / L)) * (1 + .10 * noise.noise(p * 14))
     for k in range(9):                                                                                    # "rocks" hanging down and standing up in the opening
         a = R(18 + 18 * k); L_ = (.30, .42, .50, .40, .30, .44, .52, .40, .30)[k]; p = Vector((math.cos(a) * ro * .84, 1.20, math.sin(a) * ro * .90)); o = empty(f'mv_tu{k}', p, e, rot=(R(10), 0, 0)); d = Vector((-math.cos(a) * .35, -.05, -1)).normalized(); paint(limb(o.name + '_m', [tuple(d * -.16), tuple(d * L_ * .3), tuple(d * L_ * .7), tuple(d * L_)], [(.115, .10), (.098, .088), (.055, .050), (.004, .004)], IV, o, seg=26, n_per=8, up=(0, 1, 0)), tc(-1, L_))
     for k, x in enumerate((-.88, -.62, .62, .88, -.36, .36)): L_ = (.44, .34, .36, .46, .15, .16)[k]; o = empty(f'mv_tl{k}', (x, 1.16 - .10 * abs(x), -.06), e, rot=(0, R(-6 * x), 0)); paint(limb(o.name + '_m', [(0, 0, -.1), (0, 0, L_ * .3), (0, -.01, L_ * .7), (0, -.03, L_)], [(.105, .095), (.092, .080), (.050, .045), (.004, .004)], IV, o, seg=26, n_per=8, up=(0, 1, 0)), tc(1, L_))
-    point('cvl', (.45, -1.0, .80), '#ffdcb8', 11, .5); point('cvr', (-.75, .15, .75), '#ff8a80', 4, .4); point('cvb', (.1, 1.0, .95), '#fff2d8', 16, .3); return e
+    point('cvl', (.45, -1.0, .80), '#ffcf9a', 13, .5); point('cvr', (-.75, .15, .75), '#ff8a80', 4, .4); point('cvb', (.1, 1.0, .95), '#fff2d8', 16, .3); return e
 def t1a():
     e = cave(); d = turtle.Turtle(); pl = turtle.pillow('mv_pil', 1.05); v = View(27, 6, d.head)
     def st(f):
-        u = f / 50; y = tk(f, (0, .12), (50, -.40), ); yw = tk(f, (24, 0), (33, 1), (42, 1), (49, 0)); T(d, f, .02, y, .035, hd=-88 + 4 * math.sin(f * .16), walk=f / 6.2, amp=22, np_=tk(f, (0, 0), (33, -12), (49, 2)), hp=tk(f, (0, 2), (24, 4), (33, -14), (49, 4)), hr=6 * math.sin(f * .25), jaw=3 + 30 * yw, tongue=.25 * yw, lid=tk(f, (0, .30), (10, .55), (24, .62), (33, .98), (42, .98), (50, .5)) , brow=.3 + .5 * yw, ba=-16, gy=tk(f, (0, -14), (12, 12), (24, 0)), cap_=-8 * yw)
+        u = f / 50; y = tk(f, (0, .20), (50, -.40), ); yw = tk(f, (24, 0), (33, 1), (42, 1), (49, 0)); T(d, f, .02, y, .035, hd=-88 + 4 * math.sin(f * .16), walk=f / 6.2, amp=22, np_=tk(f, (0, 0), (33, -12), (49, 2)), hp=tk(f, (0, 2), (24, 4), (33, -14), (49, 4)), hr=6 * math.sin(f * .25), jaw=3 + 30 * yw, tongue=.25 * yw, lid=tk(f, (0, .30), (10, .55), (24, .62), (33, .98), (42, .98), (50, .5)) , brow=.3 + .5 * yw, ba=-16, gy=tk(f, (0, -14), (12, 12), (24, 0)), cap_=-8 * yw)
         m = d.body.matrix_world if upd() is None else None; p = m @ Vector((-.03, 0, .150)); pl.location = p; pl.rotation_euler = (R(4 * math.sin(f * .5)), R(-6), R(0)); e.scale = (1, 1, 1 + .012 * math.sin(f * .12))
-        v(f, tk(f, (0, (.12, -1.02, .30)), (50, (.03, -1.42, .33)), ), tk(f, (0, (.02, .3, .32)), (50, (.02, .0, .28))), tk(f, (0, 36), (50, 37)))
+        v(f, tk(f, (0, (.26, -.92, .24)), (14, (.10, -1.06, .30)), (50, (-.04, -1.42, .33)), ), tk(f, (0, (.02, .3, .32)), (50, (.02, .0, .28))), tk(f, (0, 36), (50, 37)))
     return st
 def bed(d, f, x=.0, y=.05, **k): T(d, f, x, y, .035, **dict(dict(hd=-38, drop=.42, np_=26, hp=2, p=2, legs=(0, 0, 0, 0)), **k))
 def t1b():
@@ -76,7 +76,7 @@ def xmat():
     if m: return m
     m = bpy.data.materials.new('xr_nofog'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; lw, em, tr, mx, ou, mr = [N('ShaderNode' + k) for k in ('LayerWeight', 'Emission', 'BsdfTransparent', 'MixShader', 'OutputMaterial', 'MapRange')]; lw.inputs[0].default_value = .35; em.inputs[0].default_value = lin('#2f8dff'); em.inputs[1].default_value = 1.5
     mr.inputs['To Min'].default_value = .10; mr.inputs['To Max'].default_value = .85; L(lw.outputs['Facing'], mr.inputs['Value']); L(mr.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], ou.inputs[0]); m.surface_render_method = 'BLENDED'; m.use_backface_culling = True; return m
-def bonem(): m = vmat('xbone_nofog', rough=.4); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = lin('#dff4ff'); b.inputs['Emission Strength'].default_value = 1.1; return m
+def bonem(): m = vmat('xbone_nofog', rough=.4); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = lin('#dff4ff'); b.inputs['Emission Strength'].default_value = .5; return m
 def glass(objs):
     for o in objs:
         if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(xmat()); o.visible_shadow = False
