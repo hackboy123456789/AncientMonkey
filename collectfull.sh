@@ -1,6 +1,6 @@
 #!/bin/bash
 # collectfull.sh: final clips from the helpers (turtlefull1/2/4) and from here (parts/full) -> full/<scene>_<frame>.png ; lists what is missing
-cd /home/user/turtle1; git fetch -q --depth 1 --filter=blob:limit=60m origin +pigeon-render:refs/remotes/origin/pigeon-render; python3 - <<'P'
+cd /home/user/peng1; git fetch -q --depth 1 --filter=blob:limit=60m origin +pigeon-render:refs/remotes/origin/pigeon-render; python3 - <<'P'
 import re, subprocess as sp, os
 s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='out/decfull'; os.makedirs(T,exist_ok=True); os.makedirs('full',exist_ok=True)
 for n,shot,a,b in c:

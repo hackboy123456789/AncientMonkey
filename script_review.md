@@ -1,51 +1,48 @@
-# Could a Turtle Become an Ankylosaurus? 🐢 — script for review (round 2)
+# Could a Penguin Become a Quetzalcoatlus? 🐧 — script for review (round 1)
 
-Stand-alone Short that loops. Same format as the approved duck and goat Shorts. 185 words, voiced and measured: 59.25 s.
-Frame-1 hook text: TURTLE TO ANKYLOSAURUS?
-Running gag: he only wants a nap. Loop: last line "So he finds a nice, quiet cave, because..." -> first line "This turtle just wants a nap. Nice cave!" (and the cave is T. rex's mouth again).
-Why viewers stay: (1) a twist at 0:04 (the cave breathes), (2) a promise at 0:10 ("T. rex only gets three tries. On try three, something breaks. And it's not the turtle."),
-(3) an on-screen counter TRY 1/3, 2/3, 3/3 that must be finished, (4) one second of silence after "Try three", (5) a second danger at 0:53 (the neighbor), (6) the loop.
-The problem chain: bitten -> armor -> still fits in a mouth -> size -> soft belly -> width -> can't hit back -> hammer.
+Stand-alone Short that loops. Same format as the approved duck, goat and turtle Shorts. 172 words, voiced and measured: 57.50 s.
+Frame-1 hook text: PENGUIN TO QUETZALCOATLUS?
+Running gag: he thinks he is a first-class passenger (bow tie, suitcase, airport chime, flight status). Loop: last line "Next passenger, please." -> first line "This penguin is dressed for first class." (the next penguin in the queue steps into the pose of frame 1).
+Why viewers stay: (1) somebody eats the ice under him at 0:05, (2) the ice floe gets smaller with every bite, so the viewer always SEES how much time is left without any clock or counter, (3) a clear goal at 0:09 ("the biggest thing that ever flew, before he runs out of ice"), (4) each fix makes a new problem, (5) silence before the jump at 0:38, (6) "one thing nobody taught him" at 0:51 and the loop.
+The problem chain: can't fly -> bones too heavy -> hollow bones, but he only floats -> real wings, but still snack size -> size, but no runway -> arm launch -> in the air, but can't land.
 
-1. `t1_cave` 0:00.0-0:05.6: This turtle just wants a nap. Nice cave! Warm. Wet. Breathing.
-   - visual: frame 1: tiny sleepy turtle in a blue nightcap, with a pillow, walks into a dark cave with big white pointed "rocks" in front and above, already large in frame. He fluffs the pillow, lies down on a soft red floor. Drip on "Wet". On "Breathing" the whole cave moves, his eyes open wide, and the camera pulls out: he is lying on the tongue of a T. rex. Light: warm red inside, cold blue outside. SFX: yawn, pillow puff, drip, deep breath, music stops. Badge: none (hook text only).
-2. `t2_tries` 0:05.6-0:14.8: T. rex can bite through bone. And a turtle's shell is bone. His own ribs! But T. rex only gets three tries. On try three, something breaks. And it's not the turtle.
-   - visual: jaws snap, he shoots out like a bar of soap and lands on his back, spinning. Quick X-ray: the shell is joined to his backbone and ribs. He looks at the X-ray and is shocked. T. rex holds up its two tiny fingers and tries to show three. Light: bright noon. SFX: snap, pop, plates spinning, X-ray buzz, crack on "breaks". Badges: SHELL = RIBS + BACKBONE, then TRIES 0/3.
-3. `t3_plates` 0:14.8-0:20.7: Try one. So his skin grows bone, too! Even his eyelids! Now he's a garage that blinks.
-   - visual: big bite, a loud clang, one T. rex tooth wobbles. Bone plates pop out in rows from his skin like popcorn. Close on his face: bone eyelids drop like two garage doors, one gets stuck halfway. Light: golden morning. SFX: clang, pops with rising pitch, garage motor, clunk. Badge: TRY 1/3, then BONE EYELIDS.
-4. `t4_grow` 0:20.7-0:27.2: But he still fits in a mouth. So he grows! Heavy as an elephant! And as tall as a fridge. Now he's a speed bump.
-   - visual: T. rex measures him against its mouth like a sandwich. Growth pumps: he gets longer and heavier, the ground cracks, but he never gets taller; a fridge-high ruler. T. rex walks past, not looking, trips over him and flies out of frame. Light: warm late sun. SFX: pumps, ground crack, ding, trip, long whistle, far crash. Badge: ABOUT 6 TONS.
-5. `t5_belly` 0:27.2-0:36.6: Try two. T. rex goes for the soft belly. So he gets wide. Really wide! Scientists literally named him Great Belly. Now he's a pancake nobody can flip.
-   - visual: T. rex pushes its snout under him to turn him over. He puffs out to the sides with each word until he fills the frame from left to right. Offended look on "Great Belly". T. rex uses a log as a spatula; the log bends and breaks and throws T. rex backwards. Light: pink sunset. SFX: strain, two inflate pumps, offended huff, wood creak, snap, boing. Badges: TRY 2/3, then MAGNIVENTRIS = GREAT BELLY.
-6. `t6_hammer` 0:36.6-0:44.1: But all that armor, and he can't hit back. So his tail bones lock into a handle! And on the end, grows a hammer! Now he's a hammer that needs a nap.
-   - visual: he tries a tiny punch with a very short arm. X-ray of the tail: the last bones click together one by one like a ratchet; the club swells at the end, so heavy that his front feet leave the ground. He yawns and uses the club as a pillow. Light: deep blue dusk. SFX: squeaky punch, ratchet clicks, heavy swell, thud, yawn. Badge: LAST 7 TAIL BONES = HANDLE.
-7. `t7_shins` 0:44.1-0:51.8: Try three. ... T. rex has a new least favorite bone. A swing like that could break it. Hello, Ankylosaurus!
-   - visual: T. rex charges. One full second of silence: he opens one garage eyelid. The tail swings past the lens in slow motion. Hit on the shin (cartoon, no blood); T. rex's whole body shakes from foot to head, eyes cross, it hops on one leg holding its shin with arms that are too short. Hero shot: huge, low, wide, storm light behind, club dropping like a full stop. Light: storm and lightning. SFX: charge, total silence, whoosh, gong, tiny "ow" squeak, big hit on the name. Badges: TRY 3/3, then ANKYLOSAURUS.
-8. `t8_neighbor` 0:51.8-0:59.2: Finally, peace and quiet. Then... the neighbor. They probably hit each other, too. So he finds a nice, quiet cave, because...
-   - visual: he lies down, eyelids close. BONK. A second, purple Ankylosaurus with a flower pot hat stands there and swings again, like a noisy neighbor. He takes his pillow and walks off in a huff into a dark cave with big white pointed "rocks"; the eyes above it open. Black -> frame 1. Light: calm moon night. SFX: crickets, gong bonk, offended huff, pillow drag, one deep breath. Badge: WHAT DO WE EVOLVE NEXT? alone, cleared half a second before the loop.
-
-## Changes since round 1 (all from Agent 2's notes)
-- S1: t2 shorter, the promise comes sooner. S3: new shin joke. S4: "Then... the neighbor.", and the BONK lands on "neighbor". S2: the mouth-as-scenery gag rests for the next three Shorts.
+1. `p1_ice` 0:00.0-0:06.8: This penguin is dressed for first class. One problem. He can't fly. And somebody is eating the ice.
+   - visual: frame 1: a round, fluffy penguin close to the lens, red bow tie, yellow suitcase, ticket in his flipper, proud face. He runs and flaps on "He can't fly": belly flop, slides through the frame. On "somebody is eating the ice" a round bite-shaped piece of the ice floe behind him is gone, CHOMP, and he slowly turns around. Light: clean blue morning, sun on ice. SFX: airport chime on frame 1, flap flap, belly squeak, music stops, huge crunch. Badge: FLIGHT STATUS: DELAYED.
+2. `p2_mosa` 0:06.8-0:13.5: That's a mosasaur. As long as a bus. So he has to become the biggest thing that ever flew. Before he runs out of ice.
+   - visual: camera drops through the water surface: a giant teal mosasaur hangs under the tiny white floe, chewing ice like popcorn. It rises, its eye alone is as big as the penguin; they look at each other; it politely takes one more bite. The floe is now smaller. Light: deep blue from below, sun rays. SFX: underwater rumble, ice crunch, burp bubble. Badge: MOSASAUR, 12+ METERS.
+3. `p3_bones` 0:13.5-0:20.7: First, his bones. Penguin bones are solid. Great for sinking. So he grows hollow bones. Now he's a balloon in a tuxedo.
+   - visual: he steps off the edge to flee and sinks like a stone; bubbles; X-ray: thick solid bones, then the bones turn hollow with a row of pops. He shoots up out of the water like a cork, puffs up round and floats, held down only by the suitcase. Light: turquoise. SFX: plop, X-ray buzz, five pops up in pitch, balloon squeak. Badge: SOLID, then HOLLOW.
+4. `p4_ring` 0:20.7-0:26.8: Next, real wings. The whole wing hangs from one finger. His ring finger! Now nobody can afford to marry him.
+   - visual: close on his flipper: four little fingers pop out, he counts them; the fourth keeps growing past the lens and out of the frame, skin unrolls behind it like a window blind. Hold on his proud face; then a jeweller gag: a tiny diamond ring is slid on the far, far end, price tag swinging. Light: warm golden sun. SFX: three pops, long rising slide, blind unrolling, ka-ching. Badge: WING FINGER = RING FINGER.
+5. `p5_grow` 0:26.8-0:35.3: But a snack with wings is still a snack. So he grows. And grows. Tall as a giraffe. Lighter than a vending machine! Now he's a street lamp with a beak.
+   - visual: the mosasaur looks at him with a napkin on. He grows in two pumps, neck first, out of the top of the frame, the camera has to climb after him; a giraffe on the next floe looks up at him, jaw drops. A vending machine on a seesaw goes down, he goes up. He leans over like a street lamp, his eyes light up two cones, a moth flies around. Light: pink evening. SFX: pumps, neck ratchet, giraffe gulp, seesaw clunk, lamp click, moth. Badge: ABOUT 250 KG.
+6. `p6_vault` 0:35.3-0:43.1: One bite of ice left. No runway. So he gets down on his hands... and pole-vaults into the sky! Many scientists think that's how.
+   - visual: CHOMP: ice left for two hands and two feet only. Low angle, dusk, fin cutting the water. He folds down on all fours, eyes narrow, 0.6 s of silence; the mosasaur bursts straight up under him; he pushes off with his arms, jaws snap shut a hand behind his feet. Slow motion, then he is out of frame. Light: dark, storm coming. SFX: heartbeat, silence, water explosion, snap, whoosh. Badge: ARM LAUNCH.
+7. `p7_hello` 0:43.1-0:49.6: The mosasaur gets the suitcase. Hello, Quetzalcoatlus! Ten meters of wing. And not even a dinosaur.
+   - visual: the mosasaur falls back with the yellow suitcase in its teeth, shirts fly out, it wears his spare bow tie. Hard rise through the clouds: hero shot, wings open from edge to edge of the frame against the sun, bow tie on. Light: gold above the clouds. SFX: suitcase latch, splash, big hit on the name, wind. Badges: QUETZALCOATLUS, then PTEROSAUR, NOT A DINOSAUR.
+8. `p8_land` 0:49.6-0:57.5: First class, at last. There's just one thing nobody taught him. Landing. ... Next passenger, please.
+   - visual: he glides with a tiny cup of tomato juice, sleeping mask on his forehead. "Landing.": smile freezes, he looks down, 1.9 s of pure cartoon: long fall whistle, he skips over the sea three times like a stone and stops with his beak stuck in a fresh, big ice floe. Behind him: a queue of penguins, each with bow tie and suitcase, watching. The first one looks at him, looks into the lens, and steps forward into the exact pose of frame 1. Light: same clean blue morning as frame 1. SFX: whistle, three skips, doing, airport chime (the chime of frame 1).
 
 ## Voice: the speed follows the mood (owner's request)
-Sleepy opening 1.0 that slows to 0.80 on "Breathing", promise 0.94-1.06, "Try one / two" 0.84, "Try three" 0.78 and one second of silence, growth lines 1.10-1.14, jokes 0.92-1.0, reveal 1.0 with a high pitch, calm ending 0.90.
-A speech model hears every word right.
+Cheerful opening 1.02 that slows to 0.86 on "somebody is eating the ice", goal line 1.10, changes 1.06-1.10, jokes 0.94-0.98, "One bite of ice left. No runway." 0.88, 0.6 s of silence, jump 1.18 with a high pitch, reveal 1.0, "Landing." 0.84 and then 1.9 s of picture comedy. A speech model hears every word right.
 
 ## Lessons from the last reviews, built in
-- The template "lets out his mightiest roar -> tiny sound" is not used a third time. The end joke here is a noisy neighbor.
-- No "In X seconds" countdown again: a counter of three tries instead.
-- Agent 3's note on the goat: bigger face poses at the two big payoffs. Here: T. rex's hit reaction and the hero's offended look get 6-10 frames of strong pose each.
-- Known overlap, on purpose: the duck Short also had a mouth that looked like scenery. Here the mouth is the hook, the loop and the last picture, so it is the frame of the story and not one joke.
+- The mouth-as-scenery gag rests, as asked. No "In X seconds" clock, no three-tries counter, no "mightiest roar -> tiny sound".
+- Fresh place: sea, ice and sky, not one forest shot. Fresh villain: a mosasaur, not T. rex.
+- Fresh body: not a dinosaur this time, and the script says so.
+- Agent 3's wish: bigger face acting on the payoffs. The penguin's face carries scenes 1, 4, 6 and 8.
+- The owner asked for better character models. New for this Short: one-piece sculpted bodies with soft joints, real short feathers, finer mixed scales.
 
 ## Facts and sources
-- Turtle shell: grown from ribs and backbone, part of the skeleton (Hirasawa et al. 2013, Nature Communications).
-- T. rex could bite through bone (Gignac & Erickson 2017, Scientific Reports: crushed bone).
-- Ankylosaur armor: bones that form in the skin, called osteoderms, also on the skull (Natural History Museum, London). Bony eyelids are known from its close relative Euoplocephalus, so the script does not put a species name on that line.
-- Size: about 6-8 m long, about 1.7 m high at the hips, about 5-8 tons (Carpenter 2004; Arbour & Mallon 2017). An African elephant weighs about 4-7 tons. A tall fridge is about 1.7-1.8 m.
-- Full name Ankylosaurus magniventris: "magniventris" means "great belly", for the great width of the body (Brown 1908).
-- The last seven tail bones form the stiff "handle" of the club (Arbour & Mallon 2017).
-- Large clubs could hit hard enough to break bone (Arbour 2009, PLOS ONE), so the script says "could". T. rex lived at the same time and place, but no fossil shows this exact fight. That is cartoon.
-- "They probably hit each other, too": healed side injuries on the relative Zuul (Arbour, Zanno & Evans 2022, Biology Letters).
+- Penguins: dense, solid bones that help them dive, unlike most flying birds (Ksepka et al. 2015; The Conversation).
+- Mosasaurus: largest estimates about 12 to 17 m, newer work nearer 12 to 13 m. A bus is about 12 m. It lived in the same age as Quetzalcoatlus (end of the Cretaceous). Adults lived in the sea; the ice is cartoon.
+- Quetzalcoatlus northropi: wingspan about 10 to 11 m, about 200 to 250 kg (Witton & Habib 2010, PLOS ONE; Padian et al. 2021). A full vending machine weighs about 300 to 400 kg. Head height about like a giraffe (Witton 2008; National Geographic).
+- "The biggest thing that ever flew": the largest flying animal known, together with its closest giant relatives. "Thing" is cartoon talk; badge says LARGEST KNOWN FLYING ANIMAL.
+- The wing skin hung from one very long fourth finger, which on a hand is the ring finger.
+- Arm launch: proposed by Habib 2008 and supported by many, but still argued about (Padian 2021), so the script says "Many scientists think that's how".
+- Pterosaurs were flying reptiles, close relatives of dinosaurs but not dinosaurs. Landing: nothing known says they were bad at it. That is the joke.
+- Checked against the reference channel's list: no penguin, no Quetzalcoatlus, no pterosaur there.
+- Overlap with our own older long video about Quetzalcoatlus: pole vault is a fact both use; none of its jokes (Aztec name, pool noodle, umbrella, replaced by a pigeon) is used again.
 
 ## Scene changes (rule 9: all inside the 3D world, no trick twice in a row)
-1->2 the jaws close around the lens and spit us out; 2->3 the spinning shell bounces into the lens; 3->4 a bone eyelid closes over the lens like a garage door and opens on the next place; 4->5 T. rex trips and its body falls past the lens; 5->6 the camera dives under his wide side, through the dark; 6->7 the club swings past the lens; 7->8 the shaken tree falls across the lens, night behind it; 8->1 into the black cave.
+1->2 the camera drops through the water surface; 2->3 the mosasaur's side fills the lens; 3->4 he floats up into the lens, dark belly; 4->5 the wing skin unrolls over the lens and folds away on the next place; 5->6 the lamp light clicks off, his neck passes the lens in the dark; 6->7 the wall of spray from the jump, then up through real cloud; 7->8 through his wing shadow; 8->1 the next penguin steps into the pose of frame 1.

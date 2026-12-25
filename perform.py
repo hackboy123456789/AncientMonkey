@@ -4,14 +4,14 @@ import sys, os, json, types, glob, subprocess, numpy as np, soundfile as sf
 SR, FPS, LEAD = 24000, 24, .5
 # shot: (sentence, speed, semitones, swing, pause after)
 S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.2, heavy .76, reveal .78-.85
- 't1_cave': [("This turtle just wants a nap.", 1.0, .8, 1.5, .16), ("Nice cave!", 1.0, 1.2, 1.5, .18), ("Warm.", .96, .4, 1.4, .16), ("Wet.", .92, -.4, 1.35, .30), ("Breathing.", .80, -2.0, 1.25, .30)],
- 't2_tries': [("T. rex can bite through bone.", 1.06, -.6, 1.45, .12), ("And a turtle's shell, is bone.", 1.0, .4, 1.45, .12), ("His own ribs!", 1.06, 1.6, 1.55, .22), ("But T. rex only gets three tries.", 1.06, .6, 1.5, .14), ("On try three, something breaks.", .92, -1.2, 1.4, .20), ("And it's not the turtle.", .96, .8, 1.5, .24)],
- 't3_plates': [("Try one.", .84, -1.4, 1.3, .60), ("So his skin grows bone, too!", 1.10, 1.2, 1.55, .10), ("Even his eyelids!", 1.06, 1.8, 1.55, .26), ("Now he's a garage that blinks.", .96, -.4, 1.4, .30)],
- 't4_grow': [("But he still fits in a mouth.", 1.06, -.4, 1.45, .12), ("So he grows!", 1.0, .8, 1.5, .14), ("Heavy as an elephant!", 1.12, 1.6, 1.55, .12), ("And as tall, as a fridge.", .98, -.4, 1.4, .22), ("Now he's a speed bump.", .92, -1.2, 1.35, .40)],
- 't5_belly': [("Try two.", .84, -1.4, 1.3, .20), ("T. rex goes for the soft belly.", 1.0, -.8, 1.4, .14), ("So he gets wide.", 1.04, .8, 1.5, .10), ("Really wide!", 1.04, 1.6, 1.55, .14), ("Scientists literally named him, Great Belly.", 1.10, .8, 1.5, .22), ("Now he's a pancake nobody can flip.", 1.0, -.2, 1.45, .34)],
- 't6_hammer': [("But all that armor, and he can't hit back.", 1.08, -.2, 1.45, .12), ("So his tail bones lock into a handle!", 1.14, 1.0, 1.55, .10), ("And on the end, grows a hammer!", 1.08, 1.6, 1.55, .20), ("Now he's a hammer that needs a nap.", .96, -.2, 1.4, .36)],
- 't7_shins': [("Try three.", .78, -2.0, 1.25, 1.00), ("T. rex has a new least favorite bone.", 1.04, .4, 1.5, .20), ("A swing like that could break it.", 1.06, -.2, 1.4, .30), ("Hello, Ankylosaurus!", 1.0, 1.6, 1.55, .70)],
- 't8_neighbor': [("Finally, peace and quiet.", .90, -.4, 1.4, .70), ("Then, the neighbor.", .90, -1.4, 1.35, .24), ("They probably hit each other, too.", 1.10, .4, 1.5, .16), ("So he finds a nice, quiet cave,", 1.0, .2, 1.45, .10), ("because,", .94, .8, 1.45, .08)],
+ 'p1_ice': [("This penguin is dressed for first class.", 1.02, .8, 1.5, .18), ("One problem.", .96, -.4, 1.4, .14), ("He can't fly.", .94, -1.0, 1.4, .40), ("And somebody is eating the ice.", .86, -1.8, 1.3, .30)],
+ 'p2_mosa': [("That's a mosasaur.", .90, -1.6, 1.35, .14), ("As long as a bus.", .98, -.4, 1.4, .24), ("So he has to become the biggest thing that ever flew.", 1.10, 1.0, 1.55, .16), ("Before he runs out of ice.", .96, -1.0, 1.4, .30)],
+ 'p3_bones': [("First, his bones.", 1.06, .4, 1.5, .10), ("Penguin bones are solid.", 1.06, -.2, 1.4, .10), ("Great for sinking.", .94, -1.0, 1.45, .36), ("So he grows hollow bones.", 1.10, 1.2, 1.55, .20), ("Now he's a balloon in a tuxedo.", .98, .4, 1.5, .38)],
+ 'p4_ring': [("Next, real wings.", 1.08, .6, 1.5, .10), ("The whole wing hangs from one finger.", 1.08, .2, 1.45, .16), ("His ring finger!", 1.04, 1.8, 1.55, .30), ("Now nobody can afford to marry him.", .96, -.4, 1.45, .38)],
+ 'p5_grow': [("But a snack with wings, is still a snack.", 1.08, -.4, 1.45, .14), ("So he grows.", 1.0, .6, 1.5, .16), ("And grows.", .94, 1.2, 1.5, .20), ("Tall as a giraffe.", 1.02, 1.4, 1.55, .14), ("Lighter than a vending machine!", 1.10, .8, 1.55, .20), ("Now he's a street lamp with a beak.", .96, -.4, 1.4, .34)],
+ 'p6_vault': [("One bite of ice left.", .90, -1.6, 1.3, .16), ("No runway.", .88, -1.8, 1.3, .24), ("So he gets down on his hands,", .92, -.8, 1.35, .60), ("and pole-vaults into the sky!", 1.18, 2.0, 1.6, .26), ("Many scientists think that's how.", 1.04, -.2, 1.45, .20)],
+ 'p7_hello': [("The mosasaur gets the suitcase.", 1.02, -.6, 1.45, .30), ("Hello, Quetzalcoatlus!", 1.0, 1.6, 1.55, .50), ("Ten meters of wing.", .98, .4, 1.45, .14), ("And not even a dinosaur.", 1.06, -.2, 1.5, .24)],
+ 'p8_land': [("First class, at last.", .92, .2, 1.4, .60), ("There's just one thing nobody taught him.", 1.0, -.4, 1.45, .22), ("Landing.", .84, -1.8, 1.3, 1.90), ("Next passenger, please.", 1.0, .8, 1.5, .10)],
 }
 A = [(sid, k, *r) for sid, rs in S.items() for k, r in enumerate(rs)]
 if 'ONLY' in os.environ: A = [q for q in A if q[0] in os.environ['ONLY'].split(',')]

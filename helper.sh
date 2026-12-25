@@ -1,6 +1,6 @@
 #!/bin/bash
 # helper.sh <mode: draft|full> <clip> ... : renders clips on any machine (2 Blenders at once) and pushes parts/<mode>/<clip>.mp4 to origin/goat-render
-cd "$(dirname "$(readlink -f "$0")")"; M=$1; shift; B=/opt/blender-dl/blender-4.2.23-linux-x64/blender; BR=turtle-render
+cd "$(dirname "$(readlink -f "$0")")"; M=$1; shift; B=/opt/blender-dl/blender-4.2.23-linux-x64/blender; BR=penguin-render
 if [ ! -x $B ]; then mkdir -p /opt/blender-dl; curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz | tar xJ -C /opt/blender-dl; fi
 ldconfig -p | grep -q libEGL.so.1 && which ffmpeg >/dev/null || { apt-get update -q >/dev/null 2>&1; apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 ffmpeg >/dev/null 2>&1; }
 [ ${M:0:5} = draft ] && A=".35 6" X="--step 2 --draft" R=12 || { A=".6667 16"; X="--blur"; R=24; }

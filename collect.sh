@@ -1,8 +1,8 @@
 #!/bin/bash
 # collect.sh: get all draft clips from the helpers and unpack them into prev/<scene>_<frame>.png ; lists what is missing
-cd /home/user/turtle1; git fetch -q origin goat-render; git fetch -q --depth 1 --filter=blob:limit=20m origin +pigeon-render:refs/remotes/origin/pigeon-render; python3 - "$@" <<'P'
+cd /home/user/peng1; git fetch -q origin goat-render; git fetch -q --depth 1 --filter=blob:limit=20m origin +pigeon-render:refs/remotes/origin/pigeon-render; python3 - "$@" <<'P'
 import re, subprocess as sp, os, sys
-s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='/home/user/turtle1/out/dec'; os.makedirs(T,exist_ok=True); os.makedirs('prev',exist_ok=True)
+s=open('blender/clips.py').read(); c=eval(re.search(r'CL = (\[.*?\)\])',s,re.S)[1]); miss=[]; bad=[]; T='/home/user/peng1/out/dec'; os.makedirs(T,exist_ok=True); os.makedirs('prev',exist_ok=True)
 for n,shot,a,b in c:
     if n in sys.argv[1:]: continue
     for v in (6,5,4,3):                                                       # newest folder wins
