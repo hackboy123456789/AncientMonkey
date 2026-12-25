@@ -50,3 +50,14 @@ Voice -17 before the mix, music 17 to 18 dB under it, mix -14.4 LUFS, peak -2 dB
 | Queue scene too calm for 0.7 s | Camera starts to move earlier, he blinks |
 
 Story check without sound: ticket, monster, jump, bones, wings, ring, giant, launch, clouds, crash, next one. Every step can be read.
+
+## Agent 3 on draft 4: APPROVE for the full render (8/7/8), five small notes, all fixed
+| Note | Fix |
+|---|---|
+| V1 big model looks thinner and cheaper than the penguin | Arms, legs, neck and body thicker, 7,000 feathers on each arm, feathered legs, wing skin with real thickness |
+| V2 the arm push is not shown | New staging: crouch, hands planted, elbows straighten, hind legs swing up, ice breaks after he leaves |
+| V3 the stuck stare cannot be read | New shot right in front of his face, both eyes, flat lids, 0.96 s, the queue stares behind him |
+| V4 wing wipe looks like a flat band | His feathered arm sweeps past the lens with the wing skin behind it |
+| V5 loop start 9.4 dB louder than the end | Now 1.2 dB |
+| Swipe risk 0:28 to 0:30 | Mosasaur is there faster, new badge joke TODAY'S MENU: WINGS |
+| Long badge | BIGGEST KNOWN FLYER |

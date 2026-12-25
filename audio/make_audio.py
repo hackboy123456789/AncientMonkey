@@ -117,7 +117,7 @@ A(s_creak(.5), 5, 158, .6); A(s_clunk(), 5, 170, 1.0); A(s_buzz(1.0, 100), 5, 17
 # 6 the vault
 A(s_chomp(2.6), 6, 7, 1.3); A(s_iceb(1.6), 6, 9, 1.3); A(s_thud(2.4), 6, 9, 1.0); A(s_water(1.6), 6, 10, .8); A(s_honk(200, .25), 6, 12, .5); A(s_deep(2.0, 40), 6, 18, 1.0); A(t_thunder(1.6, 1.0), 6, 34, .35); [A(s_squeak(420 + 60 * (k % 2)), 6, 25 + 9 * k, .25) for k in range(3)]
 A(s_creak(.5), 6, 62, .6); A(s_step(2.0), 6, 75, .6); A(s_step(2.2), 6, 83, .8); A(s_creak(.4), 6, 86, .4); A(s_heart(), 6, 86, 1.0)
-A(t_hit(1.8), 6, 112, .9); A(s_water(2.4, 1.4), 6, 112.6, 1.4); A(s_iceb(1.8), 6, 113, 1.2); A(s_thud(2.8), 6, 113, 1.2); A(s_whoosh(.5), 6, 114, 1.1); A(t_roar(.8, 150), 6, 113, .8); A(s_snap(), 6, 122, 1.4); A(s_chomp(2.8), 6, 120.6, 1.3); A(s_clunk(), 6, 122, .9); A(s_flap(1.8), 6, 126, 1.2); A(s_flap(1.8), 6, 140, 1.0)
+A(s_slap(), 6, 114, 1.0); A(s_thud(2.2), 6, 115, 1.0); A(s_iceb(.7), 6, 115, .7); A(s_creak(.25), 6, 116, .5); A(t_hit(1.8), 6, 120, .9); A(s_water(2.4, 1.4), 6, 120, 1.4); A(s_iceb(1.8), 6, 120, 1.2); A(s_thud(2.8), 6, 120, 1.2); A(s_whoosh(.5), 6, 121, 1.2); A(t_roar(.8, 150), 6, 121, .8); A(s_snap(), 6, 127, 1.4); A(s_chomp(2.8), 6, 125.6, 1.3); A(s_clunk(), 6, 127, .9); A(s_flap(1.8), 6, 131, 1.2); A(s_flap(1.8), 6, 141, 1.0)
 A(s_deep(1.4, 60), 6, 146, .5); [A(s_flap(1.9), 6, 150 + 18 * k, 1.0) for k in range(2)]; A(s_chomp(1.2), 6, 157, .5); A(s_chomp(1.0), 6, 171, .4); A(s_wind(1.6), 6, 148, .8); A(s_breath(.5, 900), 6, 168, .6)
 # 7 hello
 A(s_fallwhistle(.4), 7, 2, .5); A(s_water(2.4, 1.3), 7, 13, 1.3); A(s_thud(2.4), 7, 13, .9); A(s_clunk(), 7, 14, .9); A(s_pop(), 7, 16, .9); A(s_boing(330), 7, 17, .5); [A(s_flap(.4), 7, 18 + 3 * k, .4, .5 * (-1) ** k) for k in range(5)]; A(s_bub(.6, 220), 7, 24, .5); A(s_squeak(900), 7, 29, .5); A(s_ding(1568), 7, 32, .5); A(s_growl(.5), 7, 35, .4)
@@ -126,8 +126,8 @@ A(s_wind(4.6), 7, 46, .9); A(s_whoosh(.45), 7, 47, 1.0); A(t_hit(2.0), 7, 55, .6
 A(s_wind(4.0), 8, 0, .7); A(s_chime(), 8, 1, .55); A(s_tink(), 8, 12, .5); A(s_slurp(.35), 8, 28, .45); A(s_breath(.7, 500), 8, 36, .5); A(s_squeak(1200), 8, 82, .5); A(s_scratch(), 8, 83, .8); [A(s_tink(), 8, 84 + 2.2 * k, .25) for k in range(4)]; A(s_slide(1500, 500, .3), 8, 86, .45); A(s_tink(), 8, 88, .5); A(s_gulp(1.2), 8, 91, .8)
 A(s_fallwhistle(.62), 8, 95, 1.1); [A(s_flap(.5), 8, 97 + 2 * k, .5) for k in range(6)]
 for k, f in enumerate((109, 116, 123)): A(s_water(.9, .5), 8, f, .9); A(s_slap(), 8, f, .9); A(s_boing(300 + 70 * k), 8, f, .7); A(s_honk(420 + 60 * k, .12), 8, f + 1, .5)
-A(s_thud(2.0), 8, 130, 1.3); A(s_iceb(.8), 8, 130, .9); A(s_spring(1.1, 190), 8, 130, 1.0); A(s_poof(), 8, 131, .5); A(s_squeak(900), 8, 138, .45); A(s_boing(520), 8, 141, .3); A(s_whoosh(.3), 8, 133, .5)
-A(s_squeak(700), 8, 147, .4); A(s_honk(360, .10), 8, 151, .35); [A(s_step(.6), 8, 165 + 3.4 * k, .5) for k in range(5)]; [A(s_clunk(), 8, 166 + 7 * k, .2) for k in range(2)]; A(s_flutter(.2, 60), 8, 184, .15)
+A(s_thud(2.0), 8, 130, 1.3); A(s_iceb(.8), 8, 130, .9); A(s_spring(1.1, 190), 8, 130, 1.0); A(s_poof(), 8, 131, .5); A(s_whoosh(.3), 8, 133, .5); A(s_squeak(900), 8, 141, .40); A(s_squeak(700), 8, 149, .35)
+A(s_honk(360, .10), 8, 151, .30); [A(s_step(.6), 8, 165 + 3.4 * k, .5) for k in range(5)]; [A(s_clunk(), 8, 166 + 7 * k, .2) for k in range(2)]; A(s_flutter(.2, 60), 8, 184, .15); A(s_step(1.2), 8, 181, .6); A(s_chime(), 8, 180, .7)
 # camera cuts
 for d, f in ((1, 58), (1, 112), (2, 60), (2, 118), (3, 32), (3, 90), (4, 55), (4, 101), (4, 130), (5, 48), (5, 95), (5, 121), (5, 157), (6, 58), (6, 146), (8, 43), (8, 95)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .30)
 # scene changes: the sound of the thing that hides the cut
@@ -144,13 +144,13 @@ def bossa(t0, t1, g=.4, step=.21, up=0):
         if i % 4 == 0: M(pluck(m2f(FT + up - 12 + c[0]), .7, R, .3, .4), t, g * 1.2)
         if i % 8 in (2, 5, 7): M(glock(m2f(FT + up + 24 + c[(i * 5) % 4]), .5, R, .8), t, g * .7)
 bossa(.05, at(1, 94), .5); bossa(at(3, 136), at(4, 82), .36); bossa(at(8, 2), at(8, 82), .46, up=2); bossa(at(8, 158), DUR, .42)
-for d, f, dur, m0, m1 in ((1, 137, .5, 40, 58), (3, 114, .9, 55, 74), (4, 98, .7, 55, 74), (5, 57, .5, 50, 66), (5, 77, .7, 48, 72), (6, 112, .5, 45, 69), (7, 56, .9, 48, 74)):
+for d, f, dur, m0, m1 in ((1, 137, .5, 40, 58), (3, 114, .9, 55, 74), (4, 98, .7, 55, 74), (5, 57, .5, 50, 66), (5, 77, .7, 48, 72), (6, 120, .32, 45, 69), (7, 56, .9, 48, 74)):
     t = at(d, f); M(riser(dur, m0, m1), t - dur * .9, .5)
-    if (d, f) not in ((1, 137), (6, 112)): [M(glock(m2f(FT + q), .5, R, .9), t + .06 + .05 * k, .40) for k, q in enumerate((24, 28, 31))]
+    if (d, f) not in ((1, 137), (6, 120)): [M(glock(m2f(FT + q), .5, R, .9), t + .06 + .05 * k, .40) for k, q in enumerate((24, 28, 31))]
 for d, f, dur in ((1, 112, 1.0), (2, 0, 2.2), (2, 60, 1.8), (2, 120, 1.0), (3, 40, 1.8), (5, 0, 1.8), (6, 0, 2.2), (6, 58, 1.2)): M(pad([m2f(41), m2f(47), m2f(48)], dur, .5, R, .3, .4, 750), at(d, f), .62)
 for k in range(6): M(timpani(m2f(41 - (k % 2)), .7, R, 1.0), at(6, 20 + 8 * k), .40 + .04 * k)
-M(brass(m2f(29), 1.0, .95, R, 'tuba'), at(6, 113), .5); M(brass(m2f(41), .9, .9, R, 'tuba'), at(6, 113), .5)
-[M(timpani(m2f(41), .6, R, 1.0), at(6, 113 + 6 * k), .6) for k in range(6)]
+M(brass(m2f(29), 1.0, .95, R, 'tuba'), at(6, 120), .5); M(brass(m2f(41), .9, .9, R, 'tuba'), at(6, 120), .5)
+[M(timpani(m2f(41), .6, R, 1.0), at(6, 120 + 6 * k), .6) for k in range(5)]
 for (d, f), c in (((7, 56), (41, 48, 53, 57, 60)), ((7, 92), (46, 53, 58, 62, 65)), ((7, 124), (48, 55, 60, 64, 67))): M(pad([m2f(q) for q in c], 1.7, .9, R, .05, .5, 2400), at(d, f), .95); M(brass(m2f(c[0]), 1.3, .85, R, 'tuba'), at(d, f), .5); [M(glock(m2f(q + 24), .6, R, .9), at(d, f) + .09 * k, .35) for k, q in enumerate(c)]
 for i, (d, f) in enumerate(((3, 80), (4, 148), (5, 114), (5, 150), (5, 184), (7, 36), (8, 138))):
     lo = (0, -5) if i % 2 else (7, 0)
@@ -180,7 +180,7 @@ MUS = 0.8 * MUS + 0.3 * convolve_st(MUS, ir)[:, :MUS.shape[1]]
 Vx *= dbg(-17 - integrated(st(Vx)))
 MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single stings may be louder
 SFX *= dbg(-23 - integrated(SFX))
-t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(5 * np.clip((.45 - t_) / .2, 0, 1) + 9 * _e)[None, :]; MUS *= dbg(8 * _e)[None, :]      # full sound from the first sample, so the loop has no dip
+LA, LB, LM = [float(q) for q in os.environ.get('LOOPG', '0,13,16').split(',')]; t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(LA * np.clip((.45 - t_) / .2, 0, 1) + (LB - 4 * np.clip((t_ - DUR + .13) / .03, 0, 1)) * _e)[None, :]; MUS *= dbg(LM * _e)[None, :]      # full sound from the first sample, so the loop has no dip
 qa, qb = at(6, 96), at(6, 111); hush = 1 - np.clip(np.minimum((t_ - qa) / .05, (qb - t_) / .02), 0, 1) * .97; SFX *= hush[None, :]; MUS *= hush[None, :]          # dead silence before the blow
 # effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
