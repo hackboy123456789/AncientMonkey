@@ -90,3 +90,6 @@ Middle 137 Hz, swing 3.6 st (F was 4.9), all words heard, same sentence timing (
 ### Voice H (owner: "make the voice more like Greg")
 Delivery only, still our own throat mix, no vocoder. Livelier acting half (.6 am_fenrir + .4 am_michael, pushed x2 from the average), line-by-line mood .6, clearer EQ, "pole-vaults" spelled by sound.
 Middle 141 Hz (reference 150, owner wanted deeper), swing 4.0 st (G 3.6, reference 4.6), 1-4 kHz bands -10.6/-12.5 dB (G -12.6/-14.3, reference -8.9/-11.2). Speed still 3.35 words/s against 2.9: locked by the render. Build: ./voice_H.sh, then VOICEWAV=voice/H/voice.wav audio/make_audio.py.
+
+## Final render (voice H)
+1411 frames, 58.79 s, 1080x1920, decode clean, no black, no freeze, no one-frame jumps. Still frames 2.4 % (limit 3.5). -14.5 LUFS, peak -3.1 dBFS, music 17.7 dB under the voice. Loop step 0.7 dB. Speech check: all words heard. Voice H still needs the owner's ear.
