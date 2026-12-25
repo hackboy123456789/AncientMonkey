@@ -6,6 +6,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 **BLOCKED**
 
+- rounds still pending: [3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -25,6 +26,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-25T11:27:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-25T11:42:31+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: p4 first line, names forced  |
+| 3 | video | 2026-12-25T15:26:51+0000 | PENDING |  | Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 
 ## Problems discovered / changes requested
 

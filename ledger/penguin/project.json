@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-25T11:27:49+0000",
  "script_file": "/home/user/peng1/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/penguin-render/upload/penguin_draft4.mp4": "/home/user/peng1/upload/penguin_draft4.mp4"
+ },
  "titles": [
   "Could a Penguin Become a Quetzalcoatlus? 🐧"
  ],
@@ -40,6 +42,17 @@
    },
    "summary": "S4: 'But floating isn't flying. So, real wings!' completes the problem chain, and the ring joke still lands right after. S1: both names are forced, and the speech-to-text check confirms them. S3: the 'ICE: NOT IN THE FOSSILS' badge is a good wink, and it is accurate. S2 is kept by choice, which is valid since it's framed as a goal. ~58.9 s, 176 words. Facts correct. Ready for render.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "video",
+   "opened": "2026-12-25T15:26:51+0000",
+   "note": "Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/penguin-render/upload/penguin_draft4.mp4": "0c89429e38251f7b2b85eb0d4257ffc49d164d0fd75a28b2fab80d57ecbba54f"
+   },
+   "script_sha": "5d8ac84e0f53b81bfbacb1c7fc104b9343ec2a24e329dda17661d4178d075d63"
   }
  ],
  "issues": [
