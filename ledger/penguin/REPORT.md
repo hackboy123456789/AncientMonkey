@@ -4,7 +4,10 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 ## Final approval status
 
-**APPROVED: publishing allowed**
+**BLOCKED**
+
+- rounds still pending: [4]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -24,6 +27,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | 1 | script | 2026-12-25T11:27:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-25T11:42:31+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: p4 first line, names forced  |
 | 3 | video | 2026-12-25T15:26:51+0000 | APPROVE | visual 8, audio 7, editing 8 | Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds  |
+| 4 | video | 2026-12-25T18:59:30+0000 | PENDING |  | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
 
 ## Problems discovered / changes requested
 
@@ -46,23 +50,23 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 - **[video r3 V1] MINOR** at 0:30-0:58 (Quetzalcoatlus): The legs and arm-wing bones are very thin dark sticks and the torso is narrow, so next to the plush penguin it looks like a different, cheaper art style. The wing membranes read as flat panels.  
   why: The owner asked for better models. The hero's final form is on screen for about half the video.  
   fix requested: Thicken the limbs (about 2x), add plush fur on the body and neck matching the penguin, and give the wing membrane some thickness and a soft edge so it reads as skin.  
-  status: **open**
+  status: **done**, change made: Arms, legs, neck and body thicker, feathered arms and legs, wing skin with real thickness
 - **[video r3 V2] MINOR** at 0:41.0-0:41.6 (arm launch): The push-off isn't shown; he jumps from a crouch.  
   why: The fact the scene is about (the quad launch) only lands if the arms visibly push.  
   fix requested: Give it 6-8 frames: the wing-arms plant, the elbows straighten hard, ice cracks under the hands, then the vault up. A low side view works best.  
-  status: **open**
+  status: **done**, change made: New launch: crouch, hands planted, elbows straighten, hind legs swing up, ice breaks after he leaves
 - **[video r3 V3] MINOR** at 0:56.0-0:57.5: The beak-in-the-ice flat stare isn't readable; the face is small and side-on.  
   why: It's the punchline before 'Next passenger, please'.  
   fix requested: Cut to a front close-up of the stuck face (at least 30% of frame), with a flat-lidded stare into the lens for about 0.8-1.0 s.  
-  status: **open**
+  status: **done**, change made: New front close-up of the stuck face, both eyes, flat lids, 0.96 s
 - **[video r3 V4] MINOR** at 28.1 (wing-skin wipe): On the exit frames (28.58-28.75) the wing becomes a flat orange band with a wavy top edge while the new scene shows above it; it looks like a matte wipe.  
   why: Rule 9.  
   fix requested: Keep the wing filling the whole frame until the camera has cleared it, or move the camera past the wing tip so the membrane slides off one side.  
-  status: **open**
+  status: **done**, change made: Feathered arm sweeps past the lens, then the wing skin slides off the left side
 - **[video r3 V5] MINOR** at loop seam: The first 0.4 s is 9.4 dB louder than the last 0.4 s (-14.3 vs -23.7 dB).  
   why: This is a clear loudness jump on replay.  
   fix requested: Keep the ambience and music at full level through the end, and soften the first word's attack.  
-  status: **open**
+  status: **done**, change made: Loop step now 0.7 dB (first 0.4 s -18.6, last 0.4 s -19.3)
 
 ## Changes completed
 
@@ -70,3 +74,8 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 - S2 (done): kept: a goal, not a stated fact
 - S3 (verified): wink badge added
 - S4 (verified): new first line in p4
+- V1 (done): Arms, legs, neck and body thicker, feathered arms and legs, wing skin with real thickness
+- V2 (done): New launch: crouch, hands planted, elbows straighten, hind legs swing up, ice breaks after he leaves
+- V3 (done): New front close-up of the stuck face, both eyes, flat lids, 0.96 s
+- V4 (done): Feathered arm sweeps past the lens, then the wing skin slides off the left side
+- V5 (done): Loop step now 0.7 dB (first 0.4 s -18.6, last 0.4 s -19.3)
