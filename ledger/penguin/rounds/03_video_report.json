@@ -1,0 +1,78 @@
+{
+ "reviewer": "agent3-video",
+ "project": "penguin",
+ "round": 3,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 8
+ },
+ "summary": "Draft judged on everything except softness and stepping. The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -3.4 dBFS, LRA 1.8; the only silence is 0.57 s at 40.64 (the deliberate pause on 'hands…'). First 5 s: strong. A first-class penguin in a bow tie with a suitcase and the hook at frame 0, 'FLIGHT STATUS: DELAYED', the belly flop, then the mosasaur bursting through the ice at 0:05. I'd stay. Jokes that read at phone size: 'Ice: not in the fossils', the solid then hollow X-ray, 'balloon in a tuxedo', the ring with the $99,999,999 tag (reads without sound), the giraffe for scale, the vending machine on a seesaw, the suitcase taken by the mosasaur, 'Pterosaur, not a dinosaur', the juice glass, and 'Next passenger, please' with a new penguin. Scene changes: water surface (6.8), mosasaur side (13.5), belly (20.7), neck feathers (36.6), sea spray (44.4) and wing (50.9) all fully cover the frame with real geometry and show no pops or models passing through each other. The weakest is the wing skin at 28.1 (V4). The loop matches visually: the new penguin waving his ticket next to his suitcase becomes frame 0.",
+ "files_checked": {
+  "penguin_draft4.mp4": "0c89429e38251f7b2b85eb0d4257ffc49d164d0fd75a28b2fab80d57ecbba54f"
+ },
+ "answers": {
+  "first_5s": "I'd stay. Clear setup, instant joke, and a monster by 0:05.",
+  "ring_joke_26-28": "Reads without sound: a gold diamond ring on the wing finger and a $99,999,999 price tag.",
+  "arm_launch_41-44": "Not clear (V2). At 41.0-41.2 he crouches on his hands; by 41.4 he's already vertical in the air. The push itself happens between frames, so it reads as a jump. The ARM LAUNCH badge tells it, but the picture doesn't show it.",
+  "juice_and_stare_53-57": "The juice glass (53-54.3) reads: it slides along the beak tip, small but visible. The beak-in-the-ice flat stare doesn't land (V3): at 56-57 the head is at ice level, small and side-on behind the wing, and I can't see a face looking at the viewer before the cut to the new passenger at 57.5.",
+  "models": "Penguin: good (fluffy body, short feathers read, one piece). Mosasaur: good. Quetzalcoatlus: weakest (V1).",
+  "captions_badges": "No overlaps with faces found. 'ICE: NOT IN THE FOSSILS' (9-11 s), 'SAY: KET-SAL-KOH-AT-LUS' and 'LARGEST KNOWN FLYING ANIMAL' (47-48.5) are on screen about 1.5-2 s each. The last is long text, so it's borderline to read; consider shortening it to 'BIGGEST FLYER EVER'.",
+  "ticket_edge": "Minor. On frame 0 the SEAT 1A ticket is cut by the left edge, but the hook text and the penguin carry the frame. Pulling it in is fine and costs nothing."
+ },
+ "swipe_point": "0:28.1-0:30.0: after the wing-skin wipe, 'But a snack with wings is still a snack' replays the same mosasaur threat with the penguin unchanged, in flat dusk light. It's the only stretch without a new change until 'grows' at 0:30.5. The risk is low to medium.",
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "minor",
+   "fix_type": "model",
+   "where": "0:30-0:58 (Quetzalcoatlus)",
+   "problem": "The legs and arm-wing bones are very thin dark sticks and the torso is narrow, so next to the plush penguin it looks like a different, cheaper art style. The wing membranes read as flat panels.",
+   "why": "The owner asked for better models. The hero's final form is on screen for about half the video.",
+   "fix": "Thicken the limbs (about 2x), add plush fur on the body and neck matching the penguin, and give the wing membrane some thickness and a soft edge so it reads as skin."
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "fix_type": "animation",
+   "where": "0:41.0-0:41.6 (arm launch)",
+   "problem": "The push-off isn't shown; he jumps from a crouch.",
+   "why": "The fact the scene is about (the quad launch) only lands if the arms visibly push.",
+   "fix": "Give it 6-8 frames: the wing-arms plant, the elbows straighten hard, ice cracks under the hands, then the vault up. A low side view works best."
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "fix_type": "camera / staging",
+   "where": "0:56.0-0:57.5",
+   "problem": "The beak-in-the-ice flat stare isn't readable; the face is small and side-on.",
+   "why": "It's the punchline before 'Next passenger, please'.",
+   "fix": "Cut to a front close-up of the stuck face (at least 30% of frame), with a flat-lidded stare into the lens for about 0.8-1.0 s."
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "transition",
+   "where": "28.1 (wing-skin wipe)",
+   "problem": "On the exit frames (28.58-28.75) the wing becomes a flat orange band with a wavy top edge while the new scene shows above it; it looks like a matte wipe.",
+   "why": "Rule 9.",
+   "fix": "Keep the wing filling the whole frame until the camera has cleared it, or move the camera past the wing tip so the membrane slides off one side."
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The first 0.4 s is 9.4 dB louder than the last 0.4 s (-14.3 vs -23.7 dB).",
+   "why": "This is a clear loudness jump on replay.",
+   "fix": "Keep the ambience and music at full level through the end, and soften the first word's attack."
+  }
+ ],
+ "path_to_10": {
+  "visual 8": "The final render adds about +0.5. V1 (Quetzalcoatlus model) is the biggest step, about +0.5. V2 and V3 add about +0.25.",
+  "audio 7": "Capped until a person confirms the voice. V5 is needed for a clean loop. Expect 9 with sign-off.",
+  "editing 8": "V2, V3 and V4 would bring it to about 9. Tighten 28.1-30.0 for 9.5."
+ },
+ "not_verified": "The voice and comic timing by ear; SFX placement and the music gap (no stems); final picture quality."
+}
