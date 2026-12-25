@@ -41,3 +41,12 @@ Checked: speech model on the full mix (every word heard, the name too), voice ag
 | New jokes had no sound | Glass slide and clink, squeak on the crossed eyes, low rumble when the monster rises in the hook |
 | Caption over the price tag | Fixed in round 3 by the camera |
 Voice -17 before the mix, music 17 to 18 dB under it, mix -14.4 LUFS, peak -2 dB.
+
+## Round 5: one full watch as a new viewer (draft 3, with sound and texts)
+| Found | Fix |
+|---|---|
+| Still pictures 5.1 % when texts are on top (limit 3.5): hook, bus shot, balloon, queue | Stronger camera moves there |
+| Last joke: his stuck face was hidden by snow balls and looked away | Fine crumbs, camera one step closer, one flat stare right at the viewer, bow tie turned to us |
+| Queue scene too calm for 0.7 s | Camera starts to move earlier, he blinks |
+
+Story check without sound: ticket, monster, jump, bones, wings, ring, giant, launch, clouds, crash, next one. Every step can be read.
