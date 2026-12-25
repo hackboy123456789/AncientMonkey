@@ -1,4 +1,4 @@
-"""Compose the turtle Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
+"""Compose the penguin Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -112,17 +112,21 @@ def at(d, f):
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-ev('hook', 0.0, at(1, 50))
-badge(at(2, 76), '🩻', 'RIBS + BACKBONE', 22 / FPS, y=205)
-for n_, (a_, b_) in enumerate(((at(2, 126), at(2, 170)), (at(3, 2), at(3, 30)), (at(5, 2), at(5, 32)), (at(7, 2), at(7, 25)))): ev('tries', a_, b_, n=n_)
-badge(at(3, 77), '👁️', 'BONE EYELIDS', 17 / FPS, y=205)
-badge(at(4, 77), '⚖️', 'ABOUT 6 TONS', 28 / FPS, y=205)
-badge(at(5, 126), '🔬', 'MAGNIVENTRIS', 19 / FPS, y=205)
-badge(at(6, 71), '🦴', '7 LOCKED BONES', 21 / FPS, y=205)
-badge(at(7, 144), '🦖', 'ANKYLOSAURUS', 28 / FPS, y=230)
-badge(at(8, 119), '🥚', 'WHAT NEXT?', 26 / FPS, y=205)
+ev('hook', 0.0, at(1, 56))
+badge(at(1, 98), '🛫', 'FLIGHT STATUS: DELAYED', 26 / FPS, y=230)
+badge(at(2, 41), '🚌', 'ABOUT 12 METERS', 20 / FPS, y=230)
+badge(at(2, 64), '🧊', 'ICE: NOT IN THE FOSSILS', 34 / FPS, y=205)
+badge(at(3, 43), '🦴', 'SOLID', 28 / FPS, y=230)
+badge(at(3, 114), '🫧', 'HOLLOW', 24 / FPS, y=230)
+badge(at(4, 106), '💍', 'WING FINGER = RING FINGER', 24 / FPS, y=230)
+badge(at(5, 139), '⚖️', 'ABOUT 250 KG', 18 / FPS, y=205)
+badge(at(6, 122), '💪', 'ARM LAUNCH', 34 / FPS, y=1560)
+badge(at(7, 57), '👑', 'QUETZALCOATLUS', 32 / FPS, y=230)
+badge(at(7, 97), '📏', 'LARGEST KNOWN FLYING ANIMAL', 25 / FPS, y=230)
+badge(at(7, 129), '🚫', 'PTEROSAUR, NOT A DINOSAUR', 22 / FPS, y=230)
+badge(at(8, 134), '🛬', 'FLIGHT STATUS: ARRIVED', 26 / FPS, y=230)
 C_ = lambda d, f=0: round(at(d, f) * FPS)
-POP = {C_(2, 14): .40, C_(2, 72): .55, C_(2, 73): .25, C_(7, 46): .75, C_(7, 47): .35, C_(7, 94): .45, C_(7, 117): .45, C_(8, 57): .45}      # blows and X-ray switches. Scene changes live in the 3D world (blender/pas.py)
+POP = {C_(1, 137): .30, C_(3, 40): .40, C_(5, 57): .30, C_(5, 77): .40, C_(6, 122): .35, C_(7, 56): .55}      # short light on the hits. Scene changes live in the 3D world (blender/pas.py)
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
@@ -185,9 +189,9 @@ def render(g):
             n = e['n']; q = t - (e['t1'] - .50); stamp = 0 < n < 3 and q >= 0; im = tries_img(n, n if stamp else max(0, n - 1)); k = min(1, age / .12) * (1 + .22 * (max(0, 1 - q / .15) if stamp else 0)) * min(1, (e['t1'] - t) / .10 + .05); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC); im = im.rotate(5 * math.sin(age * 45) * max(0, 1 - (q if stamp else age) / .3), Image.BICUBIC, expand=True)
             fr.alpha_composite(im, (int(W / 2 - im.width / 2), int(230 - im.height / 2)))
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
-            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 28 / FPS; j = T0 <= t < T0 + .35
+            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 17 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('TURTLE TO', 120, 15, 130), ('ANKYLOSAURUS?', 118, 15, 262)):
+            for txt, sz, st, y in (('PENGUIN TO', 120, 15, 130), ('QUETZALCOATLUS?', 118, 15, 262)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
@@ -216,7 +220,7 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('RANGE', name, g1 - g0); sys.exit(0)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/turtle_short.mp4']
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/penguin_short.mp4']
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(TOTAL):
         p.stdin.write(render(g).tobytes())
