@@ -15,7 +15,7 @@ S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.
 }
 A = [(sid, k, *r) for sid, rs in S.items() for k, r in enumerate(rs)]
 if 'ONLY' in os.environ: A = [q for q in A if q[0] in os.environ['ONLY'].split(',')]
-SD = os.environ.get('SEGDIR', 'voice/seg'); VP = os.environ.get('VOICE', 'voicetest/own_A.pt'); LIVE = float(os.environ.get('LIVE', 1)); UP = float(os.environ.get('UP', 0)); LOW = float(os.environ.get('LOW', 1)); RAW = os.environ.get('RAWDIR')
+SD = os.environ.get('SEGDIR', 'voice/seg'); VP = os.environ.get('VOICE', 'voicetest/own_A.pt'); LIVE = float(os.environ.get('LIVE', 1)); UP = float(os.environ.get('UP', 0)); LOW = float(os.environ.get('LOW', 1)); RAW = os.environ.get('RAWDIR'); TAPE = os.environ.get('TAPE')   # TAPE = semitones: no vocoder, the take is only played lower/higher like tape (natural sound)
 BASE = os.environ.get('FIT')   # FIT = folder whose sentence lengths must be kept
 SEG = lambda sid, k: f'{SD}/{sid}_{k}'
 if sys.argv[1] == 'say':
@@ -38,12 +38,17 @@ if sys.argv[1] == 'say':
                 au.append(a); off += len(a) / SR
             a = np.concatenate(au).astype(float); i = np.where(np.abs(a) > .01)[0]; s0 = max(0, i[0] - 240); a = np.ascontiguousarray(a[s0:i[-1] + 700]); L = len(a) / SR
             if BASE and tries < 3:      # same length as the approved take, so shots and captions stay in time
-                want = sf.info(f'{BASE}/{sid}_{k}.wav').duration
+                want = sf.info(f'{BASE}/{sid}_{k}.wav').duration * (2 ** ((float(TAPE) + sh * .3) / 12) if TAPE else 1)
                 if abs(L / want - 1) > .012: J.insert(0, (sid, k, t, sp * L / want, sh, sw, p, tries + 1)); continue
             if RAW: os.makedirs(RAW, exist_ok=True); sf.write(rf + '.wav', a, SR, subtype='FLOAT'); json.dump([[list(map(lambda v: v if isinstance(v, str) else float(v), w)) for w in ws], int(s0), ph], open(rf + '.json', 'w'))
-        f, tm = pw.harvest(a, SR, f0_floor=65, f0_ceil=420); e = pw.cheaptrick(a, f, tm, SR); ap = pw.d4c(a, f, tm, SR); q = f > 0; mu = np.exp(np.log(f[q]).mean()); g = f.copy()
-        rr = f[q] / mu; g[q] = np.clip(mu * rr ** ((1 + (sw - 1) * .85) * LIVE * np.where(rr < 1, LOW, 1)) * 2 ** ((sh * .8 + .8 + UP) / 12), 75, 420)
-        x = np.arange(e.shape[1]); e = np.ascontiguousarray(np.stack([np.exp(np.interp(x / float(os.environ.get('FORM', 1.03)), x, np.log(z))) for z in e])); y = pw.synthesize(g, e, ap, SR)[:len(a)]
+        if TAPE:
+            import scipy.signal as ss
+            r = 2 ** ((float(TAPE) + sh * .3) / 12); y = ss.resample_poly(np.pad(a, 200), 10000, round(10000 * r))[int(200 / r):][:int(len(a) / r)]; ws = [[w, (b - s0 / SR) / r + s0 / SR, (c - s0 / SR) / r + s0 / SR] for w, b, c in ws]; L = len(y) / SR
+            n = 120; y[:n] *= np.linspace(0, 1, n); y[-n * 4:] *= np.linspace(1, 0, n * 4)
+        else:
+            f, tm = pw.harvest(a, SR, f0_floor=65, f0_ceil=420); e = pw.cheaptrick(a, f, tm, SR); ap = pw.d4c(a, f, tm, SR); q = f > 0; mu = np.exp(np.log(f[q]).mean()); g = f.copy()
+            rr = f[q] / mu; g[q] = np.clip(mu * rr ** ((1 + (sw - 1) * .85) * LIVE * np.where(rr < 1, LOW, 1)) * 2 ** ((sh * .8 + .8 + UP) / 12), 75, 420)
+            x = np.arange(e.shape[1]); e = np.ascontiguousarray(np.stack([np.exp(np.interp(x / float(os.environ.get('FORM', 1.03)), x, np.log(z))) for z in e])); y = pw.synthesize(g, e, ap, SR)[:len(a)]
         y *= .12 / np.sqrt((y[np.abs(y) > .02] ** 2).mean()); sf.write(SEG(sid, k) + '.wav', y, SR, subtype='FLOAT')
         json.dump(dict(text=t, words=[[w, min(L, max(0, b - s0 / SR)), min(L, max(0, c - s0 / SR))] for w, b, c in ws], ph=ph), open(SEG(sid, k) + '.json', 'w'))
 else:

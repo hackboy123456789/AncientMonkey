@@ -82,3 +82,7 @@ Replaces voice D as the candidate. Waiting for the owner's ear.
 
 ### Voice F (owner: "a little bit deeper")
 Voice E, 1.2 semitones lower (middle 137 Hz, was 148) and a slightly longer throat (FORM .985, was 1.03). Swing 4.9 st, same sentence timing. Build: ./voice_F.sh, then VOICEWAV=voice/F/voice.wav audio/make_audio.py. Waiting for the owner's ear.
+
+### Voice G (owner: "something about the voice sounds robotic")
+Likely cause in D, E, F: the WORLD vocoder rebuild used to bend the pitch, plus heavy treble EQ. G has no vocoder. Throat half of own_D + acting half .55 am_fenrir / .45 own (pushed 1.35), generated straight by Kokoro, then resampled about 1.2 semitones down; light EQ.
+Middle 137 Hz, swing 3.6 st (F was 4.9), all words heard, same sentence timing (worst word move .074 s). Build: ./voice_G.sh, then VOICEWAV=voice/G/voice.wav audio/make_audio.py. Waiting for the owner's ear.
