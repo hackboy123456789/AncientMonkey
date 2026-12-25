@@ -54,3 +54,4 @@ Checked: every second frame, every exact cut frame, stillness, loudness, speech 
 ## Agent 3 on the final film: APPROVE (picture 9, sound 7, edit 9)
 - All four draft notes checked and fixed. The new fall out of the mouth is clean.
 - Condition: a person hears the voice once before it is booked. Not booked yet.
+- Owner was asked to hear the voice and OK the booking, and answered "Post". Booked: YouTube Short, Mon Dec 28 2026 17:00 (UTC+2), Buffer post 6b2e50e120526577bb4fb97a. Do not change upload/turtle_ankylosaurus.mp4 before it posts.
