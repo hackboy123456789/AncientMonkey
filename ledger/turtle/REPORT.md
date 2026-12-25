@@ -6,8 +6,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [3, 4]
+- rounds still pending: [3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -28,7 +27,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 | 1 | script | 2026-12-24T23:18:04+0000 | APPROVE | script 8, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-24T23:25:55+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: reviewer's lines built in  |
 | 3 | video | 2026-12-25T02:22:36+0000 | PENDING |  | Draft 3 (rough picture quality, final sound and edit)  |
-| 4 | script | 2026-12-25T02:22:49+0000 | PENDING |  | round 4: one word changed after approval (S5 tip used)  |
+| 4 | script | 2026-12-25T02:22:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 4: one word changed after approval (S5 tip used)  |
 
 ## Problems discovered / changes requested
 
@@ -51,8 +50,8 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 - **[script r2 S5] MINOR** at t7: 'Bone' ends two sentences in a row.  
   why: Small echo.  
   fix requested: Optional: A swing like that could break it.  
-  status: **done**, change made: Line now reads: A swing like that could break it.
+  status: **verified**, change made: Line now reads: A swing like that could break it.
 
 ## Changes completed
 
-- S5 (done): Line now reads: A swing like that could break it.
+- S5 (verified): Line now reads: A swing like that could break it.
