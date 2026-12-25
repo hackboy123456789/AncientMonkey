@@ -49,3 +49,4 @@ Checked: every second frame, every exact cut frame, stillness, loudness, speech 
 ## Full render: looked at every clip before the last review
 - All 37 clips in, 1419 pictures, none missing.
 - Growing shot (t4b): his head went through T. rex's snout, then he jumped from the mouth to the ground in one frame. Now he gets too big, pops out, falls, lands, and changes inside the dust. Clip rendered again.
+- Film built again: 59.125 s, 1080x1920, still frames 0.8 %, -14.4 LUFS, peak -2.8 dBFS, no black, no freeze, clean decode. Sent to Agent 3 as the final file.
