@@ -45,3 +45,7 @@ Checked: every second frame, every exact cut frame, stillness, loudness, speech 
 - V3 caption on T. rex's chin: head higher in the frame.
 - V4 loop start 4.8 dB louder than the end: now 1.0 dB.
 - Bigger faces on the two big payoffs: T. rex's eyes, and the hero wakes up wide-eyed on his name before he gets sleepy again.
+
+## Full render: looked at every clip before the last review
+- All 37 clips in, 1419 pictures, none missing.
+- Growing shot (t4b): his head went through T. rex's snout, then he jumped from the mouth to the ground in one frame. Now he gets too big, pops out, falls, lands, and changes inside the dust. Clip rendered again.
