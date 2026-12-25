@@ -4,7 +4,10 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 ## Final approval status
 
-**APPROVED: publishing allowed**
+**BLOCKED**
+
+- rounds still pending: [5]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -25,6 +28,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | 2 | script | 2026-12-25T11:42:31+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: p4 first line, names forced  |
 | 3 | video | 2026-12-25T15:26:51+0000 | APPROVE | visual 8, audio 7, editing 8 | Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 4 | video | 2026-12-25T18:59:30+0000 | APPROVE | visual 9, audio 7, editing 9 | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
+| 5 | video | 2026-12-25T21:23:34+0000 | PENDING |  | Round 5. Only change since round 4: the owner listened, accepted the voice, and asked for it at 149 Hz (was 141). Same picture frames; captions follow the new word times.  |
 
 ## Problems discovered / changes requested
 
