@@ -86,3 +86,7 @@ Voice E, 1.2 semitones lower (middle 137 Hz, was 148) and a slightly longer thro
 ### Voice G (owner: "something about the voice sounds robotic")
 Likely cause in D, E, F: the WORLD vocoder rebuild used to bend the pitch, plus heavy treble EQ. G has no vocoder. Throat half of own_D + acting half .55 am_fenrir / .45 own (pushed 1.35), generated straight by Kokoro, then resampled about 1.2 semitones down; light EQ.
 Middle 137 Hz, swing 3.6 st (F was 4.9), all words heard, same sentence timing (worst word move .074 s). Build: ./voice_G.sh, then VOICEWAV=voice/G/voice.wav audio/make_audio.py. Waiting for the owner's ear.
+
+### Voice H (owner: "make the voice more like Greg")
+Delivery only, still our own throat mix, no vocoder. Livelier acting half (.6 am_fenrir + .4 am_michael, pushed x2 from the average), line-by-line mood .6, clearer EQ, "pole-vaults" spelled by sound.
+Middle 141 Hz (reference 150, owner wanted deeper), swing 4.0 st (G 3.6, reference 4.6), 1-4 kHz bands -10.6/-12.5 dB (G -12.6/-14.3, reference -8.9/-11.2). Speed still 3.35 words/s against 2.9: locked by the render. Build: ./voice_H.sh, then VOICEWAV=voice/H/voice.wav audio/make_audio.py.

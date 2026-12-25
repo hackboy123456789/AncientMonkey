@@ -30,7 +30,7 @@ if sys.argv[1] == 'say':
         if hit: a = sf.read(rf + '.wav')[0]; ws, s0, ph = json.load(open(rf + '.json')); L = len(a) / SR; a = np.ascontiguousarray(a)
         if not hit:
             t_ = t
-            for a_, b_ in (('Quetzalcoatlus', 'kˈɛtsəlkOˈætləs'), ('mosasaur', 'mˈOzəsˌɔɹ')): t_ = t_.replace(a_, f'[{a_}](/{b_}/)')
+            for a_, b_ in (('Quetzalcoatlus', 'kˈɛtsəlkOˈætləs'), ('mosasaur', 'mˈOzəsˌɔɹ'), ('pole-vaults', 'pˈOl vˌɔlts')): t_ = t_.replace(a_, f'[{a_}](/{b_}/)')
             for r in P(t_, voice=V, speed=sp):
                 ph += r.phonemes; a = np.asarray(r.audio)
                 for q in r.tokens or []:
@@ -38,12 +38,12 @@ if sys.argv[1] == 'say':
                 au.append(a); off += len(a) / SR
             a = np.concatenate(au).astype(float); i = np.where(np.abs(a) > .01)[0]; s0 = max(0, i[0] - 240); a = np.ascontiguousarray(a[s0:i[-1] + 700]); L = len(a) / SR
             if BASE and tries < 3:      # same length as the approved take, so shots and captions stay in time
-                want = sf.info(f'{BASE}/{sid}_{k}.wav').duration * (2 ** ((float(TAPE) + sh * .3) / 12) if TAPE else 1)
+                want = sf.info(f'{BASE}/{sid}_{k}.wav').duration * (2 ** ((float(TAPE) + sh * float(os.environ.get('MOOD', .3))) / 12) if TAPE else 1)
                 if abs(L / want - 1) > .012: J.insert(0, (sid, k, t, sp * L / want, sh, sw, p, tries + 1)); continue
             if RAW: os.makedirs(RAW, exist_ok=True); sf.write(rf + '.wav', a, SR, subtype='FLOAT'); json.dump([[list(map(lambda v: v if isinstance(v, str) else float(v), w)) for w in ws], int(s0), ph], open(rf + '.json', 'w'))
         if TAPE:
             import scipy.signal as ss
-            r = 2 ** ((float(TAPE) + sh * .3) / 12); y = ss.resample_poly(np.pad(a, 200), 10000, round(10000 * r))[int(200 / r):][:int(len(a) / r)]; ws = [[w, (b - s0 / SR) / r + s0 / SR, (c - s0 / SR) / r + s0 / SR] for w, b, c in ws]; L = len(y) / SR
+            r = 2 ** ((float(TAPE) + sh * float(os.environ.get('MOOD', .3))) / 12); y = ss.resample_poly(np.pad(a, 200), 10000, round(10000 * r))[int(200 / r):][:int(len(a) / r)]; ws = [[w, (b - s0 / SR) / r + s0 / SR, (c - s0 / SR) / r + s0 / SR] for w, b, c in ws]; L = len(y) / SR
             n = 120; y[:n] *= np.linspace(0, 1, n); y[-n * 4:] *= np.linspace(1, 0, n * 4)
         else:
             f, tm = pw.harvest(a, SR, f0_floor=65, f0_ceil=420); e = pw.cheaptrick(a, f, tm, SR); ap = pw.d4c(a, f, tm, SR); q = f > 0; mu = np.exp(np.log(f[q]).mean()); g = f.copy()
