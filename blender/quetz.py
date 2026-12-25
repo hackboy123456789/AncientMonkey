@@ -33,7 +33,7 @@ def push(lift=.35):
     return ch, tr, nrm(1, 0, -.35), ('pleat', .035)
 def spread(flap=0.0, sweep=0.0, curl=0.0, bil=.22, fing=1.0):
     E = S0 + nrm(-.22, .96, .10) * SEG['hum']; W = E + nrm(.20, .97, .05) * SEG['fore']; K = W + nrm(.06, 1.0, 0) * SEG['meta']; T = K + nrm(-.42 - sweep / 60, .90, -.02 - curl / 60) * SEG['fing'] * fing; ch = chain(E, W, K, T, Vector((.14, 0, .04)) * fing); tr = []
-    for i, u in enumerate(U): sc = 1 + .055 * math.cos(u * 34) * ss(.05, .2, u) * ss(1, .9, u); o = (HIP - S0) * (1 - u) ** 1.2 + Vector((-.74, 0, 0)) * (4 * u * (1 - u)) ** .8 * sc; tr.append(ch[i] + o * (1 if fing > .5 else ss(UK * 1.1, UK * .5, u) * .6 + .04))
+    for i, u in enumerate(U): sc = 1 + .055 * math.cos(u * 34) * ss(.05, .2, u) * ss(1, .9, u); o = (HIP - S0) * (1 - u) ** 1.2 + Vector((-1.02, 0, 0)) * (4 * u * (1 - u)) ** .8 * sc; tr.append(ch[i] + o * (1 if fing > .5 else ss(UK * 1.1, UK * .5, u) * .6 + .04))
     def bend(ps):
         out = []
         for u, p in zip(U, ps): a = R(flap) * min(1.0, u / .10) * (.8 + .35 * u) + R(curl) * max(0.0, (u - .5) / .5) ** 1.5; out.append(S0 + Matrix.Rotation(a, 3, 'X') @ (p - S0))

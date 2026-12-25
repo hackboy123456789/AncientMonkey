@@ -1,84 +1,90 @@
 from clips_head import *
+from s1 import home, hold, upright
+from s2 import wp
+BIG = ((68, .55, .50), (160, .5, .40), (-10, .45, .40))
+SP = dict(spread=1)
 
 
-# ---------------------------------------------------------------- 5 great belly
-def t5a():
-    stage('noon', clear=2.4); r = goat.Rex(); g = turtle.Anky(); g.setclub(Z, Z); v = View(31, 7, None); fl = daisy('mv_da', r.head, .030); fl.location = (.36, .0, .012); fl.rotation_euler = (0, R(24), 0); v.c.cam.data.dof.focus_object = r.head; DT = pbr('dirt', '#6d4c30', rough=1); [sphere(f'mv_dt{k}', (x, y, z), (q, q * .8, q * .45), DT, r.head, 12) for k, (x, y, z, q) in enumerate(((.30, .03, .010, .020), (.24, -.04, .012, .016), (.18, .02, .036, .014), (.33, -.03, -.004, .012)))]
-    def st(f):
-        k = tk(f, (0, 0), (10, .1), (17, 1, 'b')); X(r, f, 0, .5, 0, s=2.2, hd=-74, p=46, np_=10 - 6 * k, hp=-52 + 8 * k, hy=tk(f, (17, 0), (24, 16)), hr=tk(f, (3, 14), (17, 0)), jaw=tk(f, (0, 14), (8, 6), (22, 4), (28, 16)), lid=tk(f, (0, .6), (8, .7), (17, -.3, 'b'), (24, .5)), cr=tk(f, (10, 22), (20, 20), (24, 4)), ew=tk(f, (14, 1), (18, 1.2, 'b'), (24, 1)), look=tk(f, (22, 0), (27, 22)), al=60, ar=60, legs=(-30, -46)); lock(r.root, r.jaw, (-.10, -.45, .10 + .26 * k), (.17, 0, -.02)); T(g, f, .72, 2.0, 0, hd=200, drop=.40, np_=20, hp=8, lid=1, legs=(0, 0, 0, 0), idle=.4)
-        v(f, tk(f, (0, (.30, -2.30, .48)), (34, (.16, -1.95, .50))), tk(f, (0, (-.02, .0, .40)), (34, (.0, .0, .50))), 33)
-    return st
-def tilt(g, f, r, k=1.0, **q):
-    """Hero facing the lens, lifted on his left side (picture right). r = angle, k = belly width."""
-    T(g, f, 0, .30, 0, hd=-90, r=r, bob=.30 * math.sin(R(max(0, r))) * (1 + .5 * (k - 1)), bs=(1, k, tk(k, (1, 1), (1.5, .90))), **q)
-def snout(r, f, z, x=.62, **q): X(r, f, 0, 0, 0, s=2.0, hd=172, **dict(dict(p=40, np_=34, hp=-66, al=30, ar=30, legs=(-34, -20)), **q)); lock(r.root, r.head, (x, .10, z), (.33, 0, -.02))
-def t5b():
-    stage('noon', clear=2.8); g = turtle.Anky(); g.setclub(Z, Z); r = goat.Rex(); v = View(29, 8, None)
-    def st(f):
-        a = tk(f, (34, 0), (40, 6), (49, 44, 'b'), (69, 40)) + 1.5 * math.sin(f * .9) * (f > 46); w = math.sin(f * .9) * tk(f, (48, 0), (54, 1)); tilt(g, f, a, hr=-.8 * a, ny=0, hy=tk(f, (44, 0), (52, 24)), hp=tk(f, (40, 4), (50, -6)), lid=tk(f, (34, .8), (42, .5), (48, -.6, 'b')), ew=tk(f, (47, 1), (50, 1.12, 'b')), gy=tk(f, (46, 0), (52, 20), (60, -8)), gp=tk(f, (46, 0), (52, 10)), jaw=tk(f, (44, 2), (50, 18, 'b')), brow=tk(f, (44, .2), (49, 1)), ba=-18, legs=(18 * w, -18 * w, -16 * w, 16 * w), tail=16 * w, cap_=.6 * a)
-        snout(r, f, tk(f, (34, .10), (40, .10), (49, .52, 'b'), (69, .48)) + .02 * w, x=tk(f, (34, 1.05), (40, .60), (69, .56)), jaw=tk(f, (34, 4), (50, 4), (56, 20, 'b'), (69, 24)), hr=-8, lid=tk(f, (34, .5), (50, .4), (56, .15)), look=-24, lp=-10)
-        v(f, tk(f, (34, (.62, -3.0, .60)), (69, (.62, -2.6, .34))), tk(f, (34, (.34, 0, .62)), (69, (.34, 0, .66))), 29, shake=.004 * abs(w))
-    return st
-def t5c():
-    stage('noon', clear=2.8); g = turtle.Anky(); g.setclub(Z, Z); r = goat.Rex(); v = View(29, 8, None); pf = [Puff('pa', 22, (.1, 0, 0), 81, .09, .95, '#e4d09c', up=.10), Puff('pb', 26, (.1, 0, 0), 101, .11, 1.25, '#e4d09c', up=.12, seed=4)]; ss_ = Stars('sq', 6, 82, .07, .40, 12)
-    def st(f):
-        J = [hit(f, 81, 1, 12, 1.2), hit(f, 101, 1, 14, 1.1)]; k = pumps(f, 1.0, (75, 1.18), (81, 1.30), (101, 1.62)); a = tk(f, (69, 40), (74, 45), (81, 0, 'in')); tilt(g, f, a, k, hr=-.8 * a, sq=.12 * J[0] + .14 * J[1], hy=tk(f, (74, 0), (84, 16), (92, 16), (100, -14), (113, -6)), hp=tk(f, (69, -6), (80, 12), (84, 0)), lid=tk(f, (69, -.6), (81, .9), (84, -.3, 'b'), (96, .3), (101, .9), (105, .35)), jaw=tk(f, (69, 18), (80, 4), (83, 14, 'b'), (92, 3), (102, 12, 'b'), (110, 3)), brow=tk(f, (69, 1), (84, .8)), ba=tk(f, (69, -18), (84, 4)), legs=(0, 0, 0, 0), tail=10, cap_=22 * (J[0] + J[1]))
-        z = tk(f, (69, .48), (74, .54), (81, .07, 'in')); w = math.sin(f * 1.4) * (f > 86); snout(r, f, z, x=tk(f, (69, .56), (81, .60), (101, .70)), jaw=tk(f, (69, 24), (80, 6), (83, 3)), hr=-8 + 3 * w, lid=tk(f, (80, .1), (82, -.7), (100, -.6)), ew=tk(f, (81, 1), (84, 1.45, 'b'), (98, 1.25), (101, 1.25), (104, 1.6, 'b')), cr=tk(f, (80, 0), (85, 24)), look=0, al=60 + 40 * w, ar=60 - 40 * w, legs=(-34 + 14 * w, -20 - 14 * w)); [p(f) for p in pf]; ss_(f, W(r.head, (.10, -.05, .10)))
-        v(f, tk(f, (69, (.60, -2.65, .40)), (81, (.44, -2.75, .66)), (101, (.38, -3.15, .76), 'out'), (113, (.32, -3.1, .80))), tk(f, (69, (.34, 0, .66)), (81, (.30, 0, .56)), (101, (.24, 0, .55)), (113, (.20, 0, .55))), 28, shake=.026 * abs(J[0]) + .040 * abs(J[1]))
-    return st
-def t5d():
-    stage('noon', clear=3.2); g = turtle.Anky(); g.setclub(Z, Z); v = View(30, 10, None); tg = nametag(); YM = pbr('tape', '#ffd21f', rough=.4); K = pbr('ink', '#2a1a12', rough=.7); tp = empty('mv_tp', (0, .34, 1.0)); ts = [box(f'mv_ts{i}', (.0985, .10, .008), (-.95 + .10 * i + .05, 0, 0), YM, tp) for i in range(19)]; tm = [box(f'mv_tk{i}', (.010, .05 if i % 2 else .075, .010), (-.95 + .10 * i, -.012, .002), K, tp) for i in range(20)]; pf = Puff('pt', 10, (0, -.60, .75), 149, .03, .34, '#ffffff', up=.05, life=9)
-    def st(f):
-        j = hit(f, 149, 1, 10, 1.4); k = 1.62; tilt(g, f, 0, k, np_=tk(f, (113, 8), (140, 14)), sq=.04 * j, hy=tk(f, (113, 0), (122, 18), (134, -18), (146, 0)), hp=tk(f, (113, 0), (138, -4), (150, 30, 'b'), (160, 28)), lid=tk(f, (113, .4), (146, .4), (149, .9), (152, .1, 'b'), (164, .5)), gp=tk(f, (149, 0), (154, 14)), jaw=tk(f, (148, 2), (151, 10, 'b'), (160, 3)), brow=tk(f, (148, .2), (152, 1)), legs=(0, 0, 0, 0), tail=8 * math.sin(f * .3), cap_=16 * j)
-        n = tk(f, (115, 0), (124, 19.5)) - tk(f, (138, 0), (142, 20)); [setattr(o, 'scale', (1 if i < n else Z,) * 3) for L in (ts, tm) for i, o in enumerate(L)]
-        u = tk(f, (143, 0), (149, 1, 'in')); tg.location = Vector((.9, -1.9, 1.9)).lerp(Vector((.0, .16, 1.00)), u); tg.rotation_euler = (R(tk(f, (143, 0), (149, -40))), R(tk(f, (143, 50), (149, -5))), 0); tg.scale = ((1.42 * (1 + .14 * j)) if f >= 143 else Z,) * 3; pf(f)
-        v(f, tk(f, (113, (.10, -1.0, 4.9)), (134, (.0, -1.3, 4.7)), (147, (.05, -2.9, 1.95)), (169, (.0, -2.50, 1.75))), tk(f, (113, (0, .30, .5)), (134, (0, .26, .5)), (147, (0, .1, .74)), (169, (0, .1, .80))), tk(f, (113, 32), (134, 34), (169, 31)), shake=.016 * abs(j))
-    return st
-def t5e():
-    stage('noon', clear=3.0); g = turtle.Anky(); g.setclub(Z, Z); r = goat.Rex(); v = View(27, 9, None); PV = Vector((.92, -.12, .20)); rk = stone('mv_rk', .22); rk.location = (PV.x, PV.y, .02); pv = empty('mv_lev', tuple(PV)); LG = biglog(pv, L=2.0, r=.062); bb = bubble(); sp = Splash('sc', 26, pbr('chip', '#e9c489', rough=.8), tuple(PV), 208, .06, .05, .016, .005, floor=0, life=20); pf = Puff('pr', 18, (1.5, .1, 0), 217, .09, .5, '#e4d09c', up=.12)
-    [setattr(e, 'rotation_euler', (0, 0, R(-90))) for e in LG]
-    def st(f):
-        w = math.sin(f * 1.7) * tk(f, (180, 0), (190, 1), (207, 1.6), (208, 0)); a = tk(f, (169, -20), (180, -19), (190, -9), (207, -2), (208, -2)); bn = tk(f, (180, 0), (207, 15, 'in')); br = f >= 208; t = max(0, f - 208)
-        for e, sd in zip(LG, (1, -1)):
-            if not br: e.rotation_mode = 'XYZ'; e.location = (0, 0, 0); e.rotation_euler = (R(-(a + bn * sd * .9)), 0, R(-90))
-            elif sd > 0: e.location = (.05 * t, -.02 * t, .10 * t - .0075 * t * t); e.rotation_euler = (R(30 * t), R(8 * t), R(-90 + 14 * t))
-            else: e.rotation_euler = (R(tk(f, (208, 12), (212, 20), (216, 9, 'in'))), 0, R(-90)); e.location = (0, 0, tk(f, (208, 0), (214, -.10)))
-        tilt(g, f, .8 * w, 1.62, np_=16, hp=10, hy=-4, lid=1, jaw=2 + 2 * math.sin(f * .28), brow=.1, legs=(0, 0, 0, 0), drop=.36, tail=10, sq=.02 * math.sin(f * .28)); bb(f, W(g.head, (.112, 0, -.008)), .10, 26)
-        y = PV.x + .98; dn = tk(f, (176, 0), (207, 1)); fall = tk(f, (208, 0), (217, 1, 'in')); X(r, f, y + .20 + .1 * fall, .10, 0, s=1.75, hd=176, p=10 + 22 * dn + 40 * fall, np_=8 + 20 * dn, hp=6 - 10 * dn, hr=4 * w, jaw=tk(f, (169, 8), (200, 6), (208, 6), (211, 40, 'b')), lid=tk(f, (169, .4), (185, .8), (207, .95), (209, -.6, 'b')), ew=tk(f, (208, 1), (211, 1.4, 'b')), cr=tk(f, (208, 0), (212, 18)), al=70 + 8 * w, ar=70 - 8 * w, look=-10, legs=(tk(f, (169, 0), (200, -30)), tk(f, (169, 0), (200, 14)))); r.root.location.z -= .06 * dn + .25 * fall; sp(f); pf(f)
-        v(f, tk(f, (169, (.75, -3.7, .85)), (207, (.62, -3.2, .75)), (225, (.62, -3.25, .75))), tk(f, (169, (.62, 0, .66)), (225, (.62, 0, .62))), 27, shake=.006 * abs(w) + .035 * abs(hit(f, 208, 1, 9, 1.4)) + .025 * abs(hit(f, 217, 1, 8, 1.4)))
-    return st
+# ---------------------------------------------------------------- 5 he grows
+def p5a():
+    st, o, fm = home('pink', R0=1.0, bites=((68, .30, .30), (150, .24, .20)), clear=6, seed=12); d = Wing(); m = mosa.Mosa(); nk = props.napkin(m.body); nk.location = (1.10, 0, .04); v = View(32, 7, d.head); eyel((-.7, -1.7, 1.0), 6, (1, .85, .8), .6, (60, 0, -25)); w1 = river.ripples(.35, 1.7, WL + .01, [(.7, .05), (1.0, .03)], '#ffffff', .6, .6, 6); dr = pbr('drool', '#eafcff', rough=.04, spec=1, alpha=.72); D_ = sphere('mv_dro', (0, 0, -9), (.030, .030, .045), dr, None, 20)
+    def step(f):
+        st(f); z, rx, ry = ice.bob(f, .5); o.location.z = z; r = tk(f, (0, .55), (14, 1, 'out')); lk = tk(f, (22, 0), (28, 1), (36, 1), (42, 0)); swim(m, f, .60, 2.95, -1.42 + 1.32 * r + .02 * math.sin(f * .13), hd=-106, p=-24, hp=20, s=1.0, wag=3, jaw=7 + 9 * lk + 3 * math.sin(f * .3), lid=tk(f, (0, .3), (20, .5), (30, .15)), tongue=.35 * lk, gy=-12, gp=tk(f, (0, 6), (20, 20)), ba=14)
+        t0 = tk(f, (24, 0), (32, 1)); wp(d, f, -.22, -.12, z, w=dict(sfold=.0, spread=1 - .55 * t0, glide=0, up=.25 * (1 - t0) * (.5 + .5 * math.sin(f * .5)), down=.55 * t0), hd=-82 + 46 * t0, hy=tk(f, (0, 26), (8, 30), (16, -26), (24, 0), (32, 58)), hp=tk(f, (0, 6), (16, 8), (30, -14)), lid=tk(f, (0, .3), (20, .3), (30, -.4, 'b')), smile=tk(f, (0, .6), (22, .6), (28, 0)), jaw=tk(f, (0, 4), (24, 4), (31, 15)), brow=tk(f, (0, 1), (30, 2.4)), ba=tk(f, (24, 0), (31, -16)), np_=-4, bob=.003 * math.sin(f * 2.3) * (f > 32), gy=20 * t0)
+        q = W(m.jaw, (1.15, .1, -.03)); k = (f - 26) / 14; D_.location = (q.x, q.y, q.z - max(0, k) * .10 - max(0, k - .6) ** 2 * 1.4); D_.scale = (1, 1, 1 + max(0, k) * .6) if f > 26 else (Z,) * 3
+        v(f, tk(f, (0, (.02, -1.95, .42)), (48, (.08, -1.70, .40))), tk(f, (0, (.06, .2, .46)), (48, (.06, .2, .48))), 32)
+    return step
+def p5b():
+    st, o, fm = home('pink', R0=1.5, bites=BIG, clear=6, seed=12); d = Wing(); q = quetz.Quetz(); hd_, hq = hid(d.root), hid(q.root); v = View(30, 0); eyel((-.9, -2.4, 1.6), 14, (1, .85, .8), .9, (62, 0, -20)); s1, s2 = Stars('sa', 11, 57, .05, .55, 10, '#ffe36a', 1), Stars('sb', 13, 77, .07, .95, 10, '#ffe36a', 3); p1, p2 = Puff('p1', 14, (0, 0, .02), 57, .10, .5, '#ffffff', up=.14, life=14), Puff('p2', 18, (0, 0, .02), 77, .14, .95, '#ffffff', up=.2, life=16)
+    def step(f):
+        st(f); z, rx, ry = ice.bob(f, .5); o.location.z = z; a = f < 57; hd_(a); hq(not a); sx = tk(f, (48, 0), (53, .03), (57, .22, 'in')); s_ = pumps(f, .150, (57, .215), (77, .46)); j = hit(f, 57, 1, 10, 1.3) + hit(f, 77, 1, 10, 1.3); hsz = tk(f, (57, 2.1), (70, 1.9), (77, 1.7), (84, 1.25))
+        wp(d, f, 0, 0, z, w=dict(spread=.6, down=.4), hd=-62, sq=-sx + .02 * math.sin(f * 2.6), jaw=tk(f, (48, 6), (56, 18)), lid=tk(f, (48, 0), (56, -.4)), brow=2, ba=-8, ew=1.1, s=1 if a else .01)
+        w_ = tk(f, (57, 1), (74, .0), (77, .8, 'b'), (90, 0)); Q(q, f, 0, 0, z, hd=-52, dz=-.35 * max(0, tk(f, (70, 0), (76, 1), (79, 0, 'b'))), wing=dict(flare=w_ * .9), np_=tk(f, (57, 14), (62, 4), (72, 20), (78, -6, 'b'), (90, 2)), hp=tk(f, (57, -10), (72, 12), (79, -14, 'b'), (90, 14)), hy=tk(f, (64, 0), (70, 18), (76, 0), (88, -10)), jaw=tk(f, (57, 14), (66, 4), (74, 3), (79, 16, 'b'), (90, 5)), lid=tk(f, (57, -.4), (66, .2), (74, .95), (78, -.4, 'b'), (92, .1)), gp=tk(f, (57, 0), (64, 30), (72, 0), (86, 0), (91, 26)), hs=hsz, s=s_ if not a else .01, brow=1.5, ba=-6)
+        s1(f, (0, -.2, .45)); s2(f, (0, -.3, 1.1)); p1(f); p2(f); c = tk(f, (48, .38), (56, .38), (62, .56, 'out'), (76, .60), (86, 1.38, 'out'), (95, 1.55)); D_ = tk(f, (48, 1.45), (56, 1.45), (62, 2.2, 'out'), (76, 2.15), (86, 3.5, 'out'), (95, 3.2)); v(f, (.10, -D_, c - .12), (.09 + .10 * tk(f, (76, 0), (86, 1)), 0, c), 31, shake=.012 * abs(j))
+    return step
+def p5c():
+    st, o, fm = home('pink', R0=1.9, clear=7, seed=13); q = quetz.Quetz(); g = props.Giraffe(); g.root.location = (.68, .15, 0); v = View(33, 0); eyel((0, -2.0, 2.6), 16, (1, .85, .8), .9, (62, 0, 0)); lf = [sphere(f'mv_gl{k}', (0, 0, -9), (.05, .018, .006), pbr('leafg', '#5aa83a', rough=.5), None, 12) for k in range(3)]
+    def step(f):
+        st(f); Q(q, f, -1.02, .12, 0, hd=0, s=.455, np_=tk(f, (95, 12), (105, 5, 'b')), hp=tk(f, (95, 10), (106, 9)), hy=tk(f, (106, 0), (113, -34)), jaw=tk(f, (95, 2), (108, 3), (114, 8)), lid=tk(f, (95, .2), (104, .35), (112, .3)), smile=.6, brow=(1.8, .8), gy=-6, hs=1.15, ba=0)
+        t = tk(f, (100, 0), (106, 1, 'b')); g.root.rotation_euler = (0, 0, R(180 + 4)); g.root.location.z = 0; g.neck.rotation_euler = (0, R(tk(f, (95, 4), (101, 4), (107, -8, 'b'))), R(2 * math.sin(f * .2))); g.head.rotation_euler = (R(4 * math.sin(f * .3)), R(tk(f, (95, 6 + 0), (101, 6), (107, -8, 'b'))), R(12)); pface(g.hd, f, jaw=tk(f, (95, 6 + 5 * math.sin(f * 1.2)), (101, 5), (106, 34, 'b')), lid=tk(f, (95, .5), (101, .4), (106, -.5, 'b')), ew=1 + .25 * t, ba=0, gy=0, cr=0, low=.1)
+        h = W(g.head, (.24, 0, -.10))
+        for k, l in enumerate(lf): d_ = max(0, f - 105 - k); l.location = (h.x - .02 * k - .010 * d_ * (k - 1), h.y - .05, h.z - .02 - .0045 * d_ * d_); l.rotation_euler = (f * .2 * k, .4 * k, f * .1)
+        v(f, tk(f, (95, (-.12, -2.75, 1.86)), (121, (-.10, -2.35, 2.02))), tk(f, (95, (-.12, 0, 1.92)), (121, (-.10, 0, 1.98))), 33)
+    return step
+def p5d():
+    st, o, fm = home('pink', R0=1.9, clear=7, seed=13); q = quetz.Quetz(); vm = props.vending(); e, pl = props.seesaw(); e.scale = (1.0, 1.4, 1.5); v = View(30, 0); eyel((.3, -2.8, 1.8), 16, (1, .85, .8), .9, (62, 0, 10)); pf = Puff('pf', 16, (-.78, -.05, .03), 138, .12, .5, '#ffffff', up=.2, life=15); cans = [cone(f'mv_cn{k}', .030, .030, .11, (0, 0, -9), pbr(f'can{k}', ('#2d6fd2', '#ffc21a', '#2f9c66', '#e5432e')[k], rough=.25, spec=.6), None, 16) for k in range(4)]
+    def step(f):
+        st(f); t = tk(f, (121, 1), (132, 1), (138, -1, 'in')); an = 12.5 * t + (3 * hit(f, 138, 1, 12, 1.0)); pl.rotation_euler = (0, R(an / 1.0), 0); u = Vector((math.cos(R(an)), 0, -math.sin(R(an)))); n = Vector((-u.z, 0, u.x)); pv = Vector((0, 0, .262)); T = lambda x, h: pv + u * x + n * h
+        dr = tk(f, (121, 1.6), (134, .36, 'in'), (138, 0, 'l')) if f < 138 else 0; a = T(-.78, .052); vm.location = (a.x, 0, a.z + dr); vm.rotation_euler = (0, R(an if f >= 134 else 5 * math.sin(f * .4)), 0); vm.scale = (1.12,) * 3
+        fly = tk(f, (138, 0), (144, 1, 'out'), (152, 0, 'in')) * .16; b = T(.62, .05); Q(q, f, b.x + .12, .02, b.z + fly, hd=-140, roll3=None, p=0, s=.36, hs=1.3, wing=dict(flare=tk(f, (136, 0), (142, 1.1, 'b'), (154, .1))), np_=tk(f, (121, 6), (136, 6), (141, -14, 'b'), (152, 0)), hp=tk(f, (121, 10), (134, 16), (142, -10), (154, 6)), hy=tk(f, (121, -14), (136, -14), (146, 44)), ny=tk(f, (121, 0), (146, 14)), jaw=tk(f, (121, 3), (137, 3), (141, 20, 'b'), (154, 6)), lid=tk(f, (121, .35), (136, .3), (141, -.5, 'b'), (154, .1)), brow=2, ba=-8, smile=tk(f, (146, 0), (154, .6)))
+        for k, c in enumerate(cans): d_ = f - 139 - k; c.location = (a.x + .1 + .022 * (k + .4) * d_, -.30 - .012 * d_ * (k % 2 + 1), max(.04, .45 + .055 * d_ - .0042 * d_ * d_)) if d_ > 0 else (0, 0, -9); c.rotation_euler = (d_ * .3, d_ * .25 * (k + 1), 0)
+        pf(f); v(f, tk(f, (121, (.02, -3.9, .95)), (157, (.04, -3.5, .95))), tk(f, (121, (.03, 0, .98)), (138, (.03, 0, .92)), (157, (.06, 0, 1.02))), 31, shake=.016 * abs(hit(f, 138, 1, 10, 1.4)))
+    return step
+def p5e():
+    st, o, fm = home('dusk', R0=1.6, bites=BIG, clear=6, seed=14); q = quetz.Quetz(); v = View(31, 0); eyel((-.9, -2.4, 1.4), 10, (.75, .85, 1), 1.0, (62, 0, -20)); bs = [props.beam(f'bm{sd}', q.head, 5.2, 1.25, k=.42, at=(.22, .16 * sd, .12)) for sd in (1, -1)]; sp = bpy.data.lights.new('lampl', 'SPOT'); sp.energy = 0; sp.spot_size = R(52); sp.spot_blend = .5; sp.color = (1, .86, .52); sp.shadow_soft_size = .1; so = bpy.data.objects.new('lampl', sp); bpy.context.scene.collection.objects.link(so); EXTRA.append((sp, 'energy')); mo, go = props.moth(s=2.0); c, l = props.suitcase(s=1.3); c.location = (.30, -.10, 0); c.rotation_euler = (0, 0, R(12)); bench = None
+    def step(f):
+        st(f); z, rx, ry = ice.bob(f, .4); o.location.z = z; c.location.z = z; k = 0 if f < 170 else (1 if f not in (172, 173, 176) else .1); k *= tk(f, (193, 1), (194, 0, 'h')); Q(q, f, -.52, .15, z, hd=-22, s=.44, np_=tk(f, (157, 0), (168, -8)), nc=tk(f, (157, 0), (168, 26)), hp=tk(f, (157, 6), (168, 44)), jaw=tk(f, (157, 3), (178, 2), (184, 9), (194, 3)), lid=tk(f, (157, .4), (169, .3), (171, .0)), gy=0, gp=0, smile=.2, brow=0, idle=.45, wing=dict(flare=.0), hs=1.25)
+        for b in bs: b.scale = (k or Z,) * 3
+        h = W(q.head, (.25, 0, .10)); t = W(q.head, (3, 0, .1)); so.location = h; so.rotation_euler = (t - h).to_track_quat('-Z', 'Y').to_euler(); sp.energy = 190 * k; a = f * .33; m_ = W(q.head, (1.55, 0, -.25)); go(f, (m_.x + .20 * math.cos(a), m_.y - .25 + .12 * math.sin(a), m_.z + .10 * math.sin(a * 1.7)), a * 57 + 90); mo.scale = (1.9 if f > 172 else Z,) * 3
+        v(f, tk(f, (157, (.10, -3.55, .95)), (203, (.10, -3.15, .92))), tk(f, (157, (.06, 0, 1.08)), (203, (.08, 0, 1.02))), 31)
+    return step
 
 
-# ---------------------------------------------------------------- 6 the hammer
-LATE = 'dusk'; PH = 2.2
-def t6a():
-    stage(LATE, clear=2.8); g = turtle.Anky(); g.setclub(Z, Z); r = goat.Rex(); v = View(28, 9, None); pf = Puff('pt', 7, (0, 0, 0), 33, .022, .12, '#fff4ea', up=.06, life=9)
-    def st(f):
-        kn = [hit(f, a, 1, 6, 1.4) for a in (4, 9, 14)]; X(r, f, -.98, .75, 0, s=1.9, hd=-50, np_=tk(f, (0, 26), (16, 24), (24, 4)) + 8 * sum(kn), hp=tk(f, (0, 24), (16, 22), (24, 6), (36, 10)) + 10 * sum(kn), hy=tk(f, (20, 0), (30, 6), (36, -22), (40, 6)), jaw=tk(f, (0, 3), (34, 4), (40, 22, 'b'), (47, 18)) + 5 * math.sin(f * 1.6) * (f > 38), lid=tk(f, (0, .4), (24, .45), (33, .1), (39, .6)), look=tk(f, (16, 0), (24, 14)), al=30, ar=30, p=6)
-        s_ = tk(f, (18, 0), (25, 1), (33, -1, 'in'), (39, -.7), (47, -.6)); T(g, f, .22, 1.0, 0, hd=70, bs=(1, 1.3, .95), whip=[-8 - 9 * s_, -8 - 11 * s_, -8 - 13 * s_, -6 - 15 * s_, -20 * s_], sq=.05 * sum(kn), ny=tk(f, (0, -58), (18, -58), (26, -50), (40, -60)), hy=tk(f, (0, -62), (18, -64), (27, -50), (40, -74)), hp=tk(f, (0, 8), (18, 4)), lid=tk(f, (0, .55), (16, .2), (22, .7), (31, .5), (36, -.2), (44, .4)), brow=tk(f, (16, .2), (22, -.5), (34, -.4), (38, 1)), ba=tk(f, (16, 0), (22, 18), (34, 16), (39, -14)), jaw=tk(f, (32, 2), (36, 10, 'b'), (46, 3)), legs=(0, 0, 0, 0), cap_=8 * sum(kn)); pf(f, W(g.tip, (-.40, 0, 0)))
-        v(f, tk(f, (0, (.20, -3.3, 1.30)), (20, (.10, -3.2, 1.30)), (47, (.0, -2.9, 1.2))), tk(f, (0, (.05, .3, .85)), (20, (.0, .3, .80)), (47, (-.05, .3, .85))), 27)
-    return st
-def t6b():
-    from s1 import xmat, bonem, glass
-    stage(LATE, clear=2.6); g = turtle.Anky(); g.setclub(.001, Z); v = View(34, 6, None); glass([bpy.data.objects[n] for n in ('ak_tm2', 'ak_tm3', 'ak_tipm')]); BM = bonem(); vb = []; T(g, 0, .20, 1.0, 0, hd=70, bs=(1, 1.3, .95), whip=[6, 6, 4, 2, 0], legs=(0, 0, 0, 0), idle=0); P0 = W(g.hdl, (-.2, 0, 0)); fo = empty('mv_foc', tuple(P0)); v.c.cam.data.dof.focus_object = fo
-    for i in range(7):
-        e = empty(f'mv_vb{i}', (0, 0, 0), g.hdl); limb(e.name + '_m', [(.036, 0, 0), (.022, 0, 0), (0, 0, 0), (-.022, 0, 0), (-.036, 0, 0)], [(.030, .030), (.024, .024), (.018, .018), (.026, .026), (.034, .034)], BM, e, seg=20); [limb(f'{e.name}_f{sd}', [(.0, .010 * sd, .012), (-.040, .020 * sd, .026), (-.095, .018 * sd, .026)], [(.012, .012), (.010, .010), (.004, .004)], BM, e, seg=12) for sd in (1, -1)]; tube(e.name + '_sp', [(0, 0, .01), (-.012, 0, .055)], [.010, .005], BM, e, 10); vb.append(e)
-    for i in range(3): [tube(f'mv_vt{i}{k}', [(-.02 - .055 * k, 0, 0), (-.055 - .055 * k, 0, 0)], [.030 - .003 * i, .036 - .003 * i], BM, g.tl[1 + i], 14) for k in range(3)]
-    sp = [Splash(f'sk{i}', 9, emission('spark_nofog', '#fff0b0', 3), (0, 0, 0), 64 + 3 * i, .012, .018, .005, .0009, floor=0, life=9, seed=i) for i in range(7)]; hm = [bpy.data.objects['ak_hanm']]; glass(hm)
-    def st(f):
-        J = sum(hit(f, 64 + 3 * i, 1, 6, 1.6) for i in range(7)); w = tk(f, (47, 1), (62, 1), (82, 0)); T(g, f, .20, 1.0, 0, hd=70, bs=(1, 1.3, .95), whip=[6 + 3 * w * math.sin(f * .35), 6 + 5 * w * math.sin(f * .35 - .6), 4 + 7 * w * math.sin(f * .35 - 1.2), 2 + 9 * w * math.sin(f * .35 - 1.8), 0], legs=(0, 0, 0, 0), idle=.3, ny=-60, hy=-74, lid=tk(f, (47, .4), (62, .2), (66, -.5, 'b')), gy=-14, brow=1, jaw=tk(f, (60, 3), (68, 14, 'b'))); g.setclub(tk(f, (62, .30), (82, 1.0)), Z)
-        for i, e in enumerate(vb): q = tk(f, (60 + 3 * i, 0), (64 + 3 * i, 1, 'in')); g1 = 1.0 + .75 * (1 - q); e.location = (-.035 - .066 * i * (1 + .16 * (1 - tk(f, (60, 0), (82, 1)))) - .04 * (1 - q), .045 * (1 - q) * math.sin(f * .6 + i * 1.3), .012 * (1 - q) * math.cos(f * .5 + i)); e.rotation_euler = (0, 0, R(26 * (1 - q) * math.sin(f * .5 + i * 1.1))); e.scale = (.92 + .25 * max(0, hit(f, 64 + 3 * i, 1, 6, 1.6)),) * 3; sp[i](f, W(e))
-        v(f, tk(f, (47, off(P0, .0, -1.85, .95)), (66, off(P0, -.05, -1.45, .85)), (93, off(P0, -.05, -1.32, .80))), tk(f, (47, off(P0, .35, 0, .14)), (66, off(P0, .22, 0, .14)), (93, off(P0, .20, 0, .14))), 31, shake=.005 * abs(J))
-    return st
-def t6c():
-    stage(LATE, clear=2.8); g = turtle.Anky(); v = View(29, 9, None); pf = Puff('pt', 18, (0, 0, 0), 121, .07, .5, '#d8b8a0', up=.12)
-    def st(f):
-        J = [hit(f, a, 1, 8, 1.4) for a in (102, 110)]; k = hit(f, 121, 1, 12, 1.2); c = pumps(f, Z, (102, .35), (110, .70), (117, 1.18)); s_ = tk(f, (93, .5), (104, .2), (118, .3)); T(g, f, .22, 1.15, 0, hd=70, bs=(1, 1.3, .95), whip=[6, 6, 4, 2, 0], tz=tk(f, (93, -8), (117, -6), (121, 16, 'in'), (126, 13)), ny=tk(f, (93, -50), (108, -60)), hy=tk(f, (93, -64), (104, -74), (131, -76)), hp=tk(f, (93, 4), (104, 10)), lid=tk(f, (93, .4), (101, .3), (103, -.5, 'b'), (113, -.2), (118, -.7, 'b')), ew=tk(f, (117, 1), (120, 1.15, 'b')), jaw=tk(f, (100, 3), (104, 14, 'b'), (112, 6), (119, 24, 'b')), brow=1, ba=-10, gy=-16, sq=.03 * k, legs=(0, 0, 0, 0), cap_=10 * k + 8 * sum(J)); g.setclub(1, c); p = W(g.club, (-.12, 0, 0)); pf(f, (p.x, p.y, .02))
-        v(f, tk(f, (93, (-.10, -2.5, 1.30)), (131, (.0, -2.75, 1.42))), tk(f, (93, (-.02, 0, .52)), (131, (.10, 0, .56))), 28, shake=.012 * abs(sum(J)) + .045 * abs(k))
-    return st
-def t6d():
-    stage(LATE, clear=2.6); g = turtle.Anky(); v = View(34, 6, g.head); pl = turtle.pillow('mv_pil', 4.4); T(g, 0, 0, .55, 0, hd=-62, bs=(1, 1.3, .95), drop=.40, np_=26, hp=2, legs=(0, 0, 0, 0), idle=0); q = W(g.head, (.02, 0, -.075)); pl.location = (q.x, q.y, 0); pf = Puff('pp', 12, (q.x, q.y - .1, .12), 163, .06, .45, '#fff4ea', up=.12, life=12); H = q.copy()
-    def st(f):
-        yw = tk(f, (138, 0), (146, 1), (154, 1), (160, 0)); dn = tk(f, (155, 0), (163, 1, 'in')); j = hit(f, 163, 1, 11, 1.2); T(g, f, 0, .55, 0, hd=-62, bs=(1, 1.3, .95), drop=.40 * dn, np_=tk(f, (131, 2), (146, -10), (155, -6), (163, 26, 'in')), hp=tk(f, (131, 4), (146, -14), (156, -4), (163, 2, 'in')), hy=tk(f, (131, -20), (140, 0), (176, 6)), hr=tk(f, (164, 0), (176, 8)), jaw=3 + 30 * yw + 4 * j, tongue=.3 * yw, lid=(tk(f, (131, -.1), (138, .4), (146, .95), (154, .8), (158, .55), (164, 1)), tk(f, (131, -.1), (138, .4), (146, .95), (154, .8), (160, .55), (170, 1))), brow=.3 + .5 * yw, ba=-10, whip=[-20 - 4 * math.sin(f * .3), -24, -26, -24, 0], tz=12, legs=(0, 0, 0, 0), sq=.03 * j, cap_=14 * j - 10 * yw); pl.rotation_euler = (0, 0, R(28)); pl.scale = (3.5 * (1 + .06 * j), 3.5 * (1 + .06 * j), PH * (1 - .10 * dn + .10 * j)); pf(f)
-        v(f, tk(f, (131, (.62, -2.45, .90)), (154, (.55, -2.10, .86)), (180, (.48, -2.05, .62))), tk(f, (131, (.20, 0, .80)), (154, (.22, 0, .82)), (165, (.22, 0, .50)), (180, (.22, 0, .50))), 33, shake=.014 * abs(j))
-    return st
+# ---------------------------------------------------------------- 6 the vault
+TINY = ((60, .5, .46), (170, .5, .44), (-50, .5, .44))
+def stormlight(): eyel((-1.2, -2.6, 1.3), 13, (.75, .87, 1), 1.0, (62, 0, -25)); return eyel((1.3, 1.6, 1.5), 26, (1, .62, .40), .8, (-60, 0, 140))
+def p6a():
+    st, o, fm = home('dusk', R0=1.6, bites=BIG, clear=6, seed=15); o2 = ice.slab('floe2', 1.02, TINY, 2); sw = swap((o, 0), (o2, 9)); q = quetz.Quetz(); m = mosa.Mosa(); v = View(31, 0); stormlight(); cr, dr = crumbs('cr', 34, (.7, -.55, .02), 9, .075, .04, .036), drops('dr', 60, (.7, -.6, 0), 8, .10, .05, .022, 28); w1 = river.ripples(0, 0, WL + .012, [(.40, .04), (.62, .03)], '#dff4ff', .6, .6, 6)
+    def step(f):
+        st(f); z, rx, ry = ice.bob(f, .6); j = hit(f, 9, 1, 14, .9); z += .03 * j; sw(f, z, 0, 2.5 * j); fm.scale = (.62, .62, 1) if f > 9 else (1, 1, 1); b = tk(f, (0, 1), (5, 1), (9, 0, 'in')); sk = tk(f, (9, 0), (20, 1, 'in'))
+        if f < 22: swim(m, f, 1.02, -.62 - .30 * 0, -.70 + .55 * tk(f, (0, .5), (5, 1), (9, .85)) - 1.6 * sk, hd=158, p=-26 + 20 * sk, s=.92, wag=3, jaw=34 * b, hp=-16 * b, lid=.1, ba=22); m.root.location = m.root.location + Vector((1.45, -.55, -.55))
+        else: a = R(200 - (f - 22) * 6.2); swim(m, f, 1.75 * math.cos(a), 1.65 * math.sin(a) + .1, -.40, hd=math.degrees(a) - 90, s=.62, wag=16, sp=.4, lid=.1, ba=22, jaw=3)
+        w1.location = (m.root.location.x, m.root.location.y, WL + .012)
+        s_ = tk(f, (8, 0), (15, 1, 'b')); lk = tk(f, (21, 0), (27, 1), (34, 1), (40, -1), (50, -1)); Q(q, f, 0, .05, z + .12 * abs(math.sin(math.pi * tk(f, (9, 0), (16, 1, 'l')))), hd=-62, s=.40, p=0, wing=dict(flare=.9 * s_, stepA=0), np_=tk(f, (0, 20), (9, 18), (16, -10, 'b'), (40, 0)), ny=22 * lk, hy=34 * lk, hp=tk(f, (0, 26), (12, 0), (20, 16), (40, 22)), jaw=tk(f, (0, 3), (10, 22, 'b'), (24, 5), (44, 8)), lid=tk(f, (0, .4), (10, -.5, 'b'), (40, -.2)), brow=2.2, ba=-14, hs=1.3); cr(f); dr(f)
+        v(f, tk(f, (0, (.10, -3.7, 1.15)), (58, (.0, -3.25, 1.02))), tk(f, (0, (.08, 0, .92)), (58, (.06, 0, .94))), 31, shake=.020 * abs(j))
+    return step
+def p6b():
+    st, o, fm = home('dusk', R0=1.02, bites=TINY, clear=6, seed=15); q = quetz.Quetz(); m = mosa.Mosa(); v = View(34, 0); stormlight(); w1 = river.ripples(.15, 1.45, WL + .02, [(.35, .05), (.55, .04), (.8, .03)], '#dff4ff', .7, .5, 6); fg = sphere('mv_bulge', (0, 0, -9), (.75, .55, .22), None, None, 50); fg.data.materials.clear(); fg.data.materials.append(bpy.data.objects['terrain_sea'].data.materials[0])
+    def step(f):
+        st(f); z, rx, ry = ice.bob(f, .3); o.location.z = z; c = tk(f, (58, 0), (76, .55), (84, 1, 'b')); tr = .010 * math.sin(f * 2.7) * tk(f, (88, 0), (108, 1)); Q(q, f, 0, .05, z + tr * .3, hd=-58, s=.40, dz=-.62 * c, p=10 * c, wing=dict(flare=tk(f, (58, .9), (72, .4), (82, 0)), stepA=.35 * c), hip=(24 * c, 24 * c), knee=(-44 * c, -44 * c), np_=tk(f, (58, 0), (84, 26, 'b'), (108, 30)), nc=-8 * c, hp=tk(f, (58, 14), (84, -22), (108, -24)), hy=tk(f, (60, -18), (70, 14), (82, 0)), ny=0, jaw=tk(f, (58, 6), (84, 3), (90, 2)), lid=tk(f, (58, -.1), (82, .1), (92, .42)), low=tk(f, (84, .1), (92, .55)), ba=tk(f, (58, -10), (90, 24)), brow=tk(f, (58, 1.5), (90, -.6)), gy=tk(f, (84, 0), (94, 0)), hs=1.3, idle=.35, tie=3 * math.sin(f * .5)); swim(m, f, 0, 0, -30)
+        b = tk(f, (94, 0), (111, 1, 'in')); fg.location = (.15, 1.25, WL - .22 + .20 * b); w1.scale = ((.6 + b),) * 3
+        v(f, tk(f, (58, (.30, -3.1, .72)), (84, (.42, -2.35, .62)), (111, (.52, -1.85, .72))), tk(f, (58, (.10, 0, .80)), (84, (.18, 0, .72)), (111, (.25, 0, .76))), 33, shake=.002 * tk(f, (98, 0), (111, 1)))
+    return step
+def p6c():
+    st, o, fm = home('dusk', R0=1.02, bites=TINY, clear=6, seed=15); q = quetz.Quetz(); m = mosa.Mosa(); v = View(27, 0); stormlight(); d1, d2 = drops('d1', 90, (0, .25, 0), 113, .135, .055, .028, 34), drops('d2', 60, (0, .1, .3), 121, .10, .06, .022, 24, 5); cr = crumbs('cr', 40, (0, .2, .02), 113, .12, .055, .045, 32); pf = Puff('mist', 26, (0, .25, 0), 113, .32, 1.1, '#dcebf5', up=1.2, life=26)
+    def step(f):
+        st(f); br = f >= 113; z = 0 if not br else -tk(f, (113, 0), (124, .6)); o.location = (0, 0, z); o.rotation_euler = (R(tk(f, (113, 0), (124, 30))), R(tk(f, (113, 0), (124, -18))), 0); j = hit(f, 113, 1, 14, 1.3) + hit(f, 122, .8, 10, 1.6)
+        u = tk(f, (111, 0), (113, .05), (120, 1, 'out')); hz = tk(f, (113, 0), (124, 1.55, 'out'), (146, 2.05)); w = tk(f, (120, 0), (128, 1), ); wu = tk(f, (124, 0), (132, 1), (142, 0)); Q(q, f, .10 * hz, .05 - .12 * hz, hz, hd=-62, s=.40, dz=-.62 * (1 - u), p=tk(f, (111, 10), (120, -26), (146, -10)), wing=dict(push=u * (1 - w), up=w * wu, spread=w * (1 - wu), stepA=.35 * (1 - u)), hip=tk(f, (111, 24), (122, 62)), knee=tk(f, (111, -44), (122, -24)), np_=tk(f, (111, 30), (120, 22), (146, 34)), hp=tk(f, (111, -24), (120, -30)), jaw=tk(f, (111, 2), (118, 18), (140, 10)), lid=tk(f, (111, .42), (117, -.3), (140, 0)), ba=18, brow=1, hs=1.25, idle=.5)
+        mz = tk(f, (111, -2.6), (122, -.15, 'out'), (128, -.05), (146, -2.2, 'in')); ja = tk(f, (111, 44), (119, 46), (122, 2, 'in'), (146, 5)); swim(m, f, .02, .30, mz - 1.15, rot=(0, -86, -90), s=.92, wag=5, jaw=ja, hp=-.5 * ja, lid=.05, ba=24, gy=0)
+        d1(f); d2(f); cr(f); pf(f); v(f, tk(f, (111, (.35, -3.3, .16)), (124, (.42, -3.5, .20)), (146, (.42, -3.6, .35))), tk(f, (111, (.06, 0, .85)), (120, (.05, 0, 1.55, )), (146, (.06, 0, 1.85))), 26, shake=.022 * abs(j))
+    return step
+def p6d():
+    st, o, fm = home('dusk', R0=.9, bites=TINY, clear=6, seed=15); o.location.z = -9; q = quetz.Quetz(); m = mosa.Mosa(); v = View(27, 0); eyel((-1.0, -1.6, 4.2), 40, (.8, .9, 1), 1.2, (35, 0, -25)); eyel((1.6, 1.2, 3.0), 40, (1, .62, .40), .8, (-60, 0, 140)); g = random.Random(7); dm = pbr('drop', '#e8fbff', rough=.05, spec=1); dr = [(sphere(f'fx_dq{i}', (0, 0, -9), (1, 1, 1), dm, None, 10), g.uniform(-1.3, 1.3), g.uniform(-1.0, 1.4), g.uniform(-.3, 2.6), g.uniform(.008, .030), g.uniform(.5, 1.3)) for i in range(110)]; w1 = [river.ripples(0, .3, WL + .012 + .003 * k, [(.5, .06), (.75, .04)], '#eaf8ff', .8, 1, 20 + k) for k in range(3)]
+    def step(f):
+        st(f); u = (f - 146) / 41
+        for k, w in enumerate(w1): w.scale = (.8 + ((f * .02 + k / 3) % 1) * 2.4,) * 3
+        for o_, x, y, z0, r, vv in dr: o_.location = (x, y, z0 + .022 * vv * (f - 146) - .00050 * (f - 146) ** 2); o_.scale = (r,) * 3
+        b = math.sin((f - 146) * .17); wu, wd = max(0, b), max(0, -b); z = 1.0 + 1.25 * u; Q(q, f, .05, .1 - .25 * u, z, hd=-86 + 20 * math.sin(f * .05), p=-34, s=.36, hs=1.3, wing=dict(up=wu * .8, down=wd * .8, spread=1 - .8 * wu - .8 * wd), np_=30, hp=-16 + 6 * math.sin(f * .2), hip=66, knee=-26, jaw=tk(f, (146, 16), (166, 4), (176, 14)), lid=tk(f, (146, -.4), (164, -.1), (172, .95), (178, .1)), smile=tk(f, (164, 0), (178, .7)), ba=tk(f, (146, -10), (176, 0)), brow=2, gp=tk(f, (146, 20), (166, 0)), hy=tk(f, (146, 20), (164, -10)))
+        swim(m, f, .05, .42, -1.30 - 1.0 * u, rot=(0, -84, -90 + 16 * u), s=.80, wag=6, jaw=tk(f, (146, 5), (152, 30), (158, 3, 'in'), (166, 26), (172, 3, 'in')), lid=.05, ba=24)
+        v(f, tk(f, (146, (.30, -2.0, 3.75)), (187, (.12, -1.75, 4.05))), tk(f, (146, (.05, .15, 1.00)), (187, (.03, .0, 2.0))), 25, roll=tk(f, (146, -5), (187, 4)))
+    return step

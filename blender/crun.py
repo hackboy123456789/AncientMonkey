@@ -7,8 +7,6 @@ _, shot, f0, f1 = next(c for c in clips.CL if c[0] == cid); sc = reset(1, smp); 
 anim.ARC[:] = [clips.ARCS.get(cid, 0.0), (f0 + f1) / 2]; anim.ZOOM[:] = list(clips.ZOOMS.get(cid, (1.0, 1.0, 0.0, 0.0))) + [f0, f1]; step = getattr(clips, cid)(); N = f1 - f0; ps = pas.Pas(cid, f0, f1)
 if ps.on:
     bpy.data.objects['cam'].data.clip_start = .02; anim.PASS[0] = ps
-    if ps.kind == 'mouth': bpy.data.objects['cam'].data.clip_start = .004; ps.eye = clips.EYE[0]; ps.ax = Vector((1, 0, .10)).normalized(); ps.r = .10
-    if ps.kind == 'eye': bpy.data.objects['cam'].data.clip_start = .004; ps.eye = clips.EYE[0]; ps.ax = Vector((math.cos(R(50)), math.sin(R(50)) * clips.EYE[1], .03)).normalized(); ps.r = clips.EYE[2]
     step(f1 - 1 if ps.out else f0); ps.place(f1 - 1 if ps.out else f0, anim.CAMNOW)                        # fixes the covering spot
 def full(f): step(f); ps.place(f, anim.CAMNOW)
 anim.bake(N, lambda f: full(f + f0)); jungle2.fogify(); EX = sc.view_settings.exposure

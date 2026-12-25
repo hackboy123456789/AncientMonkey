@@ -2,7 +2,7 @@
 import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy, math, random
 from rcore import *
-import river, jungle2, anim, sculpt, penguin, pact, mosa, quetz, ice
+import river, jungle2, anim, sculpt, penguin, pact, mosa, quetz, ice, props
 from look2 import C3, mix, ss, vmat, raw
 a_ = sys.argv[sys.argv.index('--') + 1:]; shot = a_[0]; res = float(a_[1]); smp = int(a_[2])
 sc = reset(1, smp); sc.render.resolution_x, sc.render.resolution_y = int(1080 * res), int(1920 * res)
@@ -27,4 +27,10 @@ def i3():
     tall(); st = ice.under(); st(5); o = ice.slab('fl', .62, ((35, .22, .20),), 1, th=.3); o.location.z = 2.28; d = mosa.Mosa(); mosa.swim(d, 5, x=.1, y=.9, z=.9, s=.45, hd=-140, p=-18, wag=16, jaw=14); cam((.0, -3.4, .3), (0, 0, 1.0), 28)
 def i4():
     tall(); ice.heaven(); d = quetz.Quetz(); quetz.Q(d, 5, z=0, s=.4, hd=-78, p=-4, r=6, wing=dict(glide=1), np_=44, hp=-28, hip=72, knee=-20, jaw=6, smile=.6); cam((.2, -4.4, .75), (.0, 0, 1.1), 30)
+def r1():
+    tall(); ice.sea('ice')(5); ice.slab('fl', 1.2, (), 1); d = penguin.Penguin(); x = props.XRay(d); pact.P(d, 5, x=-.25, hd=-70, fl=30); x.show(True); x.hollow([1, 1, 0, 1, 0]); e, l = props.suitcase(); e.location = (.12, -.15, 0); e.rotation_euler = (0, 0, .2); l.rotation_euler = (R(10), 0, 0); t = props.ticket(s=1.6); t.location = (.12, -.2, .35); r, tg = props.ring(s=1.2); r.location = (.12, -.1, .55); r.rotation_euler = (0, 0, .9); tg.rotation_euler = (0, 0, -.9); cam((0, -1.9, .42), (0, 0, .35), 34)
+def r2():
+    tall(); ice.sea('pink')(5); ice.slab('fl', 1.9, (), 1); g = props.Giraffe(); g.root.location = (-.55, .6, 0); g.root.rotation_euler = (0, 0, R(-50)); pact.pface(g.hd, 5, jaw=22, lid=0); v = props.vending(); v.location = (.55, .1, 0); s, p = props.seesaw(); s.location = (0, -.6, 0); s.scale = (.6,) * 3; p.rotation_euler = (0, .16, 0); m, go = props.moth(s=1.6); go(5, (.5, -.8, 1.4), 30); props.juice(None, (-.2, -1.2, 0), 1.6); q = props.sleepmask(None, (.3, -1.2, .2), 1.6, (0, 0, R(-90))); cam((0, -5.2, 1.3), (0, 0, 1.15), 36)
+def r3():
+    tall(); ice.under()(5); o = ice.slab('fl', .62, (), 1, th=.3); o.location.z = 2.28; d = mosa.Mosa(); props.napkin(d.body).location = (1.05, 0, .05); mosa.swim(d, 5, x=1.6, y=2.2, z=1.0, s=.62, hd=180, p=0, wag=6, jaw=10); b = props.bus(); b.scale = (.62,) * 3; b.location = (-.2, 4.2, -.9); b.rotation_euler = (0, 0, math.pi); cam((.0, -6.0, .6), (0, 0, .7), 26)
 globals()[shot](); jungle2.fogify(); sc.render.filepath = os.path.join(HERE, f'../look/{shot}.png'); bpy.ops.render.render(write_still=True)
