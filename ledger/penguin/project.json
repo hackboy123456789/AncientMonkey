@@ -30,8 +30,16 @@
    "stage": "script",
    "opened": "2026-12-25T11:42:31+0000",
    "note": "round 2: p4 first line, names forced",
-   "status": "PENDING",
-   "script_sha": "5d8ac84e0f53b81bfbacb1c7fc104b9343ec2a24e329dda17661d4178d075d63"
+   "status": "APPROVE",
+   "script_sha": "5d8ac84e0f53b81bfbacb1c7fc104b9343ec2a24e329dda17661d4178d075d63",
+   "closed": "2026-12-25T12:22:23+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "S4: 'But floating isn't flying. So, real wings!' completes the problem chain, and the ring joke still lands right after. S1: both names are forced, and the speech-to-text check confirms them. S3: the 'ICE: NOT IN THE FOSSILS' badge is a good wink, and it is accurate. S2 is kept by choice, which is valid since it's framed as a goal. ~58.9 s, 176 words. Facts correct. Ready for render.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -44,7 +52,7 @@
    "fix": "Confirm: KET-sul-koh-AT-lus, MOH-zuh-sor. Force overrides if either differs.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "forced dictionary sounds, speech model hears both names"
   },
   {
@@ -68,7 +76,7 @@
    "fix": "none required. Optional wink badge.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "wink badge added"
   },
   {
@@ -80,7 +88,7 @@
    "fix": "Optional: 'But floating isn't flying. So, real wings.'",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "new first line in p4"
   }
  ]
