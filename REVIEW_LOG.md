@@ -24,3 +24,17 @@ Checked: every second frame, every exact cut frame, stillness, loudness, speech 
 | T. rex hop: hurt shin not visible | Seen from the side, near leg up, big red lump that swells three times |
 | Lump never showed at all: its size was applied twice | Size fixed, checked in pictures |
 | Tail duel hard to read | Bodies lean into each hit, club rests a beat on impact |
+
+## Round 3: movement (every second frame, 709 pairs)
+- Still frames 0.7 % (was 6.6 %, limit 3.5 %). No clip holds longer than one tenth of a second. PASS.
+- Dust still a bit thick on small puffs: thinner.
+
+## Round 4: sound and captions on the finished picture
+- Speech model hears every script word in the full mix, "Ankylosaurus" checked alone too. -14.4 LUFS, peak -2.6 dBFS. PASS.
+- Caption lay over his face at "Try one" and "Great Belly": both shots moved up.
+- Three badge icons were yellow on yellow: new icons.
+
+## Round 5: watched from start to end like a new viewer
+- Story reads without sound: nap, bitten, three tries on the score card, armor, size, width, club, shin, neighbor, back into the "cave".
+- Loop: the last word "because..." runs into "This turtle just wants a nap", same cave, same yawn.
+- No black, no freeze, clean decode. Draft 3 goes to Agent 3.

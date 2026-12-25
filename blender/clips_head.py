@@ -28,7 +28,7 @@ def smoke(col):
     nm = 'smoke' + col + '_nofog'; m = bpy.data.materials.get(nm)
     if m: return m
     m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; lw, iv, pw, ml, df, tr, mx, ou = [N('ShaderNode' + k) for k in ('LayerWeight', 'Math', 'Math', 'Math', 'BsdfDiffuse', 'BsdfTransparent', 'MixShader', 'OutputMaterial')]
-    lw.inputs[0].default_value = .5; iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw.operation = 'POWER'; pw.inputs[1].default_value = 1.5; ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .95; df.inputs[0].default_value = lin(col)
+    lw.inputs[0].default_value = .5; iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw.operation = 'POWER'; pw.inputs[1].default_value = 1.5; ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .78; df.inputs[0].default_value = lin(col)
     L(lw.outputs['Facing'], iv.inputs[1]); L(iv.outputs[0], pw.inputs[0]); L(pw.outputs[0], ml.inputs[0]); L(ml.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(df.outputs[0], mx.inputs[2]); L(mx.outputs[0], ou.inputs[0]); m.surface_render_method = 'BLENDED'; m.use_backface_culling = True; return m
 class Puff:
     """Cartoon dust: soft clouds that pop out and shrink."""
