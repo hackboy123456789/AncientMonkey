@@ -7,10 +7,10 @@ S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.
  'p1_ice': [("This penguin is dressed for first class.", 1.02, .8, 1.5, .18), ("One problem.", .96, -.4, 1.4, .14), ("He can't fly.", .94, -1.0, 1.4, .40), ("And somebody is eating the ice.", .86, -1.8, 1.3, .30)],
  'p2_mosa': [("That's a mosasaur.", .90, -1.6, 1.35, .14), ("As long as a bus.", .98, -.4, 1.4, .24), ("So he has to become the biggest thing that ever flew.", 1.10, 1.0, 1.55, .16), ("Before he runs out of ice.", .96, -1.0, 1.4, .30)],
  'p3_bones': [("First, his bones.", 1.06, .4, 1.5, .10), ("Penguin bones are solid.", 1.06, -.2, 1.4, .10), ("Great for sinking.", .94, -1.0, 1.45, .36), ("So he grows hollow bones.", 1.10, 1.2, 1.55, .20), ("Now he's a balloon in a tuxedo.", .98, .4, 1.5, .38)],
- 'p4_ring': [("Next, real wings.", 1.08, .6, 1.5, .10), ("The whole wing hangs from one finger.", 1.08, .2, 1.45, .16), ("His ring finger!", 1.04, 1.8, 1.55, .30), ("Now nobody can afford to marry him.", .96, -.4, 1.45, .38)],
+ 'p4_ring': [("But floating isn't flying.", 1.02, -.6, 1.45, .14), ("So, real wings!", 1.08, 1.0, 1.55, .10), ("The whole wing hangs from one finger.", 1.08, .2, 1.45, .16), ("His ring finger!", 1.04, 1.8, 1.55, .30), ("Now nobody can afford to marry him.", .96, -.4, 1.45, .38)],
  'p5_grow': [("But a snack with wings, is still a snack.", 1.08, -.4, 1.45, .14), ("So he grows.", 1.0, .6, 1.5, .16), ("And grows.", .94, 1.2, 1.5, .20), ("Tall as a giraffe.", 1.02, 1.4, 1.55, .14), ("Lighter than a vending machine!", 1.10, .8, 1.55, .20), ("Now he's a street lamp with a beak.", .96, -.4, 1.4, .34)],
  'p6_vault': [("One bite of ice left.", .90, -1.6, 1.3, .16), ("No runway.", .88, -1.8, 1.3, .24), ("So he gets down on his hands,", .92, -.8, 1.35, .60), ("and pole-vaults into the sky!", 1.18, 2.0, 1.6, .26), ("Many scientists think that's how.", 1.04, -.2, 1.45, .20)],
- 'p7_hello': [("The mosasaur gets the suitcase.", 1.02, -.6, 1.45, .30), ("Hello, Quetzalcoatlus!", 1.0, 1.6, 1.55, .50), ("Ten meters of wing.", .98, .4, 1.45, .14), ("And not even a dinosaur.", 1.06, -.2, 1.5, .24)],
+ 'p7_hello': [("The mosasaur gets the suitcase.", 1.02, -.6, 1.45, .30), ("Hello, Quetzalcoatlus!", .92, 1.6, 1.55, .50), ("Ten meters of wing.", .98, .4, 1.45, .14), ("And not even a dinosaur.", 1.06, -.2, 1.5, .24)],
  'p8_land': [("First class, at last.", .92, .2, 1.4, .60), ("There's just one thing nobody taught him.", 1.0, -.4, 1.45, .22), ("Landing.", .84, -1.8, 1.3, 1.90), ("Next passenger, please.", 1.0, .8, 1.5, .10)],
 }
 A = [(sid, k, *r) for sid, rs in S.items() for k, r in enumerate(rs)]
@@ -23,7 +23,9 @@ if sys.argv[1] == 'say':
     torch.set_num_threads(1); P = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'); V = torch.load('voicetest/own_A.pt', weights_only=True); os.makedirs('voice/seg', exist_ok=True)
     for sid, k, t, sp, sh, sw, p in A[int(sys.argv[2])::int(sys.argv[3])]:
         au, ws, off, ph = [], [], 0., ''
-        for r in P(t, voice=V, speed=sp):
+        t_ = t
+        for a_, b_ in (('Quetzalcoatlus', 'kˈɛtsəlkOˈætləs'), ('mosasaur', 'mˈOzəsˌɔɹ')): t_ = t_.replace(a_, f'[{a_}](/{b_}/)')
+        for r in P(t_, voice=V, speed=sp):
             ph += r.phonemes; a = np.asarray(r.audio)
             for q in r.tokens or []:
                 if q.start_ts is not None and any(c.isalnum() for c in q.text): ws.append([q.text, off + q.start_ts, off + (q.end_ts or q.start_ts + .2)])
