@@ -101,3 +101,7 @@ Voice H played a little higher: middle 149.2 Hz, swing 4.1 st. Same words, same 
 Causes in H and I: the per-line mood shift moved pitch and throat together, and the voice pack holds a slightly different throat for each line length (likeness .89 for short lines). K: throat locked to the first line's row, no mood shift, five acting takes per sentence and the one nearest 154 Hz kept.
 Middle pitch between lines spreads .47 st (I: 1.65). Voice fingerprint of scenes 2-8 against scene 1: mean .936, worst .913 (I: .916 / .873). Middle 150.5 Hz, swing 4.2 st, all words heard. Build: ./voice_K.sh. Waiting for the owner's ear, then Agent 3.
 Final build: AAC at 256k made one false spike (+2.4 dBFS at 19.1 s); 320k is clean (peak -3.5). mkprev.sh now uses 320k.
+
+### Voice Q (owner: "try smth more like Greg")
+New engine: Qwen3-TTS 1.7B VoiceDesign (Apache-2.0, runs here on CPU, about 5.5 s of work per second of speech; /home/user/qvenv). Voices are made from a written description only, no reference audio goes in. voice/design.py holds the descriptions.
+Six tries; G is nearest in delivery: middle 155 Hz raw (reference 150), swing 3.8 to 4.0 st, bands after a light EQ within 1 dB of the reference, loudness spread 5.6 dB (6.5). 17.3 s for the first 43 words, the locked timeline gives 13.4 s, so this Short needs tighter pauses and quicker lines. Waiting for the owner's ear.
