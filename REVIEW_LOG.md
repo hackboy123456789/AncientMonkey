@@ -100,3 +100,4 @@ Voice H played a little higher: middle 149.2 Hz, swing 4.1 st. Same words, same 
 ### Voice K (owner: "the voice gets deeper and lighter sometimes, keep it the same as it is in the start")
 Causes in H and I: the per-line mood shift moved pitch and throat together, and the voice pack holds a slightly different throat for each line length (likeness .89 for short lines). K: throat locked to the first line's row, no mood shift, five acting takes per sentence and the one nearest 154 Hz kept.
 Middle pitch between lines spreads .47 st (I: 1.65). Voice fingerprint of scenes 2-8 against scene 1: mean .936, worst .913 (I: .916 / .873). Middle 150.5 Hz, swing 4.2 st, all words heard. Build: ./voice_K.sh. Waiting for the owner's ear, then Agent 3.
+Final build: AAC at 256k made one false spike (+2.4 dBFS at 19.1 s); 320k is clean (peak -3.5). mkprev.sh now uses 320k.
