@@ -5,7 +5,7 @@
  "created": "2026-12-24T23:18:04+0000",
  "script_file": "/home/user/turtle1/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/turtle-render/upload/turtle_draft3.mp4": "/home/user/turtle1/upload/turtle_draft3.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/turtle-render/upload/turtle_ankylosaurus.mp4": "/home/user/turtle1/upload/turtle_ankylosaurus.mp4"
  },
  "titles": [
   "Could a Turtle Become an Ankylosaurus? 🐢"
@@ -77,6 +77,17 @@
    },
    "summary": "S5 is applied as suggested. 'A swing like that could break it' removes the doubled 'bone' and ties the line to the 'least favorite bone' joke. On your accuracy question, 'could' is still enough. Arbour 2009 found large ankylosaurid clubs could generate impact forces sufficient to break bone, and a theropod's lower leg is exactly the kind of target that study discusses. Narrowing 'bone' to 'that bone' (the shin) stays within the claim, because it is stated as possible, not as having happened. The cartoon hit is clearly a dramatisation. The rest of the text is word for word the round-2 version I approved. Total 59.125 s. Ready.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 5,
+   "stage": "video",
+   "opened": "2026-12-25T05:28:53+0000",
+   "note": "FINAL file, full quality",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/turtle-render/upload/turtle_ankylosaurus.mp4": "5f6337cf9e23da64507fa09428ca5aa4f7bac7be1473f9fe9be0bb7599e53f71"
+   },
+   "script_sha": "950f87b4bfd43e112bd75561b4b35cf750299f129098d3525e4a95cde7d7a50e"
   }
  ],
  "issues": [

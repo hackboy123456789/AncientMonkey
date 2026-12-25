@@ -4,7 +4,10 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 
 ## Final approval status
 
-**APPROVED: publishing allowed**
+**BLOCKED**
+
+- rounds still pending: [5]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -25,6 +28,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 | 2 | script | 2026-12-24T23:25:55+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: reviewer's lines built in  |
 | 3 | video | 2026-12-25T02:22:36+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 3 (rough picture quality, final sound and edit)  |
 | 4 | script | 2026-12-25T02:22:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 4: one word changed after approval (S5 tip used)  |
+| 5 | video | 2026-12-25T05:28:53+0000 | PENDING |  | FINAL file, full quality  |
 
 ## Problems discovered / changes requested
 
