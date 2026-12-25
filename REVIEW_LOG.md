@@ -32,3 +32,12 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 | Landing had no face | Camera drops to his stuck, cross-eyed face |
 | Water rings at the jump too thick | Half as strong; the mosasaur below is bigger |
 | Name badge only repeated the word | Now says how to say it: KET-SAL-KOH-AT-LUS |
+
+## Round 4: sound and captions
+Checked: speech model on the full mix (every word heard, the name too), voice against effects for each single word, loudness, captions against hands, props and faces.
+| Found | Fix |
+|---|---|
+| Effects closer than 5 dB to "So", "The", "for", "Quetzalcoatlus" | Those effects lower or two frames earlier |
+| New jokes had no sound | Glass slide and clink, squeak on the crossed eyes, low rumble when the monster rises in the hook |
+| Caption over the price tag | Fixed in round 3 by the camera |
+Voice -17 before the mix, music 17 to 18 dB under it, mix -14.4 LUFS, peak -2 dB.

@@ -87,14 +87,14 @@ def s_flap(size=1.0): n = ns(.34 * size); t = np.arange(n) / SR / size; return n
 def s_spring(d=.9, f=210): n = ns(d); t = np.arange(n) / SR; return norm_(np.sin(TAU * f * t + 9 * np.exp(-t / .3) * np.sin(TAU * 17 * t)) * np.exp(-t / .32) + .3 * np.sin(TAU * f * 2.02 * t + 5 * np.sin(TAU * 17 * t)) * np.exp(-t / .2))
 
 # 1 the ice: airport chime, flap, belly flop, CHOMP
-A(s_chime(), 1, 0, 1.0); A(s_wind(2.2), 1, 0, .35); A(s_thud(.4), 1, 2, .3); A(s_squeak(1500), 1, 15, .35); A(s_squeak(1700), 1, 18, .3); A(s_deep(1.3, 44), 1, 17, 1.0); A(s_bub(.5, 170), 1, 19, .5); A(s_vineboom(1.0), 1, 27, .55); A(s_squeak(260), 1, 37, .35); A(s_honk(330, .16), 1, 41, .5); A(s_flutter(.35, 60), 1, 43, .15); A(s_ding(2093), 1, 48, .4)
+A(s_chime(), 1, 0, 1.0); A(s_wind(2.2), 1, 0, .35); A(s_thud(.4), 1, 2, .3); A(s_squeak(1500), 1, 15, .35); A(s_squeak(1700), 1, 18, .3); A(s_deep(1.3, 44), 1, 17, .7); A(s_bub(.5, 170), 1, 19, .5); A(s_vineboom(1.0), 1, 27, .32); A(s_squeak(260), 1, 37, .35); A(s_honk(330, .16), 1, 41, .5); A(s_flutter(.35, 60), 1, 43, .15); A(s_ding(2093), 1, 48, .4)
 for k in range(8): A(s_slap(), 1, 59 + 3.1 * k, .35, .4 * (-1) ** k)
 for k in range(9): A(s_flap(.5), 1, 59 + 2.7 * k, .45)
 A(s_slide(300, 900, .3), 1, 84, .5); [A(s_flap(.4), 1, 85 + 1.5 * k, .5) for k in range(6)]; A(s_honk(420, .25), 1, 88, .5); A(s_splat(), 1, 95, 1.1); A(s_thud(.9), 1, 95, .9); A(s_poof(), 1, 96, .5); A(s_squeak(520), 1, 99, .7); A(s_squeak(420), 1, 104, .5)
 A(s_step(.6), 1, 113, .4); A(s_deep(1.0), 1, 117, .9); A(s_bub(.6, 160), 1, 119, .5); A(s_water(1.0, .6), 1, 125, .5); A(s_chomp(2.6), 1, 135, 1.3); A(s_iceb(1.5), 1, 137, 1.3); A(s_thud(2.4), 1, 137, 1.1); A(s_water(1.6), 1, 138, .8); A(s_bub(.5, 260), 1, 147, .4); A(s_creak(.3), 1, 145, .3); A(s_vineboom(1.2), 1, 156, .9)
 # 2 the mosasaur
 A(s_deep(2.4), 2, 0, 1.1); A(s_bub(2.0, 220), 2, 0, .45); [A(under(s_munch(), 1800), 2, 3 + 5 * k, .8) for k in range(6)]; A(under(s_iceb(.8), 1600), 2, 5, .6); A(s_whale(1.0, 170), 2, 26, .55); A(under(s_mower(1.0, 60, 48), 900), 2, 28, .7); A(under(s_horn(60, .3), 1500), 2, 44, .8); A(s_bub(.5, 200), 2, 50, .5)
-A(s_water(1.8, 1.0), 2, 61, 1.0); A(s_deep(1.2, 42), 2, 61, 1.0); A(s_squeak(1300), 2, 68, .4); A(s_patter(), 2, 76, .30); A(s_tink(), 2, 81, .4); A(s_honk(520, .12), 2, 84, .3); A(s_squeak(300), 2, 93, .5); A(s_growl(.5), 2, 94, .4); A(s_gulp(1.0), 2, 103, .7)
+A(s_water(1.8, 1.0), 2, 64, .8); A(s_deep(1.2, 42), 2, 64, .7); A(s_squeak(1300), 2, 68, .4); A(s_patter(), 2, 76, .30); A(s_tink(), 2, 81, .4); A(s_honk(520, .12), 2, 84, .3); A(s_squeak(300), 2, 93, .5); A(s_growl(.5), 2, 94, .4); A(s_gulp(1.0), 2, 103, .7)
 A(s_creak(.4), 2, 122, .4); A(s_whale(.5, 260), 2, 130, .25); A(s_chomp(1.0), 2, 141, .9); A(s_iceb(.6), 2, 142, .8); [A(s_munch(), 2, 146 + 3.5 * k, .55) for k in range(4)]
 # 3 the bones
 [A(s_step(.5), 3, 1 + 2.5 * k, .3) for k in range(4)]; A(s_breath(.25, 1100), 3, 8, .5); A(s_boing(400), 3, 13, .4); A(s_fallwhistle(.3), 3, 16, .4); A(s_water(1.1, .8), 3, 24, 1.1); A(s_pop(), 3, 24, .6)
@@ -105,7 +105,7 @@ A(s_slide(260, 1500, .42), 3, 115, .6); A(s_bub(.6, 420), 3, 114, .7)
 A(s_water(1.2, .8), 3, 127, 1.0); A(s_snap(), 3, 127, .7); A(s_pop(), 3, 128, 1.0); A(s_inflate(.28, 150), 3, 133, .8); A(s_squeak(700), 3, 138, .6); A(s_squeak(840), 3, 142, .5); A(s_boing(520), 3, 139, .35); A(s_creak(.25), 3, 148, .4); A(s_squeak(620), 3, 156, .5)
 # 4 the ring finger
 A(s_squeak(560), 4, 2, .5); [A(s_flap(.45), 4, 13 + 3.7 * k, .55) for k in range(5)]; [A(s_squeak(880 + 60 * (k % 2)), 4, 14 + 3.7 * k, .25) for k in range(5)]; A(s_breath(.35, 900), 4, 30, .5); A(s_whirr(.5, 260), 4, 38, .3)
-A(s_poof(), 4, 56, .8); A(s_snap(), 4, 57, .5); [A(s_pop(), 4, 61 + 5 * k, .8) for k in range(3)]; [A(s_ding(m2f(72 + 2 * k)), 4, 61 + 5 * k, .35) for k in range(3)]; A(s_pop(), 4, 82, 1.0); A(s_slide(220, 1700, .65), 4, 84, .75); A(s_garage(.55, 90), 4, 85, .5); A(s_flap(1.4), 4, 95, .8)
+A(s_poof(), 4, 54, .5); A(s_snap(), 4, 54, .5); [A(s_pop(), 4, 61 + 5 * k, .8) for k in range(3)]; [A(s_ding(m2f(72 + 2 * k)), 4, 61 + 5 * k, .35) for k in range(3)]; A(s_pop(), 4, 82, 1.0); A(s_slide(220, 1700, .65), 4, 84, .75); A(s_garage(.55, 90), 4, 85, .5); A(s_flap(1.4), 4, 95, .8)
 A(s_snap(), 4, 102, .6); A(s_flap(1.2), 4, 104, .8); A(s_whoosh(.35), 4, 110, .8); A(s_flap(1.3), 4, 111, 1.0); A(s_poof(), 4, 113, .6); A(s_wind(.8), 4, 112, .4); A(s_thud(.5), 4, 121, .5)
 A(s_slide(900, 1900, .4), 4, 131, .35); A(s_tink(), 4, 140, .9); A(s_kaching(), 4, 141, 1.0); A(s_ding(2637), 4, 140, .5); A(s_gulp(.8), 4, 164, .6); [A(s_tink(), 4, 148 + 7 * k, .22) for k in range(3)]
 # 5 the growth
@@ -121,7 +121,7 @@ A(t_hit(1.8), 6, 112, .9); A(s_water(2.4, 1.4), 6, 112.6, 1.4); A(s_iceb(1.8), 6
 A(s_deep(1.4, 60), 6, 146, .5); [A(s_flap(1.9), 6, 150 + 18 * k, 1.0) for k in range(2)]; A(s_chomp(1.2), 6, 157, .5); A(s_chomp(1.0), 6, 171, .4); A(s_wind(1.6), 6, 148, .8); A(s_breath(.5, 900), 6, 168, .6)
 # 7 hello
 A(s_fallwhistle(.4), 7, 2, .5); A(s_water(2.4, 1.3), 7, 13, 1.3); A(s_thud(2.4), 7, 13, .9); A(s_clunk(), 7, 14, .9); A(s_pop(), 7, 16, .9); A(s_boing(330), 7, 17, .5); [A(s_flap(.4), 7, 18 + 3 * k, .4, .5 * (-1) ** k) for k in range(5)]; A(s_bub(.6, 220), 7, 24, .5); A(s_squeak(900), 7, 29, .5); A(s_ding(1568), 7, 32, .5); A(s_growl(.5), 7, 35, .4)
-A(s_wind(4.6), 7, 46, .9); A(s_whoosh(.45), 7, 47, 1.0); A(t_hit(2.0), 7, 56, .9); A(s_flap(2.0), 7, 56, 1.3); A(s_thud(2.4), 7, 56, .9); [A(s_flap(1.9), 7, 72 + 31 * k, .8) for k in range(3)]; A(s_whoosh(.5), 7, 92, .6); A(s_whoosh(.4), 7, 122, .5); A(s_boing(480), 7, 134, .35); A(s_ding(2093), 7, 145, .45)
+A(s_wind(4.6), 7, 46, .9); A(s_whoosh(.45), 7, 47, 1.0); A(t_hit(2.0), 7, 55, .65); A(s_flap(2.0), 7, 55, 1.1); A(s_thud(2.4), 7, 55, .6); [A(s_flap(1.9), 7, 72 + 31 * k, .8) for k in range(3)]; A(s_whoosh(.5), 7, 92, .6); A(s_whoosh(.4), 7, 122, .5); A(s_boing(480), 7, 134, .35); A(s_ding(2093), 7, 145, .45)
 # 8 landing
 A(s_wind(4.0), 8, 0, .7); A(s_chime(), 8, 1, .55); A(s_tink(), 8, 12, .5); A(s_slurp(.35), 8, 28, .45); A(s_breath(.7, 500), 8, 36, .5); A(s_squeak(1200), 8, 82, .5); A(s_scratch(), 8, 83, .8); [A(s_tink(), 8, 84 + 2.2 * k, .25) for k in range(4)]; A(s_slide(1500, 500, .3), 8, 86, .45); A(s_tink(), 8, 88, .5); A(s_gulp(1.2), 8, 91, .8)
 A(s_fallwhistle(.62), 8, 95, 1.1); [A(s_flap(.5), 8, 97 + 2 * k, .5) for k in range(6)]
