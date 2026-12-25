@@ -87,7 +87,7 @@ def s_flap(size=1.0): n = ns(.34 * size); t = np.arange(n) / SR / size; return n
 def s_spring(d=.9, f=210): n = ns(d); t = np.arange(n) / SR; return norm_(np.sin(TAU * f * t + 9 * np.exp(-t / .3) * np.sin(TAU * 17 * t)) * np.exp(-t / .32) + .3 * np.sin(TAU * f * 2.02 * t + 5 * np.sin(TAU * 17 * t)) * np.exp(-t / .2))
 
 # 1 the ice: airport chime, flap, belly flop, CHOMP
-A(s_chime(), 1, 0, 1.0); A(s_wind(2.2), 1, 0, .35); A(s_thud(.4), 1, 2, .3); A(s_squeak(1500), 1, 15, .35); A(s_squeak(1700), 1, 18, .3); A(s_honk(330, .16), 1, 41, .5); A(s_flutter(.35, 60), 1, 43, .15); A(s_ding(2093), 1, 48, .4)
+A(s_chime(), 1, 0, 1.0); A(s_wind(2.2), 1, 0, .35); A(s_thud(.4), 1, 2, .3); A(s_squeak(1500), 1, 15, .35); A(s_squeak(1700), 1, 18, .3); A(s_deep(1.3, 44), 1, 17, 1.0); A(s_bub(.5, 170), 1, 19, .5); A(s_vineboom(1.0), 1, 27, .55); A(s_squeak(260), 1, 37, .35); A(s_honk(330, .16), 1, 41, .5); A(s_flutter(.35, 60), 1, 43, .15); A(s_ding(2093), 1, 48, .4)
 for k in range(8): A(s_slap(), 1, 59 + 3.1 * k, .35, .4 * (-1) ** k)
 for k in range(9): A(s_flap(.5), 1, 59 + 2.7 * k, .45)
 A(s_slide(300, 900, .3), 1, 84, .5); [A(s_flap(.4), 1, 85 + 1.5 * k, .5) for k in range(6)]; A(s_honk(420, .25), 1, 88, .5); A(s_splat(), 1, 95, 1.1); A(s_thud(.9), 1, 95, .9); A(s_poof(), 1, 96, .5); A(s_squeak(520), 1, 99, .7); A(s_squeak(420), 1, 104, .5)

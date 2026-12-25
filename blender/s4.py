@@ -19,7 +19,7 @@ def sunball(at, r=1.5):
     F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [(1 + b * n + i, 1 + b * n + n + i, 1 + b * n + n + (i + 1) % n, 1 + b * n + (i + 1) % n) for b in range(3) for i in range(n)]; h = raw('mv_halo', V, F, C_, river.glow('halo', '#ffe9b0', 1.5), None); h.visible_shadow = False; h.location = (at[0], at[1] - .1, at[2]); return s_
 def bits(n=46, seed=3):
     """Shreds of cloud that fly by: speed you can see."""
-    g = random.Random(seed); m = smoke('#fff6e6'); return [(sphere(f'fx_ct{i}', (0, 0, -90), (1, 1, 1), m, None, 14), g.uniform(-2.4, 2.4), g.uniform(-1.6, 3.4), g.uniform(-1.6, 3.0), g.uniform(.05, .20)) for i in range(n)]
+    g = random.Random(seed); m = pbr('wisp', '#fffaf0', rough=1, spec=0, alpha=.55); L = [(sphere(f'fx_ct{i}', (0, 0, -90), (1, 1, 1), m, None, 14), g.uniform(-2.4, 2.4), g.uniform(-1.6, 3.4), g.uniform(-1.6, 3.0), g.uniform(.05, .20)) for i in range(n)]; [setattr(o[0], 'visible_shadow', False) for o in L]; return L
 def fl(b, up=.75, dn=.75): return dict(up=max(0, b) * up, down=max(0, -b) * dn, spread=1 - max(0, b) * up - max(0, -b) * dn)
 def p7b():
     ice.heaven(z=-1.6, seed=4, near=-2); q = quetz.Quetz(); v = View(30, 0); eyel((-1.1, -3.2, 1.6), 34, (1, .92, .8), 1.2, (66, 0, -18)); sunball((.25, 26, 5.2), 6.5); b = bits(); pf = Puff('cp', 60, (0, .3, -.75), 50, .26, 1.8, '#fffaf0', up=1.1, life=22); fl_ = flash(56); cl = [inst(bpy.data.objects[f'src_cl{k % 4}'], f'mv_cw{k}', (x, y, z), (0, 0, k), s_) for k, (x, y, z, s_) in enumerate(((-.5, .5, -.95, .9), (.6, .6, -1.0, .95), (0, .2, -1.10, 1.0), (-1.2, 1.1, -1.1, 1.1), (1.3, 1.2, -1.05, 1.1)))]
@@ -27,22 +27,22 @@ def p7b():
     def step(f):
         fl_(f); u = tk(f, (46, -2.6), (56, .28, 'out'), (92, .12)); op = tk(f, (51, 0), (57, 1, 'b')); w = fl(math.sin((f - 57) * .20) * tk(f, (60, 0), (66, 1))) if f >= 57 else dict(push=1 - op, spread=op); j = hit(f, 56, 1, 14, 1.1)
         Q(q, f, .0, .1, u - .08, hd=-88 + 4 * math.sin(f * .1), p=tk(f, (46, -52), (58, -20), (92, -14)), s=.42, hs=1.3, wing=w, np_=tk(f, (46, 26), (58, 38), (92, 42)), hp=tk(f, (46, -26), (57, 2, 'b'), (92, 6)), hy=tk(f, (62, 0), (72, 16), (86, -14)), hip=70, knee=-24, jaw=tk(f, (46, 4), (57, 22, 'b'), (72, 8), (92, 6)), lid=tk(f, (46, .5), (56, -.2, 'b'), (72, .28)), smile=tk(f, (56, .2), (66, .7)), brow=2, ba=tk(f, (46, 12), (58, 0)), r=3 * math.sin(f * .14)); pf(f)
-        for o, x, y, z, r in b: zz = (z + 1.6 - .06 * (f - 46) * (1 + r * 3)) % 4.6 - 1.6; o.location = (x * 1.2, y, zz); o.scale = (r, r, r * 1.5)
+        for o, x, y, z, r in b: zz = (z + 1.6 - .06 * (f - 46) * (1 + r * 3)) % 4.6 - 1.6; o.location = (x * 1.2, y, zz); o.scale = (r * .10, r * .10, r * 2.2)
         v(f, tk(f, (46, (.35, -3.3, .15)), (57, (.12, -3.7, 1.00)), (92, (-.10, -3.1, 1.25))), tk(f, (46, (.0, 0, .62)), (57, (.0, 0, 1.32)), (92, (.0, 0, 1.38))), 29, roll=tk(f, (46, -4), (92, 3)), shake=.018 * abs(j))
     return step
 def p7c():
     ice.heaven(z=-3.4, seed=7, near=-6); q = quetz.Quetz(); v = View(26, 0); eyel((-1.4, -1.5, 4.0), 40, (1, .92, .8), 1.4, (30, 0, -30)); b = bits(40, 5)
     def step(f):
         w = fl(math.sin((f - 92) * .20 + .6)); Q(q, f, .0, .2, 0, hd=-90, p=2, s=.40, hs=1.25, wing=w, np_=52, hp=-30, hy=8 * math.sin(f * .15), hip=74, knee=-14, jaw=6, lid=.2, smile=.5, r=10 * math.sin((f - 92) * .10), brow=1)
-        for o, x, y, z, r in b: yy = (y + 1.6 + .14 * (f - 92) * (1 + r)) % 5.0 - 1.6; o.location = (x * 1.3, yy, z * .8 - .6); o.scale = (r, r * 2.0, r)
+        for o, x, y, z, r in b: yy = (y + 1.6 + .14 * (f - 92) * (1 + r)) % 5.0 - 1.6; o.location = (x * 1.3, yy, z * .8 - .6); o.scale = (r * .10, r * 2.4, r * .10)
         v(f, tk(f, (92, (.05, -2.3, 3.55)), (122, (.0, -1.5, 4.35))), tk(f, (92, (0, -.10, .72)), (122, (0, -.05, .75))), 24, roll=tk(f, (92, -8), (122, 10)))
     return step
 def p7d():
     ice.heaven(z=-2.4, seed=9, near=-5); q = quetz.Quetz(); v = View(32, 0); eyel((.8, -2.8, 2.2), 30, (1, .92, .8), 1.2, (60, 0, 16)); b = bits(44, 8); sunball((-9, 30, 7.5), 6)
     def step(f):
-        w = fl(math.sin((f - 122) * .20), .6, .6); tn = tk(f, (124, 0), (131, 1)); sh = tk(f, (133, 0), (138, 1, 'b'), (146, 1), (150, 0)); Q(q, f, -.72, .5, .10 + .05 * math.sin(f * .2), hd=-28, p=-2, s=.42, hs=1.35, wing=w, np_=40 - 14 * tn, hp=-24 + 18 * tn, hy=-50 * tn, hr=-14 * sh, hip=72, knee=-20, jaw=tk(f, (122, 6), (132, 3), (137, 14, 'b'), (148, 4)), lid=(tk(f, (122, .2), (134, .45)), tk(f, (122, .2), (134, .25), (143, .25), (145, .98, 'l'), (149, .25))), smile=.4 + .5 * sh, brow=(1 + 1.6 * sh, .4), r=-8, gy=-8 * tn)
-        for o, x, y, z, r in b: xx = (x + 2.4 - .15 * (f - 122) * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + .6, z); o.scale = (r * 2.0, r, r)
-        pos, lk = aim(q, f, tk(f, (122, 3.0), (134, 2.35), (157, 2.15)), .25, .12, .1, -.12, -.24); v(f, pos, lk, 33, roll=tk(f, (122, 4), (157, -3)))
+        w = fl(math.sin((f - 122) * .20), .6, .6); tn = tk(f, (124, 0), (131, 1)); sh = tk(f, (133, 0), (138, 1, 'b'), (146, 1), (150, 0)); Q(q, f, -.72, .5, .10 + .05 * math.sin(f * .2), hd=-28, p=-2, s=.42, hs=1.35, wing=w, np_=40 - 14 * tn, hp=-24 + 26 * tn, hy=-20 * tn, hr=-12 * sh, hip=72, knee=-20, jaw=tk(f, (122, 6), (132, 2), (137, 6, 'b'), (148, 3)), lid=(tk(f, (122, .2), (134, .45)), tk(f, (122, .2), (134, .25), (143, .25), (145, .98, 'l'), (149, .25))), smile=.4 + .5 * sh, brow=(1 + 1.6 * sh, .4), r=-8, gy=-8 * tn)
+        for o, x, y, z, r in b: xx = (x + 2.4 - .15 * (f - 122) * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + .6, z); o.scale = (r * 2.4, r * .10, r * .10)
+        pos, lk = aim(q, f, tk(f, (122, 2.8), (136, 1.75), (157, 1.55)), .15, .08, .22, .02, -.14); v(f, pos, lk, 33, roll=tk(f, (122, 4), (157, -3)))
     return step
 
 
@@ -53,7 +53,7 @@ def p8a():
     ice.heaven(z=-2.2, seed=11, near=-5); q = quetz.Quetz(); lux(q); v = View(31, 0); eyel((-.9, -2.8, 2.0), 30, (1, .92, .8), 1.2, (62, 0, -20)); b = bits(34, 6); sunball((9, 32, 7), 6)
     def step(f):
         w = dict(glide=1 - .15 * (1 + math.sin(f * .12)), spread=.15 * (1 + math.sin(f * .12))); Q(q, f, .35, .55, .05 * math.sin(f * .1), hd=-128, p=0, s=.42, hs=1.35, wing=w, np_=36, hp=-32, hy=tk(f, (0, 4), (20, 16)), hip=74, knee=-16, jaw=2, lid=tk(f, (0, .62), (18, .72), (43, .60)), smile=.9, brow=.6, r=6 * math.sin(f * .07), idle=.4)
-        for o, x, y, z, r in b: xx = (x + 2.4 + .08 * f * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + .8, z - .4); o.scale = (r * 1.7, r, r)
+        for o, x, y, z, r in b: xx = (x + 2.4 + .08 * f * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + .8, z - .4); o.scale = (r * 2.0, r * .10, r * .10)
         pos, lk = aim(q, f, tk(f, (0, 2.6), (43, 2.05)), -.35, .22, .55, .14, -.14); v(f, pos, lk, 32, roll=tk(f, (0, -3), (43, 3)))
     return step
 def p8b():
@@ -61,7 +61,7 @@ def p8b():
     def step(f):
         a = tk(f, (74, 0), (80, 1)); lk = tk(f, (80, 0), (84, 1, 'b')); bk = tk(f, (89, 0), (92, 1, 'b')); Q(q, f, .20, .50, .02 * math.sin(f * .1), hd=-128, p=0, s=.46, hs=1.35, wing=dict(glide=1), np_=36, hp=-30 + 8 * lk - 8 * bk, hy=tk(f, (43, 6), (62, 14), (80, 8), (92, 26)), hip=74, knee=-16, jaw=tk(f, (43, 2), (72, 2), (82, 0), (90, 3), (93, 15)), lid=(tk(f, (43, .66), (66, .66), (72, .25), (81, .1), (84, -.5, 'b')), tk(f, (43, .66), (76, .6), (81, .1), (84, -.5, 'b'))), smile=.9 * (1 - tk(f, (76, 0), (84, 1))), brow=tk(f, (60, .6), (82, 2.6)), ba=-18 * lk, gp=26 * lk * (1 - bk), gy=0, ew=1 + .16 * lk, idle=.4, hr=2.0 * math.sin(f * 2.4) * lk, cr=0)
         for k, s_ in enumerate(sw): p = W(q.head, (.02, (.16 if k else -.16), .22)); t = max(0, f - 82 - 3 * k); s_.location = (p.x, p.y - .06, p.z - .010 * t) if t > 0 else (0, 0, -9)
-        for o, x, y, z, r in b: xx = (x + 2.4 + .08 * f * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + 1.0, z - .4); o.scale = (r * 1.7, r, r)
+        for o, x, y, z, r in b: xx = (x + 2.4 + .08 * f * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + 1.0, z - .4); o.scale = (r * 2.0, r * .10, r * .10)
         pos, lk = aim(q, f, tk(f, (43, 1.75), (76, 1.50), (84, 1.28), (95, 1.18)), -.20, .14, tk(f, (43, .50), (84, .28)), .04, -.02); v(f, pos, lk, 34)
     return step
 ROW = [(.62, 1.05), (1.02, 1.30), (1.46, 1.52), (1.92, 1.76)]
@@ -87,11 +87,11 @@ def p8c():
 def p8d():
     st, o, fm = home(); q = quetz.Quetz(); ds, cs = crowd(); t = hold(ds[0], None); v = View(35, 0); eyel((-.7, -1.4, .9), 5, (1, .95, .85), .6, (60, 0, -28))
     def step(f):
-        st(f - 189 + 0); z, rx, ry = ice.bob(f - 189, .5); o.location.z = z; g = tk(f, (174, 0), (186, 1, 'in')); Q(q, f, .30, .42, 0, roll3=(0, 62, 180), s=.30, hs=1.35, wing=dict(up=.35, spread=.65), np_=44, hp=-14, hip=(50 + 10 * math.sin(f * .5), 34 - 10 * math.sin(f * .5)), knee=-30, jaw=0, lid=.2, cr=14, ba=-14, brow=1, idle=.6); b = W(q.hd['bill'], (1.55, 0, -.05)); q.root.location = q.root.location + (Vector((-.42 - 2.6 * g, .28, -.10 - .8 * g)) - b)
+        st(f - 189 + 0); z, rx, ry = ice.bob(f - 189, .5); o.location.z = z; g = tk(f, (174, 0), (186, 1, 'in')); Q(q, f, .30, .42, 0, roll3=(0, 62, 180), s=.30, hs=1.35, wing=dict(up=.35, spread=.65), np_=44, hp=-14, hip=(50 + 24 * math.sin(f * .62), 34 - 24 * math.sin(f * .62)), knee=-30, jaw=0, lid=.2, cr=14, ba=-14, brow=1, idle=.6); b = W(q.hd['bill'], (1.55, 0, -.05)); q.root.location = q.root.location + (Vector((-.42 - 2.6 * g, .28, -.10 - .8 * g)) - b)
         s_ = tk(f, (164, 0), (181, 1)); d = ds[0]; e = tk(f, (180, 0), (188, 1)); x0, y0 = .56, .55; m_ = lambda a, b_: a + (b_ - a) * e
         look_ = tk(f, (145, 0), (150, 1), (157, 1), (163, 0)); pose0(d, f - 189, z=z, x=x0 + (-.06 - x0) * s_, y=y0 + (0 - y0) * s_, hd=m_(-100 - 14 * s_, -62), hy=m_(tk(f, (145, -10), (150, -62), (157, -62), (163, 14)), 0), hp=m_(tk(f, (150, 10), (163, -2)), -3), fr=m_(14, 128), fl=m_(12, 26), fb=(0, m_(0, 14)), fs=(0, m_(0, 10)), lid=m_(tk(f, (145, .3), (150, .0), (158, .0), (163, .55)), .26), smile=m_(0, .45), jaw=m_(1, 3), brow=(m_(0, .8), m_(.2, 1.8)), walk=(f - 164) / 3.4 if 164 < f < 181 else None, amp=16, cp=-5 * e, np_=-4 * e, gy=m_(0, -14), idle=1); t.scale = (max(Z, 1.25 * tk(f, (178, 0), (184, 1))),) * 3; upright(t, 6 * math.sin((f - 189) * .3))
         cs[0][0].location = (.83 + (CASE[0][0] - .83) * s_, .50 + (CASE[0][1] - .50) * s_, z + abs(.05 * math.sin((f - 164) * .9)) * (164 < f < 181)); cs[0][0].rotation_euler = (0, 0, R(CASE[1]))
         for k in (1, 2, 3):
             a, b_ = ROW[k][0] - .06, ROW[k][1] - .25; mv = tk(f, (168 + 3 * k, 0), (180 + 3 * k, 1)); out = tk(f, (181, 0), (188, 1, 'in')); a += -.20 * mv + 3.0 * out; b_ += -.08 * mv; P(ds[k], f, a, b_, z, hd=-104, hy=tk(f, (145 + k, -20), (150 + k, -52), (158 + k, -46), (166, 0)), walk=(f - 168 - 3 * k) / 3.2 if 168 + 3 * k < f < 180 + 3 * k else None, lid=(.0, .5, .2)[k - 1], jaw=(12, 2, 5)[k - 1], ba=(-14, 10, 0)[k - 1], fl=14, seed=k + 3); c = cs[k][0]; c.location = (a + .27, b_ - .03, z); c.rotation_euler = (0, 0, R(9))
-        u = tk(f, (145, 0), (162, .12), (186, 1)); A, B = (Vector((.21, -3.5, .86)), Vector((.16, 0, .74))), (Vector((.03, -1.28, .42)), Vector((.030, 0, .400))); lens = 29 + 6 * u; anim_cam = (A[0].lerp(B[0], u), A[1].lerp(B[1], u)); v(f, anim_cam[0], anim_cam[1], lens, hand=1 - u)
+        u = tk(f, (145, 0), (163, .17), (186, 1)); A, B = (Vector((.16, -2.85, .86)), Vector((.13, 0, .70))), (Vector((.03, -1.28, .42)), Vector((.030, 0, .400))); lens = 29 + 6 * u; anim_cam = (A[0].lerp(B[0], u), A[1].lerp(B[1], u)); v(f, anim_cam[0], anim_cam[1], lens, hand=1 - u)
     return step

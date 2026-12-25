@@ -10,7 +10,7 @@ R=[(sc[i],sc[(i+1)%len(sc)]) for i in range(len(sc))]; w,h=189,336; I=Image.new(
 for y,(p,q) in enumerate(R):
     e=p[2]-1; e-=e%2
     for x,(k,f) in enumerate([(p[0],e-2*j) for j in range(5,-1,-1)]+[(q[0],q[1]+2*j) for j in range(6)]):
-        g=f'prev1/{k}_{f:04d}.png'
+        g=f'{os.environ.get("D","prev")}/{k}_{f:04d}.png'
         if os.path.exists(g): I.paste(Image.open(g).convert('RGB').resize((w,h)),(x*w,y*h))
         D.text((x*w+4,y*h+4),f'{k} {f}',fill=(255,0,0))
     D.line((w*6,y*h,w*6,y*h+h),fill=(255,255,0),width=4)
