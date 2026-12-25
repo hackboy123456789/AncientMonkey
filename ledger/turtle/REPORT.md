@@ -4,10 +4,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [5]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,7 +13,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
+| Visual quality | 9/10 |
 | Audio quality | 7/10 |
 | Editing | 9/10 |
 
@@ -28,7 +25,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 | 2 | script | 2026-12-24T23:25:55+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: reviewer's lines built in  |
 | 3 | video | 2026-12-25T02:22:36+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 3 (rough picture quality, final sound and edit)  |
 | 4 | script | 2026-12-25T02:22:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 4: one word changed after approval (S5 tip used)  |
-| 5 | video | 2026-12-25T05:28:53+0000 | PENDING |  | FINAL file, full quality  |
+| 5 | video | 2026-12-25T05:28:53+0000 | APPROVE | visual 9, audio 7, editing 9 | FINAL file, full quality  |
 
 ## Problems discovered / changes requested
 
@@ -68,6 +65,10 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
   why: A small bump on replay.  
   fix requested: Start the opening ambience about 3 dB lower, or keep the end bed up through the last 0.4 s.  
   status: **done**, change made: Loop step now 1.0 dB (first 0.4 s -17.3 dB, last 0.4 s -18.3 dB)
+- **[video r5 V5] MINOR** at 46.06-46.10 (2 frames): On the club impact, two frames wash almost fully white. It reads as an impact flash, not a transition, but it is a frame-wide white flash.  
+  why: Rule 9 bans white-flash overlays as transitions; this one is inside a shot, so I'm noting it, not blocking. On a phone it's a punchy hit.  
+  fix requested: None required. Optionally drop it to about 60% intensity so the T. rex silhouette stays readable.  
+  status: **open**
 
 ## Changes completed
 

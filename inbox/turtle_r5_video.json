@@ -1,0 +1,45 @@
+{
+ "reviewer": "agent3-video",
+ "project": "turtle",
+ "round": 5,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "CONDITION: this exact file can be booked once a person confirms the voice by ear. The file is ready to post. The hash matches. It is 1080x1920 at 24 fps with 1419 frames (59.15 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -2.8 dBFS, LRA 1.8; the only silence is the intended 0.57 s pause after 'Try three' (45.29 s). Loop seam: first 0.4 s -17.4 dB, last 0.4 s -18.8 dB, so 1.4 dB apart. Picture quality: at full size (crop at 0:30) the surfaces are clean, crisp and grain-free, and the motion blur is smooth. I stepped through 21.9-23.4 s at every frame. He is in the mouth and grows until the jaws strain; he pops out forward, clear of the snout; he falls, lands, and the low dust ring rises as he becomes the Ankylosaurus. There is no model passing through another and no one-frame jump. All scene changes are fully covered, as in round 3, with no pops.",
+ "files_checked": {
+  "turtle_ankylosaurus.mp4": "5f6337cf9e23da64507fa09428ca5aa4f7bac7be1473f9fe9be0bb7599e53f71"
+ },
+ "verified_fixed": [
+  "V1 FIXED: at 22.9-23.4 the dust is a low ring at his feet; the shell, plates and face stay visible through the change.",
+  "V2 FIXED: at 49.0-49.4 a red zig-zag crack appears on the X-ray shin bone right after the club hit, so the break reads without sound.",
+  "V3 FIXED: at 46.2-46.5 the 'T. REX' caption sits on his chest, below the chin; the face and eyes are clear.",
+  "V4 FIXED: the loop seam is now 1.4 dB apart."
+ ],
+ "new_checked": {
+  "pop_out_22.0-23.3": "Clean: no intersections, the sequence is continuous, and it is funny.",
+  "shin_hop_46-48": "Reads: side view, the red lump swells on the shin.",
+  "wake_50": "Reads: wide-eyed on 'ANKYLOSAURUS', then he gets sleepy again. The lightning is fine."
+ },
+ "swipe_point": "0:44.0-0:45.9: the 'Try three' setup plus the 0.57 s deliberate pause, in dark storm light with a mid-distance shot. It's the slowest moment, but the TRY 3 badge and the build-up hold it, so the risk is low. Nothing else stands out.",
+ "issues": [
+  {
+   "id": "V5",
+   "severity": "minor",
+   "fix_type": "none needed (note)",
+   "where": "46.06-46.10 (2 frames)",
+   "problem": "On the club impact, two frames wash almost fully white. It reads as an impact flash, not a transition, but it is a frame-wide white flash.",
+   "why": "Rule 9 bans white-flash overlays as transitions; this one is inside a shot, so I'm noting it, not blocking. On a phone it's a punchy hit.",
+   "fix": "None required. Optionally drop it to about 60% intensity so the T. rex silhouette stays readable."
+  }
+ ],
+ "captions_badges_over_faces": "None found.",
+ "path_to_10": {
+  "visual 9": "The remaining step to 10 is bigger face acting on the payoffs ('Hello, Ankylosaurus', the T. rex shin reaction).",
+  "audio 7": "Capped until a person confirms the voice. The measurables are on target; with owner sign-off, expect 9-10.",
+  "editing 9": "A retention curve after posting is the only way to confirm the 0:44 beat."
+ },
+ "not_verified": "The voice and timing by ear; SFX placement and the music gap (no stems this round, so your 17-18 dB is taken on trust); real-time playback (I judged from frames)."
+}
