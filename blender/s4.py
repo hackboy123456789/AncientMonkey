@@ -66,7 +66,7 @@ def p8b():
         for o, x, y, z, r in b: xx = (x + 2.4 + .08 * f * (1 + r)) % 5.4 - 2.7; o.location = (xx, y + 2.8, z - .4); o.scale = (r * 2.0, r * .10, r * .10)
         pos, lk = aim(q, f, tk(f, (43, 1.75), (76, 1.50), (84, 1.28), (95, 1.18)), -.20, .14, tk(f, (43, .50), (84, .28)), .04, -.02); v(f, pos, lk, 34)
     return step
-TIE = float(os.environ.get('TIE', 60)); HP, CZ, CD, FY, FP = [float(os.environ.get(k, d)) for k, d in (('HP', -14), ('CZ', -.08), ('CD', .84), ('FY', 0), ('FP', 0))]; GY, GP = float(os.environ.get('GY', 30)), float(os.environ.get('GP', 0))                                    # the stuck stare at the viewer
+TIE = float(os.environ.get('TIE', 60)); HP, CZ, CD, FY, FP = [float(os.environ.get(k, d)) for k, d in (('HP', -14), ('CZ', -.08), ('CD', .92), ('FY', 0), ('FP', 0))]; GY, GP = float(os.environ.get('GY', 30)), float(os.environ.get('GP', 0))                                    # the stuck stare at the viewer
 ROW = [(.62, 1.05), (1.02, 1.30), (1.46, 1.52), (1.92, 1.76)]
 def crowd():
     fb_ = ice.slab('floeb', 1.0, (), 5); fb_.location = (1.50, 1.62, 0); return [penguin.Penguin(f'g{k}', C, furn=(1, .55, .45, .4)[k]) for k, C in enumerate(('hero', 'q1', 'q2', 'q3'))], [props.suitcase(f'mv_cs{k}', s=1.12) for k in range(4)]
@@ -88,7 +88,7 @@ def p8c(face=False):
         for k, (a_, b_) in enumerate(r_): P(ds[k], f, a_, b_, 0, hd=-100, hy=tk(f, (109, 34), (130, -14), (145, -10 - 10 * (k > 0))), hp=tk(f, (109, -14), (130, 2)), lid=(.05, .0, .5, .2)[k], jaw=tk(f, (128, 2), (131, 14), (142, (1, 12, 2, 5)[k])), fl=14, fr=14, sq=.10 * j, seed=k + 3)
         [a(f if f < 133 else 999) for a in sp + pf]; sn(f + 14 * face); cr(f + 14 * face); h = W(q.head, (.1, 0, .2)); s1(f if not face else 999, (h.x, h.y - .1, h.z + .1)); fx = tk(f, (95, 4.0), (109, 2.45, 'l'), (130, .22, 'l'), (134, .06)); fz = tk(f, (95, 2.6), (102, 1.55), (109, .75), (130, .70), (134, .64))
         if face:
-            c = W(q.head, (.22, 0, .04)); a = tk(f, (134, 0), (157, 1)); v(f, (c.x - CD + .22 * a, c.y - .30 + .06 * a, max(.10, c.z + CZ)), (c.x, c.y, c.z - .03), 29, shake=.010 * abs(hit(f, 134, 1, 6, 1.5))); return
+            c = W(q.head, (.22, 0, .04)); a = tk(f, (134, 0), (157, 1)); v(f, (c.x - CD + .30 * a, c.y - .20 + .16 * a, max(.10, c.z + CZ)), (c.x, c.y, c.z - .03), 29, shake=.010 * abs(hit(f, 134, 1, 6, 1.5))); return
         v(f, (fx + .05, tk(f, (95, -4.8), (109, -4.4), (130, -3.7), (134, -3.3)), fz + .12), (fx, 0, fz), 29, shake=.018 * sum(abs(hit(f, t, 1, 7, 1.5)) for t in HIT + (130,)))
     return step
 def p8d():
