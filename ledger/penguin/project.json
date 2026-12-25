@@ -1,0 +1,22 @@
+{
+ "slug": "penguin",
+ "title": "Could a Penguin Become a Quetzalcoatlus? (Short, 3D)",
+ "kind": "series",
+ "created": "2026-12-25T11:27:49+0000",
+ "script_file": "/home/user/peng1/script_review.md",
+ "files": {},
+ "titles": [
+  "Could a Penguin Become a Quetzalcoatlus? 🐧"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-25T11:27:49+0000",
+   "note": "round 1",
+   "status": "PENDING",
+   "script_sha": "be33bed2ddc90573dcdd786d7524b140a0b66ba07dbe73337249201e55dd558d"
+  }
+ ],
+ "issues": []
+}
