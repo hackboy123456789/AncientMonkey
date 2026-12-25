@@ -82,13 +82,13 @@ def number_badge(top, bottom):
 
 
 @functools.lru_cache(None)
-def tries_img(n):
+def tries_img(n, lost):
     """Score card: TRY n with three teeth marks, n of them crossed out."""
     w, h = 520, 132; im = Image.new('RGBA', (w + 14, h + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 12, w + 8, h + 12), 40, fill=(30, 10, 10, 140)); d.rounded_rectangle((4, 4, w + 2, h + 2), 40, fill=(255, 255, 255), outline=(40, 24, 20), width=7)
     t = outlined('TRIES' if not n else f'TRY {n}', 66, (40, 24, 20), stroke=0); im.alpha_composite(t, (34, (h - t.height) // 2 + 3))
     for k in range(3):
-        x = 292 + 74 * k; d.rounded_rectangle((x, 38, x + 58, 98), 14, fill=(240, 232, 222) if k >= n else (255, 206, 46), outline=(40, 24, 20), width=5)
-        if k < n: d.line((x + 12, 50, x + 46, 86), fill=(214, 36, 30), width=13); d.line((x + 46, 50, x + 12, 86), fill=(214, 36, 30), width=13)
+        x = 292 + 74 * k; d.rounded_rectangle((x, 38, x + 58, 98), 14, fill=(255, 206, 46) if k == n - 1 else (240, 232, 222), outline=(40, 24, 20), width=5)
+        if k < lost: d.line((x + 12, 50, x + 46, 86), fill=(214, 36, 30), width=13); d.line((x + 46, 50, x + 12, 86), fill=(214, 36, 30), width=13)
     return im
 
 
@@ -182,7 +182,7 @@ def render(g):
             k = min(1.0, age / 0.2); lab = outlined(e['text'], 76, YEL, stroke=12); cx, cy = e['cx'] * W, e['cy'] * H; x0, y0 = cx, cy + (40 if e['ty'] * H > cy else -40); q = (x0, y0, x0 + (e['tx'] * W - x0) * k, y0 + (e['ty'] * H - y0) * k)
             d.line(q, fill=(0, 0, 0), width=14); d.line(q, fill=(255, 255, 255), width=7); fr.alpha_composite(lab, (int(cx - lab.width / 2), int(cy - lab.height / 2)))
         elif e['kind'] == 'tries':
-            n = e['n']; im = tries_img(n if age > .16 or n == 0 else n - 1); k = min(1, age / .12) * (1 + .18 * max(0, 1 - abs(age - .20) / .12)) * min(1, (e['t1'] - t) / .10 + .05); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC); im = im.rotate(5 * math.sin(age * 45) * max(0, 1 - age / .4), Image.BICUBIC, expand=True)
+            n = e['n']; q = t - (e['t1'] - .50); stamp = 0 < n < 3 and q >= 0; im = tries_img(n, n if stamp else max(0, n - 1)); k = min(1, age / .12) * (1 + .22 * (max(0, 1 - q / .15) if stamp else 0)) * min(1, (e['t1'] - t) / .10 + .05); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC); im = im.rotate(5 * math.sin(age * 45) * max(0, 1 - (q if stamp else age) / .3), Image.BICUBIC, expand=True)
             fr.alpha_composite(im, (int(W / 2 - im.width / 2), int(230 - im.height / 2)))
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
             sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 28 / FPS; j = T0 <= t < T0 + .35

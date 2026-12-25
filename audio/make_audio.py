@@ -102,13 +102,14 @@ A(s_creak(.25), 7, 12, .4)
 A(s_whoosh(.16), 7, 42.5, .9); A(s_gong(165, 1.8), 7, 45.6, 1.4); A(s_thud(2.4), 7, 45.6, 1.3); A(s_clunk(), 7, 45.6, 1.0); A(s_vineboom(1.8), 7, 46, .7)
 A(s_ow(1050), 7, 57, .55); A(t_roar(.8, 190), 7, 62, .75); [A(s_step(1.7), 7, 66 + 7.5 * k, .6) for k in range(4)]; [A(s_squeak(1500 - 80 * k), 7, 64 + 5 * k, .25) for k in range(6)]; A(s_pop(), 7, 83, .7); A(s_boing(350), 7, 83, .3)
 A(s_xray(1.4), 7, 95, .30); A(s_slide(180, 60, .9), 7, 95, .5); A(s_whoosh(.5), 7, 106, .8); A(s_thud(2.4), 7, 117, 1.2); A(s_snap(), 7, 117.5, 1.2); A(t_crunch(), 7, 118, .9); A(s_gong(110, 1.0), 7, 117, .5)
-A(t_thunder(2.0, 1.0), 7, 143, .8); A(s_thud(2.4), 7, 144, 1.1); A(t_hit(1.8), 7, 144, 1.0); A(s_breath(.6, 700), 7, 149, .5); [A(s_squeak(1100), 7, 152 + 7 * k, .18, .6) for k in range(3)]; [A(s_step(1.2), 7, 153 + 7 * k, .25, .6) for k in range(3)]
+A(t_thunder(2.0, 1.0), 7, 160, .6); A(s_thud(2.4), 7, 143, .9); A(t_hit(1.8), 7, 142, .45); A(s_breath(.6, 700), 7, 149, .5); [A(s_squeak(1100), 7, 152 + 7 * k, .18, .6) for k in range(3)]; [A(s_step(1.2), 7, 153 + 7 * k, .25, .6) for k in range(3)]
 # 8 the neighbor
 A(s_poof(), 8, 12, 1.0); A(s_thud(1.4), 8, 12, .6); A(t_chirp(), 8, 8, .35); A(t_chirp(), 8, 22, .35); A(s_flutter(.7, 90), 8, 16, .15); A(s_snore(.65), 8, 25, .6); A(s_whistle(.4), 8, 41, .25); A(s_whoosh(.25), 8, 52, .6)
 A(s_gong(233, 1.0), 8, 57, 1.2); A(s_bonk(), 8, 57, 1.2); A(s_thud(1.6), 8, 57, .9); A(s_poof(), 8, 58, .7); A(s_boing(240), 8, 58, .5); A(s_scratch(), 8, 57, .5); A(s_squeak(1000), 8, 70, .4); A(s_squeak(1300), 8, 72, .35)
 for k, f in enumerate((90, 97, 104)): A(s_whoosh(.2), 8, f - 5, .5); A(s_gong((233, 196, 261)[k], .7), 8, f, .9); A(s_bonk((520, 440, 590)[k]), 8, f, 1.0)
 A(t_insects(1.6), 8, 113, .6); [A(s_step(1.2), 8, 114 + 7.5 * k, .4) for k in range(5)]; A(s_wind(1.4), 8, 114, .5); A(s_breath(1.5, 260), 8, 121, .8); A(s_creak(.4), 8, 137, .25)
 A(s_yawn(.55), 8, 159, .6); [A(s_step(.8), 8, 151 + 6 * k, .45) for k in range(4)]; A(s_breath(.9, 280), 8, 162, .8); A(s_tink(), 8, 169, .4)
+for d, f in ((3, 18), (5, 20)): A(s_snap(), d, f, .6); A(s_thud(.6), d, f, .5)                                # the red cross on the score card
 # camera cuts
 for d, f in ((1, 50), (1, 88), (2, 36), (2, 100), (2, 146), (2, 187), (3, 32), (3, 66), (4, 33), (4, 121), (5, 34), (5, 169), (6, 47), (6, 93), (6, 131), (7, 134), (8, 74), (8, 113)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .30)
 # scene changes: the sound of the thing that hides the cut
@@ -128,7 +129,7 @@ for d, f, dur, m0, m1 in ((3, 41, .4, 55, 70), (4, 41, .4, 52, 68), (4, 76, .8, 
     t = at(d, f); M(riser(dur, m0, m1), t - dur * .9, .55)
     if d < 7:
         for k, q in enumerate((24, 28, 31)): M(glock(m2f(FT + q), .5, R, .9), t + .06 + .05 * k, .40)
-M(brass(m2f(29), 1.4, .95, R, 'tuba'), at(7, 144), .9); M(brass(m2f(36), 1.4, .85, R, 'tuba'), at(7, 144), .7); M(brass(m2f(41), 1.2, .8, R, 'tuba'), at(7, 144), .6); M(pad([m2f(41), m2f(48), m2f(53), m2f(56)], 1.6, .7, R, .08, .6, 1100), at(7, 143), .9)
+M(brass(m2f(29), 1.4, .95, R, 'tuba'), at(7, 144), .45); M(brass(m2f(36), 1.4, .85, R, 'tuba'), at(7, 144), .35); M(brass(m2f(41), 1.2, .8, R, 'tuba'), at(7, 160), .6); M(pad([m2f(41), m2f(48), m2f(53), m2f(56)], 1.6, .7, R, .08, .6, 1100), at(7, 143), .9)
 for d, f, dur in ((1, 109, 1.0), (2, 0, .6), (2, 150, 1.0), (4, 122, .9), (5, 34, 1.4), (6, 2, 1.0), (7, 1, 1.0), (7, 95, 1.0)): M(pad([m2f(41), m2f(47), m2f(48)], dur, .5, R, .3, .4, 750), at(d, f), .65)
 for k in range(5): M(timpani(m2f(41 - (k % 2)), .7, R, 1.0), at(7, 1 + 5 * k), .55)
 for i, (d, f) in enumerate(((2, 60), (2, 136), (3, 126), (4, 112), (5, 156), (6, 37), (7, 86), (8, 70), (8, 109))):
