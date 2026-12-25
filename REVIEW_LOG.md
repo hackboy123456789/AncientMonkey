@@ -38,3 +38,10 @@ Checked: every second frame, every exact cut frame, stillness, loudness, speech 
 - Story reads without sound: nap, bitten, three tries on the score card, armor, size, width, club, shin, neighbor, back into the "cave".
 - Loop: the last word "because..." runs into "This turtle just wants a nap", same cave, same yawn.
 - No black, no freeze, clean decode. Draft 3 goes to Agent 3.
+
+## Agent 3 on draft 3: APPROVE for the full render (picture 8, sound 7, edit 9)
+- V1 growth hidden by dust: dust is now a low ring, he grows in three jumps in plain sight.
+- V2 no crack on the X-ray: the club hid it. It bounces back now and a big red crack shows on the bone.
+- V3 caption on T. rex's chin: head higher in the frame.
+- V4 loop start 4.8 dB louder than the end: now 1.0 dB.
+- Bigger faces on the two big payoffs: T. rex's eyes, and the hero wakes up wide-eyed on his name before he gets sleepy again.
