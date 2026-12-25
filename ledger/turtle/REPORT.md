@@ -4,10 +4,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [3]
-- video: no APPROVE
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 8/10 |
+| Audio quality | 7/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -26,7 +23,7 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-24T23:18:04+0000 | APPROVE | script 8, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-24T23:25:55+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: reviewer's lines built in  |
-| 3 | video | 2026-12-25T02:22:36+0000 | PENDING |  | Draft 3 (rough picture quality, final sound and edit)  |
+| 3 | video | 2026-12-25T02:22:36+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 3 (rough picture quality, final sound and edit)  |
 | 4 | script | 2026-12-25T02:22:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 4: one word changed after approval (S5 tip used)  |
 
 ## Problems discovered / changes requested
@@ -51,7 +48,27 @@ Project `turtle` · created 2026-12-24T23:18:04+0000
   why: Small echo.  
   fix requested: Optional: A swing like that could break it.  
   status: **verified**, change made: Line now reads: A swing like that could break it.
+- **[video r3 V1] MINOR** at 0:22.8-0:23.5: The growth happens inside an opaque dust cloud, so the transformation itself isn't seen.  
+  why: This is the swipe point above. The format's appeal is watching the part change on screen.  
+  fix requested: Make the dust thinner or partial so the shell visibly swells and pops plates through it, or keep his eyes and face poking out of the top of the cloud.  
+  status: **done**, change made: Dust is a low ring around his feet; he grows in three visible jumps in plain sight
+- **[video r3 V2] MINOR** at 0:48.3-0:49.3 (X-ray of the shin): No visible crack or fracture line on the X-ray bone.  
+  why: 'Could break it' needs a picture for muted viewers.  
+  fix requested: Add a bright zig-zag crack line on the shin bone that appears on the club impact at about 0:49.0, with a small red pulse.  
+  status: **done**, change made: Club bounces back after the hit; big red zig-zag crack with side cracks grows on the shin bone and pulses
+- **[video r3 V3] MINOR** at 0:46.0-0:46.4 ('T. REX'): The caption overlaps the T. rex's chin in the close-up reaction shot.  
+  why: Rule 12: faces stay clear.  
+  fix requested: Lift the caption for this shot, or frame the head about 10% higher.  
+  status: **done**, change made: Shot framed lower so the head sits well above the caption; eyes pop bigger
+- **[video r3 V4] MINOR** at loop seam: The first 0.4 s is 4.8 dB louder than the last 0.4 s.  
+  why: A small bump on replay.  
+  fix requested: Start the opening ambience about 3 dB lower, or keep the end bed up through the last 0.4 s.  
+  status: **done**, change made: Loop step now 1.0 dB (first 0.4 s -17.3 dB, last 0.4 s -18.3 dB)
 
 ## Changes completed
 
 - S5 (verified): Line now reads: A swing like that could break it.
+- V1 (done): Dust is a low ring around his feet; he grows in three visible jumps in plain sight
+- V2 (done): Club bounces back after the hit; big red zig-zag crack with side cracks grows on the shin bone and pulses
+- V3 (done): Shot framed lower so the head sits well above the caption; eyes pop bigger
+- V4 (done): Loop step now 1.0 dB (first 0.4 s -17.3 dB, last 0.4 s -18.3 dB)

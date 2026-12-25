@@ -1,0 +1,67 @@
+{
+ "reviewer": "agent3-video",
+ "project": "turtle",
+ "round": 3,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "Draft judged on everything except softness and stepping. The hash matches. The file is 1080x1920 at 24 fps with 1419 frames (59.15 s), decodes with 0 errors, and has no freezes or unintended black. Loudness is -14.4 LUFS, peak -2.6 dBFS, LRA 1.8. The only silence over 0.5 s is 0.57 s at 45.29-45.86, the deliberate pause after 'Try three'. First 5 s: clear. The hook 'TURTLE TO ANKYLOSAURUS?' sits over a turtle in a nightcap on a pillow, framed by teeth and a purple tongue, and the 0:05 pull-out reveals the T. rex. I'd stay. The TRIES 1-2-3 badge gives the same kind of reason to stay as the goat countdown. Body-part beats read at phone size: bone eyelids, the 'garage that blinks', the fridge and 6-ton badge, the speed-bump SLOW sign, the wide body and GREAT BELLY name tag, the tail handle X-ray, the hammer growing, the shin lump, 'Hello, Ankylosaurus', the purple neighbour duel and the cave loop. I stepped through all 7 scene changes at 12 fps: teeth closing, shell, eyelid shutter, the T. rex body falling past, mossy trunk, tail club, falling log. Each fully covers the frame with real geometry, with no pops or models cutting through each other. The loop goes from the mouth closing on 'because…' to frame 0, which is the same mouth with the turtle; that is visually continuous.",
+ "files_checked": {
+  "turtle_draft3.mp4": "4959d25efe283602dbb96fb697e9a691bb89e04b1f6fbc65d6bb870ba32f8e10"
+ },
+ "answers": {
+  "first_5s": "Clear: he's asleep inside a mouth (teeth top and bottom, tongue, pillow, nightcap), and the reveal at 0:05 pays it off. I'd stay.",
+  "shin_joke_0:46-0:49": "Half reads without sound. The red lump on the T. rex shin at 0:47-0:48 is clear. The X-ray at 0:48-0:49 shows the leg bones, but I can't see any crack or break mark, so muted viewers see 'X-ray of a leg', not 'broken bone'. See V2.",
+  "tail_duel_0:55-0:56": "Reads. Both ankylosaurs are big (about 45% of frame), the purple neighbour is distinct, and the clubs meet with a star burst at about 0:55.75-0:56.0. The clash happens low behind the bodies, so it's slightly hidden but readable.",
+  "captions_badges_vs_faces": "Mostly clear. One near miss: at 0:46.1 'T. REX' sits on the T. rex's chin and neck in the reaction close-up (V3).",
+  "loop": "Clean visually. The audio step is 4.8 dB (last 0.4 s -19.4 dB, first 0.4 s -14.6 dB), louder on restart (V4)."
+ },
+ "swipe_point": "0:22.8-0:23.5: the dust cloud on 'So he grows!' hides the hero completely for about 0.7 s, with no face and no change visible, just after the T. rex chew at 0:22. It's brief and the fridge reveal follows at 0:24, so the risk is low, but it's the only moment with nothing to look at.",
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "minor",
+   "fix_type": "scene redraw (staging)",
+   "where": "0:22.8-0:23.5",
+   "problem": "The growth happens inside an opaque dust cloud, so the transformation itself isn't seen.",
+   "why": "This is the swipe point above. The format's appeal is watching the part change on screen.",
+   "fix": "Make the dust thinner or partial so the shell visibly swells and pops plates through it, or keep his eyes and face poking out of the top of the cloud."
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "fix_type": "scene redraw (X-ray detail)",
+   "where": "0:48.3-0:49.3 (X-ray of the shin)",
+   "problem": "No visible crack or fracture line on the X-ray bone.",
+   "why": "'Could break it' needs a picture for muted viewers.",
+   "fix": "Add a bright zig-zag crack line on the shin bone that appears on the club impact at about 0:49.0, with a small red pulse."
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0:46.0-0:46.4 ('T. REX')",
+   "problem": "The caption overlaps the T. rex's chin in the close-up reaction shot.",
+   "why": "Rule 12: faces stay clear.",
+   "fix": "Lift the caption for this shot, or frame the head about 10% higher."
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The first 0.4 s is 4.8 dB louder than the last 0.4 s.",
+   "why": "A small bump on replay.",
+   "fix": "Start the opening ambience about 3 dB lower, or keep the end bed up through the last 0.4 s."
+  }
+ ],
+ "path_to_10": {
+  "visual 8": "The final render (24 fps, motion blur) adds about +0.5. V1 and V2 add about +0.5. After that, bigger face acting on 'Hello, Ankylosaurus' and the T. rex shin reaction gets you to 9.5-10.",
+  "audio 7": "Capped until a person hears the voice; the measurables are on target. Expect 9 with owner sign-off and V4.",
+  "editing 9": "The three-tries structure is excellent. V1 would make it 9.5."
+ },
+ "not_verified": "The voice and comic timing by ear; SFX timing (no stems); final picture quality; the music gap (I didn't measure it without stems, so your 17-18 dB is taken on trust)."
+}

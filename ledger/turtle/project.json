@@ -48,11 +48,19 @@
    "stage": "video",
    "opened": "2026-12-25T02:22:36+0000",
    "note": "Draft 3 (rough picture quality, final sound and edit)",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/turtle-render/upload/turtle_draft3.mp4": "4959d25efe283602dbb96fb697e9a691bb89e04b1f6fbc65d6bb870ba32f8e10"
    },
-   "script_sha": "950f87b4bfd43e112bd75561b4b35cf750299f129098d3525e4a95cde7d7a50e"
+   "script_sha": "950f87b4bfd43e112bd75561b4b35cf750299f129098d3525e4a95cde7d7a50e",
+   "closed": "2026-12-25T02:29:44+0000",
+   "scores": {
+    "visual": 8,
+    "audio": 7,
+    "editing": 9
+   },
+   "summary": "Draft judged on everything except softness and stepping. The hash matches. The file is 1080x1920 at 24 fps with 1419 frames (59.15 s), decodes with 0 errors, and has no freezes or unintended black. Loudness is -14.4 LUFS, peak -2.6 dBFS, LRA 1.8. The only silence over 0.5 s is 0.57 s at 45.29-45.86, the deliberate pause after 'Try three'. First 5 s: clear. The hook 'TURTLE TO ANKYLOSAURUS?' sits over a turtle in a nightcap on a pillow, framed by teeth and a purple tongue, and the 0:05 pull-out reveals the T. rex. I'd stay. The TRIES 1-2-3 badge gives the same kind of reason to stay as the goat countdown. Body-part beats read at phone size: bone eyelids, the 'garage that blinks', the fridge and 6-ton badge, the speed-bump SLOW sign, the wide body and GREAT BELLY name tag, the tail handle X-ray, the hammer growing, the shin lump, 'Hello, Ankylosaurus', the purple neighbour duel and the cave loop. I stepped through all 7 scene changes at 12 fps: teeth closing, shell, eyelid shutter, the T. rex body falling past, mossy trunk, tail club, falling log. Each fully covers the frame with real geometry, with no pops or models cutting through each other. The loop goes from the mouth closing on 'because…' to frame 0, which is the same mouth with the turtle; that is visually continuous.",
+   "reviewer": "agent3-video"
   },
   {
    "n": 4,
@@ -131,6 +139,58 @@
    "round": 2,
    "status": "verified",
    "resolution": "Line now reads: A swing like that could break it."
+  },
+  {
+   "id": "V1",
+   "severity": "minor",
+   "fix_type": "scene redraw (staging)",
+   "where": "0:22.8-0:23.5",
+   "problem": "The growth happens inside an opaque dust cloud, so the transformation itself isn't seen.",
+   "why": "This is the swipe point above. The format's appeal is watching the part change on screen.",
+   "fix": "Make the dust thinner or partial so the shell visibly swells and pops plates through it, or keep his eyes and face poking out of the top of the cloud.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "Dust is a low ring around his feet; he grows in three visible jumps in plain sight"
+  },
+  {
+   "id": "V2",
+   "severity": "minor",
+   "fix_type": "scene redraw (X-ray detail)",
+   "where": "0:48.3-0:49.3 (X-ray of the shin)",
+   "problem": "No visible crack or fracture line on the X-ray bone.",
+   "why": "'Could break it' needs a picture for muted viewers.",
+   "fix": "Add a bright zig-zag crack line on the shin bone that appears on the club impact at about 0:49.0, with a small red pulse.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "Club bounces back after the hit; big red zig-zag crack with side cracks grows on the shin bone and pulses"
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0:46.0-0:46.4 ('T. REX')",
+   "problem": "The caption overlaps the T. rex's chin in the close-up reaction shot.",
+   "why": "Rule 12: faces stay clear.",
+   "fix": "Lift the caption for this shot, or frame the head about 10% higher.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "Shot framed lower so the head sits well above the caption; eyes pop bigger"
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The first 0.4 s is 4.8 dB louder than the last 0.4 s.",
+   "why": "A small bump on replay.",
+   "fix": "Start the opening ambience about 3 dB lower, or keep the end bed up through the last 0.4 s.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "Loop step now 1.0 dB (first 0.4 s -17.3 dB, last 0.4 s -18.3 dB)"
   }
  ]
 }
