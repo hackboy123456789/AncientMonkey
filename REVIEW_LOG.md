@@ -93,3 +93,6 @@ Middle 141 Hz (reference 150, owner wanted deeper), swing 4.0 st (G 3.6, referen
 
 ## Final render (voice H)
 1411 frames, 58.79 s, 1080x1920, decode clean, no black, no freeze, no one-frame jumps. Still frames 2.4 % (limit 3.5). -14.5 LUFS, peak -3.1 dBFS, music 17.7 dB under the voice. Loop step 0.7 dB. Speech check: all words heard. Voice H still needs the owner's ear.
+
+### Voice I (owner: "use the new voice but put the hz at 149")
+Voice H played a little higher: middle 149.2 Hz, swing 4.1 st. Same words, same sentence timing (worst word move .094 s). Build: ./voice_I.sh. Final file: upload/penguin_quetzalcoatlus_v2.mp4 (picture frames unchanged from v1, captions follow the new word times).
