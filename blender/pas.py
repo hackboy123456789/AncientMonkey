@@ -12,11 +12,11 @@ XF = dict(
  p1c=('out', 'sheet', dict(z=.40, n=9)), p2a=('in', 'sheet', dict(z=.40, n=10)),
  p2c=('out', 'flank', dict(z=.80, n=9)), p3a=('in', 'flank', dict(z=.80, n=9)),
  p3d=('out', 'self', dict(z=.40, n=9)), p4a=('in', 'self', dict(z=.40, n=9)),
- p4d=('out', 'skin', dict(z=.62, n=9)), p5a=('in', 'skin', dict(z=.62, n=9)),
+ p4d=('out', 'skin', dict(z=.40, n=9)), p5a=('in', 'skin', dict(z=.40, n=9)),
  p5e=('out', 'neck', dict(z=.70, n=9)), p6a=('in', 'neck', dict(z=.70, n=9)),
  p6d=('out', 'spray', dict(z=.62, n=9)), p7a=('in', 'spray', dict(z=.62, n=9)),
  p7d=('out', 'wing', dict(z=.80, n=9)), p8a=('in', 'wing', dict(z=.80, n=9)))
-TV = dict(sheet=(0, 1.95), flank=(-1.75, .0), skin=(0, -2.0), neck=(1.55, .25), spray=(0, 2.05), wing=(-1.45, -1.0))
+TV = dict(sheet=(0, 1.95), flank=(-1.75, .0), skin=(-1.85, .10), neck=(1.55, .25), spray=(0, 2.05), wing=(-1.45, -1.0))
 def expo(cid, f): return tk(f, (190, 0), (196, -1.2)) if cid == 'p5e' else tk(f, (0, -1.2), (7, 0)) if cid == 'p6a' else 0.0
 def patch(nx, ny, fn, col, mat, name, par, w, h):
     """Curved sheet: fn(u,v) -> depth and edge shift; u,v in -1..1."""
@@ -33,13 +33,14 @@ def build(kind):
     elif kind == 'flank':
         SK = mosa.vmat('x') if False else sculpt.scales('pflank', big=26, small=70, rough=.42, spec=.45, bump=.4, coat=.16, trans=.04, dark=.80); M = mosa.MC; K = [C3(M[k]) for k in M if isinstance(M[k], str)][:4]
         o = limb('fx_flk', [(-1.35, -.10, -.25), (-.7, 0, 0), (0, .02, .04), (.7, 0, 0), (1.35, .1, -.25)], [(.25, .25), (.66, .5), (.80, .55), (.66, .5), (.25, .25)], SK, e, seg=90, n_per=22, up=(0, 1, 0)); bk, lt, be = C3('#1f8fa6'), C3('#5fd0d0'), C3('#e4f4ee'); paint(o, lambda p: mix(mix(bk, bk * .45, ss(.05, .3, n3(p.x * 2.4, p.y * 2, 1))), be, ss(-.12, -.42, p.y + .06 * n3(p.x * 6, 0, 3))) * (1 + .2 * n3(p.x * 9, p.y * 9, 2)))
-    elif kind == 'skin':
-        A, B = C3(quetz.C['mem']), C3(quetz.C['mem2']); patch(120, 130, lambda u, v: (u, v + (.10 * abs(math.sin(u * 4.6 + .6)) - .05) * ss(.6, 1, v), .035 * math.sin(u * 14 + 2 * v) + (.09 * math.sin(math.pi * min(1, (v + 1) / .16)) if v < -.84 else 0)), lambda u, v: mix(A, B, ss(-.9, .5, v + .4 * n3(u * 4, v * 1.5, 1))) * (.72 + .30 * math.sin(u * 95 + 8 * v)) * (1 - .4 * math.exp(-((n3(u * 5, v * 2, 7) - .1) / .05) ** 2)), quetz.memmat(), 'skin', e, .62, .92); tube('fx_roll', [(-.66, -.90, .03), (0, -.915, .035), (.66, -.90, .03)], [.062] * 3, vmat('armskin', rough=.7, spec=.2, fine=.3, fscale=60), e, 20)
+    elif kind == 'skin':                                                                                     # his arm sweeps past the lens: feathered arm bone in front, wing skin behind it
+        A, B = C3(quetz.C['mem']), C3(quetz.C['mem2']); patch(130, 140, lambda u, v: (u + (.09 * abs(math.sin(v * 5.2 + .6)) - .05) * ss(.6, 1, u), v, .030 * math.sin(v * 15 + 2 * u) - .16 * ss(.2, 1, u) ** 2), lambda u, v: mix(A, B, ss(-.7, .7, u + .4 * n3(v * 4, u * 1.5, 1))) * (.82 + .15 * math.sin(v * 80 + 7 * u)) * (1 - .15 * math.exp(-((n3(v * 5, u * 2, 7) - .1) / .05) ** 2)) * (1 - .5 * ss(.94, 1, u)), quetz.memmat(), 'skin', e, .74, 1.12)
+        o = limb('fx_arm', [(-.70, -1.35, .0), (-.76, -.5, .04), (-.74, .35, .05), (-.66, 1.35, .0)], [(.12, .11), (.13, .12), (.15, .13), (.17, .15)], vmat('pskin'), e, seg=40, n_per=16, up=(1, 0, 0)); K1, K2 = np.array(C3(quetz.C['back'])), np.array(C3(quetz.C['back2'])); cf = lambda P: (K1 + (K2 - K1) * (np.sin(P[:, 1] * 11 + 3 * P[:, 0])[:, None] * .5 + .5) * .8) * np.array([.22, .30, .42]); paint(o, lambda p: C3(quetz.C['back']) * .3); f, _ = sculpt.fur('fx_armf', o, cf, lambda P: np.tile(np.array([0, -1., .1]), (len(P), 1)), 26000, .075, .0050, .42, clump=.05, tip=.03); f.parent = e
     elif kind in ('neck', 'wing'):
         if kind == 'neck':
             o = limb('fx_nek', [(-.25, -1.5, -.1), (-.06, -.7, 0), (.04, 0, .03), (.02, .7, 0), (-.15, 1.5, -.1)], [(.62, .5), (.60, .5), (.58, .5), (.60, .5), (.66, .5)], vmat('pskin'), e, seg=60, n_per=14, up=(1, 0, 0)); A, B, C_ = C3('#1b2a57'), C3('#2f4fa8'), C3('#f0dfb4')
             def cf(P): t = np.clip((P[:, 0] - .10) / .25, 0, 1)[:, None]; return (A + (B - A) * (np.sin(P[:, 1] * 9)[:, None] * .5 + .5) * .6) * (1 - t) + np.array(C_) * t
-            paint(o, lambda p: A); c = cf(sculpt.co(o)); o.data.color_attributes['Col'].data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype('f').ravel()); f, _ = sculpt.fur('fx_nekf', o, cf, lambda P: np.tile(np.array([0, -1., .1]), (len(P), 1)), 95000, .055, .0042, .40, lambda P: P[:, 2] > -.15, clump=.05); f.parent = e
+            paint(o, lambda p: A); c = cf(sculpt.co(o)); o.data.color_attributes['Col'].data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype('f').ravel()); f, _ = sculpt.fur('fx_nekf', o, cf, lambda P: np.tile(np.array([0, -1., .1]), (len(P), 1)), 95000, .055, .0042, .40, lambda P: P[:, 2] > -.15, clump=.05, tip=.05); f.parent = e
         else:
             A, B = C3(quetz.C['mem']), C3(quetz.C['mem2']); patch(120, 120, lambda u, v: (u, v + .03 * math.sin(u * 8), .06 * math.sin(v * 3) + .02 * math.sin(u * 30)), lambda u, v: mix(A * .7, B, ss(.7, -.9, v + .4 * n3(u * 2, v * 3, 1))) * (.75 + .28 * math.sin(v * 80 + 6 * u)), quetz.memmat(), 'wng', e, 1.0, .86); q = tube('fx_wbone', [(-1.02, .90, .03), (0, .86, .06), (1.02, .90, .03)], [.075, .06, .05], vmat('armskin', rough=.7, spec=.2, fine=.3, fscale=60), e, 20); paint(q, lambda p: C3('#26386f'))
     elif kind == 'spray':
@@ -58,4 +59,4 @@ class Pas:
     def place(s, f, C):
         """C = camera (pos, look) of this frame; the thing keeps to the camera of each frame, plus its own move."""
         if not s.on or s.obj is None: return
-        P, L_ = C; fw = (L_ - P).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); up = rt.cross(fw); q = s.slide(f); on = abs(q) < .999; tx, ty = TV[s.kind]; s.obj.location = P + fw * s.z + (rt * tx + up * ty) * q * s.z; s.obj.scale = (s.z * 1.06 if on else 1e-4,) * 3; s.obj.rotation_euler = (Matrix((rt, up, -fw)).transposed() @ Matrix.Rotation({'wing': -.6, 'neck': -.18, 'flank': .10}.get(s.kind, 0) + .12 * q, 3, 'Z')).to_euler()
+        P, L_ = C; fw = (L_ - P).normalized(); rt = fw.cross(Vector((0, 0, 1))).normalized(); up = rt.cross(fw); q = s.slide(f); on = abs(q) < .999; tx, ty = TV[s.kind]; s.obj.location = P + fw * s.z + (rt * tx + up * ty) * q * s.z; s.obj.scale = (s.z * 1.06 if on else 1e-4,) * 3; s.obj.rotation_euler = (Matrix((rt, up, -fw)).transposed() @ Matrix.Rotation({'wing': -.6, 'skin': .16, 'neck': -.18, 'flank': .10}.get(s.kind, 0) + .12 * q, 3, 'Z')).to_euler()

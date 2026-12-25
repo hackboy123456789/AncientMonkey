@@ -119,14 +119,15 @@ badge(at(2, 64), '🧊', 'ICE: NOT IN THE FOSSILS', 34 / FPS, y=205)
 badge(at(3, 43), '🦴', 'SOLID', 28 / FPS, y=230)
 badge(at(3, 114), '🫧', 'HOLLOW', 24 / FPS, y=230)
 badge(at(4, 106), '💍', 'WING FINGER = RING FINGER', 24 / FPS, y=230)
+badge(at(5, 9), '🍗', "TODAY'S MENU: WINGS", 36 / FPS, y=230)
 badge(at(5, 139), '⚖️', 'ABOUT 250 KG', 18 / FPS, y=205)
-badge(at(6, 122), '💪', 'ARM LAUNCH', 34 / FPS, y=1560)
+badge(at(6, 114), '💪', 'ARM LAUNCH', 40 / FPS, y=1560)
 badge(at(7, 57), '👑', 'SAY: KET-SAL-KOH-AT-LUS', 32 / FPS, y=230)
-badge(at(7, 97), '📏', 'LARGEST KNOWN FLYING ANIMAL', 25 / FPS, y=230)
+badge(at(7, 97), '📏', 'BIGGEST KNOWN FLYER', 25 / FPS, y=230)
 badge(at(7, 129), '🚫', 'PTEROSAUR, NOT A DINOSAUR', 22 / FPS, y=230)
 badge(at(8, 134), '🛬', 'FLIGHT STATUS: ARRIVED', 26 / FPS, y=230)
 C_ = lambda d, f=0: round(at(d, f) * FPS)
-POP = {C_(1, 137): .30, C_(3, 40): .40, C_(5, 57): .30, C_(5, 77): .40, C_(6, 122): .35, C_(7, 56): .55}      # short light on the hits. Scene changes live in the 3D world (blender/pas.py)
+POP = {C_(1, 137): .30, C_(3, 40): .40, C_(5, 57): .30, C_(5, 77): .40, C_(6, 127): .35, C_(7, 56): .55}      # short light on the hits. Scene changes live in the 3D world (blender/pas.py)
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
