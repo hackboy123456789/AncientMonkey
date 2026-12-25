@@ -105,3 +105,4 @@ Final build: AAC at 256k made one false spike (+2.4 dBFS at 19.1 s); 320k is cle
 ### Voice Q (owner: "try smth more like Greg")
 New engine: Qwen3-TTS 1.7B VoiceDesign (Apache-2.0, runs here on CPU, about 5.5 s of work per second of speech; /home/user/qvenv). Voices are made from a written description only, no reference audio goes in. voice/design.py holds the descriptions.
 Six tries; G is nearest in delivery: middle 155 Hz raw (reference 150), swing 3.8 to 4.0 st, bands after a light EQ within 1 dB of the reference, loudness spread 5.6 dB (6.5). 17.3 s for the first 43 words, the locked timeline gives 13.4 s, so this Short needs tighter pauses and quicker lines. Waiting for the owner's ear.
+Later finding: with this engine the same description and seed give a different speaker when the text changes (147 Hz became 161 Hz in a test). So sample G does not promise that voice for the full script. Make several takes of the full penguin script and choose among those.
