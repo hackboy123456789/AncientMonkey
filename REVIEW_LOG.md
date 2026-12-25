@@ -72,3 +72,10 @@ Own mix, not a clone. ElevenLabs free-plan sound may not be used commercially, s
 Every sentence keeps its old length (word shifts <= .056 s), so the running render stays valid. Script words unchanged.
 Build: SEGDIR=voice/segD FIT=voice/seg LIVE=1.33 UP=.1 VOICE=voicetest/own_D.pt perform.py say 0 1; then join with OUTV=voice/D OUTT=voice/D/timeline.json; mix with VOICEWAV=voice/D/voice.wav.
 Waiting for the owner's ear before it goes into the final mix.
+
+### Voice E (owner: own voice, 148 Hz, everything else like the reference style)
+Own mix (own_D pack), tuned to measured delivery, not cloned. Build: ./voice_E.sh, then VOICEWAV=voice/E/voice.wav audio/make_audio.py.
+- reference voice, music removed: pitch p10-p90 106/125/150/183/213, swing 4.6 st, bands -6.7 -4.8 -7.5 -8.9 -11.2 -11.3 dB, loudness spread 6.5 dB
+- voice E: about 104/117/148/185/207, swing 4.8 st, bands -6.2 -5.3 -7.2 -9.6 -10.6 -11.4 dB, spread 6.7 dB
+- still different: he talks 2.9 words/s, we 3.35 (sentence lengths are locked to the running render)
+Replaces voice D as the candidate. Waiting for the owner's ear.
