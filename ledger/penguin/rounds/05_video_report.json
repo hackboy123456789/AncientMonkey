@@ -1,0 +1,31 @@
+{
+ "reviewer": "agent3-video",
+ "project": "penguin",
+ "round": 5,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "Voice-only update, confirmed. The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.6 LUFS, peak -2.9 dBFS, LRA 1.7; the only silence is the deliberate 0.61 s pause at 40.65. Loop seam: first 0.4 s -18.7 dB, last 0.4 s -19.6 dB, 0.9 dB apart. Picture vs round 4 (sha 10f4a62a…): a similarity check at 4 frames per second gives 0.997 overall, with no sampled frame below 0.97. So the rendered frames, cuts, badges and effects are identical, and the only differences are the small caption timing shifts. Captions are still one word at a time at the same position, nothing is in the bottom 20%, and none sits over a face.",
+ "files_checked": {
+  "penguin_quetzalcoatlus_v2.mp4": "e68353df05bbc504c6fbc50f6670e119f3ac13e8ca4070ec43a7a7bf9a5597a3"
+ },
+ "verified_fixed": [
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "V5 (unchanged from round 4, still fixed)"
+ ],
+ "issues": [],
+ "open_minor": [
+  "V6 (BIGGEST KNOWN FLYER badge short): accepted as optional"
+ ],
+ "path_to_10": {
+  "audio 7": "Once the owner confirms the 149 Hz voice by ear, I'd score audio 9. I still can't judge timbre or robotic artefacts myself.",
+  "visual 9 / editing 9": "Unchanged from round 4."
+ },
+ "not_verified": "The 149 Hz voice by ear (the owner hasn't heard this exact version yet); caption-to-speech sync by ear; SFX placement and the music gap (no stems). Recommendation: book only after the owner replies OK on this file."
+}
