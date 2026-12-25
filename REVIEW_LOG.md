@@ -79,3 +79,6 @@ Own mix (own_D pack), tuned to measured delivery, not cloned. Build: ./voice_E.s
 - voice E: about 104/117/148/185/207, swing 4.8 st, bands -6.2 -5.3 -7.2 -9.6 -10.6 -11.4 dB, spread 6.7 dB
 - still different: he talks 2.9 words/s, we 3.35 (sentence lengths are locked to the running render)
 Replaces voice D as the candidate. Waiting for the owner's ear.
+
+### Voice F (owner: "a little bit deeper")
+Voice E, 1.2 semitones lower (middle 137 Hz, was 148) and a slightly longer throat (FORM .985, was 1.03). Swing 4.9 st, same sentence timing. Build: ./voice_F.sh, then VOICEWAV=voice/F/voice.wav audio/make_audio.py. Waiting for the owner's ear.
