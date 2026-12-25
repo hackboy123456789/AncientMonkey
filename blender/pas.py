@@ -39,7 +39,7 @@ def build(kind):
         if kind == 'neck':
             o = limb('fx_nek', [(-.25, -1.5, -.1), (-.06, -.7, 0), (.04, 0, .03), (.02, .7, 0), (-.15, 1.5, -.1)], [(.62, .5), (.60, .5), (.58, .5), (.60, .5), (.66, .5)], vmat('pskin'), e, seg=60, n_per=14, up=(1, 0, 0)); A, B, C_ = C3('#1b2a57'), C3('#2f4fa8'), C3('#f0dfb4')
             def cf(P): t = np.clip((P[:, 0] - .10) / .25, 0, 1)[:, None]; return (A + (B - A) * (np.sin(P[:, 1] * 9)[:, None] * .5 + .5) * .6) * (1 - t) + np.array(C_) * t
-            c = cf(sculpt.co(o)); o.data.color_attributes['Col'].data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype('f').ravel()); f, _ = sculpt.fur('fx_nekf', o, cf, lambda P: np.tile(np.array([0, -1., .1]), (len(P), 1)), 52000, .10, .009, .40, lambda P: P[:, 2] > -.15, clump=.05); f.parent = e
+            paint(o, lambda p: A); c = cf(sculpt.co(o)); o.data.color_attributes['Col'].data.foreach_set('color', np.concatenate([c, np.ones((len(c), 1))], 1).astype('f').ravel()); f, _ = sculpt.fur('fx_nekf', o, cf, lambda P: np.tile(np.array([0, -1., .1]), (len(P), 1)), 52000, .10, .009, .40, lambda P: P[:, 2] > -.15, clump=.05); f.parent = e
         else:
             A, B = C3(quetz.C['mem']), C3(quetz.C['mem2']); patch(120, 120, lambda u, v: (u, v + .03 * math.sin(u * 8), .06 * math.sin(v * 3) + .02 * math.sin(u * 30)), lambda u, v: mix(A * .7, B, ss(.7, -.9, v + .4 * n3(u * 2, v * 3, 1))) * (.75 + .28 * math.sin(v * 80 + 6 * u)), quetz.memmat(), 'wng', e, 1.0, .86); q = tube('fx_wbone', [(-1.02, .90, .03), (0, .86, .06), (1.02, .90, .03)], [.075, .06, .05], vmat('armskin', rough=.7, spec=.2, fine=.3, fscale=60), e, 20); paint(q, lambda p: C3('#26386f'))
     elif kind == 'spray':

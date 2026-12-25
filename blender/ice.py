@@ -118,9 +118,9 @@ def cloud(name, seed, n=26, flat=.45):
     for i in range(n): a = rng.uniform(0, 6.28); d = rng.random() ** .6; r = (.52 - .30 * d) * rng.uniform(.8, 1.2); P.append(sphere('q', (math.cos(a) * d * 1.25, math.sin(a) * d * .75, r * .55 + rng.uniform(0, .5) * (1 - d)), (r,) * 3, None, None, 20))
     for q in P: q.data.materials.clear()
     upd(); o = melt(name, P, .055, 2, cloudmat()); c, nn = co(o), nor(o); h = np.array([.085 * abs(noise.noise(Vector(p) * 3.4 + Vector((seed, 0, 0)))) ** .7 * 2 + .035 * abs(noise.noise(Vector(p) * 9)) * 2 for p in c]); c = c + nn * h[:, None]; c[:, 2] = np.where(c[:, 2] < 0, c[:, 2] * flat, c[:, 2]); setco(o, c); W_, B_ = C3('#ffffff'), C3('#cfdcf2'); paint(o, lambda p: mix(B_, W_, ss(-.1, .5, p.z))); o.hide_render = o.hide_viewport = True; return o
-def heaven(seed=4, n=60, z=-3.0, mood='above', clear=2.6, near=-6):
+def heaven(seed=4, n=95, z=-3.0, mood='above', clear=2.6, near=-6):
     """Sea of clouds under the hero and towers far away. Returns the list of cloud sources."""
-    base(mood); rng = random.Random(seed); src = [cloud(f'src_cl{k}', seed + k) for k in range(4)]; fl = raw('terrain_mist', [(-160, -40, z - .9), (160, -40, z - .9), (160, 220, z - .9), (-160, 220, z - .9)], [(0, 1, 2, 3)], [C3('#f3f0ee')] * 4, cloudmat(), None); fl.visible_shadow = False
+    base(mood); rng = random.Random(seed); src = [cloud(f'src_cl{k}', seed + k) for k in range(4)]; fl = raw('terrain_mist', [(-160, -40, z - .9), (160, -40, z - .9), (160, 220, z - .9), (-160, 220, z - .9)], [(0, 1, 2, 3)], [C3('#fbe6cf')] * 4, cloudmat(), None); fl.visible_shadow = False
     for i in range(n):
-        t = i / n; y = near + 110 * t ** 1.7; x = rng.uniform(-1, 1) * (5 + .75 * max(0, y + 6)); s_ = rng.uniform(1.6, 3.0) * (1 + .035 * max(0, y)); o = inst(src[i % 4], f'con_c{i}', (x, y, z - .55 + rng.uniform(-.3, .3) + (rng.uniform(.0, .08) * y if y > 25 and i % 3 == 0 else 0)), (0, 0, rng.uniform(0, 6.28)), s_); o.hide_render = o.hide_viewport = False; o.visible_shadow = y < 14
+        t = i / n; y = near + 110 * t ** 2.2; x = rng.uniform(-1, 1) * (3.2 + .75 * max(0, y + 3)); s_ = rng.uniform(1.6, 3.0) * (1 + .035 * max(0, y)); o = inst(src[i % 4], f'con_c{i}', (x, y, z - .55 + rng.uniform(-.3, .3) + (rng.uniform(.0, .08) * y if y > 25 and i % 3 == 0 else 0)), (0, 0, rng.uniform(0, 6.28)), s_); o.hide_render = o.hide_viewport = False; o.visible_shadow = y < 14
     return src

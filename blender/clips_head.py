@@ -83,3 +83,7 @@ def stone(name, r=.2, col=('#a08a6c', '#6a5a48'), seed=4):
     for v in o.data.vertices: v.co *= 1 + .22 * noise.noise(v.co * 1.4 / r * .8 + Vector((seed, 0, 0))) + .06 * noise.noise(v.co * 5 / r)
     paint(o, lambda p: mix(C3(col[0]), C3(col[1]), ss(-.3, .5, noise.noise(p * 3 / r)))); return o
 
+
+def aim(q, f, dist, side, up, ahead=.5, dx=0, dz=0, name='head'):
+    """Camera that keeps his face in the picture: returns (pos, look) from the real place of the head."""
+    h = W(q.head, (ahead, 0, .02)); l = h + Vector((dx, 0, dz)); return (l.x + side, l.y - dist, l.z + up), tuple(l)

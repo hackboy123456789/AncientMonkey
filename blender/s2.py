@@ -30,7 +30,7 @@ def p3b():
     def step(f):
         st(f); sway(f); z = zy(f); on = 40 <= f < 70 and f not in (41, 43); x.show(on); x.hollow([0] * 5); j = hit(f, T0, 1, 10, 1.3); s_ = min(1, (f - 32) / 8)
         P(d, f, 0, 0, z, hd=-62 + 10 * math.sin(f * .1), sq=.20 * max(0, j), r=6 * math.sin(f * .21) * (f < T0), legs=(8 * math.sin(f * .5), -8 * math.sin(f * .5)) if f < T0 else None, fl=tk(f, (32, 165), (42, 150), (70, 140), (T0 + 2, 26)), fb=12, fs=0, lid=tk(f, (32, .95), (38, .95), (42, -.35, 'b'), (66, -.2), (T0 + 1, .98, 'l'), (T0 + 7, .55)), jaw=tk(f, (32, 3), (44, 16), (66, 12), (T0 + 4, 2)), brow=tk(f, (32, 0), (42, 2.4), (76, 0)), ba=tk(f, (40, -16), (78, 4)), np_=tk(f, (40, 0), (48, 14), (62, 8), (T0, -8)), hp=tk(f, (40, 0), (48, 18), (62, 0), (80, 4)), gp=tk(f, (40, 0), (48, 24), (60, 10), (72, 0)), puff=1.08, ew=1.08)
-        tr(f, S - .02); pf(f); c = tk(f, (32, z + .1), (40, z + .28), (T0 - 6, z + .30), (T0 + 2, ZF + .30)); v(f, (.10, tk(f, (32, -1.75), (50, -1.55), (74, -1.75), (90, -1.50)), c + tk(f, (32, .26), (74, .20), (90, .10))), (.0, 0, c), 33, shake=.012 * abs(j))
+        tr(f, S - .02); pf(f); c = tk(f, (32, z + .1), (40, z + .28), (T0 - 6, z + .30), (T0 + 2, ZF + .30)); v(f, (.10, tk(f, (32, -1.95), (50, -1.55), (74, -1.75), (90, -1.50)), c + tk(f, (32, -.42), (46, .05), (74, .20), (90, .10))), (.0, 0, c), 33, shake=.012 * abs(j))
     return step
 POPS = (94, 99, 104, 109, 114)
 def p3c():
@@ -67,7 +67,7 @@ def p4b():
     def step(f):
         st(f); z, rx, ry = ice.bob(f, .5); o.location.z = z; g = tk(f, (81, 0), (84, .12, 'b'), (88, .12), (100, 1, 's')); k = pumps(f, .55, (57, 1.0)); d.W.e.scale = (.16 * k,) * 3; wg = 5 * math.sin(f * .9) * (f < 81)
         wp(d, f, -.20, .10, z, dict(short=1 - g, spread=g), dict(short=1), hd=-150, ny=22, hy=tk(f, (55, 20), (62, 44), (100, 40)), hp=tk(f, (55, 0), (64, 4)), r=2 * math.sin(f * .2), gy=tk(f, (57, 0), (62, 22), (84, 22), (100, 30)), lid=tk(f, (55, .3), (60, -.2, 'b'), (80, .1), (84, -.45, 'b')), jaw=tk(f, (55, 4), (62, 12), (76, 4), (86, 24)), brow=tk(f, (56, 0), (62, 1.8), (76, .8), (85, 2.6)), ba=-6, smile=tk(f, (64, 0), (72, .5), (82, 0)), sq=.06 * hit(f, 57, 1, 9))
-        d.W.e.rotation_euler = (0, 0, R(wg * .5)); p = wingpt(d.W, 1, lambda: quetz.spread(-20, 0, 0, .05, .06), quetz.IK); s1(f, (p.x, p.y - .06, p.z)); s2(f, (0, -.2, .35 + z)); v(f, tk(f, (55, (.02, -1.62, .50)), (66, (.06, -1.36, .50)), (84, (.06, -1.34, .50)), (101, (-.02, -1.70, .52))), tk(f, (55, (-.04, 0, .36)), (66, (-.02, 0, .37)), (101, (-.02, 0, .38))), 33)
+        d.W.e.rotation_euler = (0, 0, R(wg * .5)); p = wingpt(d.W, 1, lambda: quetz.spread(-20, 0, 0, .05, .06), quetz.IK); s1(f, (p.x, p.y - .06, p.z)); s2(f, (0, -.2, .35 + z)); v(f, tk(f, (55, (.02, -1.42, .52)), (66, (.06, -1.12, .52)), (84, (.06, -1.08, .52)), (101, (-.02, -1.46, .50))), tk(f, (55, (-.06, 0, .36)), (66, (-.04, 0, .37)), (101, (-.02, 0, .36))), 33)
     return step
 def p4c():
     st, o, fm = home('gold', R0=1.0, bites=((68, .30, .30), (150, .24, .20)), clear=6, seed=9); d = Wing(); v = View(28, 7, d.head); eyel((-.7, -1.6, 1.0), 6, (1, .9, .75), .6, (60, 0, -25)); pf = Puff('sn', 14, (0, .05, .02), 112, .08, .5, '#ffffff', up=.12, life=14)
@@ -77,10 +77,10 @@ def p4c():
         v(f, tk(f, (101, (.10, -2.30, .30)), (130, (-.05, -2.05, .26))), (.0, 0, .46 + h * .5), 28, roll=2)
     return step
 def p4d():
-    st, o, fm = home('gold', R0=1.0, bites=((68, .30, .30), (150, .24, .20)), clear=6, seed=9); d = Wing(); v = View(36, 5.6); eyel((.5, -1.4, .9), 6, (1, .9, .75), .6, (60, 0, 20)); r, tg = props.ring(s=1.0); s1 = Stars('sa', 10, 140, .030, .20, 10, '#fff6c0', 1); cp = quetz.spread()[0]; n = len(cp) - 1
+    st, o, fm = home('gold', R0=1.0, bites=((68, .30, .30), (150, .24, .20)), clear=6, seed=9); d = Wing(); v = View(36, 5.6); eyel((.5, -1.4, .9), 6, (1, .9, .75), .6, (60, 0, 20)); r, tg = props.ring(s=1.25); s1 = Stars('sa', 10, 140, .030, .20, 10, '#fff6c0', 1); cp = quetz.spread()[0]; n = len(cp) - 1
     def step(f):
         st(f); z, rx, ry = ice.bob(f, .5); o.location.z = z; sg = tk(f, (140, 0), (146, 1)); wp(d, f, -.34, .72, z, w=dict(spread=1 - .16 * sg, down=.16 * sg), hd=-138, ny=16, hy=tk(f, (130, 30), (150, 36), (162, 40)), hp=tk(f, (130, -4), (146, 6), (160, -2)), hr=tk(f, (146, 0), (156, 12)), gy=tk(f, (130, 20), (150, 24)), lid=tk(f, (130, .2), (140, -.1), (146, -.5, 'b'), (160, -.3), (168, .2)), jaw=tk(f, (130, 8), (146, 24, 'b'), (160, 18), (170, 4)), brow=2, ba=tk(f, (140, 0), (150, -20)), ew=1 + .14 * sg, tie=0)
-        q = tk(f, (128, 1.05), (141, .80, 'out')); fi = quetz.IK + (n - quetz.IK) * min(1, q); a = int(fi); pose = lambda: [[Vector(x) * (1 - .16 * sg) + Vector(y) * .16 * sg for x, y in zip(cp, DN)]]; p, p2 = wingpt(d.W, 1, pose, a), wingpt(d.W, 1, pose, max(quetz.IK, a - 2)); p = p + (p - p2) * (fi - a) / 2 + (p - p2).normalized() * max(0, q - 1) * 3; dr = (p - p2).normalized(); r.location = p; r.rotation_euler = (0, -math.asin(max(-1, min(1, dr.z))), math.atan2(dr.y, dr.x)); r.rotation_euler.rotate_axis('Z', R(-46)); tg.rotation_euler = (R(16 * math.sin(f * .45) * math.exp(-max(0, f - 141) * .06)), 0, R(46) - math.atan2(dr.y, dr.x)); s1(f, (p.x, p.y - .05, p.z + .1))
-        v(f, tk(f, (130, (.10, -1.62, .50)), (150, (.03, -1.52, .47)), (179, (.0, -1.36, .47))), tk(f, (130, (.04, 0, .36)), (150, (.0, 0, .36)), (179, (-.02, 0, .37))), 33)
+        q = tk(f, (128, 1.05), (141, .80, 'out')); fi = quetz.IK + (n - quetz.IK) * min(1, q); a = int(fi); pose = lambda: [[Vector(x) * (1 - .16 * sg) + Vector(y) * .16 * sg for x, y in zip(cp, DN)]]; p, p2 = wingpt(d.W, 1, pose, a), wingpt(d.W, 1, pose, max(quetz.IK, a - 2)); p = p + (p - p2) * (fi - a) / 2 + (p - p2).normalized() * max(0, q - 1) * 3; dr = (p - p2).normalized(); r.location = p; r.rotation_euler = (0, -math.asin(max(-1, min(1, dr.z))), math.atan2(dr.y, dr.x)); r.rotation_euler.rotate_axis('Z', R(-46)); tg.scale = (1.55,) * 3; tg.rotation_euler = (R(16 * math.sin(f * .45) * math.exp(-max(0, f - 141) * .06)), 0, R(46) - math.atan2(dr.y, dr.x)); s1(f, (p.x, p.y - .05, p.z + .1))
+        v(f, tk(f, (130, (.10, -1.30, .52)), (150, (.03, -1.22, .48)), (179, (.0, -1.12, .48))), tk(f, (130, (.04, 0, .37)), (150, (.02, 0, .37)), (179, (.0, 0, .38))), 33)
     return step
 DN = quetz.spread(-34, -6, 16, .30)[0]
