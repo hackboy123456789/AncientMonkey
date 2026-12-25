@@ -67,11 +67,19 @@
    "stage": "video",
    "opened": "2026-12-25T18:59:30+0000",
    "note": "Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/penguin-render/upload/penguin_quetzalcoatlus.mp4": "10f4a62a524ee8aec1ce958355f9bde7c9ec53fd36f8fec48128b9a2db8a5a4c"
    },
-   "script_sha": "5d8ac84e0f53b81bfbacb1c7fc104b9343ec2a24e329dda17661d4178d075d63"
+   "script_sha": "5d8ac84e0f53b81bfbacb1c7fc104b9343ec2a24e329dda17661d4178d075d63",
+   "closed": "2026-12-25T19:01:41+0000",
+   "scores": {
+    "visual": 9,
+    "audio": 7,
+    "editing": 9
+   },
+   "summary": "The picture is ready to post. The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.5 LUFS, peak -3.1 dBFS, LRA 1.7. The only silence is 0.63 s at 40.62 (the pause on 'hands…'; slightly over the reference's ~0.5 s, but deliberate). Loop seam: first 0.4 s -18.7 dB, last 0.4 s -19.6 dB, 0.9 dB apart. Picture quality: at full size (crop at 0:33, giraffe and Quetzalcoatlus) edges are clean with no grain or fireflies, and the motion blur is smooth. I checked all scene changes frame by frame: each is fully covered by real geometry, with no pops and no models passing through each other. The new 0:28-0:30 beat ('TODAY'S MENU: WINGS', the mosasaur arriving sooner) removes my round-3 swipe point.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -187,6 +195,19 @@
    "round": 3,
    "status": "done",
    "resolution": "Loop step now 0.7 dB (first 0.4 s -18.6, last 0.4 s -19.3)"
+  },
+  {
+   "id": "V6",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "0:48.0 ('BIGGEST KNOWN FLYER')",
+   "problem": "The badge is still small and on screen briefly next to 'SAY: KET-SAL-KOH-AT-LUS' right before it.",
+   "why": "Two text badges back to back over about 2 s.",
+   "fix": "Optional: drop one, or hold 'BIGGEST KNOWN FLYER' about 0.5 s longer.",
+   "stage": "video",
+   "round": 4,
+   "status": "open",
+   "resolution": ""
   }
  ]
 }

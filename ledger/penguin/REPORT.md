@@ -4,10 +4,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [4]
-- video: files changed or added since approval -> needs re-review
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
+| Visual quality | 9/10 |
 | Audio quality | 7/10 |
-| Editing | 8/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -27,7 +24,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | 1 | script | 2026-12-25T11:27:49+0000 | APPROVE | script 9, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-25T11:42:31+0000 | APPROVE | script 9, humour 9, engagement 9 | round 2: p4 first line, names forced  |
 | 3 | video | 2026-12-25T15:26:51+0000 | APPROVE | visual 8, audio 7, editing 8 | Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds  |
-| 4 | video | 2026-12-25T18:59:30+0000 | PENDING |  | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
+| 4 | video | 2026-12-25T18:59:30+0000 | APPROVE | visual 9, audio 7, editing 9 | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
 
 ## Problems discovered / changes requested
 
@@ -67,6 +64,10 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
   why: This is a clear loudness jump on replay.  
   fix requested: Keep the ambience and music at full level through the end, and soften the first word's attack.  
   status: **done**, change made: Loop step now 0.7 dB (first 0.4 s -18.6, last 0.4 s -19.3)
+- **[video r4 V6] MINOR** at 0:48.0 ('BIGGEST KNOWN FLYER'): The badge is still small and on screen briefly next to 'SAY: KET-SAL-KOH-AT-LUS' right before it.  
+  why: Two text badges back to back over about 2 s.  
+  fix requested: Optional: drop one, or hold 'BIGGEST KNOWN FLYER' about 0.5 s longer.  
+  status: **open**
 
 ## Changes completed
 

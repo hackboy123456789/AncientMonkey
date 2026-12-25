@@ -1,0 +1,42 @@
+{
+ "reviewer": "agent3-video",
+ "project": "penguin",
+ "round": 4,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "The picture is ready to post. The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.5 LUFS, peak -3.1 dBFS, LRA 1.7. The only silence is 0.63 s at 40.62 (the pause on 'hands…'; slightly over the reference's ~0.5 s, but deliberate). Loop seam: first 0.4 s -18.7 dB, last 0.4 s -19.6 dB, 0.9 dB apart. Picture quality: at full size (crop at 0:33, giraffe and Quetzalcoatlus) edges are clean with no grain or fireflies, and the motion blur is smooth. I checked all scene changes frame by frame: each is fully covered by real geometry, with no pops and no models passing through each other. The new 0:28-0:30 beat ('TODAY'S MENU: WINGS', the mosasaur arriving sooner) removes my round-3 swipe point.",
+ "files_checked": {
+  "penguin_quetzalcoatlus.mp4": "10f4a62a524ee8aec1ce958355f9bde7c9ec53fd36f8fec48128b9a2db8a5a4c"
+ },
+ "verified_fixed": [
+  "V1 FIXED: the Quetzalcoatlus has a fuller body and neck with visible feathers on the neck and limbs, and the wing membranes read as thick skin. It now matches the penguin's plush style. The legs are still slim, which is correct for the animal.",
+  "V2 FIXED: 40.9-41.5: hands planted, the body rocks forward, the hind legs swing up and he vaults vertically, with the mosasaur bursting up behind at 41.6. The push now reads, and the ARM LAUNCH badge confirms it.",
+  "V3 FIXED: 56.9-57.8: a front close-up with the beak planted in the snow and both eyes flat-lidded into the lens for about 0.9 s, with the penguins watching behind and FLIGHT STATUS: ARRIVED on top. The punchline lands.",
+  "V4 FIXED: 28.0-28.4: the dark feathered arm passes the lens, the orange wing skin fills the frame, then slides off to the left; no flat band.",
+  "V5 FIXED: the loop seam is 0.9 dB apart."
+ ],
+ "swipe_point": "None strong. The softest moment is 0:13.0-0:13.6, the turquoise underwater blur between the ice and the bones beat, about 0.6 s with no subject. It's very short, so the risk is low.",
+ "issues": [
+  {
+   "id": "V6",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "0:48.0 ('BIGGEST KNOWN FLYER')",
+   "problem": "The badge is still small and on screen briefly next to 'SAY: KET-SAL-KOH-AT-LUS' right before it.",
+   "why": "Two text badges back to back over about 2 s.",
+   "fix": "Optional: drop one, or hold 'BIGGEST KNOWN FLYER' about 0.5 s longer."
+  }
+ ],
+ "captions_badges_over_faces": "None found.",
+ "voice_check": "NOT VERIFIED. I can't listen, so I can't judge robotic tone, clarity of 'pole-vaults', 'Landing' and 'Quetzalcoatlus', or whether the captions keep step with the new voice. What I can measure is consistent: loudness, no dropouts, the same pause structure, and the captions change at the script's word timings. Please have the owner listen once on a phone before booking, specifically at 0:41, 0:55 and 0:47.",
+ "path_to_10": {
+  "visual 9": "The remaining step is bigger face acting on 'Hello, Quetzalcoatlus' (0:46).",
+  "audio 7": "Capped until a person confirms this new voice. If it passes, expect 9-10.",
+  "editing 9": "Tight. Only a retention curve after posting can confirm a 10."
+ },
+ "not_verified": "The voice (new and not heard by any person), caption-to-speech sync by ear, SFX placement and the music gap (no stems)."
+}
