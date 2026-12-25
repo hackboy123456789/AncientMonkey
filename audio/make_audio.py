@@ -123,10 +123,10 @@ A(s_deep(1.4, 60), 6, 146, .5); [A(s_flap(1.9), 6, 150 + 18 * k, 1.0) for k in r
 A(s_fallwhistle(.4), 7, 2, .5); A(s_water(2.4, 1.3), 7, 13, 1.3); A(s_thud(2.4), 7, 13, .9); A(s_clunk(), 7, 14, .9); A(s_pop(), 7, 16, .9); A(s_boing(330), 7, 17, .5); [A(s_flap(.4), 7, 18 + 3 * k, .4, .5 * (-1) ** k) for k in range(5)]; A(s_bub(.6, 220), 7, 24, .5); A(s_squeak(900), 7, 29, .5); A(s_ding(1568), 7, 32, .5); A(s_growl(.5), 7, 35, .4)
 A(s_wind(4.6), 7, 46, .9); A(s_whoosh(.45), 7, 47, 1.0); A(t_hit(2.0), 7, 56, .9); A(s_flap(2.0), 7, 56, 1.3); A(s_thud(2.4), 7, 56, .9); [A(s_flap(1.9), 7, 72 + 31 * k, .8) for k in range(3)]; A(s_whoosh(.5), 7, 92, .6); A(s_whoosh(.4), 7, 122, .5); A(s_boing(480), 7, 134, .35); A(s_ding(2093), 7, 145, .45)
 # 8 landing
-A(s_wind(4.0), 8, 0, .7); A(s_chime(), 8, 1, .55); A(s_tink(), 8, 12, .5); A(s_slurp(.35), 8, 28, .45); A(s_breath(.7, 500), 8, 36, .5); A(s_squeak(1200), 8, 82, .5); A(s_scratch(), 8, 83, .8); [A(s_tink(), 8, 84 + 2.2 * k, .25) for k in range(4)]; A(s_gulp(1.2), 8, 90, .8)
+A(s_wind(4.0), 8, 0, .7); A(s_chime(), 8, 1, .55); A(s_tink(), 8, 12, .5); A(s_slurp(.35), 8, 28, .45); A(s_breath(.7, 500), 8, 36, .5); A(s_squeak(1200), 8, 82, .5); A(s_scratch(), 8, 83, .8); [A(s_tink(), 8, 84 + 2.2 * k, .25) for k in range(4)]; A(s_slide(1500, 500, .3), 8, 86, .45); A(s_tink(), 8, 88, .5); A(s_gulp(1.2), 8, 91, .8)
 A(s_fallwhistle(.62), 8, 95, 1.1); [A(s_flap(.5), 8, 97 + 2 * k, .5) for k in range(6)]
 for k, f in enumerate((109, 116, 123)): A(s_water(.9, .5), 8, f, .9); A(s_slap(), 8, f, .9); A(s_boing(300 + 70 * k), 8, f, .7); A(s_honk(420 + 60 * k, .12), 8, f + 1, .5)
-A(s_thud(2.0), 8, 130, 1.3); A(s_iceb(.8), 8, 130, .9); A(s_spring(1.1, 190), 8, 130, 1.0); A(s_poof(), 8, 131, .5); [A(s_tink(), 8, 136 + 3 * k, .2) for k in range(3)]
+A(s_thud(2.0), 8, 130, 1.3); A(s_iceb(.8), 8, 130, .9); A(s_spring(1.1, 190), 8, 130, 1.0); A(s_poof(), 8, 131, .5); A(s_squeak(900), 8, 138, .45); A(s_boing(520), 8, 141, .3); A(s_whoosh(.3), 8, 133, .5)
 A(s_squeak(700), 8, 147, .4); A(s_honk(360, .10), 8, 151, .35); [A(s_step(.6), 8, 165 + 3.4 * k, .5) for k in range(5)]; [A(s_clunk(), 8, 166 + 7 * k, .2) for k in range(2)]; A(s_flutter(.2, 60), 8, 184, .15)
 # camera cuts
 for d, f in ((1, 58), (1, 112), (2, 60), (2, 118), (3, 32), (3, 90), (4, 55), (4, 101), (4, 130), (5, 48), (5, 95), (5, 121), (5, 157), (6, 58), (6, 146), (8, 43), (8, 95)): A(s_whoosh(.22, d % 2 == 0), d, f - 3, .30)

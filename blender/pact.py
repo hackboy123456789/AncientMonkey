@@ -5,12 +5,12 @@ from mathutils import Vector
 from rcore import *
 from anim import *
 from sculpt import setlid
-def pface(q, f, jaw=2, lid=.18, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0, tongue=0, smile=0, seed=1, bz=(.066, .068)):
+def pface(q, f, jaw=2, lid=.18, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0, tongue=0, smile=0, seed=1, bz=(.066, .061)):
     """lid 0 wide .5 sleepy 1 shut; low lower lid 0..1; gy,gp look; cr cross eyes; ew eye pop; brow up/down; ba angry(+) worried(-); smile lifts lower lids."""
     q['jaw'].rotation_euler = (0, R(max(0, jaw)), 0); l = lid if isinstance(lid, tuple) else (lid, lid); b_ = brow if isinstance(brow, tuple) else (brow, brow)
     for i, sd in enumerate((1, -1)):
         e = q['eyes'][i]; setlid(e, l[i], max(low if low is not None else .10, smile * .75), ba * .8); e['gaze'].rotation_euler = (0, R(gp), R(gy - cr * sd)); e['root'].scale = (ew,) * 3
-        if q.get('brows'): w = q['brows'][i]; w.location.z = bz[1] + .010 * b_[i] + .035 * (ew - 1); w.rotation_euler = (R(-ba * sd), 0, 0)
+        if q.get('brows'): w = q['brows'][i]; w.location.z = bz[1] + (.0065 if bz[1] < .065 else .010) * b_[i] + .035 * (ew - 1); w.rotation_euler = (R(-ba * sd), 0, 0)
     if q.get('tongue'): q['tongue'].scale = (1 + tongue, 1, 1)
 def P(d, f, x=0, y=0, z=0, hd=0, p=0, r=0, bob=0, sq=0, cp=0, cy=0, ny=0, np_=0, hy=0, hp=0, hr=0, walk=None, amp=16, legs=None, fl=8, fr=None, fs=0, fb=0, tail=0, s=1.0, puff=1.0, idle=1.0, seed=1, tie=0, nl=0, roll3=None, **fc):
     """hd heading; p,r whole body pitch/roll; cp,cy chest; n* neck; h* head; fl,fr flippers out to the side in degrees (0 at the body, 90 level), fs forward swing, fb tip bend; walk step count (waddle); puff balloon body."""

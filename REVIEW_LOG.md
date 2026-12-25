@@ -20,3 +20,15 @@ Five rounds. Each round: watch all pictures in order, write what is wrong, fix i
 | Ring shot was one flat picture | Camera now rides from his face along the wing to the ring and price tag, then back to his face |
 | Cloud bits looked like eggs | Thin wisps that streak past |
 | The wink on "not even a dinosaur" could not be seen | Camera close on the near eye |
+
+## Round 3: movement and models (draft 2, 709 pictures, still pictures 2.9 %)
+| Found | Fix |
+|---|---|
+| Yellow brows floated above the head | Lower and smaller lift: they sit on the feathers |
+| Penguin cut by the left edge in 4 shots (2b, 2c, 4b, 4d) | Camera aims at him |
+| Price tag hidden under the word on screen | Ring and tag sit higher in the picture |
+| Cloud streaks crossed his face in the wink shot | Streaks pass behind him only |
+| Juice glass hid his eye at "taught him" | The glass slides off his beak and falls: extra joke, both eyes free |
+| Landing had no face | Camera drops to his stuck, cross-eyed face |
+| Water rings at the jump too thick | Half as strong; the mosasaur below is bigger |
+| Name badge only repeated the word | Now says how to say it: KET-SAL-KOH-AT-LUS |
