@@ -159,7 +159,7 @@ for d, f0, f1 in ((2, 4, 58), (5, 2, 46), (5, 96, 118), (5, 160, 192)):
     for i in range(int((f1 - f0) / 6)): M(pluck(m2f(FT - 12 + (0, 7, 3, 7)[i % 4]), .5, R, .35, .4), at(d, f0) + i * .25, .32)
 
 # ================================================================ MIX
-voice, vsr = read_wav(os.path.join(ROOT, 'voice', 'voice.wav'))
+voice, vsr = read_wav(os.path.join(ROOT, os.environ.get('VOICEWAV', 'voice/voice.wav')))
 voice = voice[0]
 if vsr != SR:
     voice = signal.resample_poly(voice, SR, vsr)

@@ -15,13 +15,16 @@ S = {          # speed follows the mood: calm ~1.0, danger .7-.8, action 1.15-1.
 }
 A = [(sid, k, *r) for sid, rs in S.items() for k, r in enumerate(rs)]
 if 'ONLY' in os.environ: A = [q for q in A if q[0] in os.environ['ONLY'].split(',')]
-SEG = lambda sid, k: f'voice/seg/{sid}_{k}'
+SD = os.environ.get('SEGDIR', 'voice/seg'); VP = os.environ.get('VOICE', 'voicetest/own_A.pt'); LIVE = float(os.environ.get('LIVE', 1)); UP = float(os.environ.get('UP', 0)); BASE = os.environ.get('FIT')   # FIT = folder whose sentence lengths must be kept
+SEG = lambda sid, k: f'{SD}/{sid}_{k}'
 if sys.argv[1] == 'say':
     m = types.ModuleType("pkg_resources"); m.get_distribution = lambda n: types.SimpleNamespace(version="0"); sys.modules.setdefault("pkg_resources", m)   # pyworld only asks for its version
     import torch, pyworld as pw
     from kokoro import KPipeline
-    torch.set_num_threads(1); P = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'); V = torch.load('voicetest/own_A.pt', weights_only=True); os.makedirs('voice/seg', exist_ok=True)
-    for sid, k, t, sp, sh, sw, p in A[int(sys.argv[2])::int(sys.argv[3])]:
+    torch.set_num_threads(1); P = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'); V = torch.load(VP, weights_only=True); os.makedirs(SD, exist_ok=True)
+    J = [q + (0,) for q in A[int(sys.argv[2])::int(sys.argv[3])]]
+    while J:
+        sid, k, t, sp, sh, sw, p, tries = J.pop(0)
         au, ws, off, ph = [], [], 0., ''
         t_ = t
         for a_, b_ in (('Quetzalcoatlus', 'kˈɛtsəlkOˈætləs'), ('mosasaur', 'mˈOzəsˌɔɹ')): t_ = t_.replace(a_, f'[{a_}](/{b_}/)')
@@ -31,8 +34,11 @@ if sys.argv[1] == 'say':
                 if q.start_ts is not None and any(c.isalnum() for c in q.text): ws.append([q.text, off + q.start_ts, off + (q.end_ts or q.start_ts + .2)])
             au.append(a); off += len(a) / SR
         a = np.concatenate(au).astype(float); i = np.where(np.abs(a) > .01)[0]; s0 = max(0, i[0] - 240); a = np.ascontiguousarray(a[s0:i[-1] + 700]); L = len(a) / SR
+        if BASE and tries < 3:      # same length as the approved take, so shots and captions stay in time
+            want = sf.info(f'{BASE}/{sid}_{k}.wav').duration
+            if abs(L / want - 1) > .012: J.insert(0, (sid, k, t, sp * L / want, sh, sw, p, tries + 1)); continue
         f, tm = pw.harvest(a, SR, f0_floor=65, f0_ceil=420); e = pw.cheaptrick(a, f, tm, SR); ap = pw.d4c(a, f, tm, SR); q = f > 0; mu = np.exp(np.log(f[q]).mean()); g = f.copy()
-        g[q] = np.clip(mu * (f[q] / mu) ** (1 + (sw - 1) * .85) * 2 ** ((sh * .8 + .8) / 12), 70, 420)
+        g[q] = np.clip(mu * (f[q] / mu) ** ((1 + (sw - 1) * .85) * LIVE) * 2 ** ((sh * .8 + .8 + UP) / 12), 75, 420)
         x = np.arange(e.shape[1]); e = np.ascontiguousarray(np.stack([np.exp(np.interp(x / 1.03, x, np.log(z))) for z in e])); y = pw.synthesize(g, e, ap, SR)[:len(a)]
         y *= .12 / np.sqrt((y[np.abs(y) > .02] ** 2).mean()); sf.write(SEG(sid, k) + '.wav', y, SR, subtype='FLOAT')
         json.dump(dict(text=t, words=[[w, min(L, max(0, b - s0 / SR)), min(L, max(0, c - s0 / SR))] for w, b, c in ws], ph=ph), open(SEG(sid, k) + '.json', 'w'))
@@ -43,13 +49,13 @@ else:
         sid = row[0]; ws, t0 = [], t
         for k, r in enumerate(S[sid]):
             y, _ = sf.read(SEG(sid, k) + '.wav'); ws += [[w, round(t + b, 3), round(t + c, 3)] for w, b, c in json.load(open(SEG(sid, k) + '.json'))['words']]
-            n = np.zeros(int(r[4] * SR)); out += [y, n]; t += len(y) / SR; se = t; t += len(n) / SR
+            r4 = r[4] + (sf.info(f'{BASE}/{sid}_{k}.wav').duration - len(y) / SR if BASE else 0); n = np.zeros(int(max(.02, r4) * SR)); out += [y, n]; t += len(y) / SR; se = t; t += len(n) / SR
         l = dict(i=i, shot=sid, voice='own_A', text=row[1], start=round(t0, 3), speech_end=round(se, 3), end=round(t, 3), words=ws); lines.append(l)
         shots.append(dict(id=sid, start=0. if i == 0 else round(round((t0 - .05) * FPS) / FPS, 4), lines=[l]))
     dur = round(round(t * FPS) / FPS, 4)
     for a, b in zip(shots, shots[1:] + [dict(start=dur)]): a['end'] = b['start']
-    y = np.concatenate(out); y = np.pad(y, (0, max(0, int(dur * SR) - len(y))))[:int(dur * SR)]; sf.write('voice/raw.wav', y / np.abs(y).max() * .85, SR)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'voice/raw.wav', '-af', 'highpass=f=75,treble=g=6:f=2500,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,alimiter=limit=0.89:level=false', '-ar', str(SR), '-c:a', 'pcm_s16le', 'voice/voice.wav'], check=True)
-    json.dump(dict(duration=dur, sr=SR, lines=lines, shots=shots), open('timeline.json', 'w'), indent=1)
+    y = np.concatenate(out); y = np.pad(y, (0, max(0, int(dur * SR) - len(y))))[:int(dur * SR)]; OV = os.environ.get('OUTV', 'voice'); os.makedirs(OV, exist_ok=True); sf.write(OV + '/raw.wav', y / np.abs(y).max() * .85, SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OV + '/raw.wav', '-af', 'highpass=f=75,treble=g=6:f=2500,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,alimiter=limit=0.89:level=false', '-ar', str(SR), '-c:a', 'pcm_s16le', OV + '/voice.wav'], check=True)
+    json.dump(dict(duration=dur, sr=SR, lines=lines, shots=shots), open(os.environ.get('OUTT', 'timeline.json'), 'w'), indent=1)
     print('duration', dur, [(s['id'], round((s['end'] - s['start']) * 24)) for s in shots])
     print('words', sum(len(l['text'].split()) for l in lines))

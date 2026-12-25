@@ -61,3 +61,14 @@ Story check without sound: ticket, monster, jump, bones, wings, ring, giant, lau
 | V5 loop start 9.4 dB louder than the end | Now 1.2 dB |
 | Swipe risk 0:28 to 0:30 | Mosasaur is there faster, new badge joke TODAY'S MENU: WINGS |
 | Long badge | BIGGEST KNOWN FLYER |
+
+## Voice study (owner asked: match the narrator of the top Shorts in this style)
+Studied: the reference Short's sound, transcripts of 5 Shorts from the reference channel, and 11 popular stock AI voices.
+Pitch p25/p50/p75 in Hz and pitch swing (first 24 s):
+- reference narrator: 121 / 145 / 195, swing 5.4 st; young American man, chatty, 2.8-3.0 words/s, almost no gaps
+- our old voice (own_A): 120 / 142 / 162, swing 3.6 st: same pitch, much flatter
+- new voice (own_D = .6 am_puck + .2 am_michael + .2 am_fenrir, LIVE 1.33): test lines 122 / 151 / 186, swing 5.1 st
+Own mix, not a clone. ElevenLabs free-plan sound may not be used commercially, so stock voices stayed samples only.
+Every sentence keeps its old length (word shifts <= .056 s), so the running render stays valid. Script words unchanged.
+Build: SEGDIR=voice/segD FIT=voice/seg LIVE=1.33 UP=.1 VOICE=voicetest/own_D.pt perform.py say 0 1; then join with OUTV=voice/D OUTT=voice/D/timeline.json; mix with VOICEWAV=voice/D/voice.wav.
+Waiting for the owner's ear before it goes into the final mix.
