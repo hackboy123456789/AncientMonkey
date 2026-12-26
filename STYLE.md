@@ -40,3 +40,22 @@ position, frame 1, the loop seam).
 
 The owner gave standing permission (2026-12-22) to decide without asking: script, voice, models, rules,
 renders. The Agent 2 / Agent 3 gate stays strict: no approval, no publishing.
+
+13. **Editing standard: the video flows as one trip** (owner, 2026-12-26). Replaces the narrow reading of rule 9:
+    a thing passing the lens is now only ONE of many links, not the default.
+    Why: in the penguin Short all 7 scene changes used the same trick (a blurry thing covers the lens), and 24 cuts
+    inside scenes made the hero jump in size, place and pose. The reference video is nearly one flowing shot.
+    - **Every change has a reason**, written in the script as a link table (from -> to, kind of link, why). No reason, no change.
+    - **Different links.** One kind of link at most twice per video, never twice in a row; "thing covers the lens" once at most.
+      Choose from: camera follows the hero; follow a falling or rolling thing; growth in one shot; tilt or crane;
+      look and see what he sees; match on action; shape match (sun -> ball); soft fade when time passes; time lapse of the light.
+    - **Inside a scene the camera travels** from beat to beat. A hard cut stays only if it adds pace, a joke or information,
+      and it is cut on a movement, with the hero in the same part of the frame and moving the same way.
+    - **Nothing jumps.** Across a cut keep: where the viewer looks (about a quarter of the frame at most), direction of
+      movement, light, and a clear change of size or angle (at least 30 degrees), or no cut at all.
+    - **Sound leads.** The next place is heard a few frames before it is seen, or the old one rings on.
+    - **The voice never stops for an edit**, and cuts under the voice are fine. The goal is better flow, not fewer cuts.
+    - **Keep what works**: good jokes, facts and moments are never cut just to get smoother.
+    - No excessive effects: no flash, no spin without a cause, no pasted wipe.
+
+Agent 2 checks the link table in the script. Agent 3 checks every change in the video against it and logs each abrupt one with its time.
