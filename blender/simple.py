@@ -82,7 +82,7 @@ def tA():
             if stuck: bl.root.scale = (e_ * (1 + .10 * hit(f, land, 1, 10)),) * 3
         pf(f); st_(f, (G.x, G.y - .4, .75)); [g(f) for g in gp]; k_ = tk(f, (pop, 0), (pop + 16, 1, 'out')); rock.location = (G.x + .52 + 1.6 * k_, G.y - .12, .05); rock.rotation_euler = (0, 3 * k_, 0)
         # camera
-        o = opencam(c); gq = V(G.x, G.y, 0); L1 = trip(f, (0, 0, *o), (STOP - 8, STOP + 14, gq + V(.22, -1.95, .70), gq + V(-.13, 0, .62), 31), (whole - 6, whole + 10, gq + V(.02, -2.55, .85), gq + V(-.26, 0, .88), 30), (pop - 5, pop + 5, gq + V(-.05, -4.6, 1.35), gq + V(-.42, 0, 1.36), 30), (land - 6, land + 8, gq + V(-.10, -4.5, 1.45), gq + V(-.46, 0, 1.40), 30), (b3 - 2, b3 + 12, gq + V(.10, -3.9, 1.30), gq + V(0, 0, 1.08), 31), (good + 6, EA - 3, *upcam(f, EA)))
+        o = opencam(c); gq = V(G.x, G.y, 0); L1 = trip(f, (0, 0, *o), (STOP - 8, STOP + 14, gq + V(.22, -1.95, .70), gq + V(-.13, 0, .62), 31), (whole - 6, whole + 10, gq + V(.10, -3.0, .85), gq + V(-.06, 0, .90), 30), (pop - 5, pop + 5, gq + V(-.05, -4.6, 1.35), gq + V(-.42, 0, 1.36), 30), (land - 6, land + 8, gq + V(-.10, -4.5, 1.45), gq + V(-.46, 0, 1.40), 30), (b3 - 2, b3 + 12, gq + V(.10, -3.9, 1.30), gq + V(0, 0, 1.08), 31), (good + 6, EA - 3, *upcam(f, EA)))
         v(f, *L1, shake=.014 * run_ * (1 + math.sin(f * 1.1)) + .05 * hit(f, STOP, 1, 8) + .05 * hit(f, pop, 1, 7) + .05 * hit(f, g2, 1, 8), hand=.8)
     return st
 
