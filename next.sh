@@ -1,0 +1,9 @@
+#!/bin/bash
+# next.sh: wait for the running draft, draw the changed ball shot, then build and check the whole draft
+cd /home/user/ham1; until grep -q ALLDONE logs/rough.txt; do sleep 3; done; grep FAIL logs/rough.txt
+PARTS="tA01 tA02" ./rough.sh .3 4 2 > logs/rough2.txt; grep FAIL logs/rough2.txt
+python3 - <<'P'
+import os
+m=[g for g in range(0,1489,2) if not os.path.exists(f'prev/v_{g:04d}.png')]; print('MISSING',m)
+P
+./mkprev.sh look/hamster_preview4.mp4 --prev prev | tail -1; ./checkall.sh look/hamster_preview4.mp4 | tail -13; echo NEXTDONE
