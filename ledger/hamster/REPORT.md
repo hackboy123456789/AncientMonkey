@@ -4,10 +4,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [8]
-- video: no APPROVE (latest REJECT)
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -17,8 +14,8 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | Humour | 8/10 |
 | Engagement | 9/10 |
 | Visual quality | 8/10 |
-| Audio quality | 6/10 |
-| Editing | 8/10 |
+| Audio quality | 7/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -31,7 +28,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 5 | script | 2026-12-26T11:28:36+0000 | APPROVE | script 9, humour 7, engagement 8 | version 2, simple system (rule 15)  |
 | 6 | script | 2026-12-26T11:38:00+0000 | APPROVE | script 9, humour 8, engagement 9 | S9-S12 used  |
 | 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
-| 8 | video | 2026-12-26T20:25:18+0000 | PENDING |  | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
+| 8 | video | 2026-12-26T20:25:18+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
 
 ## Problems discovered / changes requested
 
@@ -102,6 +99,14 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - **[video r7 V5] MINOR** at 0:08.5-0:09.5: Hunter cut off at the neck behind the ball  
   why: Threat goes off screen  
   fix requested: Tilt up or pull back about 15%  
+  status: **open**
+- **[video r8 V6] MINOR** at 18.0-19.6 (leaves link): About 1.6 s of leaves only  
+  why: Most likely swipe point  
+  fix requested: Shorten to about 0.8 s, or keep the hamster's ear or nose in the picture  
+  status: **open**
+- **[video r8 V7] MINOR** at 22-24 (the slide): About 2 s of the back only, no face  
+  why: Gag shot, reads well, just a note  
+  fix requested: Optional: let his head turn into frame on slide  
   status: **open**
 
 ## Changes completed

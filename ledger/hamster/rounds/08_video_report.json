@@ -1,0 +1,33 @@
+{
+ "reviewer": "agent3-video",
+ "project": "hamster",
+ "round": 8,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "Draft 7 approved for the final render. Hash matches, 1640 frames, 0 decode errors, no black or freezes, -14.4 LUFS, peak -3.4. V1-V4 fixed, V5 partly (acceptable). Swipe point 18.0-19.6, the leaves-only link. Not verified by ear.",
+ "files_checked": {
+  "hamster_draft7.mp4": "9886b54355bbdf197804856ebb817beaa6f8c16b7b734990199f0bf3c84b85af"
+ },
+ "issues": [
+  {
+   "id": "V6",
+   "severity": "minor",
+   "where": "18.0-19.6 (leaves link)",
+   "problem": "About 1.6 s of leaves only",
+   "why": "Most likely swipe point",
+   "fix": "Shorten to about 0.8 s, or keep the hamster's ear or nose in the picture"
+  },
+  {
+   "id": "V7",
+   "severity": "minor",
+   "where": "22-24 (the slide)",
+   "problem": "About 2 s of the back only, no face",
+   "why": "Gag shot, reads well, just a note",
+   "fix": "Optional: let his head turn into frame on slide"
+  }
+ ]
+}

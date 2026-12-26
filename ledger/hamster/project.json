@@ -125,11 +125,19 @@
    "stage": "video",
    "opened": "2026-12-26T20:25:18+0000",
    "note": "Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed",
-   "status": "PENDING",
+   "status": "APPROVE",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_draft7.mp4": "9886b54355bbdf197804856ebb817beaa6f8c16b7b734990199f0bf3c84b85af"
    },
-   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7"
+   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7",
+   "closed": "2026-12-26T20:27:41+0000",
+   "scores": {
+    "visual": 8,
+    "audio": 7,
+    "editing": 9
+   },
+   "summary": "Draft 7 approved for the final render. Hash matches, 1640 frames, 0 decode errors, no black or freezes, -14.4 LUFS, peak -3.4. V1-V4 fixed, V5 partly (acceptable). Swipe point 18.0-19.6, the leaves-only link. Not verified by ear.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -334,6 +342,30 @@
    "fix": "Tilt up or pull back about 15%",
    "stage": "video",
    "round": 7,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V6",
+   "severity": "minor",
+   "where": "18.0-19.6 (leaves link)",
+   "problem": "About 1.6 s of leaves only",
+   "why": "Most likely swipe point",
+   "fix": "Shorten to about 0.8 s, or keep the hamster's ear or nose in the picture",
+   "stage": "video",
+   "round": 8,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V7",
+   "severity": "minor",
+   "where": "22-24 (the slide)",
+   "problem": "About 2 s of the back only, no face",
+   "why": "Gag shot, reads well, just a note",
+   "fix": "Optional: let his head turn into frame on slide",
+   "stage": "video",
+   "round": 8,
    "status": "open",
    "resolution": ""
   }
