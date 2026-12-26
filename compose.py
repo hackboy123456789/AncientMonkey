@@ -1,4 +1,4 @@
-"""Compose the penguin Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
+"""Compose the hamster Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -12,7 +12,7 @@ F_CAP = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 F_HAND = os.path.join(ROOT, 'fonts', 'PatrickHand-Regular.ttf')
 F_EMO = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 FRAMES = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else os.path.join(ROOT, 'frames')
-ROUGH = '--rough' in sys.argv
+STEP = int(sys.argv[sys.argv.index('--step') + 1]) if '--step' in sys.argv else 2
 PREV = sys.argv[sys.argv.index('--prev') + 1] if '--prev' in sys.argv else None        # folder of 12 fps preview frames, all shots
 YEL = (255, 206, 46)
 SH = {s['id']: s for s in TL['shots']}
@@ -107,27 +107,25 @@ def numb(t0, top, bottom, dur=1.8, x=0.78, y=420):
     ev('img', t0, t0 + dur, im=number_badge(top, bottom), x=x, y=y, pop=True)
 
 
-def at(d, f):
-    return TL['shots'][d - 1]['start'] + f / FPS
+def F(shot, word, k=0, end=False):
+    """Second of a spoken word."""
+    ws = [w for l in TL['lines'] if l['shot'] == shot for w in l['words'] if w[0].lower().strip(".,!?'") == word.lower()]; return ws[k][2 if end else 1]
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-ev('hook', 0.0, at(1, 56))
-badge(at(1, 98), '🛫', 'FLIGHT STATUS: DELAYED', 26 / FPS, y=230)
-badge(at(2, 41), '🚌', 'ABOUT 12 METERS', 20 / FPS, y=230)
-badge(at(2, 64), '🧊', 'ICE: NOT IN THE FOSSILS', 34 / FPS, y=205)
-badge(at(3, 43), '🦴', 'SOLID', 28 / FPS, y=230)
-badge(at(3, 114), '🫧', 'HOLLOW', 24 / FPS, y=230)
-badge(at(4, 106), '💍', 'WING FINGER = RING FINGER', 24 / FPS, y=230)
-badge(at(5, 9), '🍗', "TODAY'S MENU: WINGS", 36 / FPS, y=230)
-badge(at(5, 139), '⚖️', 'ABOUT 250 KG', 18 / FPS, y=205)
-badge(at(6, 114), '💪', 'ARM LAUNCH', 40 / FPS, y=1560)
-badge(at(7, 57), '👑', 'SAY: KET-SAL-KOH-AT-LUS', 32 / FPS, y=230)
-badge(at(7, 97), '📏', 'BIGGEST KNOWN FLYER', 25 / FPS, y=230)
-badge(at(7, 129), '🚫', 'PTEROSAUR, NOT A DINOSAUR', 22 / FPS, y=230)
-badge(at(8, 134), '🛬', 'FLIGHT STATUS: ARRIVED', 26 / FPS, y=230)
-C_ = lambda d, f=0: round(at(d, f) * FPS)
-POP = {C_(1, 137): .30, C_(3, 40): .40, C_(5, 57): .30, C_(5, 77): .40, C_(6, 127): .35, C_(7, 56): .55}      # short light on the hits. Scene changes live in the 3D world (blender/pas.py)
+ev('hook', 0.0, F('h1_ball', 'hungry') - .25)
+badge(F('h1_ball', 'hungry') + .05, '🦖', 'ALLOSAURUS', 1.3, y=230)
+badge(F('h1_ball', 'still') + .10, '🕰️', '150 MILLION YEARS AGO', 1.2, y=230)
+badge(F('h2_grow', 'dog') + .05, '🐶', 'DOG SIZE', .95, y=230)
+badge(F('h2_grow', 'cow') + .05, '🐮', 'COW SIZE', 1.2, y=230)
+badge(F('h3_legs', 'longer') + .15, '✅', 'LONG FRONT LEGS: TRUE!', 1.3, y=230)
+badge(F('h4_neck', 'chew') + .20, '🌳', 'NO CHEWING. REALLY.', 1.3, y=230)
+badge(F('h5_bite', 'tooth') + .10, '🦷', 'TEETH: ONE LESS', 1.1, y=230)
+badge(F('h6_hello', 'two') + .15, '🏠', 'ABOUT 12 METERS', 1.2, y=230)
+badge(F('h6_hello', 'elephants') + .10, '🐘', 'ABOUT 35 TONS', 1.15, y=230)
+badge(F('h7_push', 'one', 0) + .10, '🎈', 'SIZE: XXXXL', 1.2, y=230)
+C_ = lambda d, f=0: 0
+POP = {}
 
 
 # ---------------------------------------------------------------- captions: ONE word at a time
@@ -153,17 +151,14 @@ def cap_img(word):
 
 
 # ---------------------------------------------------------------- frame source
-SHOTS = [(round(s['start'] * FPS), round(s['end'] * FPS), s['id']) for s in TL['shots']]
 TOTAL = round(TL['duration'] * FPS)
 
 
 def src(g):
-    for f0, f1, sid in SHOTS:
-        if f0 <= g < f1:
-            f = g - f0; p = os.path.join(ROOT, PREV or FRAMES, f'{sid}_{f // 2 * 2 if PREV else f:04d}.png')
-            if not os.path.exists(p) and '--still' in sys.argv: return Image.new('RGB', (W, H), (120, 170, 190))
-            return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
-    raise SystemExit(f'no frame {g}')
+    """One long row of pictures v_0000 ... ; the preview has every 2nd one."""
+    p = os.path.join(ROOT, PREV or FRAMES, f'v_{g // STEP * STEP if PREV else g:04d}.png')
+    if not os.path.exists(p) and '--still' in sys.argv: return Image.new('RGB', (W, H), (120, 170, 190))
+    return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
 
 
 def render(g):
@@ -192,7 +187,7 @@ def render(g):
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
             sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 17 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('PENGUIN TO', 120, 15, 130), ('QUETZALCOATLUS?', 118, 15, 262)):
+            for txt, sz, st, y in (('HAMSTER TO', 120, 15, 130), ('BRACHIOSAURUS?', 118, 15, 262)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
@@ -221,7 +216,7 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('RANGE', name, g1 - g0); sys.exit(0)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/penguin_short.mp4']
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/hamster_short.mp4']
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(TOTAL):
         p.stdin.write(render(g).tobytes())

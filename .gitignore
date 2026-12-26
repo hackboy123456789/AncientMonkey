@@ -26,3 +26,8 @@ voice/Qr/
 voice/Qtry/
 voice/Qcut/
 voice/segQ/
+upload/hamster_*
+voice/cut/
+voice/fake.wav
+blender/__pycache__/
+prevmix/
