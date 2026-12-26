@@ -3,7 +3,9 @@
 - Old characters and valley are kept, story and film are new. Reason: they are good and already checked.
 - Two takes, one hidden link (leaves), no hard cut.
 - Candy and tummy jokes from the script reviewer were taken; title stays "Could a Hamster Become a Brachiosaurus?".
-- No big title in the first second. A version with title can be made with `--title` for a test.
+- Hook text HAMSTER TO GIANT? from picture 1 to 2.6 s (Agent 3, round 7). A version without it can be made with `--notitle` for a test.
+- Leaves-only link cut from 1.6 s to 0.8 s (Agent 3, round 8, likely swipe point).
+- Final render in full size 1080x1920, 24 samples.
 - One extra animal: a baby dinosaur that slides down his back and gives his size.
 - Elephants are spoken, not built; the ground shakes instead.
 - Labels: warning sign on the problem, bone on the fix, then the name. Nothing else.
