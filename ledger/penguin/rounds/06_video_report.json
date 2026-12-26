@@ -1,0 +1,44 @@
+{
+ "reviewer": "agent3-video",
+ "project": "penguin",
+ "round": 6,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 9,
+  "audio": 6,
+  "editing": 8
+ },
+ "summary": "The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -3.2 dBFS, LRA 1.9. The picture above the caption band is identical to v2 (similarity 0.998). The voice level is steady line to line: short-term loudness stays between -13.5 and -16.3 LUFS across the whole file, with no jumps or dropouts. The captions follow the new word timing and still land on the picture: 'POLE-VAULTS' plays over the vault itself (41.0-41.8), 'BEAK' over the beak shot (36.2-36.4), 'QUETZALCOATLUS' at 46.7, 'GREAT' at 16.2, and 'NOBODY' on the ring and price tag at 26.3. One regression blocks booking: the end of the file.",
+ "files_checked": {
+  "penguin_quetzalcoatlus_v3.mp4": "937d7d88c153c60021fc854d8e15ae21b8278060af4375eaf6abbdf27fcb9d2d"
+ },
+ "issues": [
+  {
+   "id": "V7",
+   "severity": "major",
+   "fix_type": "sound (retime the last line only)",
+   "where": "58.3-58.81 (last word 'please', the loop seam)",
+   "problem": "The audio is still at speech level in the final frames: the last 0.1 s averages -14.5 dB with a -5.4 dB peak. In v2 the last 0.4 s averaged -19.6 dB, now it's -12.9. The 'PLEASE' caption is on screen until about 58.7. So the new voice's 'please' runs right up to the file end, and the loop seam step grew from 0.9 dB to 5.9 dB (end -12.9 dB, start -18.8 dB). On replay the word will be clipped mid-tail and then jump to the hook.",
+   "why": "A cut-off last word on every loop sounds like an editing error, at the exact moment that decides whether people rewatch (STYLE rule 5).",
+   "fix": "Move 'Next passenger, please' about 0.3-0.4 s earlier, or time-compress that line slightly, so the word ends by about 58.4 and the last 0.4 s is only ambience and music, matching the opening level. Keep the picture as it is. Re-check that the last 0.4 s and the first 0.4 s are within about 1-2 dB."
+  }
+ ],
+ "voice_check": {
+  "steadiness": "PASS by measurement: level is even line to line, with no level jumps.",
+  "clarity": "NOT VERIFIABLE by ear. Your speech model's mishearings in the full mix ('beak' as 'beat' at 36.5, and 'Quetzalco Atlas') point to the music and SFX masking the plosive 'k', and to the split word. The captions carry both for muted viewers, but the owner should listen to those two spots."
+ },
+ "verified_fixed": [
+  "V1",
+  "V2",
+  "V3",
+  "V4 (picture unchanged)"
+ ],
+ "reopened": [
+  "V5 loop step (was 0.9 dB, now 5.9 dB): see V7"
+ ],
+ "path_to_10": {
+  "audio 6": "Fixing V7 brings it back to 7. With the owner's OK on this voice on the full video, expect 9.",
+  "visual 9 / editing 8": "Editing returns to 9 once the loop is clean again."
+ },
+ "not_verified": "The voice by ear (the owner hasn't heard it on the full video yet); SFX placement against the moved words (no stems; the badges and pictures are unchanged and the caption words land on their shots)."
+}

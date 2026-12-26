@@ -6,8 +6,8 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 **BLOCKED**
 
-- rounds still pending: [6]
-- video: files changed or added since approval -> needs re-review
+- rounds still pending: [7]
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -17,8 +17,8 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | Humour | 9/10 |
 | Engagement | 9/10 |
 | Visual quality | 9/10 |
-| Audio quality | 7/10 |
-| Editing | 9/10 |
+| Audio quality | 6/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -29,7 +29,8 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | 3 | video | 2026-12-25T15:26:51+0000 | APPROVE | visual 8, audio 7, editing 8 | Draft 4 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 4 | video | 2026-12-25T18:59:30+0000 | APPROVE | visual 9, audio 7, editing 9 | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
 | 5 | video | 2026-12-25T21:23:34+0000 | APPROVE | visual 9, audio 7, editing 9 | Round 5. Only change since round 4: the owner listened, accepted the voice, and asked for it at 149 Hz (was 141). Same picture frames; captions follow the new word times.  |
-| 6 | video | 2026-12-26T00:07:35+0000 | PENDING |  | New narrator voice on the whole script, picked by the owner from a comparison clip. Our own designed voice (made from a written description; its own synthetic clip keeps it one speaker). Same words, same pictures, same shot frames; captions re-timed to the new voice. Please listen for steadiness between lines, 'Quetzalcoatlus' at 46.7 s, 'pole-vaults' at 41.3 s and 'great for sinking' at 16 s, and watch the caption sync.  |
+| 6 | video | 2026-12-26T00:07:35+0000 | REJECT | visual 9, audio 6, editing 8 | New narrator voice on the whole script, picked by the owner from a comparison clip. Our own designed voice (made from a written description; its own synthetic clip keeps it one speaker). Same words, same pictures, same shot frames; captions re-timed to the new voice. Please listen for steadiness between lines, 'Quetzalcoatlus' at 46.7 s, 'pole-vaults' at 41.3 s and 'great for sinking' at 16 s, and watch the caption sync.  |
+| 7 | video | 2026-12-26T00:16:15+0000 | PENDING |  | V7 fixed: last line .27 s earlier, end of the bed lowered, loop step .5 dB. Sound only; picture unchanged.  |
 
 ## Problems discovered / changes requested
 
@@ -73,6 +74,10 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
   why: Two text badges back to back over about 2 s.  
   fix requested: Optional: drop one, or hold 'BIGGEST KNOWN FLYER' about 0.5 s longer.  
   status: **open**
+- **[video r6 V7] MAJOR** at 58.3-58.81 (last word 'please', the loop seam): The audio is still at speech level in the final frames: the last 0.1 s averages -14.5 dB with a -5.4 dB peak. In v2 the last 0.4 s averaged -19.6 dB, now it's -12.9. The 'PLEASE' caption is on screen until about 58.7. So the new voice's 'please' runs right up to the file end, and the loop seam step grew from 0.9 dB to 5.9 dB (end -12.9 dB, start -18.8 dB). On replay the word will be clipped mid-tail and then jump to the hook.  
+  why: A cut-off last word on every loop sounds like an editing error, at the exact moment that decides whether people rewatch (STYLE rule 5).  
+  fix requested: Move 'Next passenger, please' about 0.3-0.4 s earlier, or time-compress that line slightly, so the word ends by about 58.4 and the last 0.4 s is only ambience and music, matching the opening level. Keep the picture as it is. Re-check that the last 0.4 s and the first 0.4 s are within about 1-2 dB.  
+  status: **done**, change made: last line .27 s earlier, end boost lowered; loop step now .5 dB
 
 ## Changes completed
 
@@ -85,3 +90,4 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 - V3 (verified): New front close-up of the stuck face, both eyes, flat lids, 0.96 s
 - V4 (verified): Feathered arm sweeps past the lens, then the wing skin slides off the left side
 - V5 (done): Loop step now 0.7 dB (first 0.4 s -18.6, last 0.4 s -19.3)
+- V7 (done): last line .27 s earlier, end boost lowered; loop step now .5 dB
