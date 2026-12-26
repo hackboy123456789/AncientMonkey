@@ -115,7 +115,7 @@ A(s_clunk(), land, 1.0); A(s_bonk(420), land, .9); A(s_spring(.6, 190), land + 2
 # 3 legs and slide
 A(s_leaves(.6), EA, .5); grow(legs, grw, lon, size=1.4); A(s_slide(260, 900, .35), lon - 2, .5); A(s_wee(.9, 640), sl - 1, .75); A(s_slide(1500, 380, .85), sl - 1, .7); A(s_whoosh(.4), s1, .6); A(s_thud(.8), bland, .8); A(s_squeak(900), bland + 2, .5); A(s_boing(520), bland + 1, .5)
 # 4 neck
-A(s_creak(.4), still, .5); grow(l1, l2, l3, size=1.3); [A(s_slide(240 + 90 * q, 760 + 420 * q, .35), t - 2, .65) for q, t in enumerate((l1, l2, l3))]; A(s_wind(1.2), l3 + 2, .4); A(s_leaves(.5), l3, .6)
+[(A(s_boing(520), x, .35), A(s_thud(1.6), x + 12, .5)) for x in range(b4 + 3, l1 - 10, 14)]; A(s_creak(.4), still, .5); grow(l1, l2, l3, size=1.3); [A(s_slide(240 + 90 * q, 760 + 420 * q, .35), t - 2, .65) for q, t in enumerate((l1, l2, l3))]; A(s_wind(1.2), l3 + 2, .4); A(s_leaves(.5), l3, .6)
 for t in bites: A(s_leaves(.25), t - 2, .6); A(s_chomp(1.3), t + 4, .8)
 [A(s_munch(), tal + 12 + 8 * q, .6) for q in range(max(1, (lng - tal - 10) // 8))]
 # 5 head too heavy, small head, no chewing, all goes down whole
