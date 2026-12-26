@@ -6,6 +6,8 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
+- script: changed since approval -> needs re-review
+- rounds still pending: [5]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -27,6 +29,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 2 | script | 2026-12-26T00:38:52+0000 | FAILED |  |  withdrawn before it was sent: a loop line in the file was still old |
 | 3 | script | 2026-12-26T00:39:08+0000 | APPROVE | script 9, humour 8, engagement 9 |   |
 | 4 | script | 2026-12-26T00:42:12+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
+| 5 | script | 2026-12-26T11:28:36+0000 | PENDING |  | version 2, simple system (rule 15)  |
 
 ## Problems discovered / changes requested
 
