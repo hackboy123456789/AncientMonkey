@@ -37,3 +37,13 @@ Five rounds. Each round: look at all pictures in order, measure, write what is w
 | Heavy head part a bit still | Stronger swing |
 | Sharpness test, .667 against full size | Full size: sharper fur and whiskers, twice the time. Used for the final |
 Open doubts: 192 words a minute (goal 165-175); tummy part shows no face for two seconds.
+
+## Round 6 (Agent 3, draft 5: REJECT, visual 8, audio 6, editing 8) -> draft 7
+| Found | Fix |
+|---|---|
+| V1 no hook text in picture 1 | HAMSTER TO GIANT? from picture 1 to 2.6 s; opening camera tilted up so it clears the hunter's eyes |
+| V2 voice 192 words a minute | All lines read again with the original voice sample (the old takes used a sped-up one), 4 takes, best line picked: 174.7 words a minute, 68.3 s, words unchanged |
+| V3 loop step 5.5 dB | End raised: step 0.1 dB |
+| V4 no face in the tummy part | Whole body with face, camera glides round to his front |
+| V5 hunter cut behind the ball | Low camera: hamster big, jaws above him |
+Still pictures: 3.9 % and 4.4 % failed on the way, now 3.2 %.
