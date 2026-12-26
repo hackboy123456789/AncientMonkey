@@ -60,3 +60,14 @@ renders. The Agent 2 / Agent 3 gate stays strict: no approval, no publishing.
 
 Agent 2 checks the link table in the script. Agent 3 checks every change in the video against it and logs each abrupt one with its time.
 14. **Easy words (owner's order).** The voice uses only words a six-year-old and a viewer with little English know. Short sentences, one idea each. At most one hard name per Short (the dinosaur he becomes); other dinosaur names go on a badge. No idioms, no science words in the voice. Numbers as things you can see ("tall as two houses").
+
+15. **Simple production test** (from the competitor study, 2026-12-26; on trial for the next two Shorts, then judged with the
+    YouTube Studio numbers). Full recipe: research/MASTER_PROMPT.md. Where it is stricter than rules 1, 2, 5 or 13, it wins.
+    - Length 62-70 s, 170-195 words, 165-175 words a minute, 7-9 words a sentence. (Rule 14 easy words stays.)
+    - One place, one hero that changes shape, one hunter, 4 built props at most.
+    - 3 long takes, 2-3 hidden links, 0-2 hard cuts. The camera moves for everything else.
+    - Every body change and every hit is SEEN: never behind a cut, flash or lightning.
+    - Five fixes, each "but -> so -> now"; at least 3 caused by the fix before. First change done by second 12.
+    - 3 comparisons at most, acted with the body, not built. Final name only in the reveal, then one last idea.
+    - Labels: warning sign = problem, bone = fix, 1-3 words, one at a time.
+    - A grey test film (simple shapes, real camera, real voice) is watched on a phone before any detail is built.
