@@ -120,7 +120,7 @@ def F(shot, word, k=0, end=False):
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-if '--title' in sys.argv: ev('hook', 0.0, F('h1_drop', 'candy') - .1)                  # test version with a question title
+if '--notitle' not in sys.argv: ev('hook', 0.0, 2.6)                  # hook text from picture 1 (rule 1); --notitle = test version without it
 def label(shot, w0, w1, warn, fix, k0=0, k1=0):
     """Warning sign on the problem, bone on the fix. Nothing else is ever written on the picture."""
     if warn: badge(F(shot, w0, k0), '⚠️', warn, 1.25, y=230)
@@ -194,7 +194,7 @@ def render(g):
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
             sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 17 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('HAMSTER TO', 120, 15, 130), ('BRACHIOSAURUS?', 118, 15, 262)):
+            for txt, sz, st, y in (('HAMSTER TO GIANT?', 112, 15, 70),):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
