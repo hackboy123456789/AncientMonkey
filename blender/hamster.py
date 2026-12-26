@@ -104,7 +104,7 @@ class Brachio:
             s.cheek[sd] = empty(f'{name}_ck{sd}', tuple(Vector((.030, .070 * sd, -.044)) * s.K), s.hc)
         s.tail = []; par = s.body; pt = [Vector((-1.75, 0, 1.38)), Vector((-2.40, 0, 1.14)), Vector((-3.05, 0, .92)), Vector((-3.60, 0, .80))]; pr = hip
         for i, q in enumerate(pt): e = empty(f'{name}_t{i}', tuple(q - pr), par); s.tail.append(e); par, pr = e, q
-        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.80, 0, 2.30), (-1.35, 0, 1.52), .74)
+        s.belly = empty(name + '_belly', tuple(Vector((-.10, 0, 1.85)) - hip), s.body); upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.80, 0, 2.30), (-1.35, 0, 1.52), .74).add(s.belly, (.42, 0, 1.62), (-.62, 0, 1.28), .62, lambda p: float(np.clip((2.05 - p[2]) / .5, 0, 1)) * (p[2] > .85), 1.15)
         for i in range(s.NS): a = N0 + D * L * i; rg.add(s.nb[i], tuple(a + D * .04), tuple(a + D * (L - .04)), (.42, .32, .28, .25, .23, .23)[i], None, 1.1)
         rg.add(s.head, tuple(H + Vector((-.08, 0, 0))), tuple(H + Vector((.2, 0, -.04))), .55)
         for sd in (1, -1):

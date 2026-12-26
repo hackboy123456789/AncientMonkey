@@ -31,7 +31,7 @@ def on(e, piv, p, s=1.0, rot=(0, 0, 0)):
 def moveto(d, piv, p, target, xy=False): upd(); v = Vector(target) - piv.matrix_world @ Vector(p); v.z = 0 if xy else v.z; d.root.location = d.root.location + v
 CROWN = T0 + V(-.15, 0, 4.75)
 def upcam(f, EA): u = f - EA; return tuple(G + V(-.35 + .006 * u, -4.6, 1.75 + .010 * u)), tuple(CROWN + V(0, 0, .012 * u)), 78      # both takes meet here: only leaves in the picture
-EA = F('h3_legs', 'there', 0, True) + 3
+pass
 
 # ================================================================= take 1: hill, hunter, ball, growth, look up
 def tA():

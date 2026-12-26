@@ -13,6 +13,7 @@ G = Vector((3.1, .3, 0))                     # here he grows
 HEAD0 = -35                                  # heading of the giant
 T0 = G + Vector((3.85, -1.55, 0))            # the tree with the good leaves (right in front of his mouth)
 QUICK = bool(os.environ.get('QUICK'))
+FREE = [(-2.2, 4.4, 4.6), (9.2, -2.4, 6.5), (11.5, -5.5, 4.0)]      # room for the giant's tail and for his head at the end
 
 lane = lambda y: G.x + (.5 - G.x) * ss(G.y, 16, y)      # the giant ball rolls away here: no trees
 def ginkgo(name, seed, h=5.0, crown=1.25, leaf=None, n=2600, parts=False):
@@ -45,7 +46,7 @@ def valley(mood='noon', eat=False, near=True):
     """Same place for every scene. Tree tops end at about 5 so that the grown giant looks over them. Returns (ground, eatable leaf balls)."""
     river.HOLE[:] = []; H = river.make(mood, land=True, clear=1.6, plants=.7, trees=False, hills=True, flowers=1.0); leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); rng = random.Random(11); hd = lambda o: jungle2.hide(o)
     src = [hd(ginkgo(f'src_g{i}', 3 + i, 4.9 - .35 * i, 1.25 + .1 * i, leaf, 1900 if not QUICK else 500)) for i in range(3)]; pal = [hd(jungle2.palm(f'src_p{i}', 70 + i, 6.2 + i, leaf)) for i in range(2)]; con = [hd(jungle2.conifer(f'src_c{i}', 50 + i, 13 + 3 * i, leaf, .22, 12, 6)) for i in range(2)]; fr = [hd(jungle2.fernbush(f'src_f{i}', 90 + i, leaf)) for i in range(2)]; tf = [hd(jungle2.treefern(f'src_t{i}', 80 + i, 1.0 + .5 * i, leaf)) for i in range(2)]
-    done = [(G.x, G.y, 2.6), (.2, 1.0, 2.2), (T0.x, T0.y, 1.6), (1.4, 2.6, 1.9)]
+    done = [(G.x, G.y, 2.6), (.2, 1.0, 2.2), (T0.x, T0.y, 1.6), (1.4, 2.6, 1.9)] + FREE
     def put(kind, src_, n, box_, s0, s1, gap, ok=lambda x, y: True):
         c = 0
         for _ in range(n * 25):
