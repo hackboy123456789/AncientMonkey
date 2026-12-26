@@ -1,0 +1,22 @@
+{
+ "slug": "hamster",
+ "title": "Could a Hamster Become a Brachiosaurus? (Short, 3D)",
+ "kind": "series",
+ "created": "2026-12-26T00:29:07+0000",
+ "script_file": "/home/user/ham1/script_review.md",
+ "files": {},
+ "titles": [
+  "Could a Hamster Become a Brachiosaurus? 🐹"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-26T00:29:07+0000",
+   "note": "round 1",
+   "status": "PENDING",
+   "script_sha": "3ed8a4fb750213b4b4e69526a00c818e8bd18deb26a43e7ccf48786bf3593d1e"
+  }
+ ],
+ "issues": []
+}
