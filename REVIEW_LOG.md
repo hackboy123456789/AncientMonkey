@@ -112,4 +112,4 @@ Our designed voice G reads the whole script. Its own synthetic clip (voice/Q/G1.
 Voice: middle 150 Hz, p10-p90 118-195, scenes against scene 1 mean .943, worst .917. All 175 words right in the voice-only check. Video: 1411 frames, 2.4 % still, -14.4 LUFS, -3.2 dBFS peak, decode OK, no black, no freeze.
 Agent 3 round 6: REJECT (V7: "please" up to the file end, loop step 5.9 dB). Cause: the end boost for the loop (LOOPG) counted on the old voice still ducking it; the new last word is shorter, so effects jumped up. Fix: last line .27 s earlier (word ends 58.3), last words of every sentence marked to their true end, LOOPG 0,4,7. Now end -19.1, start -18.6 dB (step .5). v4: -14.4 LUFS, peak -3.3, 2.3 % still, decode OK.
 
-Booked in Buffer after the owner said "Set the post": v4, Wed Dec 30 2026 17:00 (UTC+2), post 6b2f07fd1190b2fe84cdc86a. Do not change upload/penguin_quetzalcoatlus_v4.mp4 before it is out.
+Booked in Buffer after the owner said "Set the post": v4, Tue Dec 29 2026 17:00 (UTC+2, moved from Dec 30), post 6b2f07fd1190b2fe84cdc86a. Do not change upload/penguin_quetzalcoatlus_v4.mp4 before it is out.
