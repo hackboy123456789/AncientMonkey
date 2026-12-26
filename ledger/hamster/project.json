@@ -72,8 +72,24 @@
    "stage": "script",
    "opened": "2026-12-26T11:28:36+0000",
    "note": "version 2, simple system (rule 15)",
+   "status": "APPROVE",
+   "script_sha": "df93f1557355c641613248e84fd200708be351d471478f1976370865f95d1515",
+   "closed": "2026-12-26T11:35:38+0000",
+   "scores": {
+    "script": 9,
+    "humour": 7,
+    "engagement": 8
+   },
+   "summary": "Rule 15 is met. Clear 5 fixes, 3 comparisons, facts right. Humour weakest; three cheap punch-ups recommended.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 6,
+   "stage": "script",
+   "opened": "2026-12-26T11:38:00+0000",
+   "note": "S9-S12 used",
    "status": "PENDING",
-   "script_sha": "df93f1557355c641613248e84fd200708be351d471478f1976370865f95d1515"
+   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7"
   }
  ],
  "issues": [
@@ -172,6 +188,54 @@
    "round": 3,
    "status": "verified",
    "resolution": "real voice timing is checked after joining; target 52-57 s"
+  },
+  {
+   "id": "S9",
+   "severity": "minor",
+   "where": "h1",
+   "problem": "First 2 s carry no surprise or joke.",
+   "why": "Stranger decides in 2 s.",
+   "fix": "This hamster rolled back to the dinosaurs. And to a hungry one, he looks like candy.",
+   "stage": "script",
+   "round": 5,
+   "status": "done",
+   "resolution": "New first line with candy"
+  },
+  {
+   "id": "S10",
+   "severity": "minor",
+   "where": "h5 and h6 payoffs",
+   "problem": "Plain facts with no laugh.",
+   "why": "Each payoff has to land.",
+   "fix": "tummy does all the chewing; every step goes BOOM",
+   "stage": "script",
+   "round": 5,
+   "status": "done",
+   "resolution": "Tummy chewing and boom"
+  },
+  {
+   "id": "S11",
+   "severity": "minor",
+   "where": "Title",
+   "problem": "Hiding the answer breaks the series pattern and drops the search word.",
+   "why": "Series identity and search.",
+   "fix": "Keep Could a Hamster Become a Brachiosaurus?",
+   "stage": "script",
+   "round": 5,
+   "status": "done",
+   "resolution": "Old title kept"
+  },
+  {
+   "id": "S12",
+   "severity": "minor",
+   "where": "h2",
+   "problem": "Plastic payoff unclear by ear.",
+   "why": "Step one payoff should be obvious.",
+   "fix": "Hunter visibly bites the ball.",
+   "stage": "script",
+   "round": 5,
+   "status": "done",
+   "resolution": "Ball visibly stuck in the hunter's mouth"
   }
  ]
 }

@@ -1,0 +1,48 @@
+{
+ "reviewer": "agent2-script",
+ "project": "hamster",
+ "round": 5,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 9,
+  "humour": 7,
+  "engagement": 8
+ },
+ "summary": "Rule 15 is met. Clear 5 fixes, 3 comparisons, facts right. Humour weakest; three cheap punch-ups recommended.",
+ "issues": [
+  {
+   "id": "S9",
+   "severity": "minor",
+   "where": "h1",
+   "problem": "First 2 s carry no surprise or joke.",
+   "why": "Stranger decides in 2 s.",
+   "fix": "This hamster rolled back to the dinosaurs. And to a hungry one, he looks like candy."
+  },
+  {
+   "id": "S10",
+   "severity": "minor",
+   "where": "h5 and h6 payoffs",
+   "problem": "Plain facts with no laugh.",
+   "why": "Each payoff has to land.",
+   "fix": "tummy does all the chewing; every step goes BOOM"
+  },
+  {
+   "id": "S11",
+   "severity": "minor",
+   "where": "Title",
+   "problem": "Hiding the answer breaks the series pattern and drops the search word.",
+   "why": "Series identity and search.",
+   "fix": "Keep Could a Hamster Become a Brachiosaurus?"
+  },
+  {
+   "id": "S12",
+   "severity": "minor",
+   "where": "h2",
+   "problem": "Plastic payoff unclear by ear.",
+   "why": "Step one payoff should be obvious.",
+   "fix": "Hunter visibly bites the ball."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
