@@ -1,0 +1,57 @@
+{
+ "reviewer": "agent3-video",
+ "project": "hamster",
+ "round": 7,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 8,
+  "audio": 6,
+  "editing": 8
+ },
+ "summary": "Hash matches. 1080x1920, 24 fps, 1489 frames, 0 decode errors, no black or freezes, -14.4 LUFS, peak -3.3. One trip, growth beats visible and believable, leaves link clean. Two written rules missed: no hook text at frame 0, voice 192 wpm against 165-175. Swipe point 38.5-41.0 (no face).",
+ "files_checked": {
+  "hamster_draft5.mp4": "cb9343fcd6f2f8a71fd932fb23996289c76f3eeac6b685461436ef7c37d71e01"
+ },
+ "issues": [
+  {
+   "id": "V1",
+   "severity": "major",
+   "where": "0:00-0:02.5",
+   "problem": "No 3-6 word hook text at frame 0",
+   "why": "Rule 1; last Short lost 38% in the first 3 s",
+   "fix": "HAMSTER TO GIANT? in the top band from frame 0 to about 2.5 s, clear of the hunter's eyes"
+  },
+  {
+   "id": "V2",
+   "severity": "major",
+   "where": "whole file",
+   "problem": "About 192 words a minute against 165-175",
+   "why": "Fast speech plus one-word captions is hard to follow",
+   "fix": "Cut 15-20 words or slow the voice about 8%; length up to about 66 s"
+  },
+  {
+   "id": "V3",
+   "severity": "minor",
+   "where": "loop seam",
+   "problem": "First 0.4 s is 5.5 dB louder than the last 0.4 s",
+   "why": "Loudness jump on replay",
+   "fix": "Bring within 1-2 dB"
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "where": "0:38.7-0:41.0",
+   "problem": "No face for about 2.3 s",
+   "why": "The face is the anchor (rule 12)",
+   "fix": "Keep the head in the top of the frame while the lump slides down, or cut to about 1.2 s"
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "where": "0:08.5-0:09.5",
+   "problem": "Hunter cut off at the neck behind the ball",
+   "why": "Threat goes off screen",
+   "fix": "Tilt up or pull back about 15%"
+  }
+ ]
+}

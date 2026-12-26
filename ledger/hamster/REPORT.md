@@ -6,8 +6,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
-- rounds still pending: [7]
-- video: no APPROVE
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -16,9 +15,9 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | Script | 9/10 |
 | Humour | 8/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 8/10 |
+| Audio quality | 6/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -30,7 +29,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 4 | script | 2026-12-26T00:42:12+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 | 5 | script | 2026-12-26T11:28:36+0000 | APPROVE | script 9, humour 7, engagement 8 | version 2, simple system (rule 15)  |
 | 6 | script | 2026-12-26T11:38:00+0000 | APPROVE | script 9, humour 8, engagement 9 | S9-S12 used  |
-| 7 | video | 2026-12-26T18:19:46+0000 | PENDING |  | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
+| 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 
 ## Problems discovered / changes requested
 
@@ -82,6 +81,26 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
   why: Step one payoff should be obvious.  
   fix requested: Hunter visibly bites the ball.  
   status: **verified**, change made: Ball visibly stuck in the hunter's mouth
+- **[video r7 V1] MAJOR** at 0:00-0:02.5: No 3-6 word hook text at frame 0  
+  why: Rule 1; last Short lost 38% in the first 3 s  
+  fix requested: HAMSTER TO GIANT? in the top band from frame 0 to about 2.5 s, clear of the hunter's eyes  
+  status: **open**
+- **[video r7 V2] MAJOR** at whole file: About 192 words a minute against 165-175  
+  why: Fast speech plus one-word captions is hard to follow  
+  fix requested: Cut 15-20 words or slow the voice about 8%; length up to about 66 s  
+  status: **open**
+- **[video r7 V3] MINOR** at loop seam: First 0.4 s is 5.5 dB louder than the last 0.4 s  
+  why: Loudness jump on replay  
+  fix requested: Bring within 1-2 dB  
+  status: **open**
+- **[video r7 V4] MINOR** at 0:38.7-0:41.0: No face for about 2.3 s  
+  why: The face is the anchor (rule 12)  
+  fix requested: Keep the head in the top of the frame while the lump slides down, or cut to about 1.2 s  
+  status: **open**
+- **[video r7 V5] MINOR** at 0:08.5-0:09.5: Hunter cut off at the neck behind the ball  
+  why: Threat goes off screen  
+  fix requested: Tilt up or pull back about 15%  
+  status: **open**
 
 ## Changes completed
 
