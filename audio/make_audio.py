@@ -160,7 +160,7 @@ st6 = F('h6_belly', 'step') + 2; A(s_vineboom(1.6), st6, .9); A(s_thud(2.8), st6
 [A(s_step(1.7), b7 + 7 * q, .5 + .05 * q) for q in range(max(1, (bit - b7) // 7))]; A(s_growl(1.0), bck, .7); A(t_roar(.45, 140), mor, .6); A(s_whoosh(.3), bite - 6, .7)
 A(s_chomp(2.6), bite, 1.3); A(s_gong(170, 1.0), bite, .8); A(s_bonk(330), bite, 1.2); A(s_thud(2.4), bite, 1.0); A(s_spring(.8, 170), bite + 3, .6); A(s_ow(560), bite + 8, .7); A(s_fallwhistle(.5), get, .5); A(s_tink(), tth + 2, 1.2); A(s_ding(2093), tth + 2, .5); A(s_tink(), tth + 9, .6); A(s_squeak(420), tthe + 4, .5)
 # 8 the name: the whole giant and a big hello
-[A(s_step(1.2), now8 + 5 * q, .30) for q in range(4)]; A(t_hit(2.2), bra, 1.0); A(s_trump(.9, 170), bra + 6, .9); A(s_leaves(.8), bra + 6, .4)
+[A(s_step(1.2), now8 + 5 * q, .30) for q in range(4)]; A(t_hit(2.2), bra, 1.0); A(s_foot(2.6), bra + 8, .55); A(s_trump(.9, 170), bra + 6, .9); A(s_leaves(.8), bra + 6, .4)
 # 9 the little ball
 A(s_heart(), tra, .6); A(s_yawn(.8, 260), all9, .4); A(s_tink(), lit + 4, .5); A(s_boing(700), push, .6); A(s_roll(max(.4, (NF - push) / 24), 4, 10), push, 1.0); A(s_squeak(700), push + 3, .4)
 T0_ = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * T0_)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-46)
