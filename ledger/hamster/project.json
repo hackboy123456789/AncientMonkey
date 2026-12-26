@@ -5,7 +5,7 @@
  "created": "2026-12-26T00:29:07+0000",
  "script_file": "/home/user/ham1/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_draft5.mp4": "/home/user/ham1/upload/hamster_draft5.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_draft7.mp4": "/home/user/ham1/upload/hamster_draft7.mp4"
  },
  "titles": [
   "Could a Hamster Become a Brachiosaurus? 🐹"
@@ -119,6 +119,17 @@
    },
    "summary": "Hash matches. 1080x1920, 24 fps, 1489 frames, 0 decode errors, no black or freezes, -14.4 LUFS, peak -3.3. One trip, growth beats visible and believable, leaves link clean. Two written rules missed: no hook text at frame 0, voice 192 wpm against 165-175. Swipe point 38.5-41.0 (no face).",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 8,
+   "stage": "video",
+   "opened": "2026-12-26T20:25:18+0000",
+   "note": "Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_draft7.mp4": "9886b54355bbdf197804856ebb817beaa6f8c16b7b734990199f0bf3c84b85af"
+   },
+   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7"
   }
  ],
  "issues": [
