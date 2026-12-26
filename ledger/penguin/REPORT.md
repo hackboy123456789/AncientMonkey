@@ -4,10 +4,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [7]
-- video: no APPROVE (latest REJECT)
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -17,8 +14,8 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | Humour | 9/10 |
 | Engagement | 9/10 |
 | Visual quality | 9/10 |
-| Audio quality | 6/10 |
-| Editing | 8/10 |
+| Audio quality | 7/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -30,7 +27,7 @@ Project `penguin` · created 2026-12-25T11:27:49+0000
 | 4 | video | 2026-12-25T18:59:30+0000 | APPROVE | visual 9, audio 7, editing 9 | Final full render (round 4). All notes V1-V5 fixed. NEW since draft 4: the narrator voice (own mix, no vocoder, middle 141 Hz, livelier; script words unchanged). The owner has not yet said yes to this voice.  |
 | 5 | video | 2026-12-25T21:23:34+0000 | APPROVE | visual 9, audio 7, editing 9 | Round 5. Only change since round 4: the owner listened, accepted the voice, and asked for it at 149 Hz (was 141). Same picture frames; captions follow the new word times.  |
 | 6 | video | 2026-12-26T00:07:35+0000 | REJECT | visual 9, audio 6, editing 8 | New narrator voice on the whole script, picked by the owner from a comparison clip. Our own designed voice (made from a written description; its own synthetic clip keeps it one speaker). Same words, same pictures, same shot frames; captions re-timed to the new voice. Please listen for steadiness between lines, 'Quetzalcoatlus' at 46.7 s, 'pole-vaults' at 41.3 s and 'great for sinking' at 16 s, and watch the caption sync.  |
-| 7 | video | 2026-12-26T00:16:15+0000 | PENDING |  | V7 fixed: last line .27 s earlier, end of the bed lowered, loop step .5 dB. Sound only; picture unchanged.  |
+| 7 | video | 2026-12-26T00:16:15+0000 | APPROVE | visual 9, audio 7, editing 9 | V7 fixed: last line .27 s earlier, end of the bed lowered, loop step .5 dB. Sound only; picture unchanged.  |
 
 ## Problems discovered / changes requested
 

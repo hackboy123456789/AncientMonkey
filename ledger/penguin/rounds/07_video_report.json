@@ -1,0 +1,28 @@
+{
+ "reviewer": "agent3-video",
+ "project": "penguin",
+ "round": 7,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "The hash matches. The file is 1080x1920 at 24 fps with 1411 frames (58.81 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -3.3 dBFS, LRA 1.9; the only silence is the deliberate 0.70 s pause at 40.57. The picture above the caption band is identical to v3 (similarity 0.9995). The end of the file is clean: the last 0.4, 0.2 and 0.1 s average -18.9, -19.8 and -20.5 dB, a steady ambience tail, not speech. The 'PLEASE' caption clears at about 58.7, and the last frames show only the new penguin raising his ticket into frame 0. Loop step: end -18.9 dB vs start -18.7 dB, so 0.2 dB.",
+ "files_checked": {
+  "penguin_quetzalcoatlus_v4.mp4": "ce3ef6daee596f11cd16112e8d72367729ffbf100880de1e108f19bc889aae4b"
+ },
+ "verified_fixed": [
+  "V7 FIXED: 'please' ends before the file end, and the loop seam is 0.2 dB",
+  "V5 restored"
+ ],
+ "issues": [],
+ "open_minor": [
+  "V6 (short BIGGEST KNOWN FLYER badge): optional, accepted"
+ ],
+ "path_to_10": {
+  "audio 7": "Capped until the owner confirms this voice on the full video, especially 'beak' (36.5 s) and 'Quetzalcoatlus' (46.7 s). If it passes, 9.",
+  "visual 9 / editing 9": "Unchanged."
+ },
+ "not_verified": "The voice by ear, and SFX placement (no stems). Book only after the owner's OK on this exact file."
+}
