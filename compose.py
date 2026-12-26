@@ -57,7 +57,14 @@ def outlined(text, size, fill=(255, 255, 255), path=F_CAP, stroke=10, stroke_fil
 def pill(icon, text):
     """Yellow rounded badge with a dark outline, an emoji icon and bold dark text (our own design)."""
     t = outlined(text, 62, (40, 30, 10), stroke=0)
-    ic = emoji(icon, 64)
+    if icon == '⚠️':                                  # our own red warning sign: easy to see on yellow
+        ic = Image.new('RGBA', (292, 256), (0, 0, 0, 0)); q = ImageDraw.Draw(ic); q.polygon([(146, 6), (286, 250), (6, 250)], fill=(214, 36, 30)); q.rounded_rectangle((132, 84, 160, 176), 12, fill=(255, 255, 255)); q.ellipse((130, 194, 162, 226), fill=(255, 255, 255)); ic = ic.resize((82, 72), Image.LANCZOS)
+    elif icon == '🦴':
+        ic = emoji(icon, 64); m = Image.new('RGBA', (ic.width + 12, ic.height + 12), (0, 0, 0, 0)); a = ic.getchannel('A').filter(ImageFilter.MaxFilter(3))
+        for x in range(0, 13, 3):
+            for y in range(0, 13, 3): m.paste((60, 40, 10, 255), (x, y), a) if (x - 6) ** 2 + (y - 6) ** 2 <= 37 else None
+        m.alpha_composite(ic, (6, 6)); ic = m
+    else: ic = emoji(icon, 64)
     w, h = ic.width + t.width + 74, 108
     im = Image.new('RGBA', (w + 12, h + 12), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
