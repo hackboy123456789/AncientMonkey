@@ -14,17 +14,84 @@
    "stage": "script",
    "opened": "2026-12-26T00:29:07+0000",
    "note": "round 1",
-   "status": "PENDING",
-   "script_sha": "3ed8a4fb750213b4b4e69526a00c818e8bd18deb26a43e7ccf48786bf3593d1e"
+   "status": "APPROVE",
+   "script_sha": "3ed8a4fb750213b4b4e69526a00c818e8bd18deb26a43e7ccf48786bf3593d1e",
+   "closed": "2026-12-26T00:39:02+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "A strong, warm entry. The hook ('A hundred and fifty million years too far' plus 'candy. Still in the wrapper') lands in about 5 s. The ball running gag is used four ways, and the dog-with-a-toy Allosaurus gives the villain a personality. The problem chain is tight, and the fact-jokes are the best kind: longer front legs become a playground slide and the 'arm lizard' fact; hamster cheeks become 'he carries a forest' plus the no-chewing fact; and 'Nobody calls him candy now' calls back the hook. The facts are correct and hedged: Morrison ~150 Ma with Allosaurus, front legs longer than hind (unusual among sauropods), no chewing (Sander 2011), ~35 t within the 28-47+ t range, six elephants ≈ 36 t, ~12 m (four storeys). Rule 13 transitions: 10 of 12 links are well motivated and varied (the falling leaf in 4→5 is excellent). One link type repeats (S2), and one time jump may confuse (S4).",
+   "reviewer": "agent2-script"
   },
   {
    "n": 2,
    "stage": "script",
    "opened": "2026-12-26T00:38:52+0000",
    "note": "",
+   "status": "FAILED",
+   "script_sha": "073a838266d09b0f02e9ac4aee43d494627677e0c7ed2e6a00744d8f39e2e277",
+   "error": "withdrawn before it was sent: a loop line in the file was still old",
+   "closed": "2026-12-26T00:39:07+0000"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-26T00:39:08+0000",
+   "note": "",
    "status": "PENDING",
-   "script_sha": "073a838266d09b0f02e9ac4aee43d494627677e0c7ed2e6a00744d8f39e2e277"
+   "script_sha": "5cf01c3617084533ed464a8a611c87d29cf13181dc924a9911c33ab7cf9eebad"
   }
  ],
- "issues": []
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "minor",
+   "where": "h7 'There's just one thing. He misses his ball.'",
+   "problem": "'There's just one thing' is almost word for word the penguin's p8 ('There's just one thing nobody taught him'), which posts the day before. The comma in 'All it needs, is one little push' is also a stray that can create an odd TTS pause.",
+   "why": "The ending set-up becomes a template if back-to-back Shorts use the same phrase.",
+   "fix": "h7: \"But there's a hole in his heart. Ball-shaped. So he gets a bigger one. All it needs is one little push.\" Or, shorter: \"But he misses his ball. So he gets a bigger one. All it needs is one little push.\"",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "h7 is now 'But he misses his ball. So he gets a bigger one. Now he just needs one little push.'"
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "Rule 13, link 5→6 'look and see, up the leg to the face' (it repeats link 2→3, also a 'look and see' tilt-up)",
+   "problem": "Two links of the same kind, and upward moves dominate overall (2→3 tilt up, 3 ride up, 4 crane up, 5→6 climb up). Height is the theme, but rule 13 asks that the kinds of link differ.",
+   "why": "Viewers feel the repeated 'up' move as sameness, which is the owner's complaint.",
+   "fix": "5→6: a rack-focus link. Keep the dropped tooth ('plink') sharp in the foreground, then pull focus to the full Brachiosaurus silhouette behind the Allosaurus on 'Hello, Brachiosaurus!'. It is a new link type, motivated by the tooth, and the reveal is still a full-body shot.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "5->6 is the focus move from the lost tooth to the giant"
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "TTS: 'Brachiosaurus', 'Allosaurus'",
+   "problem": "Neither has been G2P-checked yet (not voiced).",
+   "why": "'Hello, Brachiosaurus!' is the hero line.",
+   "fix": "Check before voicing. Expected: BRAK-ee-oh-SOR-us (/ˌbrækioʊˈsɔːrəs/) and AL-oh-SOR-us. Force overrides if needed.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "Allosaurus is no longer spoken; Brachiosaurus is checked by speech to text on every take"
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "Rule 13, links 6→7 'time lapse sunset' and 7 'shape match sun → ball (now morning)'",
+   "problem": "Going from sunset to a time-lapse and then to the sun turning into a ball 'now morning' puts two time jumps in about 2 s. The night-to-morning jump may read as a glitch.",
+   "why": "An unclear link at the set-up for the loop.",
+   "fix": "Keep it to one time cue: the sun sets, its last sliver becomes the top of the giant ball at dusk, and the boop and roll happen in the same evening light. Cut the 'now morning' change. The ball then rolls into frame 1's daylight as the loop seam, which is the one time jump.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "one time cue: evening. The sun's last piece becomes the top of the ball in the same light"
+  }
+ ]
 }
