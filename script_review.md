@@ -1,66 +1,35 @@
-# Could a Hamster Become a Brachiosaurus? 🐹 — script for review (round 4, easy words)
+# Could a Hamster Become a Brachiosaurus? 🐹 — script version 2 (new simple system)
 
-Stand-alone Short that loops. Same comedy format as the approved duck, goat, turtle and penguin Shorts, about 150 words, target 52-57 s (the owner likes short, simple lines; no extra words just for length).
-Frame-1 hook text: HAMSTER TO BRACHIOSAURUS?
-Running gag: his plastic ball. It gets him into trouble, he outgrows it, he misses it, and the last one starts the story again.
-Side story: the Allosaurus behaves like a big dog with a new toy. The hunter of 0:03 is the one who gives the ball its "one little push" at the end.
+The old script (approved round 4) is not used any more. The owner asked for a study of our own numbers and of a strong channel in our format, and then gave a new production prompt (STYLE.md rule 15, research/MASTER_PROMPT.md). First Short made with it.
+Why the change: our pigeon Short had 38.2 % "swiped away". Our last scripts were choppy (5 words a sentence), had 6-10 comparisons and side stories. This one: one problem -> one body change -> it works, five times, and each fix makes the next problem.
+Stand-alone Short, loops, 187 words, about 9 words a sentence, 62-68 s, own approved voice. Frame-1 text: to be decided with a picture test; default none (or HAMSTER TO GIANT?).
 
-Why viewers stay: (1) a hamster ball rolls straight at the lens at frame 1, (2) somebody big wants the "candy" at 0:05, (3) the plan is clear at 0:09 (get too big to eat), (4) every fix makes the next problem, (5) the bite at 0:38, (6) "he misses his ball" at 0:50 and the loop.
-The problem chain: small like candy -> gets big, but big animals need big food -> leaves are too high: long front legs -> still too short: neck -> eats the forest without chewing -> the hunter still tries: like biting a house -> safe at last, but too big for his ball.
+One place (sunny Jurassic valley), one hero that changes shape, one hunter (Allosaurus). 3 takes, 2 hidden links, 0-1 hard cuts. Labels only: warning sign = problem, bone = fix, 1-3 words.
 
-**New for this Short (owner's order, STYLE.md rule 13): the video flows as one trip. Every change of picture has a reason; see the link table.**
+| # | Voice | What we see | Label |
+|---|---|---|---|
+| h1_drop | This hamster rolled all the way back to the dinosaurs, and a hungry one wants to eat him. | Frame 1: hamster in his ball, big in the picture, races AT us, open jaws of the hunter right behind him. The jaws come closer until the ball stops against a stone. | (none) |
+| h2_grow | But he's too small to fight, so his whole body gets big. Too big for the ball! Now the hunter just gets a mouth full of plastic. | The hunter stands over him as the ruler. The hamster fills the ball, cheeks flat on the plastic, pop: the ball opens. The bite lands on the empty ball; the hunter walks off with it stuck on his teeth, embarrassed. | ⚠ TOO SMALL / bone BIGGER |
+| h3_legs | But a big body needs big lunches, and the good leaves are up high. So his front legs grow longer than his back legs. Now his back is a slide. | Tummy rumbles, he looks up a tree, jumps, misses. Front legs push him up in one go. He sits proud, then his own leaf slides down his back and off the tail. | ⚠ TOO LOW / bone LONG ARMS |
+| h4_neck | But the top is still too far away. So his neck gets longer, and longer, and longer. Now he eats from trees as tall as two houses. | He stretches, tongue out, a hand short. Neck grows on each "longer", the camera rides up with his face. He munches with full cheeks above the trees. | ⚠ STILL TOO LOW / bone LONG NECK |
+| h5_head | But a neck that long can't hold a big, chubby head. So his head gets small, and he stops chewing. Now he just swallows the leaves whole. | The fat-cheeked head tips over and pulls the neck down like a wet sock. The head shrinks in one pop and floats up again. A lump of leaves slides down the long neck. | ⚠ TOO HEAVY / bone SMALL HEAD |
+| h6_belly | But whole leaves need a huge belly. So his belly grows, and the rest of him grows with it. Now he weighs as much as five elephants. | The lump lands, the belly is full and groans. Belly swells, then the whole animal grows past the trees in three steps, camera pulls back. The ground shakes. | ⚠ TOO FULL / bone BIG BELLY |
+| h7_back | Then the hungry hunter comes back for one more bite. All he gets is a broken tooth. | The hunter, now small next to him, bites the giant leg. Crack. He looks at the tooth on the ground, looks up... and up. Tiptoes away. | (none) |
+| h8_name | Our little hamster is now a Brachiosaurus! | Orbit and pull back: the full giant in the valley, small round hamster ears and whiskers still on him. | BRACHIOSAURUS |
+| h9_ball | And he'd trade it all for his little ball. | His sad face comes down to the ground: he tries to put one toe in the tiny ball. It rolls away, down the hill, toward us. | (none) |
 
-1. `h1_ball` This hamster rolled too far. Way too far. Back to the dinosaurs! And this hungry dinosaur thinks he's candy. Still in the wrapper.
-   - visual: frame 1: a clear plastic ball rolls up to the lens, a fluffy hamster runs inside it. The camera rolls backwards in front of him down a sunny fern hill. A shadow falls over the ball. The camera keeps going back and up: the ball now rolls between two huge clawed feet, and an Allosaurus head comes down into the picture, tail wagging, sniffing the ball. The hamster unwraps nothing: he presses his cheeks flat against the plastic. SFX: rolling plastic, birds stop, sniff, squeak on glass. Badge: 150 MILLION YEARS AGO.
-2. `h2_grow` So, step one. Get big! Big as a dog. Big as a cow! Bye bye, ball.
-   - visual: the Allosaurus noses the ball away like a football, camera runs along with it. The ball stops against a rock. He grows inside it: cheeks, belly and one eye fill the ball, it creaks... pop. He keeps growing in the same shot while the camera backs away. On "Bye bye, ball": the last piece of the ball sits on his head like a tiny hat. SFX: kick, creak, POP, pieces, one lonely piece rolling. Badge: DOG SIZE, then COW SIZE.
-3. `h3_legs` But big animals need big food. And the good leaves are way up there. So his front legs get long. Longer than his back legs! Now he's a slide.
-   - visual: his belly rumbles. He looks up, the camera tilts up with his look, along a very long trunk to the leaves. His front paws push past the lens on their way up; the camera rides up with them. From the top his back is a perfect slope: two baby dinosaurs queue at his neck and slide down to his tail. The camera slides down behind them. SFX: belly rumble, two ratchets, kids' slide, "whee". Badge: FRONT LEGS LONGER: TRUE!
-4. `h4_neck` Still too short. So, long neck! Longer. Too long! Now he eats the whole tree. He doesn't chew. Hamsters keep food in their cheeks. He keeps a forest.
-   - visual: the camera comes off the slide, swings round to his face: he stretches, leaves are one centimetre away. The neck goes up in three pumps and the camera flies up with it through the branches and out into the sun above the forest. He eats one treetop after the other; both cheeks get as big as beach balls, a branch sticks out. Two little flyers sit on his head. SFX: three slide whistles, leaf noise, gulp, gulp, gulp. Badge: NO CHEWING. REALLY.
-5. `h5_bite` And the hungry dinosaur? Still hungry. He bites! Ouch. He lost a tooth. It's like biting a house.
-   - visual: one leaf falls out of his cheek. The camera follows the leaf all the way down, past the neck, past the knees, and it lands on the nose of the Allosaurus. It shakes it off, licks its lips, runs and bites the giant ankle. Nothing happens. One tooth drops: plink. It looks up. SFX: soft wind, leaf, music stops, bite, BONK, plink. Badge: ALLOSAURUS: 8 METERS. LUNCH: 20 METERS.
-6. `h6_hello` Hello, Brachiosaurus! Tall as two houses. Heavy as six elephants. Nobody calls him candy now.
-   - visual: the lost tooth lies sharp in front of the lens; the focus moves from the tooth to the far picture: the whole Brachiosaurus with the same hamster face and the same cheeks, against a golden evening sky. The camera climbs up to him and circles his head. He looks down and smiles. The Allosaurus sits down and wags its tail. SFX: big warm hit on the name, wind, happy panting. Badges: BRACHIOSAURUS, then ABOUT 35 TONS.
-7. `h7_push` But he misses his ball. So he gets a bigger one. Now he just needs one little push.
-   - visual: the evening sun sinks behind his head, he sighs at a tiny piece of plastic. The last piece of the sun becomes the shiny top of a giant plastic ball in the same place, in the same evening light. The Brachiosaurus sits inside, folded up, thrilled, cheeks flat on the plastic again. The Allosaurus puts its nose on the ball and gives it a push. The ball rolls away over the hill, smaller and smaller, until it is as big as a hamster ball, turns around at the bottom and comes rolling up to the lens: frame 1. SFX: sigh, soft chime, plastic squeak, nose boop, rolling plastic (the sound of frame 1). Badge: SIZE XXXXL.
+Loop: the ball rolling toward the lens at the end = the ball racing toward the lens in frame 1.
 
-Loop: "Now he just needs one little push." -> "This hamster rolled too far."
-
-## Link table (rule 13)
-| from -> to | kind of link | why |
-|---|---|---|
-| 1a -> 1b (hill -> feet) | no cut, camera backs away | the viewer finds the danger at the same moment as he does |
-| 1 -> 2 | camera follows the kicked ball | the Allosaurus plays with it, so the ball itself carries us to the next place |
-| 2a -> 2b (dog -> cow) | growth in one shot | seeing the size change without a cut is the joke |
-| 2 -> 3 | look and see: he looks up, camera tilts up | he is hungry, we look where he looks |
-| 3a -> 3b (legs -> slide) | camera rides up on the paws, then slides down the back | the slope is the fact AND the joke; the ride proves it |
-| 3 -> 4 | camera comes off the slide and swings round to his face | the slide ends there, the swing is the same movement |
-| 4a -> 4b (forest -> above the forest) | crane up through the leaves | the neck pulls us up; new light: from green shade to sun |
-| 4 -> 5 | follow the falling leaf | his messy eating brings us back to the hunter we forgot |
-| 5a -> 5b (run -> bite) | hard cut on the snap of the jaws | the only hard cut before the reveal: it makes the bite hit |
-| 5 -> 6 | focus moves from the lost tooth to the whole giant | the tooth is the end of the bite joke; behind it stands the answer |
-| 6 -> 7 | the sun goes down behind him while he sighs, no cut | one time cue only: evening |
-| 7a -> 7b | shape match: sun disc -> ball | what he wishes for takes the place of the sun |
-| 7 -> 1 | the ball rolls away and comes back small | the loop: far away, a giant ball and a hamster ball look the same |
-
-Nothing covers the lens as a trick. Only one kind of link (follow a rolling or falling thing) is used twice, never in a row.
-
-## Voice: the speed follows the mood
-Cheerful start, slower on 'Way too far.' and 'Still in the wrapper.', quick and bright on the growth steps with a rising 'Too long!', dry on jokes ('Bye bye, ball', 'like biting a house'), warm and big on the name, soft on 'he misses his ball'. Voice: our own approved voice of the penguin Short.
-
-## Easy words (owner's order, STYLE.md rule 14)
-Only words a six-year-old knows. One hard name in the voice (Brachiosaurus, the answer); the hunter is 'this hungry dinosaur', his name Allosaurus is only a badge. 'Tall as two houses': the picture shows two small one-floor houses (about 6 m each with the roof) on top of each other; the badge says ABOUT 12 METERS.
-
-## Lessons from the last reviews, built in
-- Mouth-as-scenery gag rests (second Short of three): both bites are seen from outside. No countdown, no counter, no "mightiest roar -> tiny sound".
-- Not used again from the penguin: hollow bones, balloon, giraffe, X-ray, queue. Not used again from our long Argentinosaurus video: "vacuuming", gas, coconut egg, log, slow walking. It also said that giants did not chew; here it is one short fact with a new joke (cheeks).
-- Bigger face acting on payoffs: cheeks flat on plastic, tiny hat, beach-ball cheeks, the look down at the end.
+Links between takes: h3 -> h4 the camera rises through the leaves he wants (he is in the same pose below); h6 -> h7 the hunter's body passes the lens as he comes back. Everything else is camera travel.
+The "trades it all for his ball" idea is the only one after the name.
+Comparisons (3): slide, two houses, five elephants.
+Not used: tiny roar, counters, "In X seconds", mouth as scenery, "There's just one thing".
 
 ## Facts and sources
-- Brachiosaurus altithorax: Late Jurassic, Morrison Formation, about 154-150 million years ago; about 18-22 m long; height estimates about 9 to 13 m (two houses on top of each other). Weight estimates run from about 28 to 47 t and more; "about 35 tons" is Paul 1998. Six African elephants at about 6 t each = 36 t.
-- Front legs longer than the back legs, back sloping down to a rather short tail: unusual among sauropods; the name means "arm lizard" (Riggs 1903; Sander et al. 2011, Biological Reviews, PMC3045712).
-- Sauropods did not chew; they cropped plants and swallowed them (Sander et al. 2011).
-- Allosaurus lived in the same place and time; usually about 7.5-9 m long. A healthy adult Brachiosaurus was most likely too big for one Allosaurus.
-- Hamsters really carry food in cheek pouches. Brachiosaurus had none: the cheeks are the cartoon.
-- Checked against the two titles known from the reference channel (chicken/T. rex, horse/giraffe): no overlap.
+- Brachiosaurus, Late Jurassic, about 154-150 million years ago, North America; Allosaurus lived in the same place and time (Morrison Formation).
+- Front legs longer than back legs; that is why its name means "arm lizard"; could not chew, swallowed plants whole: Natural History Museum London, nhm.ac.uk/discover/dino-directory/brachiosaurus.html ; National Geographic Kids, brachiosaurus page.
+- Long neck was possible because the head was small and only gathered food, did not chew: Sander et al. 2011, "Biology of the sauropod dinosaurs", PMC3045712; also palaeocast.com/sauropod-gigantism.
+- Whole leaves need long digestion in a very big gut: same review (Clauss et al. 2009, Franz et al. 2009 cited there).
+- Weight: estimates run from about 28 t (NatGeo Kids: "more than 28 tons", about four elephants) to 47 t (NHM). Five African elephants at about 6 t = 30 t. If you prefer, "more than four elephants" is the safest line.
+- Height: about 9-13 m; "two houses" = two small one-floor houses (about 6 m each with the roof).
+- Growing part by part, the ball and the feelings are cartoon.
