@@ -113,17 +113,17 @@ def F(shot, word, k=0, end=False):
 
 
 # ---------------------------------------------------------------- graphics (badge list = script_review.md)
-ev('hook', 0.0, F('h1_ball', 'hungry') - .25)
-badge(F('h1_ball', 'hungry') + .05, '🦖', 'ALLOSAURUS', 1.3, y=230)
-badge(F('h1_ball', 'still') + .10, '🕰️', '150 MILLION YEARS AGO', 1.2, y=230)
-badge(F('h2_grow', 'dog') + .05, '🐶', 'DOG SIZE', .95, y=230)
-badge(F('h2_grow', 'cow') + .05, '🐮', 'COW SIZE', 1.2, y=230)
-badge(F('h3_legs', 'longer') + .15, '✅', 'LONG FRONT LEGS: TRUE!', 1.3, y=230)
-badge(F('h4_neck', 'chew') + .20, '🌳', 'NO CHEWING. REALLY.', 1.3, y=230)
-badge(F('h5_bite', 'tooth') + .10, '🦷', 'TEETH: ONE LESS', 1.1, y=230)
-badge(F('h6_hello', 'two') + .15, '🏠', 'ABOUT 12 METERS', 1.2, y=230)
-badge(F('h6_hello', 'elephants') + .10, '🐘', 'ABOUT 35 TONS', 1.15, y=230)
-badge(F('h7_push', 'one', 0) + .10, '🎈', 'SIZE: XXXXL', 1.2, y=230)
+if '--title' in sys.argv: ev('hook', 0.0, F('h1_drop', 'candy') - .1)                  # test version with a question title
+def label(shot, w0, w1, warn, fix, k0=0, k1=0):
+    """Warning sign on the problem, bone on the fix. Nothing else is ever written on the picture."""
+    if warn: badge(F(shot, w0, k0), '⚠️', warn, 1.25, y=230)
+    if fix: badge(F(shot, w1, k1), '🦴', fix, 1.25, y=230)
+label('h2_grow', 'small', 'big', 'TOO SMALL', 'BIG BODY')
+label('h3_legs', 'high', 'longer', 'TOO LOW', 'LONG FRONT LEGS')
+label('h4_neck', 'still', 'longer', 'STILL TOO LOW', 'LONG NECK', 0, 1)
+label('h5_head', 'big', 'small', 'TOO HEAVY', 'SMALL HEAD')
+label('h6_belly', 'little', 'tummy', 'TOO FULL', 'BIG TUMMY', 0, 1)
+badge(F('h8_name', 'brachiosaurus'), '🦕', 'BRACHIOSAURUS', 1.6, y=230)
 C_ = lambda d, f=0: 0
 POP = {}
 

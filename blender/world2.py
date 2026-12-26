@@ -44,7 +44,7 @@ def grass(H, at, n=2600, spread=1.6, hole=.0, seed=5, tall=1.0):
 
 def valley(mood='noon', eat=False, near=True):
     """Same place for every scene. Tree tops end at about 5 so that the grown giant looks over them. Returns (ground, eatable leaf balls)."""
-    river.HOLE[:] = []; H = river.make(mood, land=True, clear=1.6, plants=.7, trees=False, hills=True, flowers=1.0); leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); rng = random.Random(11); hd = lambda o: jungle2.hide(o)
+    river.HOLE[:] = []; H = river.make(mood, land=True, near=-26, clear=1.6, plants=.7, trees=False, hills=True, flowers=1.0); leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); rng = random.Random(11); hd = lambda o: jungle2.hide(o)
     src = [hd(ginkgo(f'src_g{i}', 3 + i, 4.9 - .35 * i, 1.25 + .1 * i, leaf, 1900 if not QUICK else 500)) for i in range(3)]; pal = [hd(jungle2.palm(f'src_p{i}', 70 + i, 6.2 + i, leaf)) for i in range(2)]; con = [hd(jungle2.conifer(f'src_c{i}', 50 + i, 13 + 3 * i, leaf, .22, 12, 6)) for i in range(2)]; fr = [hd(jungle2.fernbush(f'src_f{i}', 90 + i, leaf)) for i in range(2)]; tf = [hd(jungle2.treefern(f'src_t{i}', 80 + i, 1.0 + .5 * i, leaf)) for i in range(2)]
     done = [(G.x, G.y, 2.6), (.2, 1.0, 2.2), (T0.x, T0.y, 1.6), (1.4, 2.6, 1.9)] + FREE
     def put(kind, src_, n, box_, s0, s1, gap, ok=lambda x, y: True):
@@ -59,7 +59,7 @@ def valley(mood='noon', eat=False, near=True):
     put('conA', src, int(16 * k), (-8, 13, 3.6, 13), .75, 1.08, 2.3, lambda x, y: path(x, y)); put('conB', src, int(46 * k), (-24, 34, 12, 40), .85, 1.12, 2.3, path); put('conC', con, int(60 * k), (-46, 60, 26, 74), .28, .42, 2.0, path)
     put('palA', pal, int(12 * k), (-9, 14, 2.8, 15), .52, .74, 1.7, path); put('palB', pal, int(26 * k), (-24, 34, 13, 40), .55, .80, 2.2, path); put('conS', src, 5, (-7, -3.6, -2.5, 3.4), .8, 1.0, 2.0); put('conT', src, 6, (7.0, 13, -3.0, 3.5), .85, 1.05, 2.1)
     put('frA', fr, int(60 * k), (-6, 11, 1.0, 12), .35, .8, .7, path); put('frB', fr, int(60 * k), (-16, 24, 10, 30), .8, 1.5, 1.2, path); put('tfA', tf, int(18 * k), (-7, 12, 2.4, 14), .55, 1.0, 1.1, path)
-    grass(H, G, 2600, 1.9, 0, 5); grass(H, (.2, .8), 1300, 1.8, 0, 6)
+    grass(H, G, 2600, 1.9, 0, 5); grass(H, (G.x + 2, -4.5), 3000, 3.4, 0, 7); grass(H, (G.x + 5, -11), 2200, 4.5, 0, 8, 1.6); grass(H, (.2, .8), 1300, 1.8, 0, 6)
     t, balls = ginkgo('eat', 21, 5.6, 1.30, leaf, 3400 if not QUICK else 900, parts=True); t.location = T0; [setattr(e, 'location', e.location + T0) for e, c, r in balls]; balls = [(e, c + T0, r) for e, c, r in balls]; return H, balls
 
 class Light:

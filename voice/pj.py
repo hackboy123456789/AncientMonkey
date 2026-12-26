@@ -3,7 +3,7 @@
 import sys, os, re, json, subprocess, difflib, numpy as np, soundfile as sf
 sys.path.insert(0, 'voice'); from fitcheck import S, trim; from lines import m as pitch
 from concurrent.futures import ProcessPoolExecutor
-D, SR, LEAD, TAIL, TG = sys.argv[1:], 24000, .42, 1.5, 150.0; N = [(s, k, r) for s, v in S.items() for k, r in enumerate(v)]; nm = lambda t: re.sub(r"[^a-z0-9' ]", '', t.lower().replace('-', ' ')).split(); OV = dict(x.split('=') for x in os.environ.get('OVER', '').split(',') if x)
+D, SR, LEAD, TAIL, TG = sys.argv[1:], 24000, .25, 1.4, 150.0; N = [(s, k, r) for s, v in S.items() for k, r in enumerate(v)]; nm = lambda t: re.sub(r"[^a-z0-9' ]", '', t.lower().replace('-', ' ')).split(); OV = dict(x.split('=') for x in os.environ.get('OVER', '').split(',') if x)
 def hz(f):
     try: return pitch(f)
     except Exception: return float('nan')
