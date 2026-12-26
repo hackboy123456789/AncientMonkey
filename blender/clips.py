@@ -1,4 +1,19 @@
-"""Clip list for crun: one entry per take, frames counted from the start of the video."""
-from simple import *; import film
-CL = [('tA', 'v', 0, EA), ('tB', 'v', EA, NF)]; ARCS, ZOOMS = {}, {}
+"""Clip list for crun. The film is two long takes; each is only split in parts for rendering (no cut is visible): frames count from the start of the video."""
+import json, os
+from simple import *; import film, simple
+NP = {'tA': 4, 'tB': 12}; CL = []
+def part(take):
+    def go():
+        st = getattr(simple, take)(); seen = []
+        if take == 'tB': b_ = simple.F('h7_back', 'bite', 0, True) + 1; [st(f) for f in range(b_ + 2, b_ + 14)]      # where the hunter stands and the tooth starts
+        def run(f):
+            if not seen: simple.CH.clear(); [st(g) for g in range(max(0, f - 6), f)]; seen.append(1)                  # the camera follows the head a little late: it needs the frames before
+            st(f)
+        return run
+    return go
+for t_, a_, b_ in (('tA', 0, EA), ('tB', EA, NF)):
+    n_ = NP[t_]
+    for k_ in range(n_): c_ = f'{t_}{k_:02d}'; globals()[c_] = part(t_); CL.append((c_, 'v', a_ + (b_ - a_) * k_ // n_, a_ + (b_ - a_) * (k_ + 1) // n_))
+CL += [('tA', 'v', 0, EA), ('tB', 'v', EA, NF)]                      # whole takes, for test pictures only
+ARCS, ZOOMS = {}, {}
 PRE = lambda f: film.LIGHT[0].apply(f) if film.LIGHT[0] else None
