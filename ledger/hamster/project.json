@@ -88,8 +88,16 @@
    "stage": "script",
    "opened": "2026-12-26T11:38:00+0000",
    "note": "S9-S12 used",
-   "status": "PENDING",
-   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7"
+   "status": "APPROVE",
+   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7",
+   "closed": "2026-12-26T11:40:56+0000",
+   "scores": {
+    "script": 9,
+    "humour": 8,
+    "engagement": 9
+   },
+   "summary": "All four notes landed. Ready to voice. Confirm 62-70 s with the real take.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -198,7 +206,7 @@
    "fix": "This hamster rolled back to the dinosaurs. And to a hungry one, he looks like candy.",
    "stage": "script",
    "round": 5,
-   "status": "done",
+   "status": "verified",
    "resolution": "New first line with candy"
   },
   {
@@ -210,7 +218,7 @@
    "fix": "tummy does all the chewing; every step goes BOOM",
    "stage": "script",
    "round": 5,
-   "status": "done",
+   "status": "verified",
    "resolution": "Tummy chewing and boom"
   },
   {
@@ -222,7 +230,7 @@
    "fix": "Keep Could a Hamster Become a Brachiosaurus?",
    "stage": "script",
    "round": 5,
-   "status": "done",
+   "status": "verified",
    "resolution": "Old title kept"
   },
   {
@@ -234,7 +242,7 @@
    "fix": "Hunter visibly bites the ball.",
    "stage": "script",
    "round": 5,
-   "status": "done",
+   "status": "verified",
    "resolution": "Ball visibly stuck in the hunter's mouth"
   }
  ]

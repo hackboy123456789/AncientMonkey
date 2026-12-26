@@ -1,0 +1,20 @@
+{
+ "reviewer": "agent2-script",
+ "project": "hamster",
+ "round": 6,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 9,
+  "humour": 8,
+  "engagement": 9
+ },
+ "summary": "All four notes landed. Ready to voice. Confirm 62-70 s with the real take.",
+ "issues": [],
+ "verified_fixed": [
+  "S9",
+  "S10",
+  "S11",
+  "S12"
+ ],
+ "reopened": []
+}

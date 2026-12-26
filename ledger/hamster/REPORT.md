@@ -6,8 +6,6 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [6]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -15,8 +13,8 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | | score |
 |---|---|
 | Script | 9/10 |
-| Humour | 7/10 |
-| Engagement | 8/10 |
+| Humour | 8/10 |
+| Engagement | 9/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
 | Editing | n/a |
@@ -30,7 +28,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 3 | script | 2026-12-26T00:39:08+0000 | APPROVE | script 9, humour 8, engagement 9 |   |
 | 4 | script | 2026-12-26T00:42:12+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 | 5 | script | 2026-12-26T11:28:36+0000 | APPROVE | script 9, humour 7, engagement 8 | version 2, simple system (rule 15)  |
-| 6 | script | 2026-12-26T11:38:00+0000 | PENDING |  | S9-S12 used  |
+| 6 | script | 2026-12-26T11:38:00+0000 | APPROVE | script 9, humour 8, engagement 9 | S9-S12 used  |
 
 ## Problems discovered / changes requested
 
@@ -69,19 +67,19 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - **[script r5 S9] MINOR** at h1: First 2 s carry no surprise or joke.  
   why: Stranger decides in 2 s.  
   fix requested: This hamster rolled back to the dinosaurs. And to a hungry one, he looks like candy.  
-  status: **done**, change made: New first line with candy
+  status: **verified**, change made: New first line with candy
 - **[script r5 S10] MINOR** at h5 and h6 payoffs: Plain facts with no laugh.  
   why: Each payoff has to land.  
   fix requested: tummy does all the chewing; every step goes BOOM  
-  status: **done**, change made: Tummy chewing and boom
+  status: **verified**, change made: Tummy chewing and boom
 - **[script r5 S11] MINOR** at Title: Hiding the answer breaks the series pattern and drops the search word.  
   why: Series identity and search.  
   fix requested: Keep Could a Hamster Become a Brachiosaurus?  
-  status: **done**, change made: Old title kept
+  status: **verified**, change made: Old title kept
 - **[script r5 S12] MINOR** at h2: Plastic payoff unclear by ear.  
   why: Step one payoff should be obvious.  
   fix requested: Hunter visibly bites the ball.  
-  status: **done**, change made: Ball visibly stuck in the hunter's mouth
+  status: **verified**, change made: Ball visibly stuck in the hunter's mouth
 
 ## Changes completed
 
@@ -93,7 +91,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - S6 (verified): contractions are back: he's, doesn't, it's
 - S7 (verified): He bites! Ouch. He lost a tooth. It's like biting a house.
 - S8 (verified): real voice timing is checked after joining; target 52-57 s
-- S9 (done): New first line with candy
-- S10 (done): Tummy chewing and boom
-- S11 (done): Old title kept
-- S12 (done): Ball visibly stuck in the hunter's mouth
+- S9 (verified): New first line with candy
+- S10 (verified): Tummy chewing and boom
+- S11 (verified): Old title kept
+- S12 (verified): Ball visibly stuck in the hunter's mouth
