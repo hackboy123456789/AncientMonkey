@@ -12,7 +12,8 @@ def words(text, w, n):      # script words with heard times; even split by lette
 for l, nx in zip(T['lines'], T['lines'][1:] + [None]):
     s = l['shot']; rows = S[s]; o, t = [], l['start']
     for k, r in enumerate(rows): o.append(t); t += sf.info(f'voice/seg/{s}_{k}.wav').duration + r[4]
-    end = (nx['start'] if nx else T['duration']) - .05; P = []
+    if not nx: o[-1] = min(o[-1], T['duration'] - .42 - (C[f'{s}_{len(rows) - 1}'][0][2]))      # last word ends .42 s before the loop
+    end = (nx['start'] if nx else T['duration'] - .36) - .05; P = []
     for k in range(len(rows)):
         c = C[f'{s}_{k}']; P.append(next(x for x in c if x[1] == int(OV[f'{s}_{k}'])) if f'{s}_{k}' in OV else c[0])
     for sp in np.arange(1, MAX + .4, .01):
@@ -23,7 +24,8 @@ for l, nx in zip(T['lines'], T['lines'][1:] + [None]):
     for k, c in enumerate(P):
         f = f'voice/segQ/{s}_{k}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'voice/Qcut/{s}_{k}_{c[1]}.wav'] + (['-af', f'rubberband=tempo={sp:.3f}:pitchq=quality'] if sp > 1.004 else []) + ['-ar', str(SR), '-c:a', 'pcm_f32le', f], check=True)
         y = sf.read(f)[0]; n = 120; y[:n] *= np.linspace(0, 1, n); y[-4 * n:] *= np.linspace(1, 0, 4 * n); i = int(st[k] * SR); y = y[:len(out) - i]; out[i:i + len(y)] += y
-        ws += [[a, round(st[k] + b / sp, 3), round(st[k] + e / sp, 3)] for a, b, e in words(rows[k][0], c[6], c[2])]
+        W_ = words(rows[k][0], c[6], c[2]); W_[-1][2] = max(W_[-1][2], c[2] - .06)      # the last word lasts until the sound ends (caption + mixer)
+        ws += [[a, round(st[k] + b / sp, 3), round(st[k] + e / sp, 3)] for a, b, e in W_]
     print(s, 'squeeze %.2f' % sp, 'late', [round(a - b, 2) for a, b in zip(st, o)], 'takes', [c[1] for c in P], '' if len(ws) == len(l['words']) else f"WORDS {len(ws)} vs {len(l['words'])}"); l['words'] = ws; l['speech_end'] = round(p, 3); l['voice'] = 'own_G'
 for a, b in zip(T['shots'], T['lines']): a['lines'] = [b]
 sf.write('voice/Q/raw.wav', out / np.abs(out).max() * .85, SR)
