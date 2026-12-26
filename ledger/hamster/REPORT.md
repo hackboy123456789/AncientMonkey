@@ -6,8 +6,6 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [4]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -15,7 +13,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | | score |
 |---|---|
 | Script | 9/10 |
-| Humour | 8/10 |
+| Humour | 9/10 |
 | Engagement | 9/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
@@ -28,7 +26,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 1 | script | 2026-12-26T00:29:07+0000 | APPROVE | script 9, humour 9, engagement 9 | round 1  |
 | 2 | script | 2026-12-26T00:38:52+0000 | FAILED |  |  withdrawn before it was sent: a loop line in the file was still old |
 | 3 | script | 2026-12-26T00:39:08+0000 | APPROVE | script 9, humour 8, engagement 9 |   |
-| 4 | script | 2026-12-26T00:42:12+0000 | PENDING |  |   |
+| 4 | script | 2026-12-26T00:42:12+0000 | APPROVE | script 9, humour 9, engagement 9 |   |
 
 ## Problems discovered / changes requested
 
@@ -51,19 +49,19 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - **[script r3 S5] MINOR** at h6 'Tall as two houses.': A two-floor house is about 7-9 m tall, so two stacked is about 14-18 m. Brachiosaurus was about 12-13 m with its head up. The comparison overstates the height a little.  
   why: It is a fact in a number badge, and it should be right.  
   fix requested: "Tall as a four-floor building." (simple words, ~12 m). Or keep 'two houses' with a badge 'ABOUT 12 METERS' only if the art shows two small single-floor houses stacked.  
-  status: **done**, change made: two small one-floor houses on top of each other, badge ABOUT 12 METERS
+  status: **verified**, change made: two small one-floor houses on top of each other, badge ABOUT 12 METERS
 - **[script r3 S6] MINOR** at Whole voice text: no contractions ('he is', 'It is', 'does not'): Rule 14 asks for easy words, and 'he's', 'it's' and 'doesn't' ARE the easy, everyday forms. Writing them out makes the narrator sound stiff and slows the comic timing.  
   why: Stiff delivery hurts the jokes more than any hard word would.  
   fix requested: Use contractions: "thinks he's candy", "Now he's a slide", "He doesn't chew", "It's like biting...", "Now he's a slide".  
-  status: **done**, change made: contractions are back: he's, doesn't, it's
+  status: **verified**, change made: contractions are back: he's, doesn't, it's
 - **[script r3 S7] MINOR** at h5 'It is like biting a wall.': 'Wall' is weaker than the old 'building', and it is still a simple word. The new tooth focus link (S2) also has no line.  
   why: This is the Allosaurus payoff, and it needs a bigger image.  
   fix requested: "He bites! Ouch. A tooth falls out. It's like biting a house." (+5 simple words, ~+2 s, and it voices the tooth that the focus pull starts on)  
-  status: **done**, change made: He bites! Ouch. He lost a tooth. It's like biting a house.
+  status: **verified**, change made: He bites! Ouch. He lost a tooth. It's like biting a house.
 - **[script r3 S8] MINOR** at Length: ~50 s estimated vs the 55-59 s target from round 1: Simplification cut about 9 words, so the script is now likely under the target.  
   why: This is fine if the owner accepts shorter, but it's off the stated target.  
   fix requested: S7 adds about 2 s. Optionally add a slower read on the growth pumps, or keep ~52 s if the owner's target has changed. Confirm with the real voice timing.  
-  status: **done**, change made: real voice timing is checked after joining; target 52-57 s
+  status: **verified**, change made: real voice timing is checked after joining; target 52-57 s
 
 ## Changes completed
 
@@ -71,7 +69,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - S2 (verified): 5->6 is the focus move from the lost tooth to the giant
 - S3 (verified): Allosaurus is no longer spoken; Brachiosaurus is checked by speech to text on every take
 - S4 (verified): one time cue: evening. The sun's last piece becomes the top of the ball in the same light
-- S5 (done): two small one-floor houses on top of each other, badge ABOUT 12 METERS
-- S6 (done): contractions are back: he's, doesn't, it's
-- S7 (done): He bites! Ouch. He lost a tooth. It's like biting a house.
-- S8 (done): real voice timing is checked after joining; target 52-57 s
+- S5 (verified): two small one-floor houses on top of each other, badge ABOUT 12 METERS
+- S6 (verified): contractions are back: he's, doesn't, it's
+- S7 (verified): He bites! Ouch. He lost a tooth. It's like biting a house.
+- S8 (verified): real voice timing is checked after joining; target 52-57 s

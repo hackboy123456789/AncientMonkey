@@ -56,8 +56,16 @@
    "stage": "script",
    "opened": "2026-12-26T00:42:12+0000",
    "note": "",
-   "status": "PENDING",
-   "script_sha": "a1358746f24c52fb6a34557383850da89fc67148fb5b13f6fe38d81a5bc866e7"
+   "status": "APPROVE",
+   "script_sha": "a1358746f24c52fb6a34557383850da89fc67148fb5b13f6fe38d81a5bc866e7",
+   "closed": "2026-12-26T00:49:27+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "All four notes are resolved. S5: 'two houses' with two stacked one-floor houses and an 'ABOUT 12 METERS' badge is accurate and simple. S6: the contractions make the narrator sound natural, and the comic timing is back. S7: 'Ouch. He lost a tooth. It's like biting a house.' gives the bite a real payoff and voices the tooth the focus link starts on. 'House' also sets up the 'two houses' in the next line. S8: the 52-57 s target, checked against the real voice, is sensible given the owner's preference for short lines. The vocabulary meets rule 14, the jokes land, and every line pulls to the next. Ready to voice.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -118,7 +126,7 @@
    "fix": "\"Tall as a four-floor building.\" (simple words, ~12 m). Or keep 'two houses' with a badge 'ABOUT 12 METERS' only if the art shows two small single-floor houses stacked.",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "two small one-floor houses on top of each other, badge ABOUT 12 METERS"
   },
   {
@@ -130,7 +138,7 @@
    "fix": "Use contractions: \"thinks he's candy\", \"Now he's a slide\", \"He doesn't chew\", \"It's like biting...\", \"Now he's a slide\".",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "contractions are back: he's, doesn't, it's"
   },
   {
@@ -142,7 +150,7 @@
    "fix": "\"He bites! Ouch. A tooth falls out. It's like biting a house.\" (+5 simple words, ~+2 s, and it voices the tooth that the focus pull starts on)",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "He bites! Ouch. He lost a tooth. It's like biting a house."
   },
   {
@@ -154,7 +162,7 @@
    "fix": "S7 adds about 2 s. Optionally add a slower read on the growth pumps, or keep ~52 s if the owner's target has changed. Confirm with the real voice timing.",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "real voice timing is checked after joining; target 52-57 s"
   }
  ]
