@@ -15,6 +15,7 @@ def trip(f, *K):
         q = Vector(q).lerp(Vector(m), free(o) * min(.16, .0026 * max(0, f - a)))     # creeps closer
         u = tk(f, (a, 0), (b, 1)); p, l, n, w = p.lerp(Vector(q), u), l.lerp(Vector(m), u), n + (o - n) * u, w + (free(o) - w) * u
     h = f / 56 % 2; a = R(13.0 * w * math.asin(.985 * math.sin(math.pi * (h - .5))) / 1.4); d = p - l; p = l + V(d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), d.z)      # slow walk around him, there and back
+    p.z = max(min(p.z, .35), p.z + .060 * w * d.length * math.sin(math.pi * f / 56))                      # and up / down in between: an oval, so the camera never stands still at the turning point
     return p, l, n
 EA = P_('h3_legs', 'high', 0, True) + 2
 FC = NF - 1
@@ -81,7 +82,7 @@ def tA():
             if stuck: bl.root.scale = (e_ * (1 + .10 * hit(f, land, 1, 10)),) * 3
         pf(f); st_(f, (G.x, G.y - .4, .75)); [g(f) for g in gp]; k_ = tk(f, (pop, 0), (pop + 16, 1, 'out')); rock.location = (G.x + .52 + 1.6 * k_, G.y - .12, .05); rock.rotation_euler = (0, 3 * k_, 0)
         # camera
-        o = opencam(c); gq = V(G.x, G.y, 0); L1 = trip(f, (0, 0, *o), (STOP - 8, STOP + 14, gq + V(.22, -1.95, .70), gq + V(-.13, 0, .62), 31), (whole - 6, big, gq + V(-.05, -3.7, 1.1), gq + V(-.40, 0, 1.22), 30), (big + 2, pop + 6, gq + V(-.05, -4.6, 1.35), gq + V(-.42, 0, 1.36), 30), (land - 6, land + 8, gq + V(-.10, -4.5, 1.45), gq + V(-.46, 0, 1.40), 30), (b3 - 2, b3 + 12, gq + V(.10, -3.9, 1.30), gq + V(0, 0, 1.08), 31), (good + 6, EA - 3, *upcam(f, EA)))
+        o = opencam(c); gq = V(G.x, G.y, 0); L1 = trip(f, (0, 0, *o), (STOP - 8, STOP + 14, gq + V(.22, -1.95, .70), gq + V(-.13, 0, .62), 31), (whole - 6, whole + 10, gq + V(.02, -2.55, .85), gq + V(-.26, 0, .88), 30), (pop - 5, pop + 5, gq + V(-.05, -4.6, 1.35), gq + V(-.42, 0, 1.36), 30), (land - 6, land + 8, gq + V(-.10, -4.5, 1.45), gq + V(-.46, 0, 1.40), 30), (b3 - 2, b3 + 12, gq + V(.10, -3.9, 1.30), gq + V(0, 0, 1.08), 31), (good + 6, EA - 3, *upcam(f, EA)))
         v(f, *L1, shake=.014 * run_ * (1 + math.sin(f * 1.1)) + .05 * hit(f, STOP, 1, 8) + .05 * hit(f, pop, 1, 7) + .05 * hit(f, g2, 1, 8), hand=.8)
     return st
 
@@ -116,7 +117,7 @@ def tB():
         if f < s1_: b1(f, p + UP * .07 * abs(math.sin(f * .45)) * (f < s0_), (0, 0 if f < s0_ else a, HEAD0 + 180), bs, jaw=8 + 26 * (f >= s0_), hp=(-20 - a * .5) * (f >= s0_))
         elif f < s1_ + 26: g = f - s1_; p = back(1)[0] + (-A0 * .16) * min(g, 12) + UP * (.10 * g - .010 * g * g); p.z = max(p.z, 0); b1(f, p, (0, -360 * min(1, g / 12), HEAD0 + 180), bs, jaw=34, lid=0)
         if be0 - 6 <= f < b7 + 10:                                                                        # the small one beside him: does not grow, only stares and jumps
-            run = max(0, f - stomp - 4); q = G + A0 * (3.7 + .16 * run) + N0 * 3.4; q.z = H(q.x, q.y); hb_ = sum(max(0, math.sin(math.pi * (f - a - 3) / 8)) * (a + 3 <= f <= a + 11) for a in (*TB, *TG, step6, stomp)); big_ = tk(f, (rst, 0), (TG[2] + 6, 1))
+            run = max(0, f - stomp - 4); q = G + A0 * (3.7 + .16 * run) + N0 * (3.4 if f < five else .5); q.z = H(q.x, q.y); hb_ = sum(max(0, math.sin(math.pi * (f - a - 3) / 8)) * (a + 3 <= f <= a + 11) for a in (*TB, *TG, step6, stomp)); big_ = tk(f, (rst, 0), (TG[2] + 6, 1))
             b1(f, q + UP * (.16 * hb_ + .10 * abs(math.sin(f * .7)) * (run > 0)), (0, 0, HEAD0 + (180 if not run else 180 - 180 * min(1, run / 5))), 1.7, jaw=6 + 24 * big_, hp=-14 - 34 * big_, sq=-.15 * hb_)
         hb1(lon - 2 <= f < s1_ + 40 and f < still + 6 or be0 - 6 <= f < b7 + 10)
         # the hunter comes back
