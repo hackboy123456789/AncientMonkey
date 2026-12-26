@@ -1,0 +1,53 @@
+{
+ "reviewer": "agent2-script",
+ "project": "hamster",
+ "round": 3,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 9,
+  "humour": 8,
+  "engagement": 9
+ },
+ "summary": "Rule 14 is met. Every spoken word is easy, the only hard name is 'Brachiosaurus', and there are no idioms. It is still funny: 'Still in the wrapper', 'Bye bye, ball', 'Hamsters keep food in their cheeks. He keeps a forest' and 'Nobody calls him candy now' all survive the simplification. Each line pulls to the next ('Still too short' → neck, 'And the hungry dinosaur? Still hungry' → bite, the loop). S1-S4 are all resolved. Humour drops one point because two jokes lost punch in the rewrite ('biting a wall', 'Now he is a slide'), and dropping all contractions makes the voice sound stiff. There is also one comparison to fix ('two houses').",
+ "issues": [
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "h6 'Tall as two houses.'",
+   "problem": "A two-floor house is about 7-9 m tall, so two stacked is about 14-18 m. Brachiosaurus was about 12-13 m with its head up. The comparison overstates the height a little.",
+   "why": "It is a fact in a number badge, and it should be right.",
+   "fix": "\"Tall as a four-floor building.\" (simple words, ~12 m). Or keep 'two houses' with a badge 'ABOUT 12 METERS' only if the art shows two small single-floor houses stacked."
+  },
+  {
+   "id": "S6",
+   "severity": "minor",
+   "where": "Whole voice text: no contractions ('he is', 'It is', 'does not')",
+   "problem": "Rule 14 asks for easy words, and 'he's', 'it's' and 'doesn't' ARE the easy, everyday forms. Writing them out makes the narrator sound stiff and slows the comic timing.",
+   "why": "Stiff delivery hurts the jokes more than any hard word would.",
+   "fix": "Use contractions: \"thinks he's candy\", \"Now he's a slide\", \"He doesn't chew\", \"It's like biting...\", \"Now he's a slide\"."
+  },
+  {
+   "id": "S7",
+   "severity": "minor",
+   "where": "h5 'It is like biting a wall.'",
+   "problem": "'Wall' is weaker than the old 'building', and it is still a simple word. The new tooth focus link (S2) also has no line.",
+   "why": "This is the Allosaurus payoff, and it needs a bigger image.",
+   "fix": "\"He bites! Ouch. A tooth falls out. It's like biting a house.\" (+5 simple words, ~+2 s, and it voices the tooth that the focus pull starts on)"
+  },
+  {
+   "id": "S8",
+   "severity": "minor",
+   "where": "Length: ~50 s estimated vs the 55-59 s target from round 1",
+   "problem": "Simplification cut about 9 words, so the script is now likely under the target.",
+   "why": "This is fine if the owner accepts shorter, but it's off the stated target.",
+   "fix": "S7 adds about 2 s. Optionally add a slower read on the growth pumps, or keep ~52 s if the owner's target has changed. Confirm with the real voice timing."
+  }
+ ],
+ "verified_fixed": [
+  "S1",
+  "S2",
+  "S3",
+  "S4"
+ ],
+ "reopened": []
+}

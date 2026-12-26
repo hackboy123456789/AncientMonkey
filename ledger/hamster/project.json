@@ -40,8 +40,24 @@
    "stage": "script",
    "opened": "2026-12-26T00:39:08+0000",
    "note": "",
+   "status": "APPROVE",
+   "script_sha": "5cf01c3617084533ed464a8a611c87d29cf13181dc924a9911c33ab7cf9eebad",
+   "closed": "2026-12-26T00:42:11+0000",
+   "scores": {
+    "script": 9,
+    "humour": 8,
+    "engagement": 9
+   },
+   "summary": "Rule 14 is met. Every spoken word is easy, the only hard name is 'Brachiosaurus', and there are no idioms. It is still funny: 'Still in the wrapper', 'Bye bye, ball', 'Hamsters keep food in their cheeks. He keeps a forest' and 'Nobody calls him candy now' all survive the simplification. Each line pulls to the next ('Still too short' → neck, 'And the hungry dinosaur? Still hungry' → bite, the loop). S1-S4 are all resolved. Humour drops one point because two jokes lost punch in the rewrite ('biting a wall', 'Now he is a slide'), and dropping all contractions makes the voice sound stiff. There is also one comparison to fix ('two houses').",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 4,
+   "stage": "script",
+   "opened": "2026-12-26T00:42:12+0000",
+   "note": "",
    "status": "PENDING",
-   "script_sha": "5cf01c3617084533ed464a8a611c87d29cf13181dc924a9911c33ab7cf9eebad"
+   "script_sha": "a1358746f24c52fb6a34557383850da89fc67148fb5b13f6fe38d81a5bc866e7"
   }
  ],
  "issues": [
@@ -54,7 +70,7 @@
    "fix": "h7: \"But there's a hole in his heart. Ball-shaped. So he gets a bigger one. All it needs is one little push.\" Or, shorter: \"But he misses his ball. So he gets a bigger one. All it needs is one little push.\"",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "h7 is now 'But he misses his ball. So he gets a bigger one. Now he just needs one little push.'"
   },
   {
@@ -66,7 +82,7 @@
    "fix": "5→6: a rack-focus link. Keep the dropped tooth ('plink') sharp in the foreground, then pull focus to the full Brachiosaurus silhouette behind the Allosaurus on 'Hello, Brachiosaurus!'. It is a new link type, motivated by the tooth, and the reveal is still a full-body shot.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "5->6 is the focus move from the lost tooth to the giant"
   },
   {
@@ -78,7 +94,7 @@
    "fix": "Check before voicing. Expected: BRAK-ee-oh-SOR-us (/ˌbrækioʊˈsɔːrəs/) and AL-oh-SOR-us. Force overrides if needed.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "Allosaurus is no longer spoken; Brachiosaurus is checked by speech to text on every take"
   },
   {
@@ -90,8 +106,56 @@
    "fix": "Keep it to one time cue: the sun sets, its last sliver becomes the top of the giant ball at dusk, and the boop and roll happen in the same evening light. Cut the 'now morning' change. The ball then rolls into frame 1's daylight as the loop seam, which is the one time jump.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "one time cue: evening. The sun's last piece becomes the top of the ball in the same light"
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "h6 'Tall as two houses.'",
+   "problem": "A two-floor house is about 7-9 m tall, so two stacked is about 14-18 m. Brachiosaurus was about 12-13 m with its head up. The comparison overstates the height a little.",
+   "why": "It is a fact in a number badge, and it should be right.",
+   "fix": "\"Tall as a four-floor building.\" (simple words, ~12 m). Or keep 'two houses' with a badge 'ABOUT 12 METERS' only if the art shows two small single-floor houses stacked.",
+   "stage": "script",
+   "round": 3,
+   "status": "done",
+   "resolution": "two small one-floor houses on top of each other, badge ABOUT 12 METERS"
+  },
+  {
+   "id": "S6",
+   "severity": "minor",
+   "where": "Whole voice text: no contractions ('he is', 'It is', 'does not')",
+   "problem": "Rule 14 asks for easy words, and 'he's', 'it's' and 'doesn't' ARE the easy, everyday forms. Writing them out makes the narrator sound stiff and slows the comic timing.",
+   "why": "Stiff delivery hurts the jokes more than any hard word would.",
+   "fix": "Use contractions: \"thinks he's candy\", \"Now he's a slide\", \"He doesn't chew\", \"It's like biting...\", \"Now he's a slide\".",
+   "stage": "script",
+   "round": 3,
+   "status": "done",
+   "resolution": "contractions are back: he's, doesn't, it's"
+  },
+  {
+   "id": "S7",
+   "severity": "minor",
+   "where": "h5 'It is like biting a wall.'",
+   "problem": "'Wall' is weaker than the old 'building', and it is still a simple word. The new tooth focus link (S2) also has no line.",
+   "why": "This is the Allosaurus payoff, and it needs a bigger image.",
+   "fix": "\"He bites! Ouch. A tooth falls out. It's like biting a house.\" (+5 simple words, ~+2 s, and it voices the tooth that the focus pull starts on)",
+   "stage": "script",
+   "round": 3,
+   "status": "done",
+   "resolution": "He bites! Ouch. He lost a tooth. It's like biting a house."
+  },
+  {
+   "id": "S8",
+   "severity": "minor",
+   "where": "Length: ~50 s estimated vs the 55-59 s target from round 1",
+   "problem": "Simplification cut about 9 words, so the script is now likely under the target.",
+   "why": "This is fine if the owner accepts shorter, but it's off the stated target.",
+   "fix": "S7 adds about 2 s. Optionally add a slower read on the growth pumps, or keep ~52 s if the owner's target has changed. Confirm with the real voice timing.",
+   "stage": "script",
+   "round": 3,
+   "status": "done",
+   "resolution": "real voice timing is checked after joining; target 52-57 s"
   }
  ]
 }
