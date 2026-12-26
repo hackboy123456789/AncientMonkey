@@ -124,7 +124,7 @@ A(s_slurp(.5), swa, 1.0); A(s_leaves(.5), swa + 2, .6); A(s_slurp(.45), lea, .9)
 # 6 tummy, then all of him, then the step
 A(s_growl(.8), b6 + 2, .5); A(s_bub(.8, 110), lit6 - 6, .8); A(s_inflate(.35, 90), be1 - 6, .7); grow(be1, gr0, size=1.6)
 for q, t in enumerate((rst, him, gr1)): A(s_creak(.3), t - 6, .6); A(s_vineboom(1.2 + .3 * q), t, .85); A(s_thud(2.4 + .5 * q), t + 1, 1.0); A(s_boing(170 - 25 * q), t + 1, .5)
-A(s_step(2.0), wei, .5); A(s_whoosh(.5), stomp - 8, .5); A(s_vineboom(2.2), stomp, 1.3); A(s_thud(3.6), stomp, 1.5); A(s_deep(1.2, 44), stomp, .9); A(s_leaves(.7), stomp + 3, .5)
+st6 = F('h6_belly', 'step') + 2; A(s_vineboom(1.6), st6, .9); A(s_thud(2.8), st6, 1.1); A(s_whoosh(.5), stomp - 8, .5); A(s_vineboom(2.2), stomp, 1.3); A(s_thud(3.6), stomp, 1.5); A(s_deep(1.2, 44), stomp, .9); A(s_leaves(.7), stomp + 3, .5)
 # 7 one more bite
 [A(s_step(1.7), b7 + 7 * q, .5 + .05 * q) for q in range(max(1, (bit - b7) // 7))]; A(s_growl(1.0), bck, .7); A(t_roar(.45, 140), mor, .6); A(s_whoosh(.3), bite - 6, .7)
 A(s_chomp(2.6), bite, 1.3); A(s_gong(170, 1.0), bite, .8); A(s_bonk(330), bite, 1.2); A(s_thud(2.4), bite, 1.0); A(s_spring(.8, 170), bite + 3, .6); A(s_ow(560), bite + 8, .7); A(s_fallwhistle(.5), get, .5); A(s_tink(), tth + 2, 1.2); A(s_ding(2093), tth + 2, .5); A(s_tink(), tth + 9, .6); A(s_squeak(420), tthe + 4, .5)
