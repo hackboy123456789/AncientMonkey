@@ -59,3 +59,4 @@ renders. The Agent 2 / Agent 3 gate stays strict: no approval, no publishing.
     - No excessive effects: no flash, no spin without a cause, no pasted wipe.
 
 Agent 2 checks the link table in the script. Agent 3 checks every change in the video against it and logs each abrupt one with its time.
+14. **Easy words (owner's order).** The voice uses only words a six-year-old and a viewer with little English know. Short sentences, one idea each. At most one hard name per Short (the dinosaur he becomes); other dinosaur names go on a badge. No idioms, no science words in the voice. Numbers as things you can see ("tall as two houses").

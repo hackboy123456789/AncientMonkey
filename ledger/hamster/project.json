@@ -16,6 +16,14 @@
    "note": "round 1",
    "status": "PENDING",
    "script_sha": "3ed8a4fb750213b4b4e69526a00c818e8bd18deb26a43e7ccf48786bf3593d1e"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-26T00:38:52+0000",
+   "note": "",
+   "status": "PENDING",
+   "script_sha": "073a838266d09b0f02e9ac4aee43d494627677e0c7ed2e6a00744d8f39e2e277"
   }
  ],
  "issues": []

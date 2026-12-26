@@ -7,7 +7,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 **BLOCKED**
 
 - script: no APPROVE
-- rounds still pending: [1]
+- rounds still pending: [1, 2]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -26,6 +26,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | # | stage | opened | status | scores | note |
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-26T00:29:07+0000 | PENDING |  | round 1  |
+| 2 | script | 2026-12-26T00:38:52+0000 | PENDING |  |   |
 
 ## Problems discovered / changes requested
 
