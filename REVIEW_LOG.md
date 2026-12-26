@@ -28,3 +28,12 @@ Five rounds. Each round: look at all pictures in order, measure, write what is w
 | Still pictures sit where the camera turns back (every 56 pictures) | Camera moves on an oval |
 | Growing inside the ball too small to see | Camera much closer until just before the pop |
 | Step shot: two seconds of legs only | Blue baby in the picture, jumps at each step |
+
+## Round 5 (fourth and fifth full draft, 4.2 % then 3.5 %: pass, just on the limit)
+| Found | Fix |
+|---|---|
+| Name sign covered his face, picture nearly stood still | Whole body in the picture, face below the sign, proud hop with a heavy landing, wide camera swing |
+| Hamster cut at the right edge inside the ball | Camera aims at him |
+| Heavy head part a bit still | Stronger swing |
+| Sharpness test, .667 against full size | Full size: sharper fur and whiskers, twice the time. Used for the final |
+Open doubts: 192 words a minute (goal 165-175); tummy part shows no face for two seconds.
