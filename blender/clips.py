@@ -15,5 +15,6 @@ for t_, a_, b_ in (('tA', 0, EA), ('tB', EA, NF)):
     n_ = NP[t_]
     for k_ in range(n_): c_ = f'{t_}{k_:02d}'; globals()[c_] = part(t_); CL.append((c_, 'v', a_ + (b_ - a_) * k_ // n_, a_ + (b_ - a_) * (k_ + 1) // n_))
 CL += [('tA', 'v', 0, EA), ('tB', 'v', EA, NF)]                      # whole takes, for test pictures only
+tA02b, tB08b = part('tA'), part('tB'); CL += [('tA02b', 'v', 293, 333), ('tB08b', 'v', 1308, 1341)]          # second halves, so two machines can share a part
 ARCS, ZOOMS = {}, {}
 PRE = lambda f: film.LIGHT[0].apply(f) if film.LIGHT[0] else None
