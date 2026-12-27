@@ -6,7 +6,7 @@
  "script_file": "/home/user/fox1/script_review.md",
  "files": {},
  "titles": [
-  "Could a Fox Become a Miacis? 🦊"
+  "Could a Fox Become His Own Grandpa? 🦊"
  ],
  "rounds": [
   {
@@ -14,9 +14,74 @@
    "stage": "script",
    "opened": "2026-12-27T22:32:36+0000",
    "note": "version 1",
+   "status": "APPROVE",
+   "script_sha": "369285a580f4bf7401555b2a1acad436ca00151fd21a0d4982f1ac6ba9875d1c",
+   "closed": "2026-12-27T22:34:16+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 8
+   },
+   "summary": "Rule 15 is met: five clear fixes, one place, one hunter, easy words, 66-69 s. Viewers stay past second 3. The reveal is weak because nobody knows the name; the real payoff is the circle, he became his own ancient grandpa.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-27T22:34:16+0000",
+   "note": "version 2",
    "status": "PENDING",
-   "script_sha": "369285a580f4bf7401555b2a1acad436ca00151fd21a0d4982f1ac6ba9875d1c"
+   "script_sha": "730d2dacc029503a7cd8d15553a9783259dab5393b6dea8ef17844e0bba4fa74"
   }
  ],
- "issues": []
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "minor",
+   "where": "f8, f9",
+   "problem": "The reveal is a name nobody knows; the circle goes unsaid.",
+   "why": "The ending decides the rewatch and the loop.",
+   "fix": "Add the grandpa line; f9: animals like him became dogs, ... and foxes.",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "used in version 2"
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "Title",
+   "problem": "No search value and gives away the ending.",
+   "why": "The name does not help here.",
+   "fix": "Could a Fox Become His Own Grandpa? 🦊",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "used in version 2"
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "f6",
+   "problem": "Reversing hind feet is the weakest fact claim.",
+   "why": "A specific anatomy claim with thin support.",
+   "fix": "extra bendy ... can probably run down head first",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "used in version 2"
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "f5",
+   "problem": "Plain payoff, no image.",
+   "why": "Step 4 is a typical drift point.",
+   "fix": "run along a branch like it's a sidewalk; cut the ruler",
+   "stage": "script",
+   "round": 1,
+   "status": "done",
+   "resolution": "used in version 2"
+  }
+ ]
 }
