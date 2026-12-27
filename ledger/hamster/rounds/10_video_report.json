@@ -1,0 +1,25 @@
+{
+ "reviewer": "agent3-video",
+ "project": "hamster",
+ "round": 10,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "Final v2 approved. Hash matches, 1640 frames, 0 decode errors, no black or freezes, -14.4 LUFS, peak -3.4. V8 and V9 fixed, no seams at the new borders. Not verified by ear: book only after a person has listened.",
+ "files_checked": {
+  "hamster_brachiosaurus_v2.mp4": "c31042d2e24d20525f67bbb3d77865a0086e904de98b1fd44e270e361c622f52"
+ },
+ "issues": [
+  {
+   "id": "V10",
+   "severity": "minor",
+   "where": "37.8-38.0",
+   "problem": "The shrink pop is fast (2-3 frames), head mid-distance near the right edge",
+   "why": "Easy to miss on one phone viewing",
+   "fix": "Optional, next video: 6-8 frame squash-pop and a push-in"
+  }
+ ]
+}

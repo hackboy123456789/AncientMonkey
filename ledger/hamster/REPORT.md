@@ -4,10 +4,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 ## Final approval status
 
-**BLOCKED**
-
-- rounds still pending: [10]
-- video: no APPROVE (latest REJECT)
+**APPROVED: publishing allowed**
 
 ## Scores (latest completed round)
 
@@ -16,9 +13,9 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | Script | 9/10 |
 | Humour | 8/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
+| Visual quality | 9/10 |
 | Audio quality | 7/10 |
-| Editing | 8/10 |
+| Editing | 9/10 |
 
 ## Rounds
 
@@ -33,7 +30,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 8 | video | 2026-12-26T20:25:18+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
 | 9 | video | 2026-12-27T03:34:18+0000 | REJECT | visual 8, audio 7, editing 8 | Final file v1, full size 1080x1920  |
-| 10 | video | 2026-12-27T04:52:01+0000 | PENDING |  | Final file v2  |
+| 10 | video | 2026-12-27T04:52:01+0000 | APPROVE | visual 9, audio 7, editing 9 | Final file v2  |
 
 ## Problems discovered / changes requested
 
@@ -121,6 +118,10 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
   why: Rule 12: keep badges off faces  
   fix requested: Move the badge about 80 px right or up  
   status: **done**, change made: Label moved to empty sky, lower right
+- **[video r10 V10] MINOR** at 37.8-38.0: The shrink pop is fast (2-3 frames), head mid-distance near the right edge  
+  why: Easy to miss on one phone viewing  
+  fix requested: Optional, next video: 6-8 frame squash-pop and a push-in  
+  status: **open**
 
 ## Changes completed
 
