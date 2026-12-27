@@ -1,6 +1,6 @@
 #!/bin/bash
 # redo.sh <out.mp4>: waits for the 8 redone clips (tBs0-7, frames 911-973), puts them in full/, builds, checks. Old pictures are kept in old/head/
-cd /home/user/ham1; O=$1; n=0
+cd /home/user/fox1; O=$1; n=0
 while :; do
   git fetch -q --depth 1 --filter=blob:limit=60m origin +pigeon-render:refs/remotes/origin/pigeon-render
   R=$(python3 - <<'P'

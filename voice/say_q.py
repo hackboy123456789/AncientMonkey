@@ -5,7 +5,7 @@ sys.path.insert(0, 'voice'); torch.set_num_threads(4)
 from design import T
 from qwen_tts import Qwen3TTSModel
 S = eval(re.search(r"^S = (\{.*?^\})", open('perform.py').read(), re.S | re.M)[1])
-FIX = {'mosasaur': 'mosa-sore', 'Quetzalcoatlus': 'Ketsal-koh-atlus'} if os.environ.get('RESPELL') else {}
+FIX = {'Miacis': os.environ.get('MIA', 'my-AY-sis')}
 if __name__ == '__main__':
     ref, out, seed, only = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:]; os.makedirs(out, exist_ok=True)
     m = Qwen3TTSModel.from_pretrained(glob.glob('/root/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-1.7B-Base/snapshots/*/')[0], device_map='cpu', dtype=torch.bfloat16)

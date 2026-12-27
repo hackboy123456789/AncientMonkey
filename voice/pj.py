@@ -22,7 +22,7 @@ if __name__ == '__main__':
         C = []
         for d in D:
             b = os.path.basename(d); f = f'voice/cut/{s}_{k}_{b}.wav'; a = sf.read(f)[0]; n = len(a) / SR; key = f'{f}|{r[0]}|{n:.3f}'
-            if key not in H: W = W or WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=3); H[key] = [(x.word.strip(), max(0, x.start - .2), max(0, x.end - .2)) for g in W.transcribe(librosa.resample(np.pad(a, 4800).astype('f4'), orig_sr=SR, target_sr=16000), word_timestamps=True, beam_size=5, initial_prompt='Hamster, dinosaur, Brachiosaurus.')[0] for x in g.words]
+            if key not in H: W = W or WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=3); H[key] = [(x.word.strip(), max(0, x.start - .2), max(0, x.end - .2)) for g in W.transcribe(librosa.resample(np.pad(a, 4800).astype('f4'), orig_sr=SR, target_sr=16000), word_timestamps=True, beam_size=5, initial_prompt='Fox, crocodile, Miacis.')[0] for x in g.words]
             w = H[key]; h, q = nm(' '.join(x[0] for x in w)), nm(r[0]); bad = sum(max(b_ - a_, d_ - c_) for t, a_, b_, c_, d_ in difflib.SequenceMatcher(None, q, h).get_opcodes() if t != 'equal'); st = 12 * np.log2(P[f] / TG) if P[f] == P[f] else 4; C.append((1.5 * bad + .45 * abs(st) + .6 * abs(n - len(r[0]) / 13.4), b, n, st, bad, ' '.join(h), w, f))
         C.sort(key=lambda c: c[0]); X[s, k] = C; print(f'{s}_{k}', ' '.join(f'[{c[1]}: {c[0]:.1f} len {c[2]:.2f} st {c[3]:+.1f} bad {c[4]}]' for c in C), '|', C[0][5])
     json.dump(H, open(cp, 'w')); L, Sh, t, seg = [], [], LEAD, []

@@ -1,6 +1,6 @@
 #!/bin/bash
 # live.sh <res> <samples> <name> <cols> <take:f1,f2,..> ... : quick stills -> look/<name>.jpg   (split one take in two args to use two programs)
-cd /home/user/ham1/blender; r=$1; n=$2; nm=$3; c=$4; shift 4; O=../look/$nm; mkdir -p $O; rm -f $O/v_*.png
+cd /home/user/fox1/blender; r=$1; n=$2; nm=$3; c=$4; shift 4; O=../look/$nm; mkdir -p $O; rm -f $O/v_*.png
 printf '%s\n' "$@" | xargs -P${P:-3} -I{} bash -c 'x={}; /opt/blender-dl/blender-4.2.23-linux-x64/blender -b --factory-startup -P live.py -- ${x%%:*} '$r' '$n' '$O' ${x#*:} > ../logs/live_${x%%:*}_$$.log 2>&1; grep -h "Error\|line [0-9]" ../logs/live_${x%%:*}_$$.log | grep -v EGL | tail -5'
 python3 - $O $c <<'P2'
 from PIL import Image, ImageDraw; import sys, glob, os

@@ -8,6 +8,6 @@
 | Small, tiny next to a fox | about 30 cm without the tail: Wikipedia ; https://fossil.fandom.com/wiki/Miacis . A red fox: 62-72 cm, 5-7 kg: https://mammal.org.uk/british-mammals/red-fox | ok |
 | Short legs, long tail | fossil.fandom.com and usual drawings | weak, two popular sources; Britannica adds: back legs longer than front legs. Drawn that way |
 | Back feet turn around like a squirrel's | Britannica ; Wikipedia ("likely highly reversible hind feet") | ok, probably |
-| Animals like him later became dogs, bears and foxes; "probably his own very old grandpa" | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | ok; cats left out, Britannica names only the dog side. The grandpa line has "probably": Miacis itself may be a cousin of the direct ancestor |
+| Animals like him later became dogs, bears and foxes; "probably his own great, great, great grandpa" (a joke; really many more greats) | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | ok; cats left out, Britannica names only the dog side. The grandpa line has "probably": Miacis itself may be a cousin of the direct ancestor |
 
 Not a dinosaur: the dinosaurs were gone for about 16 million years. The video never says dinosaur.

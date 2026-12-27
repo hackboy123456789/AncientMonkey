@@ -5,5 +5,5 @@ f4_legs|But long legs shake on a thin branch. So his legs get short. Now his tum
 f5_tail|But when he runs, he tips over. So his tail gets extra long. Now he runs along the branch like it's a road.
 f6_feet|But lunch is on the ground, and he only knows the way up. So his back feet get extra bendy. Now he can probably run down head first, like a squirrel.
 f7_back|Then the crocodile comes running, mouth wide open. The little guy runs around the tree. And the crocodile gets a big bite of wood.
-f8_name|Our fox is now a Miacis! So he's probably his own very old grandpa.
+f8_name|Our fox is now a Miacis! So he's probably his own great, great, great grandpa.
 f9_end|Because much later, animals like him turned into dogs, bears, and foxes.

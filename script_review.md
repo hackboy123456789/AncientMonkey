@@ -2,7 +2,7 @@
 
 Topic chosen by the owner: "The fox and miacis". Second Short with the simple system (STYLE.md rule 15, research/MASTER_PROMPT.md).
 New for the channel: he does not get bigger and scarier, he gets smaller and smarter. And the answer is not a dinosaur, it is an old relative of the fox itself.
-Stand-alone Short, loops. 194 words, 8.8 words a sentence, about 65-68 s, own approved voice. Frame-1 text for the test: CROCODILES CAN RUN?
+Stand-alone Short, loops. 195 words, 8.8 words a sentence, about 65-68 s, own approved voice. Frame-1 text for the test: CROCODILES CAN RUN?
 
 One place: warm old forest, one very big tree. One hero that changes shape (fox), one hunter (Boverisuchus, a crocodile with long legs and hoof-like toes; its name is never said). One small extra: a beetle.
 Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6->f7 the trunk), 0 hard cuts. No body change is behind a link.
@@ -17,7 +17,7 @@ Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6-
 | f5_tail | But when he runs, he tips over. So his tail gets extra long. Now he runs along the branch like it's a road. | He runs three steps, tips, hangs upside down from the branch, climbs back, tips again. SO: the fluffy tail grows long and thinner, swings like a rope walker's stick. NOW: he runs along the branches, the camera beside him. | ⚠ TIPS OVER / bone LONG TAIL | runs along beside him, one long move |
 | f6_feet | But lunch is on the ground, and he only knows the way up. So his back feet get extra bendy. Now he can probably run down head first, like a squirrel. | A fat beetle walks on the ground far below. He looks down the trunk, tries backwards, slips, holds on. SO: close on the back feet: the ankles bend and the feet turn right round, he looks at them, surprised. NOW: head first down the trunk, wow. | ⚠ STUCK UP HERE / bone BENDY FEET | tilt down, close on the feet, then down with him |
 | f7_back | Then the crocodile comes running, mouth wide open. The little guy runs around the tree. And the crocodile gets a big bite of wood. | He sees teeth. The crocodile gallops in. The hero runs round the trunk like a screw; the crocodile bites: CRUNCH, teeth stuck in the wood, only the eyes move. | (none) | low, half circle round the trunk the other way |
-| f8_name | Our fox is now a Miacis! So he's probably his own very old grandpa. | The hero sits on the crocodile's stuck nose. Whole new animal, still with the orange fox colours and white tail tip. On "grandpa" his eyebrows and beard go grey for a moment and he strokes the beard. | MIACIS | pull back to the whole picture |
+| f8_name | Our fox is now a Miacis! So he's probably his own great, great, great grandpa. | The hero sits on the crocodile's stuck nose. Whole new animal, still with the orange fox colours and white tail tip. On each "great" his beard grows longer and greyer; on "grandpa" he strokes it, then it pops off. | MIACIS | pull back to the whole picture |
 | f9_end | Because much later, animals like him turned into dogs, bears, and foxes. | He looks at us, his ears grow a little fox-like, he jumps off and runs at us. | (none) | runs backwards in front of him again = picture 1 |
 
 ## Fix cards
@@ -39,6 +39,6 @@ Loop: last line "...dogs, bears, and foxes" -> first line "This fox ran back..."
 | Small, tiny next to a fox | about 30 cm without the tail: Wikipedia ; https://fossil.fandom.com/wiki/Miacis . A red fox: 62-72 cm, 5-7 kg: https://mammal.org.uk/british-mammals/red-fox | ok |
 | Short legs, long tail | fossil.fandom.com and usual drawings | weak, two popular sources; Britannica adds: back legs longer than front legs. Drawn that way |
 | Back feet turn around like a squirrel's | Britannica ; Wikipedia ("likely highly reversible hind feet") | ok, probably |
-| Animals like him later became dogs, bears and foxes; "probably his own very old grandpa" | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | ok; cats left out, Britannica names only the dog side. The grandpa line has "probably": Miacis itself may be a cousin of the direct ancestor |
+| Animals like him later became dogs, bears and foxes; "probably his own great, great, great grandpa" (a joke; really many more greats) | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | ok; cats left out, Britannica names only the dog side. The grandpa line has "probably": Miacis itself may be a cousin of the direct ancestor |
 
 Not a dinosaur: the dinosaurs were gone for about 16 million years. The video never says dinosaur.
