@@ -7,7 +7,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 **BLOCKED**
 
 - script: changed since approval -> needs re-review
-- rounds still pending: [2]
+- rounds still pending: [2, 3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -27,6 +27,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-27T22:32:36+0000 | APPROVE | script 8, humour 8, engagement 8 | version 1  |
 | 2 | script | 2026-12-27T22:34:16+0000 | PENDING |  | version 2  |
+| 3 | script | 2026-12-27T22:34:32+0000 | PENDING |  | version 2, shorter  |
 
 ## Problems discovered / changes requested
 

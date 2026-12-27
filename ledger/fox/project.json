@@ -32,6 +32,14 @@
    "note": "version 2",
    "status": "PENDING",
    "script_sha": "730d2dacc029503a7cd8d15553a9783259dab5393b6dea8ef17844e0bba4fa74"
+  },
+  {
+   "n": 3,
+   "stage": "script",
+   "opened": "2026-12-27T22:34:32+0000",
+   "note": "version 2, shorter",
+   "status": "PENDING",
+   "script_sha": "1009fe0f3a0a987c6861f094eaac8eb11428a35f1f062945e7f4ec46cb3da747"
   }
  ],
  "issues": [
