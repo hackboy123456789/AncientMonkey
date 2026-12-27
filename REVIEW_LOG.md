@@ -47,3 +47,12 @@ Open doubts: 192 words a minute (goal 165-175); tummy part shows no face for two
 | V4 no face in the tummy part | Whole body with face, camera glides round to his front |
 | V5 hunter cut behind the ball | Low camera: hamster big, jaws above him |
 Still pictures: 3.9 % and 4.4 % failed on the way, now 3.2 %.
+
+## Round 7 (Agent 3, draft 7: APPROVE, visual 8, audio 7, editing 9) -> final file
+| Found | Fix |
+|---|---|
+| V6 1.6 s of leaves only | 0.8 s; his face comes in right after |
+| V7 slide shows only the back (optional) | Not changed: the baby on the slide is the joke of that shot |
+Final: 1640 pictures at full 1080x1920, 24 samples, drawn on four machines; every join between parts checked, no jump. 68.33 s, -14.4 LUFS, peak -3.4 dBFS, still 2.9 %, no black, no freeze, decodes clean.
+First build was 126 MB (GitHub limit 100 MB); built again from the same pictures: 85 MB.
+Open doubt: nobody has judged the voice by ear yet.

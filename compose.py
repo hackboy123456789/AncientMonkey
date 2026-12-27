@@ -216,7 +216,7 @@ if __name__ == '__main__':
         g0, g1 = int(float(a) * FPS), int(float(b) * FPS)
         c = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
              '-ss', a, '-t', str(float(b) - float(a)), '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
-             '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', f'out/{name}.mp4']
+             '-preset', 'slow', '-crf', os.environ.get('CRF', '17'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', f'out/{name}.mp4']
         p = subprocess.Popen(c, stdin=subprocess.PIPE)
         for g in range(g0, g1):
             p.stdin.write(render(g).tobytes())
