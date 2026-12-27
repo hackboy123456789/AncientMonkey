@@ -16,5 +16,6 @@ for t_, a_, b_ in (('tA', 0, EA), ('tB', EA, NF)):
     for k_ in range(n_): c_ = f'{t_}{k_:02d}'; globals()[c_] = part(t_); CL.append((c_, 'v', a_ + (b_ - a_) * k_ // n_, a_ + (b_ - a_) * (k_ + 1) // n_))
 CL += [('tA', 'v', 0, EA), ('tB', 'v', EA, NF)]                      # whole takes, for test pictures only
 tA02b, tB08b = part('tA'), part('tB'); CL += [('tA02b', 'v', 293, 333), ('tB08b', 'v', 1308, 1341)]          # second halves, so two machines can share a part
+for k_ in range(8): c_ = f'tBr{k_}'; globals()[c_] = part('tB'); CL.append((c_, 'v', 844 + 130 * k_ // 8, 844 + 130 * (k_ + 1) // 8))          # round 9: the head shrinks in plain sight
 ARCS, ZOOMS = {}, {}
 PRE = lambda f: film.LIGHT[0].apply(f) if film.LIGHT[0] else None
