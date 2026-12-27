@@ -4,7 +4,10 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 ## Final approval status
 
-**APPROVED: publishing allowed**
+**BLOCKED**
+
+- rounds still pending: [9]
+- video: files changed or added since approval -> needs re-review
 
 ## Scores (latest completed round)
 
@@ -29,6 +32,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 6 | script | 2026-12-26T11:38:00+0000 | APPROVE | script 9, humour 8, engagement 9 | S9-S12 used  |
 | 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 8 | video | 2026-12-26T20:25:18+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
+| 9 | video | 2026-12-27T03:34:18+0000 | PENDING |  | Final file v1, full size 1080x1920  |
 
 ## Problems discovered / changes requested
 
@@ -83,31 +87,31 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - **[video r7 V1] MAJOR** at 0:00-0:02.5: No 3-6 word hook text at frame 0  
   why: Rule 1; last Short lost 38% in the first 3 s  
   fix requested: HAMSTER TO GIANT? in the top band from frame 0 to about 2.5 s, clear of the hunter's eyes  
-  status: **open**
+  status: **done**, change made: HAMSTER TO GIANT? from frame 0 to 2.6 s
 - **[video r7 V2] MAJOR** at whole file: About 192 words a minute against 165-175  
   why: Fast speech plus one-word captions is hard to follow  
   fix requested: Cut 15-20 words or slow the voice about 8%; length up to about 66 s  
-  status: **open**
+  status: **done**, change made: New voice takes, 174.7 words a minute
 - **[video r7 V3] MINOR** at loop seam: First 0.4 s is 5.5 dB louder than the last 0.4 s  
   why: Loudness jump on replay  
   fix requested: Bring within 1-2 dB  
-  status: **open**
+  status: **done**, change made: Seam step 0.1 dB
 - **[video r7 V4] MINOR** at 0:38.7-0:41.0: No face for about 2.3 s  
   why: The face is the anchor (rule 12)  
   fix requested: Keep the head in the top of the frame while the lump slides down, or cut to about 1.2 s  
-  status: **open**
+  status: **done**, change made: Camera glides round to his front, face in frame
 - **[video r7 V5] MINOR** at 0:08.5-0:09.5: Hunter cut off at the neck behind the ball  
   why: Threat goes off screen  
   fix requested: Tilt up or pull back about 15%  
-  status: **open**
+  status: **done**, change made: Low camera, jaws above him
 - **[video r8 V6] MINOR** at 18.0-19.6 (leaves link): About 1.6 s of leaves only  
   why: Most likely swipe point  
   fix requested: Shorten to about 0.8 s, or keep the hamster's ear or nose in the picture  
-  status: **open**
+  status: **done**, change made: Leaves only 0.8 s
 - **[video r8 V7] MINOR** at 22-24 (the slide): About 2 s of the back only, no face  
   why: Gag shot, reads well, just a note  
   fix requested: Optional: let his head turn into frame on slide  
-  status: **open**
+  status: **done**, change made: Optional note, left as is: the baby on the slide is the joke
 
 ## Changes completed
 
@@ -123,3 +127,10 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - S10 (verified): Tummy chewing and boom
 - S11 (verified): Old title kept
 - S12 (verified): Ball visibly stuck in the hunter's mouth
+- V1 (done): HAMSTER TO GIANT? from frame 0 to 2.6 s
+- V2 (done): New voice takes, 174.7 words a minute
+- V3 (done): Seam step 0.1 dB
+- V4 (done): Camera glides round to his front, face in frame
+- V5 (done): Low camera, jaws above him
+- V6 (done): Leaves only 0.8 s
+- V7 (done): Optional note, left as is: the baby on the slide is the joke
