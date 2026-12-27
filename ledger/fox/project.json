@@ -38,8 +38,24 @@
    "stage": "script",
    "opened": "2026-12-27T22:34:32+0000",
    "note": "version 2, shorter",
+   "status": "APPROVE",
+   "script_sha": "1009fe0f3a0a987c6861f094eaac8eb11428a35f1f062945e7f4ec46cb3da747",
+   "closed": "2026-12-27T22:35:35+0000",
+   "scores": {
+    "script": 9,
+    "humour": 8,
+    "engagement": 9
+   },
+   "summary": "All four notes are in. The grandpa circle is now the payoff; the new title fits the series and teases the twist; bendy feet well sourced; three comparisons; ~65-68 s, easy words, loop works. Ready to voice.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 4,
+   "stage": "script",
+   "opened": "2026-12-27T22:35:35+0000",
+   "note": "version 3: grandpa line only",
    "status": "PENDING",
-   "script_sha": "1009fe0f3a0a987c6861f094eaac8eb11428a35f1f062945e7f4ec46cb3da747"
+   "script_sha": "f5d9d3dd6da8c1ee1c4ff7c2a0d5afc4e441b4437380ce75b2f6bb7289a2be53"
   }
  ],
  "issues": [
@@ -52,7 +68,7 @@
    "fix": "Add the grandpa line; f9: animals like him became dogs, ... and foxes.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "used in version 2"
   },
   {
@@ -64,7 +80,7 @@
    "fix": "Could a Fox Become His Own Grandpa? 🦊",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "used in version 2"
   },
   {
@@ -76,7 +92,7 @@
    "fix": "extra bendy ... can probably run down head first",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "used in version 2"
   },
   {
@@ -88,8 +104,20 @@
    "fix": "run along a branch like it's a sidewalk; cut the ruler",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "used in version 2"
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "f8 grandpa line",
+   "problem": "'Very old grandpa' is clearer but less funny than repeated greats.",
+   "why": "Payoff line of the video.",
+   "fix": "Optional: his own great-great-great-great... grandpa, beard greyer on each great.",
+   "stage": "script",
+   "round": 3,
+   "status": "done",
+   "resolution": "used"
   }
  ]
 }

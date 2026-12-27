@@ -7,16 +7,16 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 **BLOCKED**
 
 - script: changed since approval -> needs re-review
-- rounds still pending: [2, 3]
+- rounds still pending: [2, 4]
 - video: no APPROVE
 
 ## Scores (latest completed round)
 
 | | score |
 |---|---|
-| Script | 8/10 |
+| Script | 9/10 |
 | Humour | 8/10 |
-| Engagement | 8/10 |
+| Engagement | 9/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
 | Editing | n/a |
@@ -27,30 +27,36 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-27T22:32:36+0000 | APPROVE | script 8, humour 8, engagement 8 | version 1  |
 | 2 | script | 2026-12-27T22:34:16+0000 | PENDING |  | version 2  |
-| 3 | script | 2026-12-27T22:34:32+0000 | PENDING |  | version 2, shorter  |
+| 3 | script | 2026-12-27T22:34:32+0000 | APPROVE | script 9, humour 8, engagement 9 | version 2, shorter  |
+| 4 | script | 2026-12-27T22:35:35+0000 | PENDING |  | version 3: grandpa line only  |
 
 ## Problems discovered / changes requested
 
 - **[script r1 S1] MINOR** at f8, f9: The reveal is a name nobody knows; the circle goes unsaid.  
   why: The ending decides the rewatch and the loop.  
   fix requested: Add the grandpa line; f9: animals like him became dogs, ... and foxes.  
-  status: **done**, change made: used in version 2
+  status: **verified**, change made: used in version 2
 - **[script r1 S2] MINOR** at Title: No search value and gives away the ending.  
   why: The name does not help here.  
   fix requested: Could a Fox Become His Own Grandpa? 🦊  
-  status: **done**, change made: used in version 2
+  status: **verified**, change made: used in version 2
 - **[script r1 S3] MINOR** at f6: Reversing hind feet is the weakest fact claim.  
   why: A specific anatomy claim with thin support.  
   fix requested: extra bendy ... can probably run down head first  
-  status: **done**, change made: used in version 2
+  status: **verified**, change made: used in version 2
 - **[script r1 S4] MINOR** at f5: Plain payoff, no image.  
   why: Step 4 is a typical drift point.  
   fix requested: run along a branch like it's a sidewalk; cut the ruler  
-  status: **done**, change made: used in version 2
+  status: **verified**, change made: used in version 2
+- **[script r3 S5] MINOR** at f8 grandpa line: 'Very old grandpa' is clearer but less funny than repeated greats.  
+  why: Payoff line of the video.  
+  fix requested: Optional: his own great-great-great-great... grandpa, beard greyer on each great.  
+  status: **done**, change made: used
 
 ## Changes completed
 
-- S1 (done): used in version 2
-- S2 (done): used in version 2
-- S3 (done): used in version 2
-- S4 (done): used in version 2
+- S1 (verified): used in version 2
+- S2 (verified): used in version 2
+- S3 (verified): used in version 2
+- S4 (verified): used in version 2
+- S5 (done): used
