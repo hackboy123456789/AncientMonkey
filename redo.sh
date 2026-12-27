@@ -13,7 +13,8 @@ for k in range(8):
     for v in (1,2,4):
         if d: break
         r=sp.run(['git','show',f'origin/pigeon-render:hamhd{v}/{n}.mp4'],capture_output=True); d=r.stdout if not r.returncode else None
-    if d and not sp.run(['ffmpeg','-v','error','-i','-','-f','null','-'],input=d,capture_output=True).stderr: open(p,'wb').write(d)
+    if d: open(p+'.t','wb').write(d)
+    if d and not sp.run(['ffmpeg','-v','error','-f','mp4','-i',p+'.t','-f','null','-'],capture_output=True).stderr: os.replace(p+'.t',p)
     else: miss.append(n)
 print(' '.join(miss))
 P
