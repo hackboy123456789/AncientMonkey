@@ -17,5 +17,6 @@ for t_, a_, b_ in (('tA', 0, EA), ('tB', EA, NF)):
 CL += [('tA', 'v', 0, EA), ('tB', 'v', EA, NF)]                      # whole takes, for test pictures only
 tA02b, tB08b = part('tA'), part('tB'); CL += [('tA02b', 'v', 293, 333), ('tB08b', 'v', 1308, 1341)]          # second halves, so two machines can share a part
 for k_ in range(8): c_ = f'tBr{k_}'; globals()[c_] = part('tB'); CL.append((c_, 'v', 844 + 130 * k_ // 8, 844 + 130 * (k_ + 1) // 8))          # round 9: the head shrinks in plain sight
+for k_ in range(8): c_ = f'tBs{k_}'; globals()[c_] = part('tB'); CL.append((c_, 'v', 911 + 63 * k_ // 8, 911 + 63 * (k_ + 1) // 8))          # camera glides back to the close view
 ARCS, ZOOMS = {}, {}
 PRE = lambda f: film.LIGHT[0].apply(f) if film.LIGHT[0] else None
