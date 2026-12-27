@@ -6,8 +6,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [2, 5]
+- rounds still pending: [2]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -29,7 +28,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 2 | script | 2026-12-27T22:34:16+0000 | PENDING |  | version 2  |
 | 3 | script | 2026-12-27T22:34:32+0000 | APPROVE | script 9, humour 8, engagement 9 | version 2, shorter  |
 | 4 | script | 2026-12-27T22:35:35+0000 | APPROVE | script 9, humour 9, engagement 9 | version 3: grandpa line only  |
-| 5 | script | 2026-12-27T22:48:09+0000 | PENDING |  | new hook line  |
+| 5 | script | 2026-12-27T22:48:09+0000 | REJECT | script 8, humour 9, engagement 9 | new hook line  |
+| 6 | script | 2026-12-27T22:50:46+0000 | APPROVE | script 9, humour 9, engagement 9 | S6 fixed: Some crocodiles  |
 
 ## Problems discovered / changes requested
 
@@ -53,6 +53,10 @@ Project `fox` · created 2026-12-27T22:32:36+0000
   why: Payoff line of the video.  
   fix requested: Optional: his own great-great-great-great... grandpa, beard greyer on each great.  
   status: **verified**, change made: used
+- **[script r5 S6] MAJOR** at f1 'Crocodiles could run fifty million years ago.': This over-generalizes. Only some crocodiles (Boverisuchus and its close relatives) were long-legged land-runners.  
+  why: First sentence and most-heard fact; costs the script its 9.  
+  fix requested: Some crocodiles could run fifty million years ago. And this fox just found out.  
+  status: **verified**, change made: Added Some
 
 ## Changes completed
 
@@ -61,3 +65,4 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - S3 (verified): used in version 2
 - S4 (verified): used in version 2
 - S5 (verified): used
+- S6 (verified): Added Some

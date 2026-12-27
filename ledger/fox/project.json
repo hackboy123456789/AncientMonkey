@@ -70,8 +70,32 @@
    "stage": "script",
    "opened": "2026-12-27T22:48:09+0000",
    "note": "new hook line",
-   "status": "PENDING",
-   "script_sha": "c25e1790aafdc5f60fbbe9fbcffb5712c7a763f3667e893609beffba65743c67"
+   "status": "REJECT",
+   "script_sha": "c25e1790aafdc5f60fbbe9fbcffb5712c7a763f3667e893609beffba65743c67",
+   "closed": "2026-12-27T22:50:46+0000",
+   "scores": {
+    "script": 8,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "The hook is a big improvement: surprise in the first 1.2 s, tail snap at 0.4 s, face-drop into the lens. f1 flows into f2. The fact needs one word: only SOME crocodiles could run. With that fix it would be 9 / 9 / 9.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 6,
+   "stage": "script",
+   "opened": "2026-12-27T22:50:46+0000",
+   "note": "S6 fixed: Some crocodiles",
+   "status": "APPROVE",
+   "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18",
+   "closed": "2026-12-27T23:02:05+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "S6 is fixed. The surprise word run lands at about 1 s; with the frame-0 jaws, the tail snap and the face-drop the hook is the strongest in the series. f1 flows into f2, the loop closes on a matching frame. Honest 9s, not raised for the gate. Ready to voice.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -134,6 +158,18 @@
    "round": 3,
    "status": "verified",
    "resolution": "used"
+  },
+  {
+   "id": "S6",
+   "severity": "major",
+   "where": "f1 'Crocodiles could run fifty million years ago.'",
+   "problem": "This over-generalizes. Only some crocodiles (Boverisuchus and its close relatives) were long-legged land-runners.",
+   "why": "First sentence and most-heard fact; costs the script its 9.",
+   "fix": "Some crocodiles could run fifty million years ago. And this fox just found out.",
+   "stage": "script",
+   "round": 5,
+   "status": "verified",
+   "resolution": "Added Some"
   }
  ],
  "min_score": 9

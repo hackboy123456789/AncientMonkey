@@ -1,0 +1,24 @@
+{
+ "reviewer": "agent2-script",
+ "project": "fox",
+ "round": 5,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 8,
+  "humour": 9,
+  "engagement": 9
+ },
+ "summary": "The hook is a big improvement: surprise in the first 1.2 s, tail snap at 0.4 s, face-drop into the lens. f1 flows into f2. The fact needs one word: only SOME crocodiles could run. With that fix it would be 9 / 9 / 9.",
+ "issues": [
+  {
+   "id": "S6",
+   "severity": "major",
+   "where": "f1 'Crocodiles could run fifty million years ago.'",
+   "problem": "This over-generalizes. Only some crocodiles (Boverisuchus and its close relatives) were long-legged land-runners.",
+   "why": "First sentence and most-heard fact; costs the script its 9.",
+   "fix": "Some crocodiles could run fifty million years ago. And this fox just found out."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}

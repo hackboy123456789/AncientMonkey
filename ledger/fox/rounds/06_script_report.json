@@ -1,0 +1,17 @@
+{
+ "reviewer": "agent2-script",
+ "project": "fox",
+ "round": 6,
+ "verdict": "APPROVE",
+ "scores": {
+  "script": 9,
+  "humour": 9,
+  "engagement": 9
+ },
+ "summary": "S6 is fixed. The surprise word run lands at about 1 s; with the frame-0 jaws, the tail snap and the face-drop the hook is the strongest in the series. f1 flows into f2, the loop closes on a matching frame. Honest 9s, not raised for the gate. Ready to voice.",
+ "issues": [],
+ "verified_fixed": [
+  "S6"
+ ],
+ "reopened": []
+}
