@@ -54,8 +54,16 @@
    "stage": "script",
    "opened": "2026-12-27T22:35:35+0000",
    "note": "version 3: grandpa line only",
-   "status": "PENDING",
-   "script_sha": "f5d9d3dd6da8c1ee1c4ff7c2a0d5afc4e441b4437380ce75b2f6bb7289a2be53"
+   "status": "APPROVE",
+   "script_sha": "f5d9d3dd6da8c1ee1c4ff7c2a0d5afc4e441b4437380ce75b2f6bb7289a2be53",
+   "closed": "2026-12-27T22:36:11+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "S5 is fixed. The grandpa line gets its laugh from rhythm with easy words, and the beard growing on each 'great' then popping off gives the payoff a strong visual beat. The number of greats is a joke, 'probably' keeps the line honest. 195 words, ~65-68 s. Ready to voice.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -116,7 +124,7 @@
    "fix": "Optional: his own great-great-great-great... grandpa, beard greyer on each great.",
    "stage": "script",
    "round": 3,
-   "status": "done",
+   "status": "verified",
    "resolution": "used"
   }
  ]

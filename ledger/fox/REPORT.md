@@ -6,8 +6,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- rounds still pending: [2, 4]
+- rounds still pending: [2]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -15,7 +14,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | | score |
 |---|---|
 | Script | 9/10 |
-| Humour | 8/10 |
+| Humour | 9/10 |
 | Engagement | 9/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
@@ -28,7 +27,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 1 | script | 2026-12-27T22:32:36+0000 | APPROVE | script 8, humour 8, engagement 8 | version 1  |
 | 2 | script | 2026-12-27T22:34:16+0000 | PENDING |  | version 2  |
 | 3 | script | 2026-12-27T22:34:32+0000 | APPROVE | script 9, humour 8, engagement 9 | version 2, shorter  |
-| 4 | script | 2026-12-27T22:35:35+0000 | PENDING |  | version 3: grandpa line only  |
+| 4 | script | 2026-12-27T22:35:35+0000 | APPROVE | script 9, humour 9, engagement 9 | version 3: grandpa line only  |
 
 ## Problems discovered / changes requested
 
@@ -51,7 +50,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - **[script r3 S5] MINOR** at f8 grandpa line: 'Very old grandpa' is clearer but less funny than repeated greats.  
   why: Payoff line of the video.  
   fix requested: Optional: his own great-great-great-great... grandpa, beard greyer on each great.  
-  status: **done**, change made: used
+  status: **verified**, change made: used
 
 ## Changes completed
 
@@ -59,4 +58,4 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - S2 (verified): used in version 2
 - S3 (verified): used in version 2
 - S4 (verified): used in version 2
-- S5 (done): used
+- S5 (verified): used
