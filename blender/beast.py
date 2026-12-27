@@ -1,0 +1,231 @@
+"""Four-legged cast of the fox Short. Quad = shared legs that find the ground (two bones each, length can change), long tail, face.
+Fox: one model that turns into the Miacis by its own numbers (size, legs, tail, back feet, claws, ears). Croc: the running hunter. Both face +x, feet on z=0."""
+import bpy, math, random
+import numpy as np
+from mathutils import Vector, Matrix, noise
+from rcore import *
+from look2 import C3, mix, ss, vmat, raw, paint, cap
+from sculpt import *
+from anim import nz
+from hamster import SS, setcol
+FAST = [False]
+KEYS = [('f', 1), ('f', -1), ('h', 1), ('h', -1)]
+
+class Quad:
+    """LEG[q] = (hip, knee, foot) in root space for the left side (+y)."""
+    def pivots(s):
+        s.leg = {}
+        for q, sd in KEYS:
+            hp, kn, ft = [Vector((v[0], v[1] * sd, v[2])) for v in s.LEG[q]]; n = f'{s.name}_{q}{sd}'
+            a = empty(n + 'a', tuple(hp - s.HP), s.body); a1 = empty(n + 'a1', (0, 0, 0), a); k = empty(n + 'k', tuple(kn - hp), a); k1 = empty(n + 'k1', (0, 0, 0), k); t = empty(n + 't', tuple(ft - kn), k); s.leg[q, sd] = (a, a1, k, k1, t)
+        s.tail = []; par, pr = s.body, s.HP
+        for i, q in enumerate(s.TP[:-1]): e = empty(f'{s.name}_t{i}', tuple(Vector(q) - pr), par); l = empty(f'{s.name}_tl{i}', (0, 0, 0), e); s.tail.append((e, l, Vector(s.TP[i + 1]) - Vector(q))); par, pr = e, Vector(q)
+    def bones(s, rg, rh, rk, rt):
+        for q, sd in KEYS:
+            hp, kn, ft = [Vector((v[0], v[1] * sd, v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; o = lambda p, sd=sd: 1.0 * (p[1] * sd > .0) * (p[2] < s.HP.z + .06 * s.U)
+            rg.add(a1, tuple(hp), tuple(kn + (hp - kn) * .12), rh[q], o).add(k1, tuple(kn + (ft - kn) * .08), tuple(ft), rk[q], o)
+        for i, (e, l, d) in enumerate(s.tail): p = Vector(s.TP[i]); rg.add(l, tuple(p), tuple(p + d * .96), rt[i])
+    def legs(s, tgt, p, L=1.0, fp=None, ft_yaw=0, bend=None):
+        """tgt[key] = (x, z, yaw of the foot, pitch of the foot) in root space, side by side with the hip. L leg length."""
+        for q, sd in KEYS:
+            hp, kn, ft = [Vector((v[0], v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; b = s.body.location; o = hp - Vector((s.HP.x, s.HP.z)); c_, s_ = math.cos(R(p)), math.sin(R(p)); sx, sz = s.body.scale[0], s.body.scale[2]; o = Vector((o.x * sx, o.y * sz)); h = Vector((b.x + o.x * c_ + o.y * s_, b.z - o.x * s_ + o.y * c_))
+            v1, v2 = kn - hp, ft - kn; L1, L2 = v1.length * L, v2.length * L; g = Vector(tgt[q, sd][:2]) - h; D_ = max(abs(L1 - L2) + .02 * s.U, min((L1 + L2) * .998, g.length)); c1 = math.acos(max(-1, min(1, (L1 * L1 + D_ * D_ - L2 * L2) / (2 * L1 * D_)))); sg = 1 if (q == 'h') else -1
+            th = math.atan2(g.y, g.x) + c1 * sg; kx, kz = L1 * math.cos(th), L1 * math.sin(th); e = g.normalized() * D_; s2 = math.atan2(e.y - kz, e.x - kx); w = lambda z: (z + math.pi) % math.tau - math.pi; ra = w(-(th - math.atan2(v1.y, v1.x))) - R(p); rk = w(-(s2 - math.atan2(v2.y, v2.x)) - ra - R(p))
+            a.rotation_euler = (0, ra, 0); k.rotation_euler = (0, rk, 0); a1.scale = k1.scale = (1, 1, 1)
+            for leaf, v in ((a1, v1), (k1, v2)): leaf.scale = (1 + (1 - L) * .10, 1 + (1 - L) * .10, L)
+            k.location = Vector((v1.x, s.LEG[q][1][1] * sd - s.LEG[q][0][1] * sd, v1.y)) * L; k.location.y = (s.LEG[q][1][1] - s.LEG[q][0][1]) * sd; t.location = Vector((v2.x * L, (s.LEG[q][2][1] - s.LEG[q][1][1]) * sd, v2.y * L))
+            t.rotation_euler = (Matrix.Rotation(-(ra + rk) - R(p) + R(tgt[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(tgt[q, sd][2]) * sd, 3, 'Z')).to_euler()
+    def tailpose(s, f, ln=1.0, th=1.0, tz=0, ty=0, curl=0, wag=0, wsp=.3, stiff=0, seed=3):
+        n = len(s.tail)
+        for i, (e, l, d) in enumerate(s.tail):
+            if i: pd = s.tail[i - 1][2]; e.location = pd * ln
+            l.scale = (ln, th, th); e.rotation_euler = (0, R((tz if i == 0 else 0) + curl / n * (i > 0) + 1.5 * nz(f, .05, seed + i)), R((ty * .5 if i == 0 else ty * .5 / (n - 1)) + wag * (.3 + .2 * i) * math.sin(f * wsp - i * .7)))
+def gait(kind, ph, A, lift, x0, z0=0.0):
+    """Foot places for a running or walking cycle ph (1 = one full cycle). x0[q] = middle place under the hip."""
+    P = {'gallop': (0.0, .13, .50, .60), 'bound': (0.0, .05, .48, .53), 'walk': (.0, .5, .75, .25), 'trot': (0, .5, .5, 0)}[kind]; st = {'gallop': .38, 'bound': .36, 'walk': .62, 'trot': .5}[kind]; o = {}
+    for (q, sd), a in zip(KEYS, P):
+        u = (ph + a) % 1.0
+        if u < st: x, z, fp = A * (1 - 2 * u / st), 0, 0
+        else: v = (u - st) / (1 - st); w = v * v * (3 - 2 * v); x, z, fp = A * (-1 + 2 * w), lift * math.sin(math.pi * v), 55 * math.sin(math.pi * min(1, v * 1.3)) * (v < .77)
+        o[q, sd] = (x0[q] + x, z0 + z, 0, fp)
+    return o
+
+# ================================================================= the fox
+FC = dict(or_='#ee7a24', back='#b64a14', white='#fff4e2', sock='#2b1916', earin='#f3b9a0', iris=('#f0a01c', '#7a3a08'), lid='#d4691f', rim='#24110c')
+class Fox(Quad):
+    U = 1.0; HP = Vector((0, 0, .42)); H = Vector((.385, 0, .680)); NK = Vector((.235, 0, .480))
+    LEG = {'f': ((.190, .078, .400), (.165, .084, .225), (.200, .084, .036)), 'h': ((-.215, .080, .400), (-.150, .098, .245), (-.235, .096, .036))}
+    TP = [(-.290, 0, .455), (-.400, 0, .440), (-.515, 0, .425), (-.630, 0, .415), (-.745, 0, .415), (-.850, 0, .425), (-.955, 0, .440)]
+    def __init__(s, name='fx', furn=1.0):
+        s.name = name; s.root = empty(name); s.body = empty(name + '_body', tuple(s.HP), s.root); H = s.H; SK = vmat('pskin', rough=.85, spec=.08); v = lambda *a: tuple(H + Vector(a))
+        p = [limb('q', [(.285, 0, .485), (.190, 0, .435), (.02, 0, .415), (-.16, 0, .425), (-.265, 0, .445), (-.315, 0, .455)], [(.075, .080), (.118, .132), (.103, .112), (.110, .118), (.070, .076), (.03, .03)], None, None, seg=34, n_per=7), limb('q', [(.170, 0, .440), (.265, 0, .530), v(-.05, 0, -.03)], [(.112, .110), (.094, .096), (.088, .086)], None, None, seg=28, up=(1, 0, 0))]
+        p += [sphere('q', v(0, 0, .004), (.112, .124, .102), None, None, 40), limb('q', [v(.03, 0, -.020), v(.115, 0, -.030), v(.180, 0, -.040), v(.212, 0, -.044)], [(.074, .068), (.048, .043), (.032, .029), (.018, .016)], None, None, seg=26, n_per=6)]
+        for sd in (1, -1):
+            p += [sphere('q', v(.012, .082 * sd, -.040), (.062, .050, .054), None, None, 26), sphere('q', v(.050, .052 * sd, .030), (.040, .040, .042), None, None, 22)]
+            p.append(limb('q', [(.185, .060 * sd, .430), (.172, .084 * sd, .330), (.165, .084 * sd, .225), (.190, .084 * sd, .110), (.200, .084 * sd, .030)], [(.066, .052), (.052, .044), (.036, .034), (.030, .029), (.033, .032)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
+            p.append(limb('q', [(-.215, .058 * sd, .430), (-.200, .092 * sd, .330), (-.150, .098 * sd, .245), (-.215, .097 * sd, .150), (-.235, .096 * sd, .030)], [(.094, .066), (.074, .054), (.046, .040), (.030, .029), (.034, .032)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
+        p.append(limb('q', [(-.255, 0, .455), *s.TP[1:]], [(.036, .036), (.046, .046), (.066, .066), (.078, .078), (.074, .074), (.050, .050), (.010, .010)], None, None, seg=26, n_per=6))
+        for q in p: q.data.materials.clear()
+        upd(); o = s.skin = melt(name + '_skin', p, .0072, 6, SK, s.root); s.pivots()
+        s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.body); s.head = empty(name + '_head', tuple(H + Vector((-.05, 0, -.03)) - s.NK), s.neck); s.hc = empty(name + '_h', (.05, 0, .03), s.head)
+        s.claws = []
+        for q, sd in KEYS: s._paw(f'{name}_p{q}{sd}', s.leg[q, sd][4], q == 'h')
+        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.16, 0, .435), (-.22, 0, .430), .125, lambda q: 1.0 if q[0] > -.34 else .02); s.bones(rg, dict(f=.052, h=.066), dict(f=.040, h=.040), (.05, .055, .07, .08, .075, .055))
+        rg.add(s.neck, (.255, 0, .515), (.310, 0, .610), .085).add(s.head, tuple(H + Vector((-.03, 0, 0))), tuple(H + Vector((.16, 0, -.03))), .120, lambda q: 1.0 * (q[2] > .54), 1.3); rg.build()
+        O_, B_, W_, S_ = [np.array(C3(FC[k])) for k in ('or_', 'back', 'white', 'sock')]; Hn = np.array(H)
+        def cf(P):
+            P = np.atleast_2d(P); x, y, z = P.T; ay = np.abs(y); n = np.sin(x * 60 + 3 * np.sin(z * 45)) * .010; c = np.tile(O_, (len(P), 1)); tl = x < -.33; hd = (z > .575) & (x > .24); h = P - Hn
+            c = c + (B_ - c) * (SS(.07, .0, ay) * SS(.47, .54, z + n) * ~hd * ~tl * .7)[:, None]
+            c = c + (W_ - c) * (SS(.350, .315, z + n) * SS(.085, .05, ay) * (x > -.25) * (x < .22) * ~hd)[:, None]                               # belly
+            fr = SS(.20, .27, x + n + (.50 - z) * .25) * SS(.095, .060, ay) * ~hd * (z > .30); c = c + (W_ - c) * fr[:, None]                                  # bib
+            leg = (z < .33) & ~tl & (ay > .045); c = c + (S_ - c) * (SS(.215, .150, z + n) * leg)[:, None]
+            t_ = np.clip((-x - .33) / .60, 0, 1); c = c + (W_ - c) * (SS(.74, .82, t_ + n * 2) * tl)[:, None]; c = c + (B_ - c) * (SS(.42, .50, z) * tl * .45 * SS(.74, .6, t_))[:, None]
+            m = np.maximum(SS(-.012, -.040, h[:, 2] + n * .6 - .10 * np.maximum(0, .05 - h[:, 0]) + .22 * np.maximum(0, h[:, 0] - .11) * .0), 0) * SS(-.075, -.03, h[:, 0]); c = np.where(hd[:, None], np.tile(O_, (len(P), 1)) * 1.0 + (W_ - O_) * m[:, None], c)
+            tp = SS(.030, .012, ay) * SS(.05, .09, h[:, 2]) * hd * .45; return c + (B_ - c) * tp[:, None]
+        s.cf = cf; setcol(o, cf(co(o)) * .85); rg.bind(o, 4.5)
+        def fl(P):
+            x, y, z = P.T; f = np.stack([-np.ones(len(P)), y * 1.5, -.45 * np.ones(len(P))], 1); hd = (z > .575) & (x > .24); hx = P - Hn; f[hd] = np.stack([-1 * np.ones(hd.sum()), y[hd] * 7, -.25 + 0 * y[hd]], 1); lg = (z < .33) & (x > -.33); f[lg] = (-.15, 0, -1); return f
+        def ln(P): x, y, z = P.T; h = P - Hn; hd = (z > .575) & (x > .24); L_ = np.where(hd, .026 - .017 * SS(.03, .10, h[:, 0]) + .026 * SS(.07, .10, np.abs(y)) * SS(.02, -.02, h[:, 2]), .034); L_ = np.where((z < .30) & (x > -.33), .016, L_); return np.where(x < -.36, .062, L_) + .020 * SS(.20, .27, x) * (~hd) * SS(.10, .05, np.abs(y))
+        kp = lambda P: ~((np.abs(P[:, 1]) < .030) & (P[:, 0] > H.x + .185)) & (P[:, 2] > .030)
+        n = int((120000 if not FAST[0] else 22000) * furn); f_, rp = fur(name + '_fur', o, cf, fl, n, ln, .0019 if not FAST[0] else .0042, .46, kp, clump=.016); rg.bind(f_, 4.5, P=rp); s.fur = f_; s._face(); s._beard()
+    def _paw(s, nm, par, back):
+        """Dark soft paw with long claws that can come out (s.claws: empties, scale 0..1)."""
+        L = .062 if back else .054; ps = [sphere('t', (.010, 0, -.010), (.036, .031, .024), None, None, 22)]; tp = []
+        for i in range(4): a = R((i - 1.5) * 21); d = Vector((math.cos(a), math.sin(a), 0)); ps.append(limb('t', [(.006, 0, -.012), tuple(d * L * .7 + Vector((0, 0, -.014))), tuple(d * L + Vector((0, 0, -.021)))], [(.017, .016), (.0145, .0135), (.010, .009)], None, None, seg=12)); tp.append((d * L + Vector((0, 0, -.017)), d))
+        for p in ps: p.data.materials.clear()
+        upd(); o = melt(nm + '_m', ps, .0040, 4, vmat('pskin', rough=.85, spec=.08), par); S_ = C3(FC['sock']); paint(o, lambda p: S_ * (1.05 + .4 * noise.noise(p * 70)))
+        for i, (q, d) in enumerate(tp):
+            e = empty(f'{nm}_ce{i}', tuple(q - d * .004), par); limb(f'{nm}_c{i}', [(0, 0, 0), tuple(d * .020 + Vector((0, 0, .006))), tuple(d * .040 + Vector((0, 0, .001))), tuple(d * .052 - Vector((0, 0, .012)))], [(.0072, .0072), (.0062, .0062), (.0038, .0038), (.0004, .0004)], pbr('claw7', '#fff0cf', rough=.2, spec=.7), e, seg=10); s.claws.append(e)
+    def _face(s):
+        e_ = s.hc; nm = s.name; o = s.hd = dict(eyes=[], brows=[], ears=[])
+        for sd in (1, -1):
+            e = eye(f'{nm}_eye{sd}', e_, .0365, sd, FC['iris'], FC['lid'], FC['rim'], turn=42, pup=23, slit=.18, iang=46); e['root'].location = (.074, .056 * sd, .030); o['eyes'].append(e)
+            w = empty(f'{nm}_brow{sd}', (.084, .052 * sd, .070), e_); b = limb(w.name + '_m', [(-.020, .018 * sd, -.005), (-.002, .005 * sd, .003), (.014, -.014 * sd, .000)], [(.0026, .0024), (.0066, .0054), (.0026, .0024)], furm(), w, seg=14); paint(b, lambda p: C3(FC['sock'])); o['brows'].append(w)
+            ea = empty(f'{nm}_ear{sd}', (-.020, .070 * sd, .070), e_); V_, C_ = [], []; n, m = 40, 14
+            for i in range(m + 1):                                                                          # tall pointed ear, a deep cup, dark at the tip and the back
+                t = i / m
+                for j in range(n):
+                    a = j / n * math.tau; c, z_ = math.cos(a), math.sin(a); wd = .050 * (1 - .80 * max(0, z_) ** 1.4); x = .004 - .034 * (1 - t * t) + .010 * t ** 3; V_.append((x, c * wd * t, .052 + (z_ * .098 if z_ > 0 else z_ * .058) * t)); up = ss(.085, .115, V_[-1][2]); C_.append(mix(mix(C3(FC['earin']), C3(FC['white']), ss(.45, .7, t) * .7), mix(C3(FC['or_']), C3(FC['sock']), up), ss(.78, .90, t)))
+            F_ = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m) for j in range(n)]; ob = raw(ea.name + '_m', V_, F_, C_, vmat('ear4', rough=.6, spec=.2, trans=.25, sheen=.2), ea); sm = ob.modifiers.new('t', 'SOLIDIFY'); sm.thickness = .008; sm.offset = -1; o['ears'].append(ea)
+            V2 = [Vector(q) + Vector((-.010, 0, 0)) for q in V_]; k_ = raw(ea.name + '_b', V2, [q[::-1] for q in F_], [mix(C3(FC['or_']), C3(FC['sock']), ss(.055, .105, q.z)) for q in V2], furm(), ea)
+        sphere(nm + '_nose', (.216, 0, -.030), (.017, .020, .015), pbr('nose5', '#1c1214', rough=.22, spec=.7), e_, 26); MO = pbr('mouth4', '#8a2236', rough=.35, spec=.5); sphere(nm + '_mth', (.120, 0, -.066), (.070, .030, .012), MO, e_, 28)
+        j = o['jaw'] = empty(nm + '_jaw', (.030, 0, -.062), e_); q = limb(nm + '_chin', [(-.02, 0, -.010), (.05, 0, -.014), (.115, 0, -.012), (.152, 0, -.006)], [(.052, .014), (.040, .014), (.026, .012), (.010, .006)], vmat('pskin', rough=.85, spec=.08), j, seg=26); paint(q, lambda p: C3(FC['white']) * .97 if p.z < -.004 else C3('#8a2236'))
+        t = o['tongue'] = empty(nm + '_tg', (.045, 0, -.001), j); limb(nm + '_tgm', [(0, 0, 0), (.045, 0, .004), (.085, 0, .002), (.100, 0, -.002)], [(.022, .005), (.021, .006), (.016, .005), (.004, .003)], pbr('tongue4', '#f28a98', rough=.3, spec=.55), t, seg=18); TM = vmat('tooth4', rough=.22, spec=.55, trans=.10)
+        for sd in (1, -1):
+            for x, l in ((.165, .022), (.125, .010), (.100, .010)): z = limb(f'{nm}_to{sd}{x}', [(x, (.052 - .20 * (x - .06)) * sd * .72, -.058), (x - .001, (.052 - .20 * (x - .06)) * sd * .72, -.060 - l * .6), (x - .004, (.052 - .20 * (x - .06)) * sd * .70, -.060 - l)], [(.0048, .0045), (.0036, .0034), (.0004, .0004)], TM, e_, seg=10); paint(z, lambda p: C3('#fff6df'))
+    def _beard(s):
+        """Old man's beard and brows for the grandpa line."""
+        b = s.beard = empty('mv_' + s.name + '_beard', (.095, 0, -.075), s.hc); rs = random.Random(3); V_ = []; m = vmat('beardm', rough=.8, spec=.1, sheen=.3)
+        for i in range(46):
+            a = rs.uniform(-1, 1); x = rs.uniform(-.055, .050); y = a * .036 * (1 - .3 * (x > .02)); l = .15 * (1 - .55 * abs(a)) * rs.uniform(.8, 1.1); c = C3('#e9e9ee') * rs.uniform(.82, 1.05); q = limb(f'mv_{s.name}_bd{i}', [(x, y, .004), (x + .010, y * 1.15, -l * .4), (x + .004 + rs.uniform(-.01, .01), y * .8, -l * .8), (x + .018, y * .45, -l)], [(.0085, .0075), (.0100, .0085), (.0060, .0055), (.0005, .0005)], m, b, seg=8, n_per=4); paint(q, lambda p, c=c: c)
+        s.obrow = []
+        for sd in (1, -1):
+            e = empty(f'mv_{s.name}_ob{sd}', (.106, .054 * sd, .076), s.hc); s.obrow.append(e)
+            for i in range(9): u = i / 8 - .5; q = limb(f'mv_{s.name}_obm{sd}{i}', [(0, u * .050, 0), (.018, u * .062 + .006 * sd, .008), (.030, u * .070 + .016 * sd, -.010)], [(.006, .006), (.0055, .0055), (.0005, .0005)], m, e, seg=8, n_per=4); paint(q, lambda p: C3('#e4e4ea'))
+
+def fface(q, f, jaw=2, lid=.10, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0, tongue=0, smile=0, ear=0, ears=1.0, seed=1):
+    """ear: + laid back / down (scared), - pricked up. ears: size."""
+    q['jaw'].rotation_euler = (0, R(max(0, jaw)), 0); l = lid if isinstance(lid, tuple) else (lid, lid); b_ = brow if isinstance(brow, tuple) else (brow, brow); er = ear if isinstance(ear, tuple) else (ear, ear)
+    for i, sd in enumerate((1, -1)):
+        e = q['eyes'][i]; setlid(e, l[i], max(low if low is not None else .06, smile * .75), ba * .8); e['gaze'].rotation_euler = (0, R(gp), R(gy - cr * sd)); e['root'].scale = (ew,) * 3; w = q['brows'][i]; w.location.z = .070 + .0095 * b_[i] + .037 * (ew - 1); w.rotation_euler = (R(-ba * sd), 0, 0)
+        q['ears'][i].rotation_euler = (R((-20 - er[i] * .55) * sd), R(-8 - er[i] + 3 * nz(f, .16, seed + i)), R((22 + er[i] * .5) * sd)); q['ears'][i].scale = (ears,) * 3
+    q['tongue'].scale = (1 + tongue, 1 + tongue * .15, 1)
+
+def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, idle=1.0, seed=1, **fc):
+    """M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
+    run = cycles of the gait, else feet = {key: (x, z, yaw, pitch)} or None = standing."""
+    i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] * (1 - .10 * (1 - L)) for q in 'fh'}; dz = -.364 * (1 - L); bob = i * .0028 * math.sin(f * .19); A = A * (.45 + .55 * L); zf = .036
+    if run is not None:
+        T = gait(kind, run, A, lift * (.5 + .5 * L), x0, zf); g = run * math.tau
+        if kind in ('gallop', 'bound'): bob += .034 * math.sin(g + 1.0) * (.4 + .6 * L); p += 9 * math.sin(g - .5); np_ -= 6 * math.sin(g - .5); hp -= 3 * math.sin(g - .5); tz -= 7 * math.sin(g - 1.2)
+        else: bob += .006 * math.sin(2 * g); r += 2.5 * math.sin(g)
+    else: T = {k: (x0[k[0]], zf, 0, 0) for k in KEYS}
+    if feet:
+        for k, v in feet.items(): T[k] = v
+    if turn: T = {k: (v[0] + (-.02 * turn / 180 if k[0] == 'h' else 0), v[1], v[2] + (turn if k[0] == 'h' else 0), v[3]) for k, v in T.items()}
+    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = (1 + .35 * sq, 1 + .35 * sq, 1 - .7 * sq); d.legs(T, p, L)
+    d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.6 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 2.2 * nz(f, .045, seed + 5)), R(hp + i * 1.8 * nz(f, .055, seed + 3)), R(hy + i * 2.4 * nz(f, .05, seed))); fc['gy'] = fc.get('gy', 0) + i * 3 * nz(f, .07, seed + 8)
+    d.tailpose(f, tl, tt, tz, ty, curl, wag, wsp)
+    for e in d.claws: e.scale = (max(.02, claw),) * 3
+    b = max(1e-4, beard); d.beard.scale = (min(1, b * 1.6) if b > .01 else 1e-4, min(1, b * 1.6) if b > .01 else 1e-4, b)
+    for e in d.obrow: e.scale = (b,) * 3
+    fface(d.hd, f, seed=seed, **fc)
+
+# ================================================================= the crocodile
+CC = dict(back='#2f7d5a', back2='#174a3c', side='#5fae6a', belly='#f6e6ae', horn='#d8b04a', mouth='#d8405a', hoof='#33241f', iris=('#ffe03a', '#e07a10'))
+class Croc(Quad):
+    U = 1.9; HP = Vector((0, 0, .80)); NK = Vector((.72, 0, .88)); H = Vector((.98, 0, .98))
+    LEG = {'f': ((.52, .20, .72), (.44, .25, .40), (.54, .25, .085)), 'h': ((-.55, .21, .74), (-.42, .27, .44), (-.60, .27, .085))}
+    TP = [(-.80, 0, .80), (-1.18, 0, .78), (-1.56, 0, .76), (-1.94, 0, .76), (-2.32, 0, .80), (-2.66, 0, .88)]
+    def __init__(s, name='cr'):
+        s.name = name; s.root = empty(name); s.body = empty(name + '_body', tuple(s.HP), s.root); H = s.H; SK = scales('crocskin', big=26, small=70, rough=.42, spec=.40, bump=.45, coat=.12, trans=.03, dark=.78); v = lambda *a: tuple(H + Vector(a))
+        P = [limb('q', [(.80, 0, .90), (.52, 0, .84), (.05, 0, .80), (-.48, 0, .81), (-.80, 0, .80), *s.TP[1:]], [(.19, .19), (.265, .255), (.285, .265), (.255, .245), (.185, .195), (.130, .155), (.092, .120), (.060, .090), (.034, .055), (.008, .010)], None, None, seg=40, n_per=7), limb('q', [(.60, 0, .85), (.80, 0, .92), v(-.02, 0, .0)], [(.22, .22), (.185, .180), (.175, .150)], None, None, seg=30, up=(1, 0, 0))]
+        P.append(limb('q', [v(-.16, 0, .0), v(.02, 0, .035), v(.24, 0, .025), v(.50, 0, .005), v(.74, 0, .000), v(.90, 0, .005), v(.965, 0, .0)], [(.13, .10), (.205, .125), (.170, .100), (.125, .075), (.115, .068), (.105, .064), (.03, .02)], None, None, seg=40, n_per=7)); P.append(sphere('q', v(.86, 0, .050), (.085, .085, .040), None, None, 24))
+        for sd in (1, -1):
+            P += [sphere('q', v(.08, .115 * sd, .105), (.105, .080, .085), None, None, 26), sphere('q', v(-.03, .165 * sd, -.045), (.12, .075, .085), None, None, 24)]
+            P.append(limb('q', [(.52, .15 * sd, .76), (.49, .225 * sd, .60), (.44, .25 * sd, .40), (.50, .25 * sd, .22), (.54, .25 * sd, .07)], [(.150, .120), (.120, .100), (.078, .074), (.064, .062), (.078, .076)], None, None, seg=24, n_per=6, up=(1, 0, 0)))
+            P.append(limb('q', [(-.55, .15 * sd, .79), (-.52, .235 * sd, .62), (-.42, .27 * sd, .44), (-.55, .27 * sd, .25), (-.60, .27 * sd, .07)], [(.200, .140), (.160, .125), (.095, .085), (.064, .062), (.080, .078)], None, None, seg=24, n_per=6, up=(1, 0, 0)))
+        for q in P: q.data.materials.clear()
+        upd(); o = s.skin = melt(name + '_skin', P, .0165, 6, SK, s.root); lip = lambda x: H.z - .050 + .016 * math.sin((x - H.x) * 13 + .6) * ss(.12, .3, x - H.x)
+        for w in o.data.vertices:
+            if w.co.x > H.x + .10 and w.co.z < lip(w.co.x): w.co.z = lip(w.co.x)
+        sink(o, lambda p: (0 if p.x > H.x + .08 and p.z < lip(p.x) + .015 else .010 * noise.noise(p * 4)))
+        def col(p):
+            n = noise.fractal(p * 2.6, 1, 2, 3); h = p - H
+            if h.x > .09 and p.z < lip(p.x) + .010 and abs(p.y) < .19 and p.z > .85: return C3(CC['mouth']) * (1.0 + .16 * math.sin(p.x * 46))
+            hd = p.x > H.x - .12 and p.z > .80; cz = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.87, .76, .80, .80, .85, .92))); rr = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.03, .12, .19, .26, .25, .19))); u = (p.z - cz) / rr if not hd else (h.z - .005) / .09
+            if p.z < .62 and abs(p.y) > .12 and not hd: u = .25 + .5 * ss(.45, .2, p.z)
+            st = ss(.35, .75, math.sin(p.x * 9.5 + 2.0 * n)) * ss(-.1, .4, u); c = mix(C3(CC['side']), C3(CC['back']), ss(.0, .6, u + .3 * n)); c = mix(c, C3(CC['back2']), st * .75); return mix(c, C3(CC['belly']), ss(-.18, -.48, u + .15 * n)) * (1 + .10 * noise.noise(p * 9))
+        paint(o, col); s.pivots(); s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.body); s.head = empty(name + '_head', tuple(H - s.NK), s.neck); s.hc = s.head
+        for q, sd in KEYS: s._foot(f'{name}_p{q}{sd}', s.leg[q, sd][4])
+        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.48, 0, .84), (-.62, 0, .80), .29); s.bones(rg, dict(f=.115, h=.150), dict(f=.080, h=.085), (.19, .14, .10, .075, .05)); rg.add(s.neck, (.76, 0, .90), (.90, 0, .95), .19).add(s.head, tuple(H + Vector((.02, 0, .02))), tuple(H + Vector((.9, 0, 0))), .22, lambda q: 1.0 * (q[2] > .78), 1.3); rg.build(); rg.bind(o, 5); s._scutes(rg); s._face(SK)
+    def _foot(s, nm, par):
+        """Thick foot that ends in little hoofs."""
+        ps = [sphere('t', (.0, 0, -.015), (.085, .080, .070), None, None, 22)]
+        for a in (-34, 0, 34): d = Vector((math.cos(R(a)), math.sin(R(a)), 0)); ps.append(limb('t', [(0, 0, -.02), tuple(d * .07 + Vector((0, 0, -.030))), tuple(d * .115 + Vector((0, 0, -.044)))], [(.048, .046), (.044, .042), (.038, .034)], None, None, seg=14))
+        for p in ps: p.data.materials.clear()
+        upd(); o = melt(nm + '_m', ps, .011, 4, scales('crocskin'), par); paint(o, lambda p: C3(CC['back']) * (.85 + .3 * noise.noise(p * 14)))
+        for a in (-34, 0, 34): d = Vector((math.cos(R(a)), math.sin(R(a)), 0)); q = limb(f'{nm}_h{a}', [tuple(d * .098 + Vector((0, 0, -.020))), tuple(d * .125 + Vector((0, 0, -.048))), tuple(d * .142 + Vector((0, 0, -.084)))], [(.036, .034), (.044, .042), (.050, .046)], pbr('hoof', CC['hoof'], rough=.28, spec=.55), par, seg=18)
+    def _scutes(s, rg):
+        """Two rows of bony bumps along the back, one row on the tail."""
+        V_, F_, C_ = [], [], []; top = lambda x: float(np.interp(x, (-2.6, -2.3, -1.9, -1.5, -1.18, -.8, -.48, .05, .52, .80, .95), (.89, .845, .845, .875, .930, .985, 1.045, 1.055, 1.085, 1.085, 1.10))); A, B = C3(CC['horn']), C3(CC['back2'])
+        for i in range(27):
+            x = .84 - i * .125; k = 1 if x < -1.2 else 2; h = (.075 if x > -.9 else .085) * (1 - .55 * ss(-1.6, -2.5, x)); w = .058 * (1 - .4 * ss(-1.4, -2.4, x))
+            for y in ((-.085, .085) if k == 2 else (0,)):
+                b = len(V_); n = 14
+                for m, (r, z) in enumerate(((1.15, -.03), (.92, .25), (.50, .72), (.0, 1.0))):
+                    for j in range(n): a = j / n * math.tau; V_.append((x + math.cos(a) * w * 1.25 * r - .35 * h * max(0, z), y + math.sin(a) * w * .72 * r, top(x) - abs(y) * .16 + h * z)); C_.append(mix(B, A, ss(.1, .8, z)))
+                F_ += [(b + m * n + j, b + m * n + (j + 1) % n, b + (m + 1) * n + (j + 1) % n, b + (m + 1) * n + j) for m in range(3) for j in range(n)]
+        o = raw(s.name + '_sc', V_, F_, C_, vmat('hornv', rough=.4, spec=.45, fine=.5, fscale=60), None); rg.bind(o, 5)
+    def _face(s, SK):
+        h = s.head; nm = s.name; s.hd = hd = dict(eyes=[], brows=[]); TM = vmat('tooth4', rough=.22, spec=.55, trans=.10); T_ = C3('#fff6dc'); HM = vmat('hornv')
+        for sd in (1, -1):
+            e = eye(f'{nm}_eye{sd}', h, .078, sd, CC['iris'], '#3f8f5f', '#10261c', turn=40, pup=19, slit=.45, iang=46); e['root'].location = (.120, .112 * sd, .150); hd['eyes'].append(e)
+            b = empty(f'{nm}_brow{sd}', (.135, .108 * sd, .235), h); q = limb(b.name + '_m', [(-.10, .035 * sd, -.030), (-.03, .026 * sd, .028), (.04, .0, .018), (.105, -.040 * sd, -.030)], [(.012, .010), (.032, .036), (.028, .026), (.010, .008)], HM, b, seg=20, n_per=8); paint(q, lambda p: mix(C3(CC['back2']), C3(CC['horn']), ss(-.02, .05, p.z))); hd['brows'].append(b); sphere(f'{nm}_nos{sd}', (.905, .040 * sd, .086), (.020, .013, .012), pbr('nostril', '#140a18', rough=.45), h, 16)
+        j = s.jaw = hd['jaw'] = empty(nm + '_jaw', (.00, 0, -.055), h); P = [limb('q', [(-.10, 0, -.01), (.10, 0, -.040), (.36, 0, -.042), (.62, 0, -.040), (.82, 0, -.036), (.93, 0, -.020)], [(.135, .055), (.172, .058), (.132, .048), (.108, .044), (.098, .042), (.03, .02)], None, None, seg=34, n_per=8)]
+        for q in P: q.data.materials.clear()
+        upd(); o = melt(nm + '_jawm', P, .0125, 5, SK, j)
+        for w in o.data.vertices: w.co.z = min(w.co.z, -.006) if w.co.x > -.02 else w.co.z
+        jw = lambda x: float(np.interp(x, (.0, .10, .36, .62, .82, .93), (.15, .165, .126, .102, .092, .03))); paint(o, lambda p: C3(CC['mouth']) if p.z > -.012 and abs(p.y) < jw(p.x) * .86 and p.x > -.05 else mix(C3(CC['side']), C3(CC['belly']), ss(-.02, -.055, p.z + .012 * noise.noise(p * 12))))
+        s.tongue = hd['tongue'] = empty(nm + '_tgp', (.08, 0, -.004), j); limb(nm + '_tg', [(0, 0, 0), (.22, 0, .014), (.46, 0, .012), (.60, 0, .002)], [(.095, .020), (.085, .022), (.064, .018), (.012, .008)], pbr('tongue4b', '#f28a98', rough=.28, spec=.6), s.tongue, seg=24); sphere(nm + '_thr', (.02, 0, -.045), (.13, .14, .060), pbr('throat', '#2c0610', rough=.6), h, 24)
+        up = lambda x: float(np.interp(x, (.1, .24, .5, .74, .9), (.175, .158, .115, .106, .092)))
+        for par, sg, n, x0, x1, w, zz, Z_ in ((h, -1, 13, .16, .90, up, lambda x: -.046 + .016 * math.sin(x * 13 + .6), .075), (j, 1, 12, .15, .86, jw, lambda x: -.010, .062)):
+            for sd in (1, -1):
+                for i in range(n):
+                    x = x0 + (x1 - x0) * i / (n - 1); l = Z_ * (.62 + .55 * abs(math.sin(i * 1.9 + (sg > 0)))); y = w(x) * sd * (.93 if sg < 0 else .86); z = zz(x); r = l * .21; q = limb(f'{nm}_t{sg}{sd}{i}', [(x, y, z - .010 * sg), (x, y + .004 * sd, z + l * .45 * sg), (x - l * .10, y, z + l * sg)], [(r, r), (r * .8, r * .8), (.0014, .0014)], TM, par, seg=10, n_per=5); paint(q, lambda p: T_)
+from pact import pface
+def Cr(d, f, M=None, s=1.2, L=1.22, run=None, kind='gallop', A=.42, lift=.26, feet=None, up=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=0, wag=0, wsp=.25, hs=1.0, idle=1.0, seed=5, **fc):
+    i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] for q in 'fh'}; bob = i * .008 * math.sin(f * .16)
+    if run is not None:
+        T = gait(kind, run, A, lift, x0, .085); g = run * math.tau
+        if kind in ('gallop', 'bound'): bob += .06 * math.sin(g + 1); p += 8 * math.sin(g - .5); np_ -= 7 * math.sin(g - .5); tz -= 5 * math.sin(g - 1.3)
+        else: bob += .012 * math.sin(2 * g); r += 2.5 * math.sin(g); yaw += 3 * math.sin(g); ty += 14 * math.sin(g)
+    else: T = {k: (x0[k[0]], .085, 0, 0) for k in KEYS}
+    if feet:
+        for k, v in feet.items(): T[k] = v
+    d.body.location = (0, 0, d.HP.z + .715 * (L - 1) + up + bob - .2 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = (1 + .3 * sq, 1 + .3 * sq, 1 - .5 * sq); d.legs(T, p, L)
+    d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.5 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 1.5 * nz(f, .04, seed + 2)), R(hp + i * 1.5 * nz(f, .05, seed + 3)), R(hy + i * 2 * nz(f, .045, seed + 4))); d.tailpose(f, 1, 1, tz, ty, curl, wag, wsp); pface(d.hd, f, seed=seed, bz=(.135, .235), **{**dict(jaw=3), **fc})
+
+def place(at, fwd=(1, 0, 0), up=(0, 0, 1)):
+    """Matrix with x = fwd, z = up."""
+    z = Vector(up).normalized(); x = Vector(fwd); x = (x - z * x.dot(z)).normalized(); y = z.cross(x); return Matrix(((x.x, y.x, z.x, at[0]), (x.y, y.y, z.y, at[1]), (x.z, y.z, z.z, at[2]), (0, 0, 0, 1)))

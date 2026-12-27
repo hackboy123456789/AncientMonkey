@@ -1,6 +1,6 @@
 """Sentences of the fox Short. Row: (sentence, tempo wish, -, -, pause after in s). Engine: voice/say_q.py (own voice G)."""
 S = {
- 'f1_drop': [("This fox ran back fifty million years, and here, even the crocodiles can run.", 1.0, 0, 0, 0.45)],
+ 'f1_drop': [("Crocodiles could run fifty million years ago.", 1.0, 0, 0, 0.30), ("And this fox just found out.", 1.0, 0, 0, 0.45)],
  'f2_claws': [("But he can't run forever, and his claws are bad for climbing.", 1.0, 0, 0, 0.36), ("So they get as sharp as needles.", 1.0, 0, 0, 0.38), ("Now he's up a tree, and the crocodile can only look.", 1.0, 0, 0, 0.55)],
  'f3_small': [("But foxes are heavy, and the branch bends down to those teeth!", 1.0, 0, 0, 0.36), ("So his whole body gets small.", 1.0, 0, 0, 0.38), ("Now he's tiny, and the branch jumps back up.", 1.0, 0, 0, 0.55)],
  'f4_legs': [("But long legs shake on a thin branch.", 1.0, 0, 0, 0.36), ("So his legs get short.", 1.0, 0, 0, 0.38), ("Now his tummy can hug it.", 1.0, 0, 0, 0.55)],

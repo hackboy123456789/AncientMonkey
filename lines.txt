@@ -1,4 +1,4 @@
-f1_drop|This fox ran back fifty million years, and here, even the crocodiles can run.
+f1_drop|Crocodiles could run fifty million years ago. And this fox just found out.
 f2_claws|But he can't run forever, and his claws are bad for climbing. So they get as sharp as needles. Now he's up a tree, and the crocodile can only look.
 f3_small|But foxes are heavy, and the branch bends down to those teeth! So his whole body gets small. Now he's tiny, and the branch jumps back up.
 f4_legs|But long legs shake on a thin branch. So his legs get short. Now his tummy can hug it.

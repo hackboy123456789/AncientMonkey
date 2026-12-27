@@ -1,8 +1,8 @@
-# Could a Fox Become His Own Grandpa? 🦊 — script version 2
+# Could a Fox Become His Own Grandpa? 🦊 — script version 3 (new hook: the owner found the hook of the last Short very bad; this one must be a 9)
 
 Topic chosen by the owner: "The fox and miacis". Second Short with the simple system (STYLE.md rule 15, research/MASTER_PROMPT.md).
 New for the channel: he does not get bigger and scarier, he gets smaller and smarter. And the answer is not a dinosaur, it is an old relative of the fox itself.
-Stand-alone Short, loops. 195 words, 8.8 words a sentence, about 65-68 s, own approved voice. Frame-1 text for the test: CROCODILES CAN RUN?
+Stand-alone Short, loops. 194 words, 8.8 words a sentence, about 65-68 s, own approved voice. Frame-1 text for the test: CROCODILES CAN RUN?
 
 One place: warm old forest, one very big tree. One hero that changes shape (fox), one hunter (Boverisuchus, a crocodile with long legs and hoof-like toes; its name is never said). One small extra: a beetle.
 Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6->f7 the trunk), 0 hard cuts. No body change is behind a link.
@@ -10,7 +10,7 @@ Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6-
 
 | # | Voice | What we see | Label | Camera |
 |---|---|---|---|---|
-| f1_drop | This fox ran back fifty million years, and here, even the crocodiles can run. | Picture 1: the fox runs straight AT us, ears back, tongue out. Right behind him a crocodile GALLOPS on long legs with small hoofs, mouth open. The surprise is seen and said in the first 3 seconds. | (none) | running backwards in front of him |
+| f1_drop | Crocodiles could run fifty million years ago. And this fox just found out. | Picture 1, first frame: huge open crocodile jaws right behind the fox, who runs straight AT us. At 0.4 s SNAP: the jaws shut on the tip of his tail and white hairs fly. On 'run' we clearly see long galloping legs with small hoofs. On 'this fox' he looks back, on 'found out' his face drops: eyes huge, straight into the lens. | (none) | running backwards in front of him, one small hit on the snap |
 | f2_claws | But he can't run forever, and his claws are bad for climbing. So they get as sharp as needles. Now he's up a tree, and the crocodile can only look. | He slaps the trunk with soft paws and slides down like on glass, nose squashed. SO: claws pop out, one, two, three. NOW: up in one go. The crocodile stands with his front feet on the trunk and looks up. | ⚠ BAD CLAWS / bone SHARP CLAWS | push in on the paw, then ride up the trunk with him |
 | f3_small | But foxes are heavy, and the branch bends down to those teeth! So his whole body gets small. Now he's tiny, and the branch jumps back up. | The branch sinks slowly under him. Down in the picture the open mouth waits. Their noses nearly touch. SO: he shrinks in one pop, seen from the side, crocodile head as the ruler. NOW: the branch snaps up and throws the crocodile's chin shut. | ⚠ TOO HEAVY / bone SMALL BODY | side view, sinks with the branch, jumps up with it |
 | f4_legs | But long legs shake on a thin branch. So his legs get short. Now his tummy can hug it. | On the thin branch his four long legs shake in four directions, big scared eyes. SO: legs go short with a bloop. NOW: tummy on the branch, arms round it, happy sigh. | ⚠ LONG LEGS / bone SHORT LEGS | slow half circle, face big |
@@ -27,7 +27,7 @@ Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6-
 4. BUT he tips over when he runs. SO long tail. NOW he runs all day.
 5. BUT he can only go up (made by fix 1). SO bendy back feet. NOW he runs down head first.
 
-Loop: last line "...dogs, bears, and foxes" -> first line "This fox ran back...". He runs at us in both pictures.
+Loop: last line "...dogs, bears, and foxes" -> first line "Crocodiles could run fifty million years ago". He runs at us in both pictures.
 
 ## Facts
 
