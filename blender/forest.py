@@ -11,8 +11,8 @@ from anim import EXTRA
 QUICK = world2.QUICK
 LANE = lambda y: 2.1 + .12 * math.sin(y * .45 + 1)
 TA = Vector((0, 0, 0)); TC = Vector((0, 34.0, 0))
-TOP = 15.0
-rad = lambda z: .56 + .50 * math.exp(-max(0, z) / .38) + .05 * math.exp(-((z - 3.2) / .5) ** 2) - .012 * max(0, z - 3)
+TOP = 25.0
+rad = lambda z: .56 + .50 * math.exp(-max(0, z) / .38) + .05 * math.exp(-((z - 3.2) / .5) ** 2) - .016 * max(0, z - 3)
 def bark(a, z): return .030 * abs(math.sin(a * 9 + 1.6 * noise.noise(Vector((math.cos(a) * 2, math.sin(a) * 2, z * .7))) * 2)) + .035 * noise.noise(Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, z * 1.3))) + .10 * math.exp(-max(0, z) / .3) * math.cos(a * 5 + .8)
 def trunk(a, z, off=0.0):
     """Point on the bark and the direction out of it. a in degrees (0 = right side in the picture, -90 = towards the lens)."""
@@ -52,8 +52,8 @@ def bigtree(name, at, leaf, keyed=True):
     if keyed: br.shape_key_add(name='b'); sk = br.shape_key_add(name='bend'); co = np.empty(len(br.data.vertices) * 3, 'f'); br.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); co[:, 2] -= np.array([Branch.g(x) for x in co[:, 0]]); sk.data.foreach_set('co', co.ravel()); sk.slider_min = -2; sk.slider_max = 3; EXTRA.append((sk, 'value'))
     # crown: big arms and leaf clouds high up
     m = M()
-    for i in range(9):
-        a = R(35 + i * 47); z = 5.6 + .72 * i; L = 3.2 + .8 * math.sin(i * 2.1); d = Vector((math.cos(a), math.sin(a), .35)); p = Vector((0, 0, z)); m.tube([p, p + d * L * .5 + Vector((0, 0, -.1)), p + d * L], [.20, .12, .04], [mix(B1, B2, .5)] * 3, 10)
+    for i in range(14):
+        a = R(35 + i * 47); z = 5.6 + (.72 * i if i < 9 else .72 * 9 + 2.3 * (i - 9)); L = 3.2 + .8 * math.sin(i * 2.1); d = Vector((math.cos(a), math.sin(a), .35)); p = Vector((0, 0, z)); m.tube([p, p + d * L * .5 + Vector((0, 0, -.1)), p + d * L], [.20, .12, .04], [mix(B1, B2, .5)] * 3, 10)
         for t, r in ((.55, .75), (.85, 1.0), (1.1, .8)): clump(m, p + d * L * t + Vector((rng.uniform(-.5, .5), rng.uniform(-.5, .5), .2)), r, 520 * r, .24)
     o = m.obj(name + '_crown', leaf); o.location = at; return br, sk
 
@@ -69,7 +69,7 @@ def beetle(name='mv_bug'):
 def build():
     river.HOLE[:] = []; river.FLAT[0] = True; river.PX[0] = LANE; H = river.make('forest', land=True, near=-26, clear=1.6, plants=.7, trees=False, hills=True, flowers=.7); leaf = vmat('leafv', rough=.55, spec=.25, trans=.12); rng = random.Random(11); hd = lambda o: jungle2.hide(o)
     src = [hd(world2.ginkgo(f'src_g{i}', 3 + i, 6.2 - .5 * i, 1.6 + .1 * i, leaf, 2200 if not QUICK else 500)) for i in range(3)]; pal = [hd(jungle2.palm(f'src_p{i}', 70 + i, 6.2 + i, leaf)) for i in range(2)]; con = [hd(jungle2.conifer(f'src_c{i}', 50 + i, 14 + 3 * i, leaf, .30, 13, 7)) for i in range(2)]; fr = [hd(jungle2.fernbush(f'src_f{i}', 90 + i, leaf)) for i in range(3)]; tf = [hd(jungle2.treefern(f'src_t{i}', 80 + i, 1.0 + .5 * i, leaf)) for i in range(2)]
-    done = [(t.x + dx, t.y + dy, g) for t in (TA, TC) for dx, dy, g in ((0, 0, 3.0), (2.6, -.4, 4.4), (1.8, -4.5, 4.2), (4.6, 1.5, 2.6), (4.8, -1.5, 2.6), (1.5, -7.5, 4.0))]
+    done = [(t.x + dx, t.y + dy, g) for t in (TA, TC) for dx, dy, g in ((0, 0, 3.0), (2.6, -.4, 4.4), (1.8, -4.5, 4.2), (4.6, 1.5, 2.6), (4.8, -1.5, 2.6), (1.5, -7.5, 4.0), (-1.2, -3.6, 4.2), (4.4, -5.0, 3.4))]
     def put(kind, src_, n, bx, s0, s1, gap, ok=lambda x, y: True):
         c = 0
         for _ in range(n * 25):
@@ -77,8 +77,8 @@ def build():
             x, y = rng.uniform(*bx[:2]), rng.uniform(*bx[2:])
             if not ok(x, y) or any((x - a) ** 2 + (y - b) ** 2 < (gap + g) ** 2 * .25 for a, b, g in done): continue
             done.append((x, y, gap)); o = inst(src_[c % len(src_)], f'{kind}{c}_{int(bx[2])}', (x, y, H(x, y) - .03), (rng.uniform(-.04, .04), rng.uniform(-.04, .04), rng.uniform(0, 6.28)), rng.uniform(s0, s1)); o.hide_render = False; o.hide_viewport = False; c += 1
-    k = .5 if QUICK else 1; side = lambda w: (lambda x, y: abs(x - LANE(y)) > w)
-    put('conA', con, int(70 * k), (-13, 17, 3, 50), .55, .9, 2.4, side(4.2)); put('conB', src, int(60 * k), (-10, 14, 3, 52), .8, 1.15, 2.2, side(3.2)); put('conC', con, int(70 * k), (-34, 38, 20, 84), .8, 1.2, 2.6, side(4.5)); put('palA', pal, int(26 * k), (-8, 12, 3, 48), .55, .85, 1.7, side(2.7)); put('conS', src, 7, (-9, -3.2, -9, 3), .8, 1.1, 2.2); put('conT', src, 6, (7.2, 12, -9, 3), .8, 1.1, 2.2)
+    k = .5 if QUICK else 1; side = lambda w: (lambda x, y: abs(x - LANE(y)) > w and not (2.5 < y < 27 and 0 < x - LANE(y) < 5.6))
+    put('conA', con, int(110 * k), (-13, 17, 3, 72), .55, .9, 2.4, side(4.2)); put('conB', src, int(95 * k), (-10, 14, 3, 72), .8, 1.15, 2.2, side(3.2)); put('conC', con, int(110 * k), (-34, 38, 20, 95), .8, 1.2, 2.6, side(4.5)); put('palA', pal, int(26 * k), (-8, 12, 3, 66), .55, .85, 1.7, side(2.7)); put('conS', src, 7, (-9, -3.2, -9, 3), .8, 1.1, 2.2); put('conT', src, 6, (7.2, 12, -9, 3), .8, 1.1, 2.2)
     put('tfA', tf, int(40 * k), (-7, 11, 2, 48), .6, 1.1, 1.0, side(1.9)); put('frA', fr, int(150 * k), (-6, 10, 1.4, 48), .4, .9, .6, side(1.45)); put('frB', fr, int(40 * k), (-7, 9, -9, 1.5), .4, .8, .7, side(3.0)); put('frC', fr, int(80 * k), (-18, 22, 8, 56), .9, 1.6, 1.1, side(3.0))
     for t in (TA, TC):
         for sd in (-1, 1): [world2.grass(H, (t.x + 2.1 + sd * 2.0, t.y - 1 - 3.2 * j), 900, 1.0, 0, int(50 + j * 2 + (sd > 0) + t.y)) for j in range(3)]

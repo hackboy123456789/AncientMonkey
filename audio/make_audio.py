@@ -1,4 +1,4 @@
-"""Hamster Short: comic SFX on the acted frames + short stings + the voice -> audio/mix.wav (48 kHz stereo, -14 LUFS)."""
+"""Fox Short: comic SFX on the acted frames + short stings + the voice -> audio/mix.wav (48 kHz stereo, -14 LUFS)."""
 import os, sys
 import numpy as np
 from scipy import signal
@@ -30,7 +30,7 @@ def s_stretch(d=.7, size=1.0, seed=0):
     crack = norm_(reson(crack, 900 / size ** .4, 5) + .6 * reson(crack, 1900 / size ** .4, 6))
     return norm_(skin * .75 + low * .9 + fur * .16 + crack * .45)
 def s_grunt(d=.45, f0=210, seed=0):
-    """The hamster pushes with a closed throat: 'hhnngh'. Lower when he is bigger."""
+    """He pushes with a closed throat: 'hhnngh'. Lower when he is bigger."""
     r = np.random.default_rng(700 + seed); n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (1 + .22 * np.sin(np.pi * u) - .18 * u) * (1 + .02 * np.sin(TAU * 23 * t) + .012 * lp(r.standard_normal(n), 30, 2) * 20); p = np.cumsum(f) / SR
     src = 2 * (p % 1) - 1 + .25 * r.standard_normal(n) * (1 - (p % 1)); k = (f0 / 210) ** .35
     return norm_((reson(src, 420 * k, 4) + .6 * reson(src, 1050 * k, 7) + .25 * reson(src, 2500 * k, 8)) * np.clip(u / .15, 0, 1) * np.clip((1 - u) / .35, 0, 1))
@@ -126,43 +126,57 @@ def s_leaves(d=.5): n = ns(d); t = np.arange(n) / SR; x = hp(R.standard_normal(n
 def s_sniff(): n = ns(.2); t = np.arange(n) / SR; return norm_(bp(R.standard_normal(n), 700, 2600, 2) * np.sin(np.pi * t / .2) ** 1.6 * (.6 + .4 * np.sin(TAU * 31 * t)))
 def s_wee(d=.8, f0=520): n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (1 + .9 * np.sin(np.pi * u * .8)) * (1 + .03 * np.sin(TAU * 9 * t)); p = TAU * np.cumsum(f) / SR; return norm_(bp(sum(np.sin(k * p) / k ** 1.2 for k in range(1, 7)), 500, 3200, 2) * np.sin(np.pi * u) ** .4)
 def s_trump(d=.55, f0=250): n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (1 + .8 * np.sin(np.pi * u)); p = TAU * np.cumsum(f * (1 + .02 * np.sin(TAU * 33 * t))) / SR; return norm_(bp(np.tanh(3 * sum(np.sin(k * p) / k for k in range(1, 8))), 400, 3600, 2) * np.sin(np.pi * u) ** .5)
-# ---- key frames: the same words as in blender/simple.py
-P_ = F; Q = lambda s, *w: [F(s, x) if isinstance(x, str) else F(s, *x) for x in w]; E_ = lambda s, w, k=0: F(s, w, k, True); AL = lambda n_, d_, *a: globals()[n_](*a) if n_ in globals() else d_
-back, hun, looks, candy = Q('h1_drop', 'back', 'hungry', 'looks', 'candy'); STOP = E_('h1_drop', 'candy') + 2; but, small, fig, whole, big, too1, big2, pop, hunt, mou, full, pla = [S_['h2_grow']] + Q('h2_grow', 'small', 'fight', 'whole', 'big', ('too', 1), ('big', 1), 'ball', 'hunter', 'mouth', 'full', 'plastic'); ple = E_('h2_grow', 'plastic'); land = max(pop + 15, mou - 1); g2 = pop + 12
-b3, needs, lun, good, lv, high, so, legs, grw, lon, sl = [S_['h3_legs']] + Q('h3_legs', 'needs', 'lunches', 'good', 'leaves', 'high', 'so', 'legs', 'grow', 'longer', 'slide'); EA = E_('h3_legs', 'high') + 2; s1 = sl + 16; bland = s1 + 20
-b4, still, l1, l2, l3, eats, tre, tal = [S_['h4_neck']] + Q('h4_neck', 'still', ('longer', 0), ('longer', 1), ('longer', 2), 'eats', 'trees', 'tall'); bites = [eats, eats + 8, tre + 1, tal + 1]
-lng, hold, chu, hea, sma, sto, che, swa, lea, who, tum, che2 = Q('h5_head', 'long', 'hold', 'chubby', ('head', 0), 'small', 'stops', 'chewing', 'swallows', 'leaves', 'whole', 'tummy', ('chewing', 1)); t5 = tum + 4
-b6, lit6, so6, be1, gr0, rst, him, gr1, wei, five, ele, stomp = [S_['h6_belly']] + Q('h6_belly', 'little', 'so', ('tummy', 1), ('grows', 0), 'rest', 'him', ('grows', 1), 'weighs', 'five', 'elephants', 'boom')
-b7, com, bck, mor, bit, get, brk, tth = [S_['h7_back']] + Q('h7_back', 'comes', 'back', 'more', 'bite', 'gets', 'broken', 'tooth'); bite = E_('h7_back', 'bite') + 1; tthe = E_('h7_back', 'tooth')
-b8, ham, now8, bra = [S_['h8_name']] + Q('h8_name', 'hamster', 'now', 'brachiosaurus'); brae = E_('h8_name', 'brachiosaurus'); b9, tra, all9, lit, bal = [S_['h9_ball']] + Q('h9_ball', 'trade', 'all', 'little', 'ball'); push = E_('h9_ball', 'ball') + 3
-# 1 the chase: rolling ball, heavy steps, open jaws
-A(s_roll(STOP / 24, 10, 7), 0, 1.0); A(t_roar(.6, 130), 0, .8); [A(s_thud(2.0), 2 + 11 * k, .75) for k in range(STOP // 11)]; [A(s_step(1.8), 2 + 11 * k, .55) for k in range(STOP // 11)]; A(s_squeak(1500), 3, .35)
-A(s_breath(.3, 700), hun - 10, .6); A(s_chomp(2.0), hun + 1, 1.2); A(s_squeak(1900), hun + 3, .5); A(s_slurp(.4), looks, .7); A(s_whoosh(.3), candy - 6, .6); A(s_chomp(2.2), candy + 2, 1.2); A(s_clunk(), STOP, 1.0); A(s_bonk(520), STOP, .7); A(s_spring(.5, 240), STOP + 2, .35)
-# 2 too small, too big, pop, a mouth full of ball
-A(s_growl(.9), but, .7); [A(s_squeak(1500 + 120 * (q % 2)), but + 6 + 6 * q, .22) for q in range(max(1, (whole - but - 6) // 6))]; jump(660, whole, big - 2, big2, g=.85, foot=0); A(s_creak(.4), too1, .5)
-A(s_pop(), pop, 1.4); A(s_vineboom(1.1), pop, .7); A(s_poof(), pop, .8); A(s_whoosh(.5), pop + 2, .6); jump(470, g2, g=1.2, foot=2.0)
-A(s_clunk(), land, 1.0); A(s_bonk(420), land, .9); A(s_spring(.6, 190), land + 2, .5); [A(s_tink(), land + 8 + 6 * q, .45) for q in range(max(2, (ple - land) // 6))]; A(s_squeak(420), full, .5); A(s_trump(.35, 170), ple + 2, .5)
-[A(s_step(1.5), b3 + 4 + 8 * q, .35 - .05 * q) for q in range(5)]; A(s_bub(.7, 130), b3 + 5, .9); A(s_growl(.7), needs, .45); A(s_bub(.6, 110), lun, .8); A(s_whoosh(.7), good, .55); A(s_leaves(1.0), lv - 2, .6)
-# 3 legs and slide
-A(s_leaves(.6), EA, .5); jump(430, legs, legs + 11, legs + 22, foot=1.6); A(s_wee(.9, 640), sl - 1, .75); A(s_slide(1500, 380, .85), sl - 1, .7); A(s_whoosh(.4), s1, .6); A(s_thud(.8), bland, .8); A(s_squeak(900), bland + 2, .5); A(s_boing(520), bland + 1, .5)
-# 4 neck
-[(A(s_boing(520), x, .35), A(s_thud(1.6), x + 12, .5)) for x in range(b4 + 3, l1 - 10, 14)]; A(s_creak(.4), still, .5); jump(400, l1, l2, l3, foot=0); A(s_swoop(.55, 280, 760, 170), l3 + 5, .6); A(s_wind(1.2), l3 + 2, .4); A(s_leaves(.5), l3, .6)
-for t in bites: A(s_leaves(.25), t - 2, .6); A(s_chomp(1.3), t + 4, .8)
-[A(s_munch(), tal + 12 + 8 * q, .6) for q in range(max(1, (lng - tal - 10) // 8))]
-# 5 head too heavy, small head, no chewing, all goes down whole
-A(s_creak(.6), lng, .7); A(s_creak(.5), hold, .8); A(s_slide(900, 240, .5), chu - 4, .7); A(s_thud(2.0), hea + 2, .9); A(s_boing(150), hea + 3, .6); A(s_inflate(.25, 200), sma - 6, .5); A(s_pop(), sma, 1.1); A(s_boing(520), sma + 1, .7); A(s_ding(1568), sma + 4, .45); A(s_whoosh(.4), sma + 5, .5); [A(s_munch(), t, .7) for t in (che - 12, che - 6)]; A(s_clunk(), che + 1, .6)
-A(s_slurp(.5), swa, 1.0); A(s_leaves(.5), swa + 2, .6); A(s_slurp(.45), lea, .9); A(s_pop(), who + 2, .8); A(s_gulp(1.8), who + 4, 1.1); A(s_slide(900, 200, max(.4, (t5 - who - 4) / 24)), who + 6, .45); A(s_plop() if 's_plop' in globals() else s_pop(), t5, .9); A(s_bub(.9, 120), t5 + 2, .9); A(s_bub(.6, 150), che2, .7)
-# 6 tummy, then all of him, then the step
-A(s_growl(.8), b6 + 2, .5); A(s_bub(.8, 110), lit6 - 6, .8); jump(340, be1, be1 + 13, foot=1.8); A(s_bub(.7, 90), gr0 + 4, .8)
-jump(300, rst, rst + 12, rst + 24, g=1.35, foot=2.6, step=.86); A(s_deep(1.0, 38), rst + 32, .7); A(s_leaves(.8), him, .45);
-st6 = F('h6_belly', 'step') + 2; A(s_vineboom(1.6), st6, .9); A(s_thud(2.8), st6, 1.1); A(s_whoosh(.5), stomp - 8, .5); A(s_vineboom(2.2), stomp, 1.3); A(s_thud(3.6), stomp, 1.5); A(s_deep(1.2, 44), stomp, .9); A(s_leaves(.7), stomp + 3, .5)
-# 7 one more bite
-[A(s_step(1.7), b7 + 7 * q, .5 + .05 * q) for q in range(max(1, (bit - b7) // 7))]; A(s_growl(1.0), bck, .7); A(t_roar(.45, 140), mor, .6); A(s_whoosh(.3), bite - 6, .7)
-A(s_chomp(2.6), bite, 1.3); A(s_gong(170, 1.0), bite, .8); A(s_bonk(330), bite, 1.2); A(s_thud(2.4), bite, 1.0); A(s_spring(.8, 170), bite + 3, .6); A(s_ow(560), bite + 8, .7); A(s_fallwhistle(.5), get, .5); A(s_tink(), tth + 2, 1.2); A(s_ding(2093), tth + 2, .5); A(s_tink(), tth + 9, .6); A(s_squeak(420), tthe + 4, .5)
-# 8 the name: the whole giant and a big hello
-[A(s_step(1.2), now8 + 5 * q, .30) for q in range(4)]; A(t_hit(2.2), bra, 1.0); A(s_foot(2.6), bra + 8, .55); A(s_trump(.9, 170), bra + 6, .9); A(s_leaves(.8), bra + 6, .4)
-# 9 the little ball
-A(s_heart(), tra, .6); A(s_yawn(.8, 260), all9, .4); A(s_tink(), lit + 4, .5); A(s_boing(700), push, .6); A(s_roll(max(.4, (NF - push) / 24), 4, 10), push, 1.0); A(s_squeak(700), push + 3, .4)
+# ---- key frames: the same words as in blender/foxfilm.py
+q_ = lambda s, *w: [F(s, x) if isinstance(x, str) else F(s, *x) for x in w]
+crun1, fif, mil, this1, fox1, just1, fnd, out1 = q_('f1_drop', 'run', 'fifty', 'million', 'this', 'fox', 'just', 'found', 'out'); SNAP = 10; SNAP2 = this1 - 3; b2 = S_['f2_claws']; ever, clw, badw, climb, so2, get2, sharp, need, now2, up2, tree2, croc2, only, look2_ = q_('f2_claws', 'forever', 'claws', 'bad', 'climbing', 'so', 'get', 'sharp', 'needles', 'now', 'up', 'tree', 'crocodile', 'only', 'look')
+b3 = S_['f3_small']; heavy, bran, bends, those, teeth, so3, body, small, now3, tiny, bran2, jumps, back3 = q_('f3_small', 'heavy', 'branch', 'bends', 'those', 'teeth', 'so', 'body', 'small', 'now', 'tiny', ('branch', 1), 'jumps', 'back')
+b4 = S_['f4_legs']; long4, shake, thin, so4, legs4, short, now4, tum, hug = q_('f4_legs', 'long', 'shake', 'thin', 'so', ('legs', 1), 'short', 'now', 'tummy', 'hug')
+b5 = S_['f5_tail']; runs5, tips, so5, extra5, long5, now5, runs6, road = q_('f5_tail', 'runs', 'tips', 'so', 'extra', 'long', 'now', ('runs', 1), 'road'); over5 = F('f5_tail', 'over', 0, True)
+b6 = S_['f6_feet']; lunch, ground, only6, way6, so6, back6, feet6, extra6, bendy, now6, run6, down6, head6, squir = q_('f6_feet', 'lunch', 'ground', 'only', 'way', 'so', 'back', 'feet', 'extra', 'bendy', 'now', 'run', 'down', 'head', 'squirrel')
+b7 = S_['f7_back']; croc7, comes, mouth, open7, little, runs7, around, tree7, and7, big7, bite7, wood = q_('f7_back', 'crocodile', 'comes', 'mouth', 'open', 'little', 'runs', 'around', 'tree', 'and', 'big', 'bite', 'wood'); woode = F('f7_back', 'wood', 0, True)
+b8 = S_['f8_name']; mia, so8, g1, g2, g3, gpa = q_('f8_name', 'miacis', 'so', 'great', ('great', 1), ('great', 2), 'grandpa'); gpae = F('f8_name', 'grandpa', 0, True)
+b9 = S_['f9_end']; much, later, anim9, him9, dogs, bears, foxes = q_('f9_end', 'much', 'later', 'animals', 'him', 'dogs', 'bears', 'foxes')
+EB = b7 - 5; SP = .125
+HIT1 = clw - 2
+BITE = bite7 + 3; LEAP9 = anim9 - 6; LAND9 = LEAP9 + 11
+def s_yelp(f=760, d=.26):
+    """Small fox yelp: up fast, then down."""
+    n = ns(d); t = np.arange(n) / SR; u = t / d; ff = f * (1 + .55 * np.sin(np.pi * u ** .6) - .25 * u); p = TAU * np.cumsum(ff * (1 + .02 * np.sin(TAU * 31 * t))) / SR; r = np.random.default_rng(int(f)); return norm_(bp(sum(np.sin(k * p) / k ** 1.1 for k in range(1, 8)) + .12 * r.standard_normal(n), 500, 4200, 2) * np.sin(np.pi * u ** .6) ** .6)
+def s_jaw(size=2.4):
+    """Big jaws shut: teeth clack, hollow mouth, low push."""
+    n = ns(.45); t = np.arange(n) / SR; r = np.random.default_rng(77); return norm_(.9 * bp(r.standard_normal(n), 1200, 5200, 2) * np.exp(-t / .010) + .8 * sum(a * np.sin(TAU * f * t) * np.exp(-t / q) for f, a, q in ((620, 1, .022), (980, .7, .016), (260, .9, .05))) + 1.1 * np.sin(TAU * np.cumsum(120 * np.exp(-t / .05) + 48) / SR) * np.exp(-t / .11))
+def run_(f0, f1, step, size, g):
+    """Running feet: two beats close together, then a gap (gallop)."""
+    f = f0; k = 0
+    while f < f1: A(s_foot(size) if size > 1 else s_step(size), f, g * (1 if k % 2 == 0 else .7), .15 * (-1) ** k); f += step * (.38 if k % 2 == 0 else .62) * 2; k += 1
+POP1 = lambda f, a, b, g=1.0: (A(s_whoosh(.16), f - 4, .35 * g), put(POPS, s_bloop(a), (f + 1) / 24, .9 * g, 0), put(POPS, s_bloop(b, .16), (f + 3.6) / 24, 1.05 * g, 0), A(s_ding(1568), f + 5, .32 * g))
+# 1 the hook: she runs in roaring, snap at 0.4 s, hair flies, gallop, second snap, the look back
+A(t_roar(.42, 120), 0, 1.0); A(s_yelp(820), 2, .8); A(s_whoosh(.16), SNAP - 5, .7); A(s_jaw(2.6), SNAP, 1.7); A(s_vineboom(1.3), SNAP, .8); A(s_yelp(980, .20), SNAP + 3, .7)
+run_(0, HIT1 - 9, 5.5, 2.4, .62); run_(1, HIT1 - 9, 3.4, .8, .30)
+A(s_whoosh(.16), SNAP2 - 5, .6); A(s_jaw(2.3), SNAP2, 1.4); A(s_yelp(900, .22), SNAP2 + 3, .6); A(s_bonk(520), fnd, .55); A(s_yelp(1080, .42), out1 + 2, .8)
+# 2 trunk, he slides down, needles, up
+A(s_whoosh(.35), HIT1 - 8, .6); A(s_thud(1.6), HIT1, 1.0); A(s_leaves(.4), HIT1 + 1, .45); A(s_scrub(), badw - 2, .7); A(s_slide(900, 260, .7), badw + 4, .7); A(s_squeak(1500), climb, .35)
+A(s_snip(), sharp, .9); [A(s_tink(), sharp + 3 * k, .55) for k in range(4)]; POP1(sharp - 1, 620, 700, .8)
+[A(s_step(.7), now2 + 3 * k, .40) for k in range(max(2, (tree2 - now2) // 3))]; A(s_jaw(2.0), croc2 + 4, .9); A(t_roar(.7, 105), only, .7); A(s_thud(1.8), look2_ + 6, .5)
+# 3 the branch bends, he shrinks, the branch throws him
+A(s_creak(.9), bran, 1.0); A(s_creak(.7), bends + 4, 1.0); A(t_roar(.8, 100), those, .75); A(s_breath(.6, 420), so3, .5)
+POP1(small, 520, 780, 1.25); A(s_boing(700), small + 5, .5); A(s_boing(420), jumps, 1.1); A(s_spring(.8, 230), jumps + 1, .8); A(s_leaves(.7), jumps + 1, .7); A(s_jaw(2.4), jumps + 3, 1.2); A(s_ow(330), jumps + 8, .7); A(s_wee(.6, 700), jumps + 3, .7); A(s_thud(.8), jumps + 22, .7)
+# 4 shaking legs, short legs, hug
+[A(s_tink(), shake + 3 * k, .22) for k in range(max(3, (so4 - shake) // 3))]; A(s_creak(.5), thin, .5); POP1(short, 700, 560, 1.1); A(s_squeak(700), short + 5, .45); A(s_flap(.8), hug - 2, .5); A(s_whistle(.4), hug + 8, .35)
+# 5 tips over, long tail, road
+[A(s_step(.6), runs5 + 3 * k, .34) for k in range(4)]; A(s_swoop(.45, 640, 720, 200), tips, .8); A(s_bonk(440), over5 - 4, .9); A(s_spring(.5, 260), over5 - 2, .4)
+A(s_zip(.45), extra5 - 2, .9); POP1(long5, 600, 820, 1.15); [A(s_step(.6), runs6 + 2.6 * k, .36) for k in range(max(4, int((road + 8 - runs6) / 2.6)))]
+# 6 lunch, stuck, bendy feet, head first
+A(s_chirp() if 's_chirp' in globals() else t_chirp(), lunch, .5); A(s_scrub(), only6 + 8, .6); A(s_squeak(1300), way6 + 2, .4); A(s_creak(.45), back6 + 2, .6); [A(s_celery(), x, .45) for x in (feet6,)]; POP1(bendy, 560, 760, 1.15); A(s_boing(620), bendy + 5, .45)
+A(s_whoosh(.4), now6, .55); [A(s_step(.6), run6 + 3 * k, .38) for k in range(max(4, (b7 - run6) // 3))]; A(s_whoosh(.35), EB - 6, .55)
+# 7 she comes, round the tree, a bite of wood
+run_(croc7, BITE - 6, 6, 2.6, .60); A(t_roar(.9, 98), mouth - 4, 1.0); A(s_yelp(1150, .3), little - 4, .6); [A(s_step(.6), runs7 + 2.4 * k, .36) for k in range(max(4, int((and7 - runs7) / 2.4)))]; A(s_whoosh(.5), around, .6); A(t_roar(.5, 125), big7 - 4, .7)
+A(s_jaw(3.0), BITE, 1.5); A(s_celery(), BITE + 1, 1.0); A(s_bonk(250), BITE, 1.0); A(s_vineboom(1.4), BITE, .8); A(s_spring(.7, 160), BITE + 5, .6); A(s_ow(300), woode + 2, .6)
+# 8 the name, the beard
+A(t_hit(1.8), mia, .9); A(s_ding(2093), mia + 4, .45); [put(POPS, s_bloop(x), (g_ + 1) / 24, .75, 0) for g_, x in ((g1, 420), (g2, 380), (g3, 340))]; A(s_poof(), gpa - 1, .8); A(s_scrub(), gpa + 6, .3); A(s_sniff(), gpae + 2, .7); A(s_breath(.3, 900), gpae + 5, .8); A(s_poof(), gpae + 7, .6)
+# 9 off the nose, run, three faces, big again, the roar that starts the film
+A(s_whoosh(.3), LEAP9, .6); A(s_yelp(1000, .25), LEAP9 + 2, .5); A(s_thud(.9), LAND9, .6); A(s_celery(), LAND9 + 4, .8); run_(LAND9 + 8, NF, 5.5, 2.4, .55); run_(LAND9 + 2, NF, 3.4, .8, .30)
+A(s_flap(.9), dogs, .6); A(s_growl(.35), bears, .6); POP1(foxes, 620, 440, 1.3); A(t_roar(.6, 118), NF - 15, .8)
 T0_ = tn(n_total); air = lp(R.standard_normal((2, n_total)), 700, 1) * (.8 + .2 * np.sin(TAU * .11 * T0_)); SFX += air / np.sqrt((air ** 2).mean()) * dbg(-46)
 
 # ================================================================ MUSIC: hunter bass for the chase, one happy walking tune that climbs one step with each new body part, a stop before the name, a slow music box for the little ball
@@ -177,13 +191,11 @@ def stroll(t0, t1, g=.4, up=0, full=True):
 sec = lambda f: f / 24
 def chase(f0, f1, g=.55):
     for i in range(int((f1 - f0) / 24 / .17)): t = sec(f0) + i * .17; M(pluck(m2f(FT - 12 + (0, 0, 6, 0, 3, 0, 1, 0)[i % 8]), .3, R, .5, .4), t, g); (M(brass(m2f(FT - 12 + (0, 1)[i // 8 % 2]), .16, .6, R, 'tuba'), t, g * .6) if i % 4 == 0 else None)
-chase(0, STOP, .6); chase(but + 4, whole - 2, .35); stroll(sec(g2 + 6), sec(EA - 2), .42, 0); stroll(sec(so), sec(still - 4), .42, 2); stroll(sec(l1), sec(lng), .42, 4); stroll(sec(sma + 4), sec(b6), .42, 5); stroll(sec(be1), sec(b7 - 6), .44, 7); chase(b7 - 4, bite - 4, .6); stroll(sec(bra + 24), sec(b9 - 2), .46, 7)
-for f, dur, m0, m1 in ((pop, .6, 50, 68), (lon, .8, 53, 70), (l3, .9, 53, 74), (sma, .5, 55, 72), (gr1, 1.0, 50, 74), (bra - 6, .9, 53, 77)): M(riser(dur, m0, m1), sec(f) - dur * .9, .45)
-for f in (g2, lon, l3, sma + 3, gr1): [M(glock(m2f(FT + q), .5, R, .9), sec(f) + .06 + .05 * k, .40) for k, q in enumerate((24, 28, 31))]
-for f, c in ((bra, (41, 48, 53, 57, 60)), (bra + 22, (46, 53, 58, 62, 65))): M(pad([m2f(q + 7) for q in c], 1.6, .9, R, .05, .5, 2400), sec(f), 1.0); M(brass(m2f(c[0] + 7), 1.2, .85, R, 'tuba'), sec(f), .6); [M(glock(m2f(q + 31), .6, R, .9), sec(f) + .09 * k, .35) for k, q in enumerate(c)]
-for k, q in enumerate((12, 11, 7, 4, 0, 4)): M(glock(m2f(FT + 12 + q), .8, R, .8), sec(b9) + .30 * k, .55)      # slow music box
-M(pad([m2f(q) for q in (50, 53, 57)], 2.0, .6, R, .3, .6, 1200), sec(b9), .5)
-for f in (land + 6, bland + 4, tthe + 2):                                                                     # two-note jokes
+chase(0, HIT1 - 2, .62); stroll(sec(sharp), sec(tree2 + 10), .42, 0); chase(croc2, b3 + 6, .34); stroll(sec(b3 + 6), sec(bran - 2), .38, 0); chase(bends, small - 6, .42); stroll(sec(small + 4), sec(shake - 4), .42, 2); stroll(sec(short + 2), sec(tips), .42, 4); stroll(sec(long5), sec(only6), .42, 5); stroll(sec(bendy), sec(b7 - 6), .44, 7); chase(b7 - 4, BITE - 6, .62); stroll(sec(mia + 24), sec(gpae), .40, 7); chase(LAND9, NF, .62)
+for f, dur, m0, m1 in ((sharp, .5, 55, 72), (small, .7, 50, 70), (short, .6, 53, 72), (long5, .8, 53, 74), (bendy, .7, 53, 75), (mia - 6, .7, 53, 77), (foxes, .5, 55, 74)): M(riser(dur, m0, m1), sec(f) - dur * .9, .45)
+for f in (sharp + 3, small + 4, short + 3, long5 + 3, bendy + 3): [M(glock(m2f(FT + q), .5, R, .9), sec(f) + .06 + .05 * k, .40) for k, q in enumerate((24, 28, 31))]
+for f, c in ((mia, (41, 48, 53, 57, 60)),): M(pad([m2f(q + 7) for q in c], 1.6, .9, R, .05, .5, 2400), sec(f), 1.0); M(brass(m2f(c[0] + 7), 1.2, .85, R, 'tuba'), sec(f), .6); [M(glock(m2f(q + 31), .6, R, .9), sec(f) + .09 * k, .35) for k, q in enumerate(c)]
+for f in (over5 + 2, woode + 4):                                                                     # two-note jokes
     for k, q in enumerate((7, 0)): t = sec(f) + .16 * k; M(brass(m2f(FT - 12 + q), .13 + .12 * k, .6, R, 'tuba'), t, .5); M(pluck(m2f(FT + 12 + q), .6, R, .5, .5), t, .5)
 
 # ================================================================ MIX
@@ -210,7 +222,7 @@ MUS *= dbg(-17 - 17 - integrated(MUS))   # tune 17 dB under the voice; single st
 SFX *= dbg(-23 - integrated(SFX))
 LA, LB, LM = [float(q) for q in os.environ.get('LOOPG', '0,7,9').split(',')]; t_ = np.arange(n_total) / SR; _e = np.clip((t_ - DUR + .62) / .2, 0, 1); SFX *= dbg(LA * np.clip((.45 - t_) / .2, 0, 1) + (LB - 4 * np.clip((t_ - DUR + .13) / .03, 0, 1)) * _e)[None, :]; MUS *= dbg(LM * _e)[None, :]      # full sound from the first sample, so the loop has no dip
 hush = np.ones(n_total)
-for qa, qb in (((bite - 3) / 24, (bite - .4) / 24), ((bra - 7) / 24, (bra - .4) / 24)): hush *= 1 - np.clip(np.minimum((t_ - qa) / .05, (qb - t_) / .02), 0, 1) * .97      # quiet beat before the bite and before the name
+for qa, qb in (((BITE - 3) / 24, (BITE - .4) / 24), ((mia - 7) / 24, (mia - .4) / 24)): hush *= 1 - np.clip(np.minimum((t_ - qa) / .05, (qb - t_) / .02), 0, 1) * .97      # quiet beat before the bite and before the name
 SFX *= hush[None, :]; MUS *= hush[None, :]
 # effects step back under every spoken word: above 200 Hz the bed stays 7 dB below the voice, the deep boom keeps its punch
 from scipy.ndimage import maximum_filter1d, uniform_filter1d

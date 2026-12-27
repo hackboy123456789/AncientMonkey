@@ -1,4 +1,4 @@
-"""Compose the hamster Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
+"""Compose the fox Short (1080x1920): 3D frames + hook text, one-word captions, yellow badges + audio/mix.wav.
 usage: python3 compose.py --prev prev [--still t1,t2] [--range a,b,name]"""
 import functools, json, os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -124,13 +124,13 @@ if '--notitle' not in sys.argv: ev('hook', 0.0, 2.6)                  # hook tex
 def label(shot, w0, w1, warn, fix, k0=0, k1=0):
     """Warning sign on the problem, bone on the fix. Nothing else is ever written on the picture."""
     if warn: badge(F(shot, w0, k0), '⚠️', warn, 1.25, y=230)
-    if fix: badge(F(shot, w1, k1), '🦴', fix, 1.25, y=600 if fix == 'BIG BODY' else 230, x=.70 if fix == 'BIG BODY' else .5)          # BIG BODY: clear of the hunter's jaw
-label('h2_grow', 'small', 'big', 'TOO SMALL', 'BIG BODY')
-label('h3_legs', 'high', 'longer', 'TOO LOW', 'LONG FRONT LEGS')
-label('h4_neck', 'still', 'longer', 'STILL TOO LOW', 'LONG NECK', 0, 1)
-label('h5_head', 'big', 'small', 'TOO HEAVY', 'SMALL HEAD')
-label('h6_belly', 'little', 'tummy', 'TOO FULL', 'BIG TUMMY', 0, 1)
-badge(F('h8_name', 'brachiosaurus'), '🦕', 'BRACHIOSAURUS', 1.6, y=230)
+    if fix: badge(F(shot, w1, k1), '🦴', fix, 1.25, y=230)
+label('f2_claws', 'bad', 'needles', 'BAD CLAWS', 'SHARP CLAWS')
+label('f3_small', 'heavy', 'small', 'TOO HEAVY', 'SMALL BODY')
+label('f4_legs', 'shake', 'short', 'LONG LEGS', 'SHORT LEGS')
+label('f5_tail', 'tips', 'long', 'TIPS OVER', 'LONG TAIL')
+label('f6_feet', 'way', 'bendy', 'STUCK UP HERE', 'BENDY FEET')
+badge(F('f8_name', 'miacis'), '🦊', 'MIACIS', 1.6, y=230)
 C_ = lambda d, f=0: 0
 POP = {}
 
@@ -191,10 +191,10 @@ def render(g):
         elif e['kind'] == 'tries':
             n = e['n']; q = t - (e['t1'] - .50); stamp = 0 < n < 3 and q >= 0; im = tries_img(n, n if stamp else max(0, n - 1)); k = min(1, age / .12) * (1 + .22 * (max(0, 1 - q / .15) if stamp else 0)) * min(1, (e['t1'] - t) / .10 + .05); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BICUBIC); im = im.rotate(5 * math.sin(age * 45) * max(0, 1 - (q if stamp else age) / .3), Image.BICUBIC, expand=True)
             fr.alpha_composite(im, (int(W / 2 - im.width / 2), int(230 - im.height / 2)))
-        elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the big slurp
-            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 17 / FPS; j = T0 <= t < T0 + .35
+        elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the snap
+            sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 10 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('HAMSTER TO GIANT?', 112, 15, 70),):
+            for txt, sz, st, y in (('CROCODILES CAN RUN?', 112, 15, 70),):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
@@ -223,7 +223,7 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('RANGE', name, g1 - g0); sys.exit(0)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/hamster_short.mp4']
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/fox_short.mp4']
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for g in range(TOTAL):
         p.stdin.write(render(g).tobytes())

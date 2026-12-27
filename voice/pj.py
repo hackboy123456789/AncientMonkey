@@ -1,5 +1,6 @@
 # pj.py <take folder>... : picks the best take per sentence (wrong words, pitch near 150 Hz) and joins them with the pauses of perform.py
 # -> voice/voice.wav + timeline.json. OVER="h1_ball_0=2,..." forces a take. Shots start on whole frames (24 fps).
+import os; os.environ.setdefault('NUMBA_CACHE_DIR', '/tmp/claude-0/s/066324154002/scratchpad/sk/nc1'); os.environ.setdefault('HF_HUB_OFFLINE', '1')
 import sys, os, re, json, subprocess, difflib, numpy as np, soundfile as sf
 sys.path.insert(0, 'voice'); from fitcheck import S, trim; from lines import m as pitch
 from concurrent.futures import ProcessPoolExecutor
