@@ -124,7 +124,7 @@ if '--notitle' not in sys.argv: ev('hook', 0.0, 2.6)                  # hook tex
 def label(shot, w0, w1, warn, fix, k0=0, k1=0):
     """Warning sign on the problem, bone on the fix. Nothing else is ever written on the picture."""
     if warn: badge(F(shot, w0, k0), '⚠️', warn, 1.25, y=230)
-    if fix: badge(F(shot, w1, k1), '🦴', fix, 1.25, y=230, x=.66 if fix == 'BIG BODY' else .5)          # BIG BODY: clear of the hunter's jaw
+    if fix: badge(F(shot, w1, k1), '🦴', fix, 1.25, y=600 if fix == 'BIG BODY' else 230, x=.70 if fix == 'BIG BODY' else .5)          # BIG BODY: clear of the hunter's jaw
 label('h2_grow', 'small', 'big', 'TOO SMALL', 'BIG BODY')
 label('h3_legs', 'high', 'longer', 'TOO LOW', 'LONG FRONT LEGS')
 label('h4_neck', 'still', 'longer', 'STILL TOO LOW', 'LONG NECK', 0, 1)

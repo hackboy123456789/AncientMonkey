@@ -56,3 +56,13 @@ Still pictures: 3.9 % and 4.4 % failed on the way, now 3.2 %.
 Final: 1640 pictures at full 1080x1920, 24 samples, drawn on four machines; every join between parts checked, no jump. 68.33 s, -14.4 LUFS, peak -3.4 dBFS, still 2.9 %, no black, no freeze, decodes clean.
 First build was 126 MB (GitHub limit 100 MB); built again from the same pictures: 85 MB.
 Open doubt: nobody has judged the voice by ear yet.
+
+## Round 8 (Agent 3, final v1: REJECT, visual 8, audio 7, editing 8) -> final v2
+| Found | Fix |
+|---|---|
+| V8 the head shrinks behind leaves, nobody sees it | Head hangs with the face to us, shrinks in one pop in plain sight, then floats up; camera keeps up with him |
+| V9 BIG BODY label touches the jaw | Label lower right, in empty sky |
+| Own find: orange skin showed at the neck when the head got small | Skin there has the colour of the fur |
+| Own find: camera jumped at picture 974; the join check called it ok | Camera glides back earlier; join check is stricter and now catches it |
+| Own find: one build lost its last quarter (disk full), checks stayed quiet | checkall.sh now compares the number of pictures |
+Final v2: 1640 pictures, 68.33 s, -14.4 LUFS, peak -3.4 dBFS, still 2.9 %, loop step 0.1 dB. Open doubt: voice not judged by ear.
