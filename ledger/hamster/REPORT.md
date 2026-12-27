@@ -6,6 +6,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
+- rounds still pending: [10]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -32,6 +33,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 8 | video | 2026-12-26T20:25:18+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
 | 9 | video | 2026-12-27T03:34:18+0000 | REJECT | visual 8, audio 7, editing 8 | Final file v1, full size 1080x1920  |
+| 10 | video | 2026-12-27T04:52:01+0000 | PENDING |  | Final file v2  |
 
 ## Problems discovered / changes requested
 
@@ -114,11 +116,11 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - **[video r9 V8] MAJOR** at 37.85-38.15 (So his head gets SMALL): The head shrink happens behind a leaf link and is never shown  
   why: Rule 15: every body change is seen  
   fix requested: Keep the camera on the head: droops, shrinks in one pop with the bloop, floats up  
-  status: **open**
+  status: **done**, change made: Head shrinks in plain sight at 37.8-38.2 s
 - **[video r9 V9] MINOR** at 10.0-11.0 (BIG BODY): Badge edge touches the hunter's upper jaw  
   why: Rule 12: keep badges off faces  
   fix requested: Move the badge about 80 px right or up  
-  status: **open**
+  status: **done**, change made: Label moved to empty sky, lower right
 
 ## Changes completed
 
@@ -141,3 +143,5 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 - V5 (done): Low camera, jaws above him
 - V6 (done): Leaves only 0.8 s
 - V7 (done): Optional note, left as is: the baby on the slide is the joke
+- V8 (done): Head shrinks in plain sight at 37.8-38.2 s
+- V9 (done): Label moved to empty sky, lower right

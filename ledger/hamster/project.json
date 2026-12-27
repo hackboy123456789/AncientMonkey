@@ -5,7 +5,7 @@
  "created": "2026-12-26T00:29:07+0000",
  "script_file": "/home/user/ham1/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_brachiosaurus_v1.mp4": "/home/user/ham1/upload/hamster_brachiosaurus_v1.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_brachiosaurus_v2.mp4": "/home/user/ham1/upload/hamster_brachiosaurus_v2.mp4"
  },
  "titles": [
   "Could a Hamster Become a Brachiosaurus? 🐹"
@@ -157,6 +157,17 @@
    },
    "summary": "Technically clean and sharp, joins between render parts invisible, loop step 0.4 dB. One blocking issue: the head shrink at 37.9 s happens behind leaves (rule 15: every body change is seen).",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 10,
+   "stage": "video",
+   "opened": "2026-12-27T04:52:01+0000",
+   "note": "Final file v2",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/hamster-render/upload/hamster_brachiosaurus_v2.mp4": "c31042d2e24d20525f67bbb3d77865a0086e904de98b1fd44e270e361c622f52"
+   },
+   "script_sha": "5013596b79a99c91e295f71202890ab5229fcb12e790dc644b90725b6267c1f7"
   }
  ],
  "issues": [
@@ -397,8 +408,8 @@
    "fix": "Keep the camera on the head: droops, shrinks in one pop with the bloop, floats up",
    "stage": "video",
    "round": 9,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Head shrinks in plain sight at 37.8-38.2 s"
   },
   {
    "id": "V9",
@@ -409,8 +420,8 @@
    "fix": "Move the badge about 80 px right or up",
    "stage": "video",
    "round": 9,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "Label moved to empty sky, lower right"
   }
  ]
 }
