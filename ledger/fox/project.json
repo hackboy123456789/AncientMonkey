@@ -1,0 +1,22 @@
+{
+ "slug": "fox",
+ "title": "Could a Fox Become a Miacis? (Short, 3D)",
+ "kind": "series",
+ "created": "2026-12-27T22:32:36+0000",
+ "script_file": "/home/user/fox1/script_review.md",
+ "files": {},
+ "titles": [
+  "Could a Fox Become a Miacis? 🦊"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-27T22:32:36+0000",
+   "note": "version 1",
+   "status": "PENDING",
+   "script_sha": "369285a580f4bf7401555b2a1acad436ca00151fd21a0d4982f1ac6ba9875d1c"
+  }
+ ],
+ "issues": []
+}
