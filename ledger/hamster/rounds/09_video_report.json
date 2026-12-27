@@ -1,0 +1,33 @@
+{
+ "reviewer": "agent3-video",
+ "project": "hamster",
+ "round": 9,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 8,
+  "audio": 7,
+  "editing": 8
+ },
+ "summary": "Technically clean and sharp, joins between render parts invisible, loop step 0.4 dB. One blocking issue: the head shrink at 37.9 s happens behind leaves (rule 15: every body change is seen).",
+ "files_checked": {
+  "hamster_brachiosaurus_v1.mp4": "727b7128ef46627cec5ea3605fa91d249b0acf180e73befede5a658f4ca67ed3"
+ },
+ "issues": [
+  {
+   "id": "V8",
+   "severity": "major",
+   "where": "37.85-38.15 (So his head gets SMALL)",
+   "problem": "The head shrink happens behind a leaf link and is never shown",
+   "why": "Rule 15: every body change is seen",
+   "fix": "Keep the camera on the head: droops, shrinks in one pop with the bloop, floats up"
+  },
+  {
+   "id": "V9",
+   "severity": "minor",
+   "where": "10.0-11.0 (BIG BODY)",
+   "problem": "Badge edge touches the hunter's upper jaw",
+   "why": "Rule 12: keep badges off faces",
+   "fix": "Move the badge about 80 px right or up"
+  }
+ ]
+}

@@ -6,8 +6,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 
 **BLOCKED**
 
-- rounds still pending: [9]
-- video: files changed or added since approval -> needs re-review
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -18,7 +17,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | Engagement | 9/10 |
 | Visual quality | 8/10 |
 | Audio quality | 7/10 |
-| Editing | 9/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -32,7 +31,7 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
 | 6 | script | 2026-12-26T11:38:00+0000 | APPROVE | script 9, humour 8, engagement 9 | S9-S12 used  |
 | 7 | video | 2026-12-26T18:19:46+0000 | REJECT | visual 8, audio 6, editing 8 | Draft 5 (low-res pictures, final motion, sound and texts), after five own review rounds  |
 | 8 | video | 2026-12-26T20:25:18+0000 | APPROVE | visual 8, audio 7, editing 9 | Draft 7: hook text, slower voice, loop, tummy and ball cameras fixed  |
-| 9 | video | 2026-12-27T03:34:18+0000 | PENDING |  | Final file v1, full size 1080x1920  |
+| 9 | video | 2026-12-27T03:34:18+0000 | REJECT | visual 8, audio 7, editing 8 | Final file v1, full size 1080x1920  |
 
 ## Problems discovered / changes requested
 
@@ -112,6 +111,14 @@ Project `hamster` · created 2026-12-26T00:29:07+0000
   why: Gag shot, reads well, just a note  
   fix requested: Optional: let his head turn into frame on slide  
   status: **done**, change made: Optional note, left as is: the baby on the slide is the joke
+- **[video r9 V8] MAJOR** at 37.85-38.15 (So his head gets SMALL): The head shrink happens behind a leaf link and is never shown  
+  why: Rule 15: every body change is seen  
+  fix requested: Keep the camera on the head: droops, shrinks in one pop with the bloop, floats up  
+  status: **open**
+- **[video r9 V9] MINOR** at 10.0-11.0 (BIG BODY): Badge edge touches the hunter's upper jaw  
+  why: Rule 12: keep badges off faces  
+  fix requested: Move the badge about 80 px right or up  
+  status: **open**
 
 ## Changes completed
 
