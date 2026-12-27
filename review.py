@@ -111,7 +111,7 @@ def cmd_submit(slug, stage, note=''):
     print(json.dumps(dict(round=n, stage=stage)))
 
 
-def _valid_report(stage, rep):
+def _valid_report(stage, rep, floor=None):
     errs = []
     if rep.get('verdict') not in ('APPROVE', 'REJECT'):
         errs.append('verdict must be APPROVE or REJECT')
@@ -129,9 +129,9 @@ def _valid_report(stage, rep):
     if rep.get('verdict') == 'APPROVE':
         if any(it.get('severity') == 'critical' for it in rep.get('issues', [])):
             errs.append('cannot APPROVE with a critical issue open')
-        low = [k for k in SCORE_KEYS[stage] if isinstance(sc.get(k), (int, float)) and sc[k] < MIN_SCORE]
+        low = [k for k in SCORE_KEYS[stage] if isinstance(sc.get(k), (int, float)) and sc[k] < (floor or MIN_SCORE)]
         if low:
-            errs.append(f'cannot APPROVE with scores below {MIN_SCORE}: {low}')
+            errs.append(f'cannot APPROVE with scores below {floor or MIN_SCORE}: {low}')
     return errs
 
 
@@ -151,7 +151,7 @@ def cmd_record(slug, round_n, report_path):
         r['error'] = f'unparseable report: {e}'
         save(slug, P)
         sys.exit(r['error'])
-    errs = _valid_report(r['stage'], rep)
+    errs = _valid_report(r['stage'], rep, P.get('min_score'))
     if errs:
         r['status'] = 'FAILED'
         r['error'] = '; '.join(errs)
@@ -214,6 +214,10 @@ def gate(P):
         why.append('script: no APPROVE' + (f' (latest {s["status"]})' if s else ''))
     elif s['script_sha'] != script_hash(P):
         why.append('script: changed since approval -> needs re-review')
+    for nm, r in (('script', s), ('video', latest(P, 'video'))):      # a project can ask for more than the usual lowest score
+        low = [k for k, x in ((r or {}).get('scores') or {}).items() if x < (P.get('min_score') or 0)]
+        if low:
+            why.append(f"{nm}: scores below {P['min_score']}: {low}")
     pend = [r['n'] for r in P['rounds'] if r['status'] == 'PENDING']
     if pend:
         why.append(f'rounds still pending: {pend}')

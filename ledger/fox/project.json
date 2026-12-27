@@ -64,6 +64,14 @@
    },
    "summary": "S5 is fixed. The grandpa line gets its laugh from rhythm with easy words, and the beard growing on each 'great' then popping off gives the payoff a strong visual beat. The number of greats is a joke, 'probably' keeps the line honest. 195 words, ~65-68 s. Ready to voice.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 5,
+   "stage": "script",
+   "opened": "2026-12-27T22:48:09+0000",
+   "note": "new hook line",
+   "status": "PENDING",
+   "script_sha": "c25e1790aafdc5f60fbbe9fbcffb5712c7a763f3667e893609beffba65743c67"
   }
  ],
  "issues": [
@@ -127,5 +135,6 @@
    "status": "verified",
    "resolution": "used"
   }
- ]
+ ],
+ "min_score": 9
 }

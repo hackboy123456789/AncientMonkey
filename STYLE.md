@@ -71,3 +71,12 @@ Agent 2 checks the link table in the script. Agent 3 checks every change in the 
     - 3 comparisons at most, acted with the body, not built. Final name only in the reveal, then one last idea.
     - Labels: warning sign = problem, bone = fix, 1-3 words, one at a time.
     - A grey test film (simple shapes, real camera, real voice) is watched on a phone before any detail is built.
+
+16. **The hook must be a 9 (owner's order, 2026-12-27).** "Last video the hook was very bad the hook on this video needs to be perfect everything need to be a 9."
+    What was wrong in the hamster Short: the same picture for 4 seconds, a smiling hero (no danger felt), a slow set-up sentence, the first event after 4 s.
+    - The surprise is SAID in the first second (first 3 words) and SEEN on frame 0. No set-up sentence before it.
+    - First hit (snap, crash, jump) before 0.6 s, with its sound. A new event at least every 1.2 s until second 5.
+    - The hero's face shows the feeling at once: fear is fear, never a smile. Eyes to the lens at least once before second 3.
+    - The camera changes distance or side at least twice in the first 5 s, inside the same take.
+    - The first 3 s are cut out and judged alone, without sound and with sound, by us and by Agent 3, before the rest is rendered in full quality.
+    - From the fox Short on, every category of both reviewers must be 9 or more (ledger field min_score = 9; the gate checks it).

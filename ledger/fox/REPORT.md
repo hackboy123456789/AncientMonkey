@@ -6,7 +6,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- rounds still pending: [2]
+- script: changed since approval -> needs re-review
+- rounds still pending: [2, 5]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -28,6 +29,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 2 | script | 2026-12-27T22:34:16+0000 | PENDING |  | version 2  |
 | 3 | script | 2026-12-27T22:34:32+0000 | APPROVE | script 9, humour 8, engagement 9 | version 2, shorter  |
 | 4 | script | 2026-12-27T22:35:35+0000 | APPROVE | script 9, humour 9, engagement 9 | version 3: grandpa line only  |
+| 5 | script | 2026-12-27T22:48:09+0000 | PENDING |  | new hook line  |
 
 ## Problems discovered / changes requested
 
