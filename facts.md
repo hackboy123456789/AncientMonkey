@@ -1,12 +1,13 @@
-# Facts in the hamster Short
+# Facts for the fox Short
 
-| Said in the video | Sources | State |
+| Said or shown | Sources | State |
 |---|---|---|
-| Front legs longer than back legs | https://www.nhm.ac.uk/discover/dino-directory/brachiosaurus.html ; https://thanksgivingpoint.org/15-big-time-brachiosaurus-facts/ | ok |
-| It did not chew, it swallowed leaves whole | https://pubmed.ncbi.nlm.nih.gov/21251189/ (Sander 2011) ; https://www.eurekalert.org/news-releases/1085696 ("barely chewed", a fossil gut) | ok |
-| Small head goes with the long neck; the tummy does the work | same two sources | ok |
-| Trees as tall as two houses | height about 13 m: https://thanksgivingpoint.org/15-big-time-brachiosaurus-facts/ ; 12-13 m from the script reviewer | ok for two normal houses (6-7 m each) |
-| As heavy as five elephants | about 30 t at 6 t an elephant. The script reviewer gave 28-47 t or more; the Natural History Museum says 46.9 t; Thanksgiving Point says 58 t | careful low number: some sources give eight or more |
-| Lived with Allosaurus | https://dinosaurpark.org/exhibit-spotlight-brachiosaurus-altithorax/ (Morrison) ; Allosaurus in the Morrison from the script reviewer | ok |
+| 50 million years ago | Miacis parvivorus 50.0-46.2 million years: https://en.wikipedia.org/wiki/Miacis ; Eocene, 55.8-33.9: https://www.britannica.com/animal/Miacis | ok |
+| A crocodile that runs on land (Boverisuchus) lived in the same place (Bridger rocks, Wyoming) | https://en.wikipedia.org/wiki/Boverisuchus (long legs, hoof-like toes, 50.3-41.2 million years, able to gallop) | running is what scientists think, not seen; one good source plus popular pages |
+| Needle-sharp claws, climbed trees | Wikipedia ; https://www.prehistoric-wildlife.com/species/miacis/ (hunted in the trees) ; Britannica "probable ... at least partly arboreal" | ok |
+| As long as a ruler | about 30 cm without the tail: Wikipedia ; https://fossil.fandom.com/wiki/Miacis . A red fox: 62-72 cm, 5-7 kg: https://mammal.org.uk/british-mammals/red-fox | ok |
+| Short legs, long tail | fossil.fandom.com and usual drawings | weak, two popular sources; Britannica adds: back legs longer than front legs. Drawn that way |
+| Back feet turn around like a squirrel's | Britannica ; Wikipedia ("likely highly reversible hind feet") | ok, probably |
+| His family probably became foxes | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | "probably" is said: Miacis itself is a close relative, maybe not the direct ancestor |
 
-The museum pages were read as search excerpts on 27 Dec 2026, after the script was approved.
+Not a dinosaur: the dinosaurs were gone for about 16 million years. The video never says dinosaur.

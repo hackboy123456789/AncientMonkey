@@ -1,0 +1,9 @@
+f1_drop|This fox ran back fifty million years, and here, even the crocodiles can run.
+f2_claws|But he can't run forever, and his claws are bad for climbing. So they get as sharp as needles. Now he's up a tree, and the crocodile can only look.
+f3_small|But foxes are heavy. The branch bends all the way down to those teeth! So his whole body gets small. Now he's as long as a ruler, and the branch jumps back up.
+f4_legs|But long legs on a thin branch shake and shake. So his legs get short. Now his tummy can hug the branch.
+f5_tail|But when he runs, he tips over. So his tail gets extra long and holds him straight. Now he can run up here all day.
+f6_feet|But lunch is on the ground, and he only knows the way up. So his back feet turn all the way around. Now he runs down head first, like a squirrel.
+f7_back|Then the crocodile comes running, with his mouth wide open. The little guy runs around the tree. And the crocodile gets a big bite of wood.
+f8_name|Our fox is now a Miacis!
+f9_end|And much later, his family probably turned into foxes.

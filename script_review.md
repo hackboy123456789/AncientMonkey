@@ -1,38 +1,48 @@
-# Could a Hamster Become a Brachiosaurus? 🐹 — script version 2 (new simple system)
+# Could a Fox Become a Miacis? 🦊 — script version 1
 
-The old script (approved round 4) is not used any more. The owner asked for a study of our own numbers and of a strong channel in our format, and then gave a new production prompt (STYLE.md rule 15, research/MASTER_PROMPT.md). First Short made with it.
-Why the change: our pigeon Short had 38.2 % "swiped away". Our last scripts were choppy (5 words a sentence), had 6-10 comparisons and side stories. This one: one problem -> one body change -> it works, five times, and each fix makes the next problem.
-Stand-alone Short, loops, about 200 words, about 9 words a sentence, 62-68 s, own approved voice. Frame-1 text: to be decided with a picture test; default none (or HAMSTER TO GIANT?).
+Topic chosen by the owner: "The fox and miacis". Second Short with the simple system (STYLE.md rule 15, research/MASTER_PROMPT.md).
+New for the channel: he does not get bigger and scarier, he gets smaller and smarter. And the answer is not a dinosaur, it is an old relative of the fox itself.
+Stand-alone Short, loops. 196 words, 8.9 words a sentence, about 66-69 s, own approved voice. Frame-1 text for the test: CROCODILES CAN RUN?
 
-One place (sunny Jurassic valley), one hero that changes shape, one hunter (Allosaurus). 3 takes, 2 hidden links, 0-1 hard cuts. Labels only: warning sign = problem, bone = fix, 1-3 words.
+One place: warm old forest, one very big tree. One hero that changes shape (fox), one hunter (Boverisuchus, a crocodile with long legs and hoof-like toes; its name is never said). One small extra: a beetle.
+Three takes, 2 hidden links (f3->f4 the leaves of the branch as it snaps up; f6->f7 the trunk), 0 hard cuts. No body change is behind a link.
+3 comparisons: needles, ruler, squirrel. Built props: none. Hard name: Miacis only (say my-AY-sis).
 
-| # | Voice | What we see | Label |
-|---|---|---|---|
-| h1_drop | This hamster rolled back to the dinosaurs, and to a hungry one, he looks like candy. | Frame 1: hamster in his ball, big in the picture, races AT us, open jaws and teeth of the hunter right behind him from the very first frame. The jaws come closer until the ball stops against a stone. | (none) |
-| h2_grow | But he's too small to fight, so his whole body gets big. Too big for the ball! Now the hunter just gets a mouth full of plastic. | The hunter stands over him as the ruler. The hamster fills the ball, cheeks flat on the plastic, pop: the ball opens. The bite lands on the empty ball; the hunter walks off with it stuck on his teeth, embarrassed. | ⚠ TOO SMALL / bone BIGGER |
-| h3_legs | But a big body needs big lunches, and the good leaves are up high. So his front legs grow longer than his back legs. Now his back is a slide. | Tummy rumbles, he looks up a tree, jumps, misses. Front legs push him up in one go. He sits proud, then a baby dinosaur slides down his back and off the tail, landing on its bottom. | ⚠ TOO LOW / bone LONG ARMS |
-| h4_neck | But the top is still too far away. So his neck gets longer, and longer, and longer. Now he eats from trees as tall as two houses. | He stretches, tongue out, a hand short. Neck grows on each "longer", the camera rides up with his face. He munches with full cheeks above the trees. | ⚠ STILL TOO LOW / bone LONG NECK |
-| h5_head | But a neck that long can't hold a big, chubby head. So his head gets small, and he stops chewing. Now he swallows leaves whole, and his tummy does all the chewing. | The fat-cheeked head tips over and pulls the neck down like a wet sock. The head shrinks in one pop and floats up again. A lump of leaves slides down the long neck. | ⚠ TOO HEAVY / bone SMALL HEAD |
-| h6_belly | But that's a big job for a little tummy. So his tummy grows, and the rest of him grows with it. Now he weighs as much as five elephants, and every step goes boom. | The lump lands, the tummy is full and groans. Belly swells, then the whole animal grows past the trees in three steps, camera pulls back. The ground shakes. | ⚠ TOO FULL / bone BIG TUMMY |
-| h7_back | Then the hungry hunter comes back for one more bite. All he gets is a broken tooth. | The hunter, now small next to him, bites the giant leg. Crack. He looks at the tooth on the ground, looks up... and up. Tiptoes away. | (none) |
-| h8_name | Our little hamster is now a Brachiosaurus! | Orbit and pull back: the full giant in the valley, small round hamster ears and whiskers still on him. | BRACHIOSAURUS |
-| h9_ball | And he'd trade it all for his little ball. | His sad face comes down to the ground: he tries to put one toe in the tiny ball. It rolls away, down the hill, toward us. | (none) |
+| # | Voice | What we see | Label | Camera |
+|---|---|---|---|---|
+| f1_drop | This fox ran back fifty million years, and here, even the crocodiles can run. | Picture 1: the fox runs straight AT us, ears back, tongue out. Right behind him a crocodile GALLOPS on long legs with small hoofs, mouth open. The surprise is seen and said in the first 3 seconds. | (none) | running backwards in front of him |
+| f2_claws | But he can't run forever, and his claws are bad for climbing. So they get as sharp as needles. Now he's up a tree, and the crocodile can only look. | He slaps the trunk with soft paws and slides down like on glass, nose squashed. SO: claws pop out, one, two, three. NOW: up in one go. The crocodile stands with his front feet on the trunk and looks up. | ⚠ BAD CLAWS / bone SHARP CLAWS | push in on the paw, then ride up the trunk with him |
+| f3_small | But foxes are heavy. The branch bends all the way down to those teeth! So his whole body gets small. Now he's as long as a ruler, and the branch jumps back up. | The branch sinks slowly under him. Down in the picture the open mouth waits. Their noses nearly touch. SO: he shrinks in one pop, seen from the side, crocodile head as the ruler. NOW: the branch snaps up and throws the crocodile's chin shut. | ⚠ TOO HEAVY / bone SMALL BODY | side view, sinks with the branch, jumps up with it |
+| f4_legs | But long legs on a thin branch shake and shake. So his legs get short. Now his tummy can hug the branch. | On the thin branch his four long legs shake in four directions, big scared eyes. SO: legs go short with a bloop. NOW: tummy on the branch, arms round it, happy sigh. | ⚠ LONG LEGS / bone SHORT LEGS | slow half circle, face big |
+| f5_tail | But when he runs, he tips over. So his tail gets extra long and holds him straight. Now he can run up here all day. | He runs three steps, tips, hangs upside down from the branch, climbs back, tips again. SO: the fluffy tail grows long and thinner, swings like a rope walker's stick. NOW: he runs along the branches, the camera beside him. | ⚠ TIPS OVER / bone LONG TAIL | runs along beside him, one long move |
+| f6_feet | But lunch is on the ground, and he only knows the way up. So his back feet turn all the way around. Now he runs down head first, like a squirrel. | A fat beetle walks on the ground far below. He looks down the trunk, tries backwards, slips, holds on. SO: close on the back feet: they turn right round, he looks at them, surprised. NOW: head first down the trunk, wow. | ⚠ STUCK UP HERE / bone TURNING FEET | tilt down, close on the feet, then down with him |
+| f7_back | Then the crocodile comes running, with his mouth wide open. The little guy runs around the tree. And the crocodile gets a big bite of wood. | He sees teeth. The crocodile gallops in. The hero runs round the trunk like a screw; the crocodile bites: CRUNCH, teeth stuck in the wood, only the eyes move. | (none) | low, half circle round the trunk the other way |
+| f8_name | Our fox is now a Miacis! | The hero sits on the crocodile's stuck nose. Whole new animal, still with the orange fox colours and white tail tip. | MIACIS | pull back to the whole picture |
+| f9_end | And much later, his family probably turned into foxes. | He looks at us, his ears grow a little fox-like, he jumps off and runs at us. | (none) | runs backwards in front of him again = picture 1 |
 
-Loop: the ball rolling toward the lens at the end = the ball racing toward the lens in frame 1.
+## Fix cards
+1. BUT his claws can't climb. SO sharp claws. NOW he is up the tree.
+2. BUT the branch bends under him (made by fix 1). SO small body. NOW the branch goes back up.
+3. BUT long legs shake on the thin branch (made by fix 2: only now he can stand there). SO short legs. NOW he can hug it.
+4. BUT he tips over when he runs. SO long tail. NOW he runs all day.
+5. BUT he can only go up (made by fix 1). SO turning back feet. NOW he runs down head first.
 
-Links between takes: h3 -> h4 the camera rises through the leaves he wants (he is in the same pose below); h6 -> h7 the hunter's body passes the lens as he comes back. Everything else is camera travel.
-The "trades it all for his ball" idea is the only one after the name.
-Comparisons (3): slide, two houses, five elephants.
-Not used: tiny roar, counters, "In X seconds", mouth as scenery, "There's just one thing".
+Loop: last line "his family probably turned into foxes" -> first line "This fox ran back...". He runs at us in both pictures.
 
-## Changed after round 5
-S9: new first line (candy). S10: h5 'his tummy does all the chewing', h6 'every step goes boom'; the h6 problem now follows from it ('a big job for a little tummy'). S11: old title kept. S12: the popped ball jumps into the open mouth of the hunter and gets stuck there; we see it.
+## Questions for the reviewer
+- Title: nobody knows Miacis. "Could a Fox Become a Miacis?" keeps the series; "Could a Fox Beat a Running Crocodile?" is easier to click. Which one?
+- The size gets smaller, not bigger: is the payoff (he wins with a trick) strong enough?
 
-## Facts and sources
-- Brachiosaurus, Late Jurassic, about 154-150 million years ago, North America; Allosaurus lived in the same place and time (Morrison Formation).
-- Front legs longer than back legs; that is why its name means "arm lizard"; could not chew, swallowed plants whole: Natural History Museum London, nhm.ac.uk/discover/dino-directory/brachiosaurus.html ; National Geographic Kids, brachiosaurus page.
-- Long neck was possible because the head was small and only gathered food, did not chew: Sander et al. 2011, "Biology of the sauropod dinosaurs", PMC3045712; also palaeocast.com/sauropod-gigantism.
-- Whole leaves need long digestion in a very big gut: same review (Clauss et al. 2009, Franz et al. 2009 cited there).
-- Weight: estimates run from about 28 t (NatGeo Kids: "more than 28 tons", about four elephants) to 47 t (NHM). Five African elephants at about 6 t = 30 t. If you prefer, "more than four elephants" is the safest line.
-- Height: about 9-13 m; "two houses" = two small one-floor houses (about 6 m each with the roof).
-- Growing part by part, the ball and the feelings are cartoon.
+## Facts
+
+| Said or shown | Sources | State |
+|---|---|---|
+| 50 million years ago | Miacis parvivorus 50.0-46.2 million years: https://en.wikipedia.org/wiki/Miacis ; Eocene, 55.8-33.9: https://www.britannica.com/animal/Miacis | ok |
+| A crocodile that runs on land (Boverisuchus) lived in the same place (Bridger rocks, Wyoming) | https://en.wikipedia.org/wiki/Boverisuchus (long legs, hoof-like toes, 50.3-41.2 million years, able to gallop) | running is what scientists think, not seen; one good source plus popular pages |
+| Needle-sharp claws, climbed trees | Wikipedia ; https://www.prehistoric-wildlife.com/species/miacis/ (hunted in the trees) ; Britannica "probable ... at least partly arboreal" | ok |
+| As long as a ruler | about 30 cm without the tail: Wikipedia ; https://fossil.fandom.com/wiki/Miacis . A red fox: 62-72 cm, 5-7 kg: https://mammal.org.uk/british-mammals/red-fox | ok |
+| Short legs, long tail | fossil.fandom.com and usual drawings | weak, two popular sources; Britannica adds: back legs longer than front legs. Drawn that way |
+| Back feet turn around like a squirrel's | Britannica ; Wikipedia ("likely highly reversible hind feet") | ok, probably |
+| His family probably became foxes | Britannica: miacids "were the ancestors of modern caniforms" (dogs, foxes, bears, weasels) | "probably" is said: Miacis itself is a close relative, maybe not the direct ancestor |
+
+Not a dinosaur: the dinosaurs were gone for about 16 million years. The video never says dinosaur.

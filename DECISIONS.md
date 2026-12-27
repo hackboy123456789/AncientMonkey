@@ -1,14 +1,5 @@
-# Hamster Short, version 2: choices made without asking
-- Animal hamster, becomes Brachiosaurus, one sunny valley, hunter Allosaurus (owner: "Choose ur Owen stuff").
-- Old characters and valley are kept, story and film are new. Reason: they are good and already checked.
-- Two takes, one hidden link (leaves), no hard cut.
-- Candy and tummy jokes from the script reviewer were taken; title stays "Could a Hamster Become a Brachiosaurus?".
-- Hook text HAMSTER TO GIANT? from picture 1 to 2.6 s (Agent 3, round 7). A version without it can be made with `--notitle` for a test.
-- Leaves-only link cut from 1.6 s to 0.8 s (Agent 3, round 8, likely swipe point).
-- Final render in full size 1080x1920, 24 samples.
-- One extra animal: a baby dinosaur that slides down his back and gives his size.
-- Elephants are spoken, not built; the ground shakes instead.
-- Labels: warning sign on the problem, bone on the fix, then the name. Nothing else.
-- Light: one noon light for the whole film.
-- shots.csv was not written: the shot table in script_review.md was used for the build.
-- Test version without the hook text is built (out/hamster_v2_notitle.mp4, same film, same checks). It is not reviewed and not booked.
+# Fox Short: choices made without asking
+- Topic from the owner: "The fox and miacis". Read as: the fox becomes a Miacis.
+- Hunter: Boverisuchus, the running crocodile from the same rocks. Reason: a crocodile that runs is the strongest first picture.
+- Not a dinosaur. The video never says dinosaur.
+- Place: one warm forest with one big tree.
