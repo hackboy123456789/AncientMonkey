@@ -10,3 +10,5 @@
 - Elephants are spoken, not built; the ground shakes instead.
 - Labels: warning sign on the problem, bone on the fix, then the name. Nothing else.
 - Light: one noon light for the whole film.
+- shots.csv was not written: the shot table in script_review.md was used for the build.
+- Test version without the hook text is built (out/hamster_v2_notitle.mp4, same film, same checks). It is not reviewed and not booked.
