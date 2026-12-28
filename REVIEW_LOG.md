@@ -24,3 +24,11 @@
 
 ## Round 3 (own look after those fixes)
 - Same checks pass again, whole file decodes. Fox whole in the tail scene, face bigger at "Miacis" and "grandpa". No new fault found; draft goes to Agent 3.
+
+## Agent 3 on draft 1 (ledger round 7): REJECT, visual 8, audio 7, editing 8
+- V1 shrink not clear -> camera locked during the shrink, crocodile teeth beside him as ruler, branch springs up.
+- V2 last chase too far -> crocodile charges straight at a low camera until it fills the picture, fox's face at the trunk.
+- V3 lunch -> starts on his face looking down, then a big beetle in front with him high on the tree.
+- V4 end louder than start -> last half second goes down 2.8 dB.
+- V5 hero small on the branch -> close-ups on his face at "only look", "too heavy", "tips over", "like a road".
+- Audio stays capped at 7 until a person has listened to the voice: ask the owner.

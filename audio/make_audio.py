@@ -239,6 +239,7 @@ mix = st(Vx) + MUS + SFX
 mix *= dbg(-14 - integrated(mix))
 mix = np.tanh(mix / 0.95) * 0.95
 mix = mix[:, :ns(DUR)]
+e_ = ns(.5); mix[:, -e_:] *= np.linspace(1, dbg(-2.8), e_)                             # the end meets the start: same level at the loop
 TAG = ''
 write_wav(os.path.join(HERE, f'mix{TAG}.wav'), mix, 24)
 write_wav(os.path.join(HERE, f'music{TAG}.wav'), MUS[:, :ns(DUR)], 16)
