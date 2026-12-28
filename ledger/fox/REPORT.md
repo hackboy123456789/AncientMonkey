@@ -7,7 +7,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 **BLOCKED**
 
 - video: scores below 9: ['visual', 'audio', 'editing']
-- rounds still pending: [2]
+- rounds still pending: [2, 8]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -32,6 +32,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 5 | script | 2026-12-27T22:48:09+0000 | REJECT | script 8, humour 9, engagement 9 | new hook line  |
 | 6 | script | 2026-12-27T22:50:46+0000 | APPROVE | script 9, humour 9, engagement 9 | S6 fixed: Some crocodiles  |
 | 7 | video | 2026-12-28T05:36:57+0000 | REJECT | visual 8, audio 7, editing 8 | Draft 1 of the whole Short, real look, small pictures  |
+| 8 | video | 2026-12-28T07:44:57+0000 | PENDING |  | draft 2  |
 
 ## Problems discovered / changes requested
 
@@ -62,23 +63,23 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - **[video r7 V1] MAJOR** at 19.4-20.4 ('his whole body gets SMALL'): There's a pop with a sparkle, and the fox is then much smaller in frame, but the camera, branch and crocodile jaws don't give a size reference. On a phone it reads like the camera pulled back, not like the fox shrank.  
   why: This is one of the five fixes, and it's the cause of the next beat (the branch springing up).  
   fix requested: Hold the camera exactly still for the shrink and keep a fixed reference in frame: the crocodile's teeth just under the branch, or a leaf beside him that he was the size of. Show 2-3 frames of his body getting smaller while the branch springs up visibly (the payoff in the script). Optionally, a brief before/after outline.  
-  status: **open**
+  status: **done**, change made: locked camera for the shrink, crocodile teeth beside him as ruler, branch springs up
 - **[video r7 V2] MAJOR** at 48.5-54.5 (the crocodile comes back): The crocodile is small and far; the fox is behind the trunk. The danger is mostly in the voice.  
   why: This is the climax set-up, and it's the one place a returning viewer expects the jaws big again, like the hook.  
   fix requested: Low camera near the tree base, the crocodile charging from about mid frame to filling the frame within about 2 s, jaws wide; the fox's face peeking round the trunk in the foreground. Then the bite into the bark from close.  
-  status: **open**
+  status: **done**, change made: low camera, crocodile charges into the lens, fox face at the trunk, bite from close
 - **[video r7 V3] MINOR** at 39.0-41.5: We see the back of the head on the trunk; the beetle 'lunch' is tiny.  
   why: Rule 12 (face readable) and rule 15 (the problem should be seen).  
   fix requested: Start on his face looking down at a big beetle in the foreground ground, then tilt to him stuck up the trunk.  
-  status: **open**
+  status: **done**, change made: face looks down, then big beetle in front with him high on the trunk
 - **[video r7 V4] MINOR** at loop seam: The end is 2.9 dB louder than the start.  
   why: A small bump on replay.  
   fix requested: Bring the last 0.4 s down about 2.5 dB, or match the levels.  
-  status: **open**
+  status: **done**, change made: end level now 0.4 dB from the start
 - **[video r7 V5] MINOR** at 12-39 s (branch section): For about 27 s the hero is mostly mid-wide at about 15-25% of the frame height, with few faces in close.  
   why: This is the main reason visual sits at 8 rather than 9: facial reactions on 'too heavy', 'tips over' and 'like a road' are small.  
   fix requested: Add one punch-in to his face per beat: the scared eyes at 'too heavy' (16 s), the upside-down face at 'tips over' (32 s), and the proud grin at 'like it's a road' (37 s).  
-  status: **open**
+  status: **done**, change made: close faces at look, too heavy, tips over, road
 
 ## Changes completed
 
@@ -88,3 +89,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - S4 (verified): used in version 2
 - S5 (verified): used
 - S6 (verified): Added Some
+- V1 (done): locked camera for the shrink, crocodile teeth beside him as ruler, branch springs up
+- V2 (done): low camera, crocodile charges into the lens, fox face at the trunk, bite from close
+- V3 (done): face looks down, then big beetle in front with him high on the trunk
+- V4 (done): end level now 0.4 dB from the start
+- V5 (done): close faces at look, too heavy, tips over, road

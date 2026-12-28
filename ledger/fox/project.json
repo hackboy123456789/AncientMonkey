@@ -5,7 +5,7 @@
  "created": "2026-12-27T22:32:36+0000",
  "script_file": "/home/user/fox1/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/f6f60d1fb1befdf7686c61fe8a6e2e01bf0bb48b/upload/fox_miacis_draft1.mp4": "/home/user/fox1/upload/fox_miacis_draft1.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/a21712e5a4c1fe7205e83862b487b6542d026ab9/upload/fox_miacis_draft2.mp4": "/home/user/fox1/upload/fox_miacis_draft2.mp4"
  },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
@@ -117,6 +117,17 @@
    },
    "summary": "The hash matches. The file is 1080x1920 at 24 fps with 1606 frames (66.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.5 LUFS, peak -3.0 dBFS, LRA 2.2. Silences are 0.56 s at 8.55 and 0.53 s at 41.15, both on story beats. The hook is the 9/10 one from test 4 and plays as approved. The structure is clean: one forest, a moving camera, one bark link, and five fixes with warning-sign then bone labels. The loop is visually perfect: the last frame is the fox running at us with the jaws behind, which is frame 0 without the title. Two beats don't read at phone size: the shrink and the final chase. And from 12 to 39 s the hero is small for too long.",
    "reviewer": "agent3-video"
+  },
+  {
+   "n": 8,
+   "stage": "video",
+   "opened": "2026-12-28T07:44:57+0000",
+   "note": "draft 2",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/a21712e5a4c1fe7205e83862b487b6542d026ab9/upload/fox_miacis_draft2.mp4": "9e698484cfbe8cbdd8ded77c1b8a4dcd5f3c761e65c2226941d8b5c269816e04"
+   },
+   "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18"
   }
  ],
  "issues": [
@@ -202,8 +213,8 @@
    "fix": "Hold the camera exactly still for the shrink and keep a fixed reference in frame: the crocodile's teeth just under the branch, or a leaf beside him that he was the size of. Show 2-3 frames of his body getting smaller while the branch springs up visibly (the payoff in the script). Optionally, a brief before/after outline.",
    "stage": "video",
    "round": 7,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "locked camera for the shrink, crocodile teeth beside him as ruler, branch springs up"
   },
   {
    "id": "V2",
@@ -215,8 +226,8 @@
    "fix": "Low camera near the tree base, the crocodile charging from about mid frame to filling the frame within about 2 s, jaws wide; the fox's face peeking round the trunk in the foreground. Then the bite into the bark from close.",
    "stage": "video",
    "round": 7,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "low camera, crocodile charges into the lens, fox face at the trunk, bite from close"
   },
   {
    "id": "V3",
@@ -228,8 +239,8 @@
    "fix": "Start on his face looking down at a big beetle in the foreground ground, then tilt to him stuck up the trunk.",
    "stage": "video",
    "round": 7,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "face looks down, then big beetle in front with him high on the trunk"
   },
   {
    "id": "V4",
@@ -241,8 +252,8 @@
    "fix": "Bring the last 0.4 s down about 2.5 dB, or match the levels.",
    "stage": "video",
    "round": 7,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "end level now 0.4 dB from the start"
   },
   {
    "id": "V5",
@@ -254,8 +265,8 @@
    "fix": "Add one punch-in to his face per beat: the scared eyes at 'too heavy' (16 s), the upside-down face at 'tips over' (32 s), and the proud grin at 'like it's a road' (37 s).",
    "stage": "video",
    "round": 7,
-   "status": "open",
-   "resolution": ""
+   "status": "done",
+   "resolution": "close faces at look, too heavy, tips over, road"
   }
  ],
  "min_score": 9
