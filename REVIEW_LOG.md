@@ -40,3 +40,12 @@
 ## Round 5 (own review of draft 2, second build)
 - Still 2.5 % PASS, 1606 frames, -14.5 LUFS, peak -3.0, no black, no freeze. Loop level: start -12.1, end -11.7 dB (last / first 0.25 s).
 - All five points of Agent 3 seen fixed in the picture sheets. Nobody has judged the voice by ear yet.
+
+## Agent 3 on draft 2 (ledger round 8): visual 9, editing 9, audio 7 (round counts as FAILED: every score must be 9)
+- Optional V6 upside-down face closer, V7 closer after the branch springs: both done before the full render.
+- Audio waits for a person to listen to the voice.
+
+## Final 1 (full size, 1606 pictures, four machines)
+- Every clip has the right number of pictures, all 16 borders smooth, also end -> start.
+- 1080x1920, 66.92 s, no black, no freeze, -14.5 LUFS, peak -3.0 dBFS, still 3.0 % = PASS, whole file decodes.
+- Looked through in picture sheets (every 16th picture, hook every 6th). Not judged by ear by anyone yet.
