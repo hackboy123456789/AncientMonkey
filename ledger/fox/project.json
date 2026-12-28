@@ -32,8 +32,10 @@
    "stage": "script",
    "opened": "2026-12-27T22:34:16+0000",
    "note": "version 2",
-   "status": "PENDING",
-   "script_sha": "730d2dacc029503a7cd8d15553a9783259dab5393b6dea8ef17844e0bba4fa74"
+   "status": "FAILED",
+   "script_sha": "730d2dacc029503a7cd8d15553a9783259dab5393b6dea8ef17844e0bba4fa74",
+   "error": "never answered: replaced 16 seconds later by round 3 (shorter text), which was reviewed",
+   "closed": "2026-12-28T16:30:46+0000"
   },
   {
    "n": 3,
