@@ -5,7 +5,7 @@
 - Hook test 1, Agent 3: 6/10 (second 1-3.2 too wide, bite not readable, sound dip at 3.2 s). Fixed: close low chase, two bites at the tail with a jump, face at 2.8 s, dip filled.
 - Hook test 2, Agent 3: 7.5/10 (fox still too small, bites not clear, title small). Fixed: camera in, bites stay shut longer, title on two lines.
 - Hook test 3, Agent 3: 8.5/10 (nose touches the edge, tail not seen in the teeth). Fixed: camera moved, teeth close on the tail tip, bigger fur puff, scared look back at 2 s.
-- Hook test 4: sent to Agent 3, answer open.
+- Hook test 4, Agent 3: 9/10 with title. Hook accepted (draft look; sounds not judged by ear).
 
 ## Round 1 (own look at the whole draft in real colours, 803 pictures)
 - Checks: length ok 1606, no black, no freeze, -14.5 LUFS, peak -3.0 dBFS. Still 4.4 % = FAIL (limit 3.5).
@@ -16,3 +16,11 @@
 - Bark link nearly still -> camera slides faster along the bark.
 - "Turned into dogs": words over the fox -> camera looks lower, fox above the words.
 - All fixed in the film code, changed pictures being made again; result to be checked in round 2.
+
+## Round 2 (own look at the second draft)
+- Checks: length ok 1606, no black, no freeze, -14.5 LUFS, peak -3.0 dBFS, still 3.2 % = PASS. All six round 1 fixes seen working.
+- Face cut at the left edge while the tail grows -> camera moved, whole fox seen.
+- Name reveal and beard joke too far away -> camera about 25 % closer.
+
+## Round 3 (own look after those fixes)
+- Same checks pass again, whole file decodes. Fox whole in the tail scene, face bigger at "Miacis" and "grandpa". No new fault found; draft goes to Agent 3.
