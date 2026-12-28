@@ -1,0 +1,47 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox",
+ "round": 8,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "The hash matches (9e698484…6e04). The file is 1080x1920 at 24 fps with 1606 frames (66.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.5 LUFS, peak -3.0 dBFS, LRA 2.2. The silences (0.56 s at 8.55 and 0.53 s at 41.15) are story beats. Loop: first and last 0.25 s are both -15.3 dB, and the 0.4 s windows are 1.4 dB apart, which is fine. Both major issues from round 7 now read at phone size, and the face close-ups lift the branch section. I found nothing that got worse.",
+ "files_checked": {
+  "fox_miacis_draft2.mp4": "9e698484cfbe8cbdd8ded77c1b8a4dcd5f3c761e65c2226941d8b5c269816e04"
+ },
+ "verified_fixed": [
+  "V1 FIXED: 19.2-21.5 s. The framing is identical before and after the pop, and the crocodile's teeth stay in the same place at the right edge as a ruler. The fox visibly goes from big to about a third of his size and the branch lifts, so it reads as 'he shrank', not a zoom.",
+  "V2 FIXED: 48-54.5 s. Low camera at the tree base; the crocodile grows from a mid-distance figure to about 60% of the frame height with its jaws wide by 53.5. Him going behind the trunk at 52-54 is fine; it matches the line, and the bite lands close.",
+  "V3 FIXED (short): 38.2-39.0 shows his face on the branch, then a big purple beetle in the foreground at 39.4-40.0 with him small and high on the trunk. The problem is shown now.",
+  "V4 FIXED: the loop is level.",
+  "V5 MOSTLY FIXED: close-ups at 14-16 s ('only look', 'too heavy') and 37-38 ('like a road') read well. At 'tips over' (about 32-32.5) I still see a mid shot of him hanging under the branch rather than a face close-up; a minor gap."
+ ],
+ "issues": [
+  {
+   "id": "V6",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "32.0-32.8 ('tips over')",
+   "problem": "The upside-down face isn't a close-up; it's mid distance with the stars.",
+   "why": "It's the funniest pose in the branch section.",
+   "fix": "Optional: a 0.6-0.8 s punch-in on the upside-down face."
+  },
+  {
+   "id": "V7",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "20.5-24.0",
+   "problem": "After the shrink the fox is tiny (by design) in a wide shot for about 3 s.",
+   "why": "It's the smallest-hero stretch, but the point of the beat is that he's tiny and the branch springs up, so I accept it.",
+   "fix": "Optional: follow him with the camera a little closer once the branch has sprung (from about 22.8)."
+  }
+ ],
+ "swipe_point": "None strong. The softest is about 20.5-23, the tiny-fox wide shot, which is intentional.",
+ "below_9": {
+  "audio 7": "Only the missing human sign-off on the voice. Everything measurable is on target: -14.5 LUFS, -3.0 dBFS peak, no dips, a level loop. With the owner's OK after listening on a phone, audio is 9."
+ },
+ "not_verified": "The voice, SFX timing and music gap by ear (no stems); final render picture quality."
+}

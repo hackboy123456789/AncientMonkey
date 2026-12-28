@@ -6,9 +6,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- video: scores below 9: ['visual', 'audio', 'editing']
-- rounds still pending: [2, 8]
-- video: no APPROVE (latest REJECT)
+- rounds still pending: [2]
+- video: no APPROVE (latest FAILED)
 
 ## Scores (latest completed round)
 
@@ -17,9 +16,9 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 8/10 |
-| Audio quality | 7/10 |
-| Editing | 8/10 |
+| Visual quality | n/a |
+| Audio quality | n/a |
+| Editing | n/a |
 
 ## Rounds
 
@@ -32,7 +31,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 5 | script | 2026-12-27T22:48:09+0000 | REJECT | script 8, humour 9, engagement 9 | new hook line  |
 | 6 | script | 2026-12-27T22:50:46+0000 | APPROVE | script 9, humour 9, engagement 9 | S6 fixed: Some crocodiles  |
 | 7 | video | 2026-12-28T05:36:57+0000 | REJECT | visual 8, audio 7, editing 8 | Draft 1 of the whole Short, real look, small pictures  |
-| 8 | video | 2026-12-28T07:44:57+0000 | PENDING |  | draft 2  |
+| 8 | video | 2026-12-28T07:44:57+0000 | FAILED |  | draft 2 cannot APPROVE with scores below 9: ['audio'] |
 
 ## Problems discovered / changes requested
 
