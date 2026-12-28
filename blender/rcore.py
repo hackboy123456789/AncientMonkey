@@ -46,7 +46,7 @@ def reset(res=1.0, samples=16):
     vs.exposure = 0.0
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGB'
-    sc.render.image_settings.compression = 30
+    sc.render.image_settings.compression = 90
     sc.frame_start = 0
     return sc
 
