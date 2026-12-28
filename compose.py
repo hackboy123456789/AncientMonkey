@@ -161,8 +161,28 @@ def cap_img(word):
 TOTAL = round(TL['duration'] * FPS)
 
 
+PARTS = sys.argv[sys.argv.index('--parts') + 1] if '--parts' in sys.argv else None    # folder of full-size clips: read straight from the videos (saves 3 GB of disk)
+_pipe = {'g': None, 'p': None}
+
+
+def from_parts(g):
+    """Picture g out of the clips listed in parts.txt; runs forward, one ffmpeg per clip."""
+    for l in open(os.path.join(ROOT, 'parts.txt')).read().split():
+        c, a, b = l.split(',')[:3]; a, b = int(a), int(b)
+        if a <= g < b: break
+    else: raise SystemExit(f'no part holds picture {g}')
+    if _pipe['g'] != g or _pipe['c'] != c:
+        if _pipe['p']: _pipe['p'].stdout.close(); _pipe['p'].wait()
+        _pipe['p'] = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, PARTS, c + '.mp4'), '-vf', f'select=gte(n\\,{g - a})', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    d = _pipe['p'].stdout.read(W * H * 3)
+    if len(d) != W * H * 3: raise SystemExit(f'picture {g} missing in {c}')
+    _pipe.update(g=g + 1, c=c)
+    return Image.frombytes('RGB', (W, H), d)
+
+
 def src(g):
     """One long row of pictures v_0000 ... ; the preview has every 2nd one."""
+    if PARTS: return from_parts(g)
     p = os.path.join(ROOT, PREV or FRAMES, f'v_{g // STEP * STEP if PREV else g:04d}.png')
     if not os.path.exists(p) and '--still' in sys.argv: return Image.new('RGB', (W, H), (120, 170, 190))
     return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
