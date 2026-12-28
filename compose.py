@@ -194,7 +194,7 @@ def render(g):
         elif e['kind'] == 'hook':                     # readable on frame 0; jumps on the snap
             sc = 1.0 + .10 * max(0, 1 - age / .25); T0 = 10 / FPS; j = T0 <= t < T0 + .35
             dy = int(-30 * math.sin((t - T0) * 55) * (1 - (t - T0) / .35)) if j else 0; dy -= int(700 * max(0, (t - e['t1'] + .14) / .14) ** 2)
-            for txt, sz, st, y in (('CROCODILES CAN RUN?', 112, 15, 70),):
+            for txt, sz, st, y in (('CROCODILES', 168, 20, 60), ('CAN RUN?', 168, 20, 225)):
                 im = outlined(txt, sz, YEL, stroke=st); s = sc * min(1, (W - 90) / im.width); im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC); yy = y + dy
                 if yy > -im.height: fr.alpha_composite(im, ((W - im.width) // 2, max(0, yy)) if yy >= 0 else ((W - im.width) // 2, 0), (0, 0 if yy >= 0 else -yy))
     c = cap_at(t)
