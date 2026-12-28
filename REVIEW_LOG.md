@@ -32,3 +32,11 @@
 - V4 end louder than start -> last half second goes down 2.8 dB.
 - V5 hero small on the branch -> close-ups on his face at "only look", "too heavy", "tips over", "like a road".
 - Audio stays capped at 7 until a person has listened to the voice: ask the owner.
+
+## Round 4 (own review of draft 2, first build)
+- FAIL: still 6.2 % (limit 3.5), upside-down face cut by the picture edge, crocodile left the picture on the right.
+- Fixed: livelier cameras at look / small / lunch / stuck / chase, ground shake from the crocodile's steps, face centred.
+
+## Round 5 (own review of draft 2, second build)
+- Still 2.5 % PASS, 1606 frames, -14.5 LUFS, peak -3.0, no black, no freeze. Loop level: start -12.1, end -11.7 dB (last / first 0.25 s).
+- All five points of Agent 3 seen fixed in the picture sheets. Nobody has judged the voice by ear yet.
