@@ -6,7 +6,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- rounds still pending: [2]
+- rounds still pending: [2, 7]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -30,6 +30,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 4 | script | 2026-12-27T22:35:35+0000 | APPROVE | script 9, humour 9, engagement 9 | version 3: grandpa line only  |
 | 5 | script | 2026-12-27T22:48:09+0000 | REJECT | script 8, humour 9, engagement 9 | new hook line  |
 | 6 | script | 2026-12-27T22:50:46+0000 | APPROVE | script 9, humour 9, engagement 9 | S6 fixed: Some crocodiles  |
+| 7 | video | 2026-12-28T05:36:57+0000 | PENDING |  | Draft 1 of the whole Short, real look, small pictures  |
 
 ## Problems discovered / changes requested
 

@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-27T22:32:36+0000",
  "script_file": "/home/user/fox1/script_review.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/f6f60d1fb1befdf7686c61fe8a6e2e01bf0bb48b/upload/fox_miacis_draft1.mp4": "/home/user/fox1/upload/fox_miacis_draft1.mp4"
+ },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
  ],
@@ -96,6 +98,17 @@
    },
    "summary": "S6 is fixed. The surprise word run lands at about 1 s; with the frame-0 jaws, the tail snap and the face-drop the hook is the strongest in the series. f1 flows into f2, the loop closes on a matching frame. Honest 9s, not raised for the gate. Ready to voice.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 7,
+   "stage": "video",
+   "opened": "2026-12-28T05:36:57+0000",
+   "note": "Draft 1 of the whole Short, real look, small pictures",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/f6f60d1fb1befdf7686c61fe8a6e2e01bf0bb48b/upload/fox_miacis_draft1.mp4": "a493bc5b2d85110ae6305e6376f4a2418dbd17dff8278bcf3bba6baafeb85308"
+   },
+   "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18"
   }
  ],
  "issues": [
