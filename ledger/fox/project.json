@@ -5,7 +5,7 @@
  "created": "2026-12-27T22:32:36+0000",
  "script_file": "/home/user/fox1/script_review.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/a21712e5a4c1fe7205e83862b487b6542d026ab9/upload/fox_miacis_draft2.mp4": "/home/user/fox1/upload/fox_miacis_draft2.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/15d5e392319fec73eaac70143ce2b309c58ea696/upload/fox_miacis_final1.mp4": "/home/user/fox1/upload/fox_miacis_final1.mp4"
  },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
@@ -131,6 +131,17 @@
    },
    "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18",
    "error": "cannot APPROVE with scores below 9: ['audio']"
+  },
+  {
+   "n": 9,
+   "stage": "video",
+   "opened": "2026-12-28T17:36:31+0000",
+   "note": "final 1, full size",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/15d5e392319fec73eaac70143ce2b309c58ea696/upload/fox_miacis_final1.mp4": "8aa1d37c015e95eaad60f344e639fcb756d3e1967b4cd14a6b11ab28d32ea4c7"
+   },
+   "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18"
   }
  ],
  "issues": [
