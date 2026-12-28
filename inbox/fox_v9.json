@@ -1,0 +1,18 @@
+{
+  "reviewer": "agent3-video",
+  "project": "fox",
+  "round": 9,
+  "verdict": "APPROVE",
+  "scores": {"visual": 9, "audio": 7, "editing": 9},
+  "summary": "The file is ready to publish in picture and edit. The hash matches. It is 1080x1920 at 24 fps with 1606 frames (66.94 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.5 LUFS, peak -3.0 dBFS, LRA 2.2. Loop seam: first 0.4 s -15.4 dB, last 0.4 s -14.1 dB, so 1.3 dB, fine. Part borders: at all 15 border frames (100 ... 1505) the frame-to-frame difference matches the frames on either side (no spike), and the brightness steps are at most 1.1, so I see no light or exposure jump at any border. Full-resolution crops (fox and crocodile at 4.2 s, Miacis at 57.5 s) show clean fur and teeth, no grain, no fireflies and smooth motion blur. V6 and V7 are done.",
+  "files_checked": {"fox_miacis_final1.mp4": "8aa1d37c015e95eaad60f344e639fcb756d3e1967b4cd14a6b11ab28d32ea4c7"},
+  "first_3_seconds": "9/10, as in hook test 4, now at full quality. Frame 0 has the big fox, the open jaws and the two-line title. Snaps at about 1.5 and 2.6 s with fur puffs and hops, the look-back around 2.0, the title exiting at 2.5, and the eyes-to-lens close-up at 2.8-3.2. No swipe second stands out.",
+  "verified_fixed": [
+    "V6 FIXED: at 'tips over' (32.6-33.1) the camera drops close to the upside-down fox hanging under the branch; the face reads at about 30% of frame height.",
+    "V7 FIXED: from about 22.6 the camera follows him closer along the branch once it springs up."
+  ],
+  "issues": [],
+  "below_9": {"audio 7": "No measurable fault: -14.5 LUFS, -3.0 dBFS, no dips, a level loop. I cap it until a person has heard the voice, since I can't judge timbre, clarity or the comic timing of the SFX. Owner sign-off makes it 9."},
+  "swipe_point": "None strong. The softest moment is the 0.4 s bark link at 47.2-47.6.",
+  "not_verified": "The voice, SFX and music by ear (no stems). I checked borders by frame-difference metrics and sampled crops, not every frame by eye."
+}

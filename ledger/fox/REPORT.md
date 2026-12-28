@@ -6,7 +6,6 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- rounds still pending: [9]
 - video: no APPROVE (latest FAILED)
 
 ## Scores (latest completed round)
@@ -32,7 +31,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 6 | script | 2026-12-27T22:50:46+0000 | APPROVE | script 9, humour 9, engagement 9 | S6 fixed: Some crocodiles  |
 | 7 | video | 2026-12-28T05:36:57+0000 | REJECT | visual 8, audio 7, editing 8 | Draft 1 of the whole Short, real look, small pictures  |
 | 8 | video | 2026-12-28T07:44:57+0000 | FAILED |  | draft 2 cannot APPROVE with scores below 9: ['audio'] |
-| 9 | video | 2026-12-28T17:36:31+0000 | PENDING |  | final 1, full size  |
+| 9 | video | 2026-12-28T17:36:31+0000 | FAILED |  | final 1, full size cannot APPROVE with scores below 9: ['audio'] |
 
 ## Problems discovered / changes requested
 
