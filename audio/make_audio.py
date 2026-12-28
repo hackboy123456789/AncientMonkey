@@ -128,7 +128,7 @@ def s_wee(d=.8, f0=520): n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (
 def s_trump(d=.55, f0=250): n = ns(d); t = np.arange(n) / SR; u = t / d; f = f0 * (1 + .8 * np.sin(np.pi * u)); p = TAU * np.cumsum(f * (1 + .02 * np.sin(TAU * 33 * t))) / SR; return norm_(bp(np.tanh(3 * sum(np.sin(k * p) / k for k in range(1, 8))), 400, 3600, 2) * np.sin(np.pi * u) ** .5)
 # ---- key frames: the same words as in blender/foxfilm.py
 q_ = lambda s, *w: [F(s, x) if isinstance(x, str) else F(s, *x) for x in w]
-crun1, fif, mil, this1, fox1, just1, fnd, out1 = q_('f1_drop', 'run', 'fifty', 'million', 'this', 'fox', 'just', 'found', 'out'); SNAP = 10; SNAP2 = this1 - 3; b2 = S_['f2_claws']; ever, clw, badw, climb, so2, get2, sharp, need, now2, up2, tree2, croc2, only, look2_ = q_('f2_claws', 'forever', 'claws', 'bad', 'climbing', 'so', 'get', 'sharp', 'needles', 'now', 'up', 'tree', 'crocodile', 'only', 'look')
+crun1, fif, mil, this1, fox1, just1, fnd, out1 = q_('f1_drop', 'run', 'fifty', 'million', 'this', 'fox', 'just', 'found', 'out'); SNAP = 10; SNAP2 = this1 - 3; SNM = (SNAP + SNAP2) // 2 + 6; b2 = S_['f2_claws']; ever, clw, badw, climb, so2, get2, sharp, need, now2, up2, tree2, croc2, only, look2_ = q_('f2_claws', 'forever', 'claws', 'bad', 'climbing', 'so', 'get', 'sharp', 'needles', 'now', 'up', 'tree', 'crocodile', 'only', 'look')
 b3 = S_['f3_small']; heavy, bran, bends, those, teeth, so3, body, small, now3, tiny, bran2, jumps, back3 = q_('f3_small', 'heavy', 'branch', 'bends', 'those', 'teeth', 'so', 'body', 'small', 'now', 'tiny', ('branch', 1), 'jumps', 'back')
 b4 = S_['f4_legs']; long4, shake, thin, so4, legs4, short, now4, tum, hug = q_('f4_legs', 'long', 'shake', 'thin', 'so', ('legs', 1), 'short', 'now', 'tummy', 'hug')
 b5 = S_['f5_tail']; runs5, tips, so5, extra5, long5, now5, runs6, road = q_('f5_tail', 'runs', 'tips', 'so', 'extra', 'long', 'now', ('runs', 1), 'road'); over5 = F('f5_tail', 'over', 0, True)
@@ -153,7 +153,7 @@ POP1 = lambda f, a, b, g=1.0: (A(s_whoosh(.16), f - 4, .35 * g), put(POPS, s_blo
 # 1 the hook: she runs in roaring, snap at 0.4 s, hair flies, gallop, second snap, the look back
 A(t_roar(.42, 120), 0, 1.0); A(s_yelp(820), 2, .8); A(s_whoosh(.16), SNAP - 5, .7); A(s_jaw(2.6), SNAP, 1.7); A(s_vineboom(1.3), SNAP, .8); A(s_yelp(980, .20), SNAP + 3, .7)
 run_(0, HIT1 - 9, 5.5, 2.4, .62); run_(1, HIT1 - 9, 3.4, .8, .30)
-A(s_whoosh(.16), SNAP2 - 5, .6); A(s_jaw(2.3), SNAP2, 1.4); A(s_yelp(900, .22), SNAP2 + 3, .6); A(s_bonk(520), fnd, .55); A(s_yelp(1080, .42), out1 + 2, .8)
+A(s_whoosh(.16), SNM - 5, .6); A(s_jaw(2.1), SNM, 1.2); A(s_yelp(1040, .16), SNM + 3, .5); A(s_whoosh(.16), SNAP2 - 5, .6); A(s_jaw(2.3), SNAP2, 1.4); A(s_yelp(900, .22), SNAP2 + 3, .6); A(s_bonk(520), fnd, .55); A(s_yelp(1080, .42), out1 + 2, .8)
 # 2 trunk, he slides down, needles, up
 A(s_whoosh(.35), HIT1 - 8, .6); A(s_thud(1.6), HIT1, 1.0); A(s_leaves(.4), HIT1 + 1, .45); A(s_scrub(), badw - 2, .7); A(s_slide(900, 260, .7), badw + 4, .7); A(s_squeak(1500), climb, .35)
 A(s_snip(), sharp, .9); [A(s_tink(), sharp + 3 * k, .55) for k in range(4)]; POP1(sharp - 1, 620, 700, .8)
