@@ -131,19 +131,19 @@ def fface(q, f, jaw=2, lid=.10, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0
         q['ears'][i].rotation_euler = (R((-20 - er[i] * .55) * sd), R(-8 - er[i] + 3 * nz(f, .16, seed + i)), R((22 + er[i] * .5) * sd)); q['ears'][i].scale = (ears,) * 3
     q['tongue'].scale = (1 + tongue, 1 + tongue * .15, 1)
 
-def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, **fc):
-    """M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
+def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, st=0.0, gal=1.0, **fc):
+    """st = body longer (+) or shorter (-). gal = how wild the gallop is. M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
     run = cycles of the gait, else feet = {key: (x, z, yaw, pitch)} or None = standing."""
     i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] * (1 - .10 * (1 - L)) for q in 'fh'}; dz = -.364 * (1 - L); bob = i * .0028 * math.sin(f * .19); A = A * (.45 + .55 * L); zf = .036
     if run is not None:
         T = gait(kind, run, A, lift * (.5 + .5 * L), x0, zf); g = run * math.tau
-        if kind in ('gallop', 'bound'): bob += .034 * math.sin(g + 1.0) * (.4 + .6 * L); p += 9 * math.sin(g - .5); np_ -= 6 * math.sin(g - .5); hp -= 3 * math.sin(g - .5); tz -= 7 * math.sin(g - 1.2)
+        if kind in ('gallop', 'bound'): bob += .034 * gal * math.sin(g + 1.0) * (.4 + .6 * L); p += 9 * gal * math.sin(g - .5); np_ -= 6 * gal * math.sin(g - .5); hp -= 3 * gal * math.sin(g - .5); tz -= 7 * gal * math.sin(g - 1.2); st += .11 * (gal - 1) * math.sin(g + 2.2)
         else: bob += .006 * math.sin(2 * g); r += 2.5 * math.sin(g)
     else: T = {k: (x0[k[0]], zf, 0, 0) for k in KEYS}
     if feet:
         for k, v in feet.items(): T[k] = v
     if turn: T = {k: (v[0] + (-.02 * turn / 180 if k[0] == 'h' else 0), v[1], v[2] + (turn if k[0] == 'h' else 0), v[3]) for k, v in T.items()}
-    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = (1 + .35 * sq, 1 + .35 * sq, 1 - .7 * sq); d.legs(T, p, L)
+    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = ((1 + .35 * sq) * (1 + st), (1 + .35 * sq) * (1 - .4 * st), (1 - .7 * sq) * (1 - .4 * st)); d.legs(T, p, L)
     for sd in (1, -1): d.leg['h', sd][4].scale = (hf,) * 3
     d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.6 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 2.2 * nz(f, .045, seed + 5)), R(hp + i * 1.8 * nz(f, .055, seed + 3)), R(hy + i * 2.4 * nz(f, .05, seed))); fc['gy'] = fc.get('gy', 0) + i * 3 * nz(f, .07, seed + 8)
     d.tailpose(f, tl, tt, tz, ty, curl, wag, wsp)

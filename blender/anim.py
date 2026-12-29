@@ -36,10 +36,13 @@ def pumps(f, base, *P):
 
 EXTRA = []                                                                                              # (datablock, path)
 def bake(N, step, handles=True):
-    objs = [o for o in bpy.data.objects if not (o.type == 'MESH' and o.name.startswith(('pal', 'con', 'tf', 'fr', 'src_', 'ground', 'terrain')) and not o.get('mv'))]; A = {o: np.zeros((N, 9)) for o in objs}; X = [np.zeros(N) for _ in EXTRA]
+    objs = [o for o in bpy.data.objects if not (o.type == 'MESH' and o.name.startswith(('pal', 'con', 'tf', 'fr', 'src_', 'ground', 'terrain')) and not o.get('mv'))]; A = {o: np.zeros((N, 9)) for o in objs}; X = [np.zeros(N) for _ in EXTRA]; LAST = {}
     for f in range(N):
         step(f)
-        for o in objs: A[o][f, :3], A[o][f, 3:6], A[o][f, 6:] = o.location, o.rotation_euler, o.scale
+        for o in objs:
+            e = o.rotation_euler.copy()
+            if f: e.make_compatible(LAST[o])
+            LAST[o] = e; A[o][f, :3], A[o][f, 3:6], A[o][f, 6:] = o.location, e, o.scale
         for i, (d, p) in enumerate(EXTRA): X[i][f] = getattr(d, p) if isinstance(p, str) else d.default_value
     def curve(idb, path, idx, v):
         if not idb.animation_data: idb.animation_data_create()

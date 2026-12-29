@@ -1,0 +1,44 @@
+# Real sounds
+USC Cinema / Sunset Editorial collection on archive.org, marked CC0 (free for any use).
+
+- boing: https://archive.org/details/SSE_Library_CARTOON | BOING/TOONBoing_Large spring snaps with a twang_CS_USC.flac
+- toonpunch: https://archive.org/details/SSE_Library_CARTOON | IMPACT/TOONImpt-CARTOON_Silly cartoon face punches; boxing_CS_USC.flac
+- pop: https://archive.org/details/SSE_Library_CARTOON | POP/TOONPop_Comedy cartoon cork pop_CS_USC.flac
+- stretch: https://archive.org/details/SSE_Library_CARTOON | STRETCH/TOONStrch_Stretching bow or balloon_CS_USC.flac
+- gator_growl: https://archive.org/details/SSE_Library_CREATURES | DINOSAUR/CREADino_Large alligator growls; dinosaur or monster_CS_USC.flac
+- gator_hiss: https://archive.org/details/SSE_Library_CREATURES | DINOSAUR/CREADino_Large alligator hiss; twice_CS_USC.flac
+- catgrowl: https://archive.org/details/SSE_Library_CREATURES | MONSTER/CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.flac
+- babyscream: https://archive.org/details/SSE_Library_CREATURES | BEAST/CREABeast_Young Mythical beast groans and screams_CS_USC.flac
+- parrot: https://archive.org/details/SSE_Library_BIRDS | TROPICAL/BIRDTrop_McCaw parrot screams_CS_USC.flac
+- cockatoo: https://archive.org/details/SSE_Library_BIRDS | TROPICAL/BIRDTrop_Cockatoo screeches_CS_USC.flac
+- monkey_scream: https://archive.org/details/SSE_Library_ANIMALS | PRIMATE/ANMLPrim_Chimpanzee Loud screams_CS_USC.flac
+- spacemonkey: https://archive.org/details/SSE_Library_VOICES | ALIEN/VOXAlien_Space monkey screams_CS_USC.flac
+- gallop: https://archive.org/details/SSE_Library_ANIMALS | HORSE/ANMLHors_Foley horse gallops by; dirt_CS_USC.flac
+- swish: https://archive.org/details/SSE_Library_SWOOSHES | SWISH/SWSH_Processed swishes_CS_USC.flac
+- woodfall: https://archive.org/details/SSE_Library_WOOD | IMPACT/WOODImpt_Wooden object falls but does not break_CS_USC.flac
+- trap: https://archive.org/details/SSE_Library_WOOD | IMPACT/WOODImpt_Gallows trap being sprung 2_CS_USC.flac
+- barrel: https://archive.org/details/SSE_Library_WOOD | IMPACT/WOODImpt_Wooden barrel drop; several_CS_USC.flac
+- bodydirt: https://archive.org/details/SSE_Library_FIGHT | BODYFALL/FGHTBf_Body falls on dirt; grunts_CS_USC.flac
+- punch: https://archive.org/details/SSE_Library_FIGHT | IMPACT/FGHTImpt_Punch & body fall; short_CS_USC.flac
+- thumps: https://archive.org/details/Red_Library_Impacts | R28-55-Thumps on Large Hollow Wooden Surface.flac
+- sweet: https://archive.org/details/Red_Library_Impacts | R29-27-Short Impact Sweeteners.flac
+- slidewhistle: https://archive.org/details/Red_Library_Bells_Horns_Whistles | R21-51-Slide Whistle.flac
+- whimper: https://archive.org/details/Red_Library_Animals_Dogs | R01-13-Dog Whimpering.flac
+- bark_whine: https://archive.org/details/Red_Library_Animals_Dogs | R01-16-Low Bark and Whine.flac
+- pant: https://archive.org/details/Red_Library_Animals_Dogs | R24-17-Fast Dog Panting.flac
+- tinybark: https://archive.org/details/Red_Library_Animals_Dogs | R29-57-Tiny Dog Barks.flac
+- smack: https://archive.org/details/Red_Library_Fights | R17-50-Slaps or Smacks.flac
+- whack: https://archive.org/details/Red_Library_Fights | R15-13-One Short Whack.flac
+- padded: https://archive.org/details/Red_Library_Fights | R15-20-Padded Hits.flac
+- bodyfall: https://archive.org/details/Red_Library_Fights | R15-19-Muffled Body Fall.flac
+- creak: https://archive.org/details/Red_Library_Creaks | R04-51-Creaky Wood.flac
+- splinter: https://archive.org/details/Red_Library_Creaks | R27-16-Wood Splinters and Creaks.flac
+- jungle: https://archive.org/details/SSE_Library_AMBIENCE | TROPICAL/AMBTrop_Jungle background 1_CS_USC.flac
+- birds: https://archive.org/details/Red_Library_Ambience_1 | R01-61-Exotic Birds and Monkeys.flac
+- raven: https://archive.org/details/SSE_Library_BIRDS | MISC/BIRDMisc_Raven scolding_CS_USC.flac
+- wings: https://archive.org/details/SSE_Library_BIRDS | MISC/BIRDMisc-WINGS_Birds lightly flying and chirping_CS_USC.flac
+- snarl: https://archive.org/details/Red_Library_Animals_Dogs | R01-63-Dog Snarling and Attacking.flac
+- bear: https://archive.org/details/Red_Library_Animals_Misc | R19-13-Bear Roaring.flac
+- sandbag: https://archive.org/details/Red_Library_Impacts | R28-56-Sand Bags Dropped onto Wood Floor.flac
+- slide: https://archive.org/details/Red_Library_Creaks | R17-18-Sliding Objects on Wood Surface.flac
+- whine2: https://archive.org/details/SSE_Library_ANIMALS | DOG/ANMLDog_Dog whines; whimpers; snarls_CS_USC.flac
