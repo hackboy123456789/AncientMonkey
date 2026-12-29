@@ -91,3 +91,10 @@ Agent 2 checks the link table in the script. Agent 3 checks every change in the 
     - **Voice**: the owner asked for the old voice back (own_A: Pigeon, Duck, Goat, Turtle). Sentence melody changes with the joke. Never pick takes by "closest to one pitch".
     - **The owner sees the moving hook with the real voice before the rest is built.** No long render without that.
     - Reviewer scores are advice, the owner's eye decides.
+
+## 18. Hook movement and sound (from the owner's second no on the fox opening)
+- A fall is a real fall: the hero drops from high up, the camera falls with him, the ground rushes up.
+- The whole body moves in every frame: legs kick, ears and tail swing late, the body stretches and squashes. Never a held pose with only the camera moving.
+- Motion blur is on for the whole film.
+- Sounds are real recordings that are free to use (list in SOURCES.md). No computer-made effects. Each hit in the picture has its own sound on that frame.
+- Read a site's robot rules before taking anything from it.
