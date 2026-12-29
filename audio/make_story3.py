@@ -1,0 +1,73 @@
+"""Sound of story 3, first 15 seconds -> audio/story3.wav. Every effect is a real recording (audio/real, CC0, see SOURCES.md), cut to one event and laid on its picture frame."""
+import os, json, numpy as np
+s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_audio.py')).read(); __file__ = os.path.abspath(__file__); exec(s[:s.index('# ---- key frames')])
+import soundfile as sf; from scipy import signal
+HW = json.load(open(os.path.join(HERE, '../story3_tl.json'))); D = 15.0; NN = round(D * SR); w_ = lambda x, k=0: round([w for w in HW['words'] if w[0].lower().strip(".,!?':") == x][k][1] * 24)
+RAW = {}
+def cut(n, a, d, pitch=1.0, lo=None, hi=None, fi=.004, fo=.06, rev=False):
+    """One event: file, start, length in seconds (of the recording), pitch factor (2 = octave up and twice as fast)."""
+    if n not in RAW: x, q = sf.read(os.path.join(HERE, 'real', n + '.flac')); RAW[n] = (x if x.ndim == 1 else x.mean(1)), q
+    x, q = RAW[n]; x = x[int(a * q):int((a + d) * q)]; m = max(8, int(len(x) / q / pitch * SR)); up = signal.resample_poly(x, SR, int(q * pitch)); y = up[:m]
+    if lo: y = signal.sosfilt(signal.butter(2, lo, 'hp', fs=SR, output='sos'), y)
+    if hi: y = signal.sosfilt(signal.butter(2, hi, 'lp', fs=SR, output='sos'), y)
+    t = np.arange(len(y)) / SR; T = len(y) / SR; y = y * np.clip(t / fi, 0, 1) * np.clip((T - t) / fo, 0, 1)
+    k = max(1, int(.03 * SR)); e = np.sqrt(np.convolve(y ** 2, np.ones(k) / k, 'same')).max() + 1e-9; y = y / e; return np.tanh(y * .55) / .55 * (y[::-1] / y if False else 1) if not rev else (np.tanh(y * .55) / .55)[::-1]
+FX = np.zeros((2, NN + SR * 2)); AM = np.zeros_like(FX)
+def P(y, f, db=0, pan=0.0, bus=None):
+    """Lay it on frame f; 0 dB = as loud as the voice."""
+    b = FX if bus is None else bus; i = int(f / 24 * SR); y = y[-i:] if i < 0 else y; i = max(0, i); g = 10 ** (db / 20); m = min(len(y), b.shape[1] - i); b[0, i:i + m] += y[:m] * g * np.cos((pan + 1) * np.pi / 4) * 1.414; b[1, i:i + m] += y[:m] * g * np.sin((pan + 1) * np.pi / 4) * 1.414
+def warble(y, r=7.0, d=.5): t = np.arange(len(y)) / SR; return y * (1 - d * (.5 + .5 * np.sin(TAU * r * t)))
+def fall(y, a, b):
+    """Pitch slides from a to b."""
+    n = len(y); r = np.interp(np.arange(n), (0, n), (a, b)); p = np.cumsum(r); return np.interp(p[p < n - 1], np.arange(n), y)
+chomp = lambda p=1.0: [(cut('woodfall', .015, .16, .80 * p), 0, 1), (cut('trap', .56, .30, .72 * p, hi=3500), 0, -3), (cut('padded', 3.03, .25, .7 * p, hi=900), 0, -1)]
+def C_(f, db, p=1.0, pan=-.15): [P(y, f + o, db + d, pan) for y, o, d in chomp(p)]
+T = w_("that's"), w_("that's", 1); HIT = 9; B2 = w_('sat') + 1; SIT = B2 + 20; EYE = w_('the'); GRIN = w_('teeth') - 1; SEE = GRIN + 8; SNK = w_('ago') - 7; UPW = w_('crocodile') - 2; SNAP = w_('safe') + 4; LEAP = w_('up') - 5; SLAP = LEAP + 10; SL0 = w_('climb') - 8; SOFA = w_('sofa'); CLW = w_('claws'); P1, P2 = w_('turn') + 1, w_('hooks'); NOW = w_('now'); SNAP2 = w_('sticks') + 7
+# ---- drops on the rock, bounces, settles
+P(cut('swish', 11.0, 1.2, .9, lo=250, fi=.02, fo=.08)[:int(.40 * SR)], 0, -11); P(fall(cut('monkey_scream', .78, 1.0, 1.05, lo=500, fi=.01, fo=.05), 1.15, .90)[:int(.38 * SR)], 0, -5, .1)
+P(cut('padded', 3.03, .38, .75), HIT, 2); P(cut('bodydirt', 5.08, .47, .85), HIT, 0); P(cut('toonpunch', .35, .41, .9), HIT, -6); P(cut('boing', 2.83, 1.0, .95, fo=.4), HIT + 1, -6); P(cut('wings', 28.9, .30, 1.2, lo=900), HIT + 1, -15, -.3)
+P(cut('padded', 6.83, .37, .8), B2, -2); P(cut('bark_whine', 2.89, .40, 1.05, lo=400), B2 + 2, -11, .1)
+for i in range(5): P(cut('swish', 4.37, .14, 1.7, lo=500), B2 + 1 + i * 2.4, -14, .4 * (-1) ** i)
+for i in range(3): P(cut('sandbag', 12.48, .16, 1.3, hi=2200), SIT - 6 + i * 3.7, -11, .1)
+P(cut('sweet', .3, .5, 1.0), SIT + 2, -60)
+# ---- the rock opens an eye, then a mouth full of teeth
+P(cut('creak', .15, .9, .62, fo=.2), EYE - 6, -9, -.3); P(cut('pop', .14, .24, .62), EYE, 0, -.3); P(cut('woodfall', .02, .3, .8, hi=1800), EYE + 5, -10, -.4)
+P(cut('gator_growl', .32, 1.5, .85, fi=.05, fo=.4), GRIN - 2, 0, -.25); P(cut('sandbag', 9.30, .5, .7), GRIN + 9, -7, .2)
+P(cut('tinybark', 2.69, .23, 1.25), SEE + 4, -2, .1); P(cut('swish', 5.49, .4, 1.3, lo=300), SEE + 2, -10); P(cut('padded', 6.83, .2, 1.1), SEE + 10, -9)
+P(cut('whimper', 3.14, .27, .95), SEE + 22, -9, .1)
+# ---- tiptoe; the eye comes after him; it licks its lips
+for i in range(4): P(cut('thumps', 14.88, .09, 2.2, fo=.04), SNK + 6 + i * 4.6, -11 + i, .1 * (-1) ** i)
+P(cut('creak', .15, .7, .8, fo=.2), SNK + 7, -13, -.3); P(cut('gator_hiss', 1.5, 1.2, .8, hi=6000, fi=.2, fo=.3), T[0] + 3, -9, -.3); P(cut('whimper', 5.33, .53, 1.1), T[0] + 16, -8, .1)
+# ---- the rock stands up
+P(cut('gator_growl', 4.84, 1.6, .75, fi=.1, fo=.5), UPW - 2, 0, 0); P(cut('barrel', 1.37, .23, .55), UPW + 5, -2)
+for i in range(8): P(cut('sandbag', (6.42, 9.30, 7.73, 12.48)[i % 4], .25, .8 + .07 * i, hi=2500), UPW + 9 + i * 1.7, -6 - .4 * i, .5 * (-1) ** i)
+P(fall(cut('monkey_scream', .80, 1.1, 1.15, lo=500, fi=.03, fo=.08), .85, 1.25)[:int(.5 * SR)], UPW + 3, -9, .1)
+P(cut('swish', 4.37, .36, .9, lo=150), SNAP - 4, -4, -.2); C_(SNAP, 2, .95, 0); P(cut('tinybark', 8.38, .23, 1.2), SNAP + 1, -5, .2)
+# ---- leap, splat, slides like a sofa
+P(cut('swish', 4.37, .36, 1.1, lo=250), LEAP, -3); P(fall(cut('monkey_scream', 1.1, 1.2, 1.15, lo=500, fi=.02, fo=.05), .95, 1.3)[:int(.36 * SR)], LEAP, -7)
+P(cut('smack', 14.95, .18, .8), SLAP, 3); P(cut('padded', 6.83, .37, .7), SLAP, 2); P(cut('toonpunch', 3.05, .34, .8), SLAP, -3); P(cut('wings', 32.85, .5, 1.0, lo=900), SLAP + 2, -14, .2)
+for i in range(4): P(cut('sandbag', (6.42, 9.30)[i % 2], .22, .62, hi=900), LEAP + 9 + i * 7, -8, .4)
+P(fall(cut('stretch', 8.31, 1.3, .95, fi=.05, fo=.2), 1.15, .70), SL0 + 2, -7)
+for i in range(13): P(cut('slide', 1.68 + .03 * (i % 3), .13, 1.2 + .1 * (i % 2), lo=700), SL0 + i * 3.0, -11, -.1)
+P(cut('whimper', 1.85, .13, .8), SOFA + 8, -9, .1); P(cut('gator_growl', 1.0, 1.4, .8, fi=.25, fo=.3), SOFA + 4, -9, .4)
+# ---- hooks: one small pop, one big one
+P(cut('pop', .14, .24, 1.25), P1, 0, -.1); P(cut('trap', .56, .20, 1.9, lo=700), P1, -9, -.1); P(cut('pop', .14, .24, .85), P2, 3, -.1); P(cut('trap', .56, .30, 1.5, lo=500), P2, -5, -.1); P(cut('splinter', 8.35, .30, 1.2, lo=300), P2 + 1, -7, -.2); P(cut('tinybark', 15.11, .20, 1.15), P2 + 4, -7, .1)
+for i in range(11): P(cut('splinter', 8.35 + .07 * (i % 3), .09, 1.5, lo=500), NOW + 6 + i * 4.0, -9, -.15); P(cut('thumps', 14.88, .09, 1.9, fo=.04), NOW + 6 + i * 4.0, -11, -.15)
+P(cut('swish', 4.37, .36, .9, lo=150), SNAP2 - 4, -5, .3); C_(SNAP2, 2, .93, .25); P(cut('gator_growl', 1.6, 1.0, .9, fi=.1, fo=.4), SNAP2 + 10, -8, .3)
+P(np.concatenate([cut('birds', 11.8, 7.2, 1.0, lo=700, fi=.01, fo=.8), cut('birds', 22.0, 6.4, 1.0, lo=700, fi=.6, fo=.05), cut('birds', 11.8, 2.0, 1.0, lo=700, fi=.3, fo=.05)]), 0, -27, 0, AM)
+# ---- a little room, so that all recordings live in the same forest
+ir = np.random.default_rng(1).standard_normal((2, int(.35 * SR))) * np.exp(-np.arange(int(.35 * SR)) / SR / .07); ir = signal.sosfilt(signal.butter(1, [300, 4500], 'bp', fs=SR, output='sos'), ir, axis=1); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True)); FX = FX + .16 * np.stack([signal.fftconvolve(FX[c], ir[c])[:FX.shape[1]] for c in (0, 1)])
+# ---- music: small sneaky plucks; it stops when the teeth come, when the rock stands up and at the splat
+r = rng(3); q8 = 60 / 124 / 2; TU = (41, None, 48, None, 44, 48, 41, None, 39, None, 46, None, 43, 46, 39, None)
+def sneak(f0, f1, g=1.0, k=0):
+    t = f0 / 24
+    while t < f1 / 24:
+        m_ = TU[k % 16]
+        if m_: M(pluck(m2f(m_), .6, r, .4), t, .40 * g)
+        if k % 4 == 2: M(brush(.4, r, .12), t, .22 * g)
+        t += q8; k += 1
+sneak(B2 + 2, GRIN - 2); sneak(SNK, UPW - 6, .9); sneak(UPW + 14, LEAP - 2, 1.1, 8); sneak(SL0, CLW, .8); sneak(NOW - 2, D * 24, 1.2)
+for i, m_ in enumerate((41, 48, 53)): M(brass(m2f(m_ - 12), .35, .7, r), (P2 + i * 2.2) / 24, .30)
+v, q = sf.read(os.path.join(HERE, '../voice3/voice.wav')); v = signal.resample_poly(v, SR, q); v = np.pad(v, (0, max(0, NN - len(v))))[:NN]; env = signal.sosfiltfilt(signal.butter(2, 5, fs=SR, output='sos'), np.abs(v)); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
+rms = lambda x: np.sqrt((x ** 2).mean()); vr = np.sqrt((v[env > .3] ** 2).mean()); FX, AM, MX = FX[:, :NN] * vr * .92, AM[:, :NN] * vr, MUS[:, :NN]; MX = MX / rms(MX) * vr * 10 ** (-17 / 20); lim = vr * 3.2; FX = np.tanh(FX / lim) * lim
+mix = v * 1.12 + FX * (1 - .42 * env) + AM + MX * (1 - .4 * env); g = 10 ** ((-14.3 - integrated(mix)) / 20); mix = mix * g; mix = np.where(np.abs(mix) > .6, np.sign(mix) * (.6 + .26 * np.tanh((np.abs(mix) - .6) / .26)), mix); sf.write(os.path.join(HERE, 'story3.wav'), mix.T, SR); sf.write(os.path.join(HERE, 'story3_fx.wav'), (FX + AM).T * g, SR); print('LUFS', round(integrated(mix), 2), 'peak', round(float(np.abs(mix).max()), 3))

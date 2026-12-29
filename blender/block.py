@@ -2,11 +2,13 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, clips, anim, collections
 from rcore import *
-sc = reset(1, 1); sc.render.resolution_x, sc.render.resolution_y = 486, 864; step = clips.tA()
+sc = reset(1, 1); sc.render.resolution_x, sc.render.resolution_y = 486, 864; CL_ = os.environ.get('CLIP', 'tA'); step = getattr(clips, CL_)(); NF_ = next(c[3] for c in clips.CL if c[0] == CL_); STEP = int(os.environ.get('EVERY', 1))
 PL = ('conA', 'conB', 'conC', 'conS', 'conT', 'palA', 'tfA', 'frA', 'frB', 'frC', 'oak', 'ground_'); tot = collections.defaultdict(dict); VIS = collections.defaultdict(list); HID = ('tfA29_2', 'tfA38_2', 'tfA14_2', 'tfA28_2')
 near = {}
-for f in range(clips.NH):
-    step(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; mw = cam.matrix_world; o = mw.translation; D = (anim.CAMNOW[1] - anim.CAMNOW[0]).length
+for f in range(NF_):
+    step(f)
+    if f % STEP: continue
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; mw = cam.matrix_world; o = mw.translation; D = (anim.CAMNOW[1] - anim.CAMNOW[0]).length
     fr = [Vector(c) for c in cam.data.view_frame(scene=sc)]; x0, x1 = min(c.x for c in fr), max(c.x for c in fr); y0, y1 = min(c.y for c in fr), max(c.y for c in fr); z = fr[0].z
     near[f] = round((o - bpy.data.objects['fx'].matrix_world @ Vector((.45, 0, .75))).length, 2)
     for n in HID:
