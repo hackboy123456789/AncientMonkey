@@ -41,12 +41,17 @@ C_(OFF + 8, 2, .92, 0); P(cut('bodydirt', 1.65, .3, 1.35), TD, -6)
 # ---- feet spin on the spot, then the chase
 for i in range(9): P(cut('thumps', 9.18, .11, 1.9 + .08 * i, fo=.05), TD + 1 + i * 1.02, -8 + .3 * i, .15)
 P(cut('swish', 4.37, .30, 1.5, lo=500), TD + 9.5, -5, .2)
-f = TD + 11; i = 0                                                                            # light quick paws against heavy slow ones
-while f < SLAP - 9:
-    if not LG - 4 < f < LG + 7: P(cut('gallop', (8.99, 9.35, 9.80)[i % 3], .13, 1.35, hi=5200), f, -15 + (i % 3 == 0) * 2, .25)
-    f += 1 / .135 / 4 * (1.25 if i % 4 == 1 else .75 if i % 4 == 2 else 1); i += 1
-f = TD + 9; i = 0
-while f < HES: P(cut('sandbag', (6.42, 9.30, 7.73, 12.48)[i % 4], .20, .62, hi=900), f, -4.5, -.35); f += 1 / .058 / 4 * (.55 if i % 2 else 1.45); i += 1
+def lands(phase, f0, f1):
+    """Every moment a paw comes down: same clock as runstep in beast.py (front .44/.60, back 0/.13)."""
+    o = []; g = f0
+    while g < f1:
+        for q, a in enumerate((.0, .13, .44, .60)):
+            if int(phase(g + .05) - a + 9) > int(phase(g) - a + 9): o.append((g + .05, q))
+        g += .05
+    return o
+for f, q in lands(lambda g: .104 * (g - TD) + .10 * min(g - TD, 12), TD + 11, SLAP - 9):          # light quick paws
+    if not LG - 4 < f < LG + 7: P(cut('gallop', (8.99, 9.35, 9.80, 9.35)[q], .13, 1.35, hi=5200), f, -15 + (q == 0) * 2, .25)
+for f, q in lands(lambda g: .078 * (g - TD), TD + 7, HES): P(cut('sandbag', (6.42, 9.30, 7.73, 12.48)[q], .20, .62, hi=900), f, -4.5 - (q % 2) * 2, -.35)      # heavy slow ones
 C_(B1, 1, 1.0); P(cut('tinybark', 8.38, .23, 1.2), B1 + 2, -7, .3); P(cut('gator_growl', 1.6, 1.0, 1.05, fi=.08, fo=.3), B1 + 5, -9, -.3); C_(B2, 1, 1.06); P(cut('tinybark', 15.11, .22, 1.3), B2 + 2, -7, .3)
 # ---- over the log, through the log
 P(cut('swish', 4.37, .36, 1.1, lo=250), LG - 6, -5, .2); P(cut('bodydirt', 1.65, .3, 1.4), LG + 7, -9, .2)

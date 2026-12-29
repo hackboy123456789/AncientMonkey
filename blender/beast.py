@@ -14,32 +14,50 @@ KEYS = [('f', 1), ('f', -1), ('h', 1), ('h', -1)]
 class Quad:
     """LEG[q] = (hip, knee, foot) in root space for the left side (+y)."""
     def pivots(s):
-        s.leg = {}
+        s.leg = {}; s.half = dict(f=empty(s.name + '_fore', (0, 0, 0), s.body), h=empty(s.name + '_rear', (0, 0, 0), s.body)); s.arch = dict(f=0.0, h=0.0)
         for q, sd in KEYS:
             hp, kn, ft = [Vector((v[0], v[1] * sd, v[2])) for v in s.LEG[q]]; n = f'{s.name}_{q}{sd}'
-            a = empty(n + 'a', tuple(hp - s.HP), s.body); a1 = empty(n + 'a1', (0, 0, 0), a); k = empty(n + 'k', tuple(kn - hp), a); k1 = empty(n + 'k1', (0, 0, 0), k); t = empty(n + 't', tuple(ft - kn), k); s.leg[q, sd] = (a, a1, k, k1, t)
-        s.tail = []; par, pr = s.body, s.HP
+            a = empty(n + 'a', tuple(hp - s.HP), s.half[q]); a1 = empty(n + 'a1', (0, 0, 0), a); k = empty(n + 'k', tuple(kn - hp), a); k1 = empty(n + 'k1', (0, 0, 0), k); t = empty(n + 't', tuple(ft - kn), k); s.leg[q, sd] = (a, a1, k, k1, t)
+        s.tail = []; par, pr = s.half['h'], s.HP
         for i, q in enumerate(s.TP[:-1]): e = empty(f'{s.name}_t{i}', tuple(Vector(q) - pr), par); l = empty(f'{s.name}_tl{i}', (0, 0, 0), e); s.tail.append((e, l, Vector(s.TP[i + 1]) - Vector(q))); par, pr = e, Vector(q)
     def bones(s, rg, rh, rk, rt):
         for q, sd in KEYS:
             hp, kn, ft = [Vector((v[0], v[1] * sd, v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; o = lambda p, sd=sd: 1.0 * (p[1] * sd > .0) * (p[2] < s.HP.z + .06 * s.U)
             rg.add(a1, tuple(hp), tuple(kn + (hp - kn) * .12), rh[q], o).add(k1, tuple(kn + (ft - kn) * .08), tuple(ft), rk[q], o)
         for i, (e, l, d) in enumerate(s.tail): p = Vector(s.TP[i]); rg.add(l, tuple(p), tuple(p + d * .96), rt[i])
+    def spine(s, a, y=0):
+        """a + = back arched up like an angry cat (feet gather), - = hollow (long leap). y = bends sideways."""
+        s.arch = dict(f=a, h=-a); s.half['f'].rotation_euler = (0, R(a), R(y)); s.half['h'].rotation_euler = (0, R(-a), R(-y))
     def legs(s, tgt, p, L=1.0, fp=None, ft_yaw=0, bend=None):
         """tgt[key] = (x, z, yaw of the foot, pitch of the foot) in root space, side by side with the hip. L leg length."""
         for q, sd in KEYS:
-            hp, kn, ft = [Vector((v[0], v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; b = s.body.location; o = hp - Vector((s.HP.x, s.HP.z)); c_, s_ = math.cos(R(p)), math.sin(R(p)); sx, sz = s.body.scale[0], s.body.scale[2]; o = Vector((o.x * sx, o.y * sz)); h = Vector((b.x + o.x * c_ + o.y * s_, b.z - o.x * s_ + o.y * c_))
+            hp, kn, ft = [Vector((v[0], v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; b = s.body.location; o = hp - Vector((s.HP.x, s.HP.z)); ar = s.arch[q]; c_, s_ = math.cos(R(ar)), math.sin(R(ar)); o = Vector((o.x * c_ + o.y * s_, -o.x * s_ + o.y * c_)); c_, s_ = math.cos(R(p)), math.sin(R(p)); sx, sz = s.body.scale[0], s.body.scale[2]; o = Vector((o.x * sx, o.y * sz)); h = Vector((b.x + o.x * c_ + o.y * s_, b.z - o.x * s_ + o.y * c_))
             v1, v2 = kn - hp, ft - kn; L1, L2 = v1.length * L, v2.length * L; g = Vector(tgt[q, sd][:2]) - h; D_ = max(abs(L1 - L2) + .02 * s.U, min((L1 + L2) * .998, g.length)); c1 = math.acos(max(-1, min(1, (L1 * L1 + D_ * D_ - L2 * L2) / (2 * L1 * D_)))); sg = 1 if (q == 'h') else -1
-            th = math.atan2(g.y, g.x) + c1 * sg; kx, kz = L1 * math.cos(th), L1 * math.sin(th); e = g.normalized() * D_; s2 = math.atan2(e.y - kz, e.x - kx); w = lambda z: (z + math.pi) % math.tau - math.pi; ra = w(-(th - math.atan2(v1.y, v1.x))) - R(p); rk = w(-(s2 - math.atan2(v2.y, v2.x)) - ra - R(p))
+            th = math.atan2(g.y, g.x) + c1 * sg; kx, kz = L1 * math.cos(th), L1 * math.sin(th); e = g.normalized() * D_; s2 = math.atan2(e.y - kz, e.x - kx); w = lambda z: (z + math.pi) % math.tau - math.pi; P_ = R(p + ar); ra = w(-(th - math.atan2(v1.y, v1.x))) - P_; rk = w(-(s2 - math.atan2(v2.y, v2.x)) - ra - P_)
             a.rotation_euler = (0, ra, 0); k.rotation_euler = (0, rk, 0); a1.scale = k1.scale = (1, 1, 1)
             for leaf, v in ((a1, v1), (k1, v2)): leaf.scale = (1 + (1 - L) * .10, 1 + (1 - L) * .10, L)
             k.location = Vector((v1.x, s.LEG[q][1][1] * sd - s.LEG[q][0][1] * sd, v1.y)) * L; k.location.y = (s.LEG[q][1][1] - s.LEG[q][0][1]) * sd; t.location = Vector((v2.x * L, (s.LEG[q][2][1] - s.LEG[q][1][1]) * sd, v2.y * L))
-            t.rotation_euler = (Matrix.Rotation(-(ra + rk) - R(p) + R(tgt[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(tgt[q, sd][2]) * sd, 3, 'Z')).to_euler()
+            t.rotation_euler = (Matrix.Rotation(-(ra + rk) - P_ + R(tgt[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(tgt[q, sd][2]) * sd, 3, 'Z')).to_euler()
     def tailpose(s, f, ln=1.0, th=1.0, tz=0, ty=0, curl=0, wag=0, wsp=.3, stiff=0, seed=3):
         n = len(s.tail)
         for i, (e, l, d) in enumerate(s.tail):
             if i: pd = s.tail[i - 1][2]; e.location = pd * ln
             l.scale = (ln, th, th); e.rotation_euler = (0, R((tz if i == 0 else 0) + curl / n * (i > 0) + 1.5 * nz(f, .05, seed + i)), R((ty * .5 if i == 0 else ty * .5 / (n - 1)) + wag * (.3 + .2 * i) * math.sin(f * wsp - i * .7)))
+RUNK = dict(f=((0, -1.0, 0, 25), (.16, -1.12, .45, 80), (.42, -.30, 1.0, 105), (.66, .70, 1.0, 45), (.86, 1.28, .55, -18), (1, 1.0, 0, -6)),      # paw folds under the chest, then reaches far out and slaps down
+            h=((0, -1.0, 0, 35), (.14, -1.38, .42, 85), (.34, -1.05, .90, 95), (.60, .15, .85, 50), (.84, 1.18, .35, 0), (1, 1.0, 0, 0)))          # kicks out behind, then swings right under the belly
+def runstep(ph, A, lift, x0, z0=0.0, st=.34, P=(.44, .60, .0, .13)):
+    """One leg after the other: back, back, long leap, front, front, gather. While a paw is down it stays on its spot of ground (A must fit the speed)."""
+    o = {}
+    for (q, sd), a in zip(KEYS, P):
+        u = (ph - a) % 1.0; c = x0[q] + (.05 if q == 'f' else .16) * A
+        if u < st: k = u / st; o[q, sd] = (c + A * (1 - 2 * k), z0, 0, 26 * ss(.72, 1, k)); continue
+        v = (u - st) / (1 - st); K = RUNK[q]; i = max(j for j in range(len(K) - 1) if K[j][0] <= v); g = lambda j: K[max(0, min(len(K) - 1, j))]; t = (v - K[i][0]) / (K[i + 1][0] - K[i][0]); r = []
+        for m in (1, 2, 3): a_, b_, c_, d_ = (g(i + j)[m] for j in (-1, 0, 1, 2)); r.append(b_ + .5 * t * (c_ - a_ + t * (2 * a_ - 5 * b_ + 4 * c_ - d_ + t * (3 * (b_ - c_) + d_ - a_))))
+        o[q, sd] = (c + A * r[0], z0 + lift * max(0, r[1]), 0, r[2])
+    return o
+def runbody(ph):
+    """(up -1..1, nose down -1..1, arch -1..1) of the body that belongs to runstep."""
+    t = math.tau; return .7 * math.cos(t * (ph - .33)) + .3 * math.cos(2 * t * (ph - .33)), -math.cos(t * (ph - .22)), math.cos(t * (ph - .92)) + .15
 def gait(kind, ph, A, lift, x0, z0=0.0):
     """Foot places for a running or walking cycle ph (1 = one full cycle). x0[q] = middle place under the hip."""
     P = {'gallop': (0.0, .13, .50, .60), 'bound': (0.0, .05, .48, .53), 'walk': (.0, .5, .75, .25), 'trot': (0, .5, .5, 0)}[kind]; st = {'gallop': .38, 'bound': .36, 'walk': .62, 'trot': .5}[kind]; o = {}
@@ -62,23 +80,23 @@ class Fox(Quad):
         p += [sphere('q', v(0, 0, .004), (.112, .124, .102), None, None, 40), limb('q', [v(.03, 0, -.020), v(.115, 0, -.030), v(.180, 0, -.040), v(.212, 0, -.044)], [(.074, .068), (.048, .043), (.032, .029), (.018, .016)], None, None, seg=26, n_per=6)]
         for sd in (1, -1):
             p += [sphere('q', v(.012, .082 * sd, -.040), (.062, .050, .054), None, None, 26), sphere('q', v(.050, .052 * sd, .030), (.040, .040, .042), None, None, 22)]
-            p.append(limb('q', [(.185, .060 * sd, .430), (.172, .084 * sd, .330), (.165, .084 * sd, .225), (.190, .084 * sd, .110), (.200, .084 * sd, .030)], [(.066, .052), (.052, .044), (.036, .034), (.030, .029), (.033, .032)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
-            p.append(limb('q', [(-.215, .058 * sd, .430), (-.200, .092 * sd, .330), (-.150, .098 * sd, .245), (-.215, .097 * sd, .150), (-.235, .096 * sd, .030)], [(.094, .066), (.074, .054), (.046, .040), (.030, .029), (.034, .032)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
+            p.append(limb('q', [(.185, .060 * sd, .430), (.172, .084 * sd, .330), (.165, .084 * sd, .225), (.190, .084 * sd, .110), (.200, .084 * sd, .030)], [(.084, .064), (.070, .056), (.052, .046), (.043, .040), (.044, .042)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
+            p.append(limb('q', [(-.215, .058 * sd, .430), (-.200, .092 * sd, .330), (-.150, .098 * sd, .245), (-.215, .097 * sd, .150), (-.235, .096 * sd, .030)], [(.112, .076), (.096, .066), (.062, .052), (.043, .040), (.045, .042)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
         p.append(limb('q', [(-.255, 0, .455), *s.TP[1:]], [(.036, .036), (.046, .046), (.066, .066), (.078, .078), (.074, .074), (.050, .050), (.010, .010)], None, None, seg=26, n_per=6))
         for q in p: q.data.materials.clear()
         upd(); o = s.skin = melt(name + '_skin', p, .0072, 6, SK, s.root); s.pivots()
-        s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.body); s.head = empty(name + '_head', tuple(H + Vector((-.05, 0, -.03)) - s.NK), s.neck); s.hc = empty(name + '_h', (.05, 0, .03), s.head)
+        s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.half['f']); s.head = empty(name + '_head', tuple(H + Vector((-.05, 0, -.03)) - s.NK), s.neck); s.hc = empty(name + '_h', (.05, 0, .03), s.head)
         s.claws = []
         for q, sd in KEYS: s._paw(f'{name}_p{q}{sd}', s.leg[q, sd][4], q == 'h')
-        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.16, 0, .435), (-.22, 0, .430), .125, lambda q: 1.0 if q[0] > -.34 else .02); s.bones(rg, dict(f=.052, h=.066), dict(f=.040, h=.040), (.05, .055, .07, .08, .075, .055))
+        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.16, 0, .435), (.045, 0, .435), .125).add(s.half['h'], (-.075, 0, .432), (-.22, 0, .430), .125, lambda q: 1.0 if q[0] > -.34 else .02); s.bones(rg, dict(f=.052, h=.066), dict(f=.040, h=.040), (.05, .055, .07, .08, .075, .055))
         rg.add(s.neck, (.255, 0, .515), (.310, 0, .610), .085).add(s.head, tuple(H + Vector((-.03, 0, 0))), tuple(H + Vector((.16, 0, -.03))), .120, lambda q: 1.0 * (q[2] > .54), 1.3); rg.build()
         O_, B_, W_, S_ = [np.array(C3(FC[k])) for k in ('or_', 'back', 'white', 'sock')]; Hn = np.array(H)
         def cf(P):
             P = np.atleast_2d(P); x, y, z = P.T; ay = np.abs(y); n = np.sin(x * 60 + 3 * np.sin(z * 45)) * .010; c = np.tile(O_, (len(P), 1)); tl = x < -.33; hd = (z > .575) & (x > .24); h = P - Hn
             c = c + (B_ - c) * (SS(.07, .0, ay) * SS(.47, .54, z + n) * ~hd * ~tl * .7)[:, None]
-            c = c + (W_ - c) * (SS(.350, .315, z + n) * SS(.085, .05, ay) * (x > -.25) * (x < .22) * ~hd)[:, None]                               # belly
+            c = c + (W_ - c) * (SS(.350, .315, z + n) * SS(.085, .05, ay) * (x > -.25) * (x < .22) * ~hd * (z > .285))[:, None]                               # belly
             fr = SS(.20, .27, x + n + (.50 - z) * .25) * SS(.095, .060, ay) * ~hd * (z > .30); c = c + (W_ - c) * fr[:, None]                                  # bib
-            leg = (z < .33) & ~tl & (ay > .045); c = c + (S_ - c) * (SS(.215, .150, z + n) * leg)[:, None]
+            leg = (z < .30) & ~tl & (ay > .012); c = c + (S_ - c) * (SS(.215, .150, z + n) * leg)[:, None]
             t_ = np.clip((-x - .33) / .60, 0, 1); c = c + (W_ - c) * (SS(.74, .82, t_ + n * 2) * tl)[:, None]; c = c + (B_ - c) * (SS(.42, .50, z) * tl * .45 * SS(.74, .6, t_))[:, None]
             m = np.maximum(SS(-.012, -.040, h[:, 2] + n * .6 - .10 * np.maximum(0, .05 - h[:, 0]) + .22 * np.maximum(0, h[:, 0] - .11) * .0), 0) * SS(-.075, -.03, h[:, 0]); c = np.where(hd[:, None], np.tile(O_, (len(P), 1)) * 1.0 + (W_ - O_) * m[:, None], c)
             tp = SS(.030, .012, ay) * SS(.05, .09, h[:, 2]) * hd * .45; return c + (B_ - c) * tp[:, None]
@@ -131,11 +149,14 @@ def fface(q, f, jaw=2, lid=.10, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0
         q['ears'][i].rotation_euler = (R((-20 - er[i] * .55) * sd), R(-8 - er[i] + 3 * nz(f, .16, seed + i)), R((22 + er[i] * .5) * sd)); q['ears'][i].scale = (ears,) * 3
     q['tongue'].scale = (1 + tongue, 1 + tongue * .15, 1)
 
-def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, st=0.0, gal=1.0, **fc):
+def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, st=0.0, gal=1.0, arch=0.0, paw=1.30, **fc):
     """st = body longer (+) or shorter (-). gal = how wild the gallop is. M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
     run = cycles of the gait, else feet = {key: (x, z, yaw, pitch)} or None = standing."""
     i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] * (1 - .10 * (1 - L)) for q in 'fh'}; dz = -.364 * (1 - L); bob = i * .0028 * math.sin(f * .19); A = A * (.45 + .55 * L); zf = .036
-    if run is not None:
+    ar = arch
+    if run is not None and kind == 'run':
+        T = runstep(run, A, lift * (.5 + .5 * L), x0, zf); u_, n_, a_ = runbody(run); bob += .040 * gal * u_; p += 8 * gal * n_; ar += 17 * gal * a_; np_ -= (8 * n_ + 13 * a_) * gal; hp -= 3 * gal * n_; tz += 9 * gal * a_ - 6 * n_; st += -.05 * gal * a_
+    elif run is not None:
         T = gait(kind, run, A, lift * (.5 + .5 * L), x0, zf); g = run * math.tau
         if kind in ('gallop', 'bound'): bob += .034 * gal * math.sin(g + 1.0) * (.4 + .6 * L); p += 9 * gal * math.sin(g - .5); np_ -= 6 * gal * math.sin(g - .5); hp -= 3 * gal * math.sin(g - .5); tz -= 7 * gal * math.sin(g - 1.2); st += .11 * (gal - 1) * math.sin(g + 2.2)
         else: bob += .006 * math.sin(2 * g); r += 2.5 * math.sin(g)
@@ -143,8 +164,8 @@ def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, 
     if feet:
         for k, v in feet.items(): T[k] = v
     if turn: T = {k: (v[0] + (-.02 * turn / 180 if k[0] == 'h' else 0), v[1], v[2] + (turn if k[0] == 'h' else 0), v[3]) for k, v in T.items()}
-    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = ((1 + .35 * sq) * (1 + st), (1 + .35 * sq) * (1 - .4 * st), (1 - .7 * sq) * (1 - .4 * st)); d.legs(T, p, L)
-    for sd in (1, -1): d.leg['h', sd][4].scale = (hf,) * 3
+    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = ((1 + .35 * sq) * (1 + st), (1 + .35 * sq) * (1 - .4 * st), (1 - .7 * sq) * (1 - .4 * st)); d.spine(ar); d.legs(T, p, L)
+    for q, sd in KEYS: d.leg[q, sd][4].scale = (paw * (hf if q == 'h' else 1),) * 3
     d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.6 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 2.2 * nz(f, .045, seed + 5)), R(hp + i * 1.8 * nz(f, .055, seed + 3)), R(hy + i * 2.4 * nz(f, .05, seed))); fc['gy'] = fc.get('gy', 0) + i * 3 * nz(f, .07, seed + 8)
     d.tailpose(f, tl, tt, tz, ty, curl, wag, wsp)
     for e in d.claws: e.scale = (max(.02, claw),) * 3
@@ -177,9 +198,9 @@ class Croc(Quad):
             hd = p.x > H.x - .12 and p.z > .80; cz = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.87, .76, .80, .80, .85, .92))); rr = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.03, .12, .19, .26, .25, .19))); u = (p.z - cz) / rr if not hd else (h.z - .005) / .09
             if p.z < .62 and abs(p.y) > .12 and not hd: u = .25 + .5 * ss(.45, .2, p.z)
             st = ss(.35, .75, math.sin(p.x * 9.5 + 2.0 * n)) * ss(-.1, .4, u); c = mix(C3(CC['side']), C3(CC['back']), ss(.0, .6, u + .3 * n)); c = mix(c, C3(CC['back2']), st * .75); return mix(c, C3(CC['belly']), ss(-.18, -.48, u + .15 * n)) * (1 + .10 * noise.noise(p * 9))
-        paint(o, col); s.pivots(); s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.body); s.head = empty(name + '_head', tuple(H - s.NK), s.neck); s.hc = s.head
+        paint(o, col); s.pivots(); s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.half['f']); s.head = empty(name + '_head', tuple(H - s.NK), s.neck); s.hc = s.head
         for q, sd in KEYS: s._foot(f'{name}_p{q}{sd}', s.leg[q, sd][4])
-        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.body, (.48, 0, .84), (-.62, 0, .80), .29); s.bones(rg, dict(f=.115, h=.150), dict(f=.080, h=.085), (.19, .14, .10, .075, .05)); rg.add(s.neck, (.76, 0, .90), (.90, 0, .95), .19).add(s.head, tuple(H + Vector((.02, 0, .02))), tuple(H + Vector((.9, 0, 0))), .22, lambda q: 1.0 * (q[2] > .78), 1.3); rg.build(); rg.bind(o, 5); s._scutes(rg); s._face(SK)
+        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.48, 0, .84), (.10, 0, .82), .29).add(s.half['h'], (-.20, 0, .81), (-.62, 0, .80), .29); s.bones(rg, dict(f=.115, h=.150), dict(f=.080, h=.085), (.19, .14, .10, .075, .05)); rg.add(s.neck, (.76, 0, .90), (.90, 0, .95), .19).add(s.head, tuple(H + Vector((.02, 0, .02))), tuple(H + Vector((.9, 0, 0))), .22, lambda q: 1.0 * (q[2] > .78), 1.3); rg.build(); rg.bind(o, 5); s._scutes(rg); s._face(SK)
     def _foot(s, nm, par):
         """Thick foot that ends in little hoofs."""
         ps = [sphere('t', (.0, 0, -.015), (.085, .080, .070), None, None, 22)]
@@ -217,16 +238,20 @@ class Croc(Quad):
                 for i in range(n):
                     x = x0 + (x1 - x0) * i / (n - 1); l = Z_ * (.62 + .55 * abs(math.sin(i * 1.9 + (sg > 0)))); y = w(x) * sd * (.93 if sg < 0 else .86); z = zz(x); r = l * .21; q = limb(f'{nm}_t{sg}{sd}{i}', [(x, y, z - .010 * sg), (x, y + .004 * sd, z + l * .45 * sg), (x - l * .10, y, z + l * sg)], [(r, r), (r * .8, r * .8), (.0014, .0014)], TM, par, seg=10, n_per=5); paint(q, lambda p: T_)
 from pact import pface
-def Cr(d, f, M=None, s=1.2, L=1.22, run=None, kind='gallop', A=.42, lift=.26, feet=None, up=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=0, wag=0, wsp=.25, hs=1.0, idle=1.0, seed=5, **fc):
+def Cr(d, f, M=None, s=1.2, L=1.22, run=None, kind='gallop', A=.42, lift=.26, feet=None, up=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=0, wag=0, wsp=.25, hs=1.0, idle=1.0, seed=5, arch=0.0, paw=1.15, **fc):
     i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] for q in 'fh'}; bob = i * .008 * math.sin(f * .16)
-    if run is not None:
+    ar = arch
+    if run is not None and kind == 'run':
+        T = runstep(run, A, lift, x0, .085, .38); u_, n_, a_ = runbody(run); bob += .070 * u_; p += 7 * n_; ar += 10 * a_; np_ -= 7 * n_ + 8 * a_; tz += 7 * a_ - 5 * n_; r += 3 * math.sin(run * math.tau)
+    elif run is not None:
         T = gait(kind, run, A, lift, x0, .085); g = run * math.tau
         if kind in ('gallop', 'bound'): bob += .06 * math.sin(g + 1); p += 8 * math.sin(g - .5); np_ -= 7 * math.sin(g - .5); tz -= 5 * math.sin(g - 1.3)
         else: bob += .012 * math.sin(2 * g); r += 2.5 * math.sin(g); yaw += 3 * math.sin(g); ty += 14 * math.sin(g)
     else: T = {k: (x0[k[0]], .085, 0, 0) for k in KEYS}
     if feet:
         for k, v in feet.items(): T[k] = v
-    d.body.location = (0, 0, d.HP.z + .715 * (L - 1) + up + bob - .2 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = (1 + .3 * sq, 1 + .3 * sq, 1 - .5 * sq); d.legs(T, p, L)
+    d.body.location = (0, 0, d.HP.z + .715 * (L - 1) + up + bob - .2 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = (1 + .3 * sq, 1 + .3 * sq, 1 - .5 * sq); d.spine(ar); d.legs(T, p, L)
+    for k in KEYS: d.leg[k][4].scale = (paw,) * 3
     d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.5 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 1.5 * nz(f, .04, seed + 2)), R(hp + i * 1.5 * nz(f, .05, seed + 3)), R(hy + i * 2 * nz(f, .045, seed + 4))); d.tailpose(f, 1, 1, tz, ty, curl, wag, wsp); pface(d.hd, f, seed=seed, bz=(.135, .235), **{**dict(jaw=3), **fc})
 
 def place(at, fwd=(1, 0, 0), up=(0, 0, 1)):
