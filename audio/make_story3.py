@@ -22,7 +22,7 @@ def fall(y, a, b):
     n = len(y); r = np.interp(np.arange(n), (0, n), (a, b)); p = np.cumsum(r); return np.interp(p[p < n - 1], np.arange(n), y)
 chomp = lambda p=1.0: [(cut('woodfall', .015, .16, .80 * p), 0, 1), (cut('trap', .56, .30, .72 * p, hi=3500), 0, -3), (cut('padded', 3.03, .25, .7 * p, hi=900), 0, -1)]
 def C_(f, db, p=1.0, pan=-.15): [P(y, f + o, db + d, pan) for y, o, d in chomp(p)]
-T = w_("that's"), w_("that's", 1); HIT = 9; B2 = w_('sat') + 1; SIT = B2 + 20; EYE = w_('the'); GRIN = w_('teeth') - 1; SEE = GRIN + 8; SNK = w_('ago') - 7; UPW = w_('crocodile') - 2; SNAP = w_('safe') + 4; LEAP = w_('up') - 5; SLAP = LEAP + 10; SL0 = w_('climb') - 8; SOFA = w_('sofa'); CLW = w_('claws'); P1, P2 = w_('turn') + 1, w_('hooks'); NOW = w_('now'); SNAP2 = w_('sticks') + 7
+T = w_("that's"), w_("that's", 1); HIT = 9; B2 = w_('sat') + 1; SIT = B2 + 20; EYE = w_('the'); GRIN = w_('teeth') - 1; SEE = GRIN + 8; SNK = w_('ago') - 7; UPW = w_('crocodile') - 2; SNAP = w_('safe') + 4; LEAP = w_('up') - 5; SLAP = LEAP + 10; SL0 = w_('climb') - 8; SOFA = w_('sofa'); CLW = w_('claws'); P1, P2 = w_('turn') + 1, w_('hooks'); NOW = w_('now'); SNAP2 = w_('sticks') + 7; TAP = w_('fifty') + 2; BRE = w_('million') + 2; FRZ = w_("that's") - 5; WAV = w_('rock', 2) - 2; BITE = SOFA + 10; HNG = SNAP2 + 9; SO2 = w_('so', 1)
 # ---- drops on the rock, bounces, settles
 P(cut('swish', 11.0, 1.2, .9, lo=250, fi=.02, fo=.08)[:int(.40 * SR)], 0, -11); P(fall(cut('monkey_scream', .78, 1.0, 1.05, lo=500, fi=.01, fo=.05), 1.15, .90)[:int(.38 * SR)], 0, -5, .1)
 P(cut('padded', 3.03, .38, .75), HIT, 2); P(cut('bodydirt', 5.08, .47, .85), HIT, 0); P(cut('toonpunch', .35, .41, .9), HIT, -6); P(cut('boing', 2.83, 1.0, .95, fo=.4), HIT + 1, -6); P(cut('wings', 28.9, .30, 1.2, lo=900), HIT + 1, -15, -.3)
@@ -34,10 +34,14 @@ P(cut('sweet', .3, .5, 1.0), SIT + 2, -60)
 P(cut('creak', .15, .9, .62, fo=.2), EYE - 6, -9, -.3); P(cut('pop', .14, .24, .62), EYE, 0, -.3); P(cut('woodfall', .02, .3, .8, hi=1800), EYE + 5, -10, -.4)
 P(cut('gator_growl', .32, 1.5, .85, fi=.05, fo=.4), GRIN - 2, 0, -.25); P(cut('sandbag', 9.30, .5, .7), GRIN + 9, -7, .2)
 P(cut('tinybark', 2.69, .23, 1.25), SEE + 4, -2, .1); P(cut('swish', 5.49, .4, 1.3, lo=300), SEE + 2, -10); P(cut('padded', 6.83, .2, 1.1), SEE + 10, -9)
-P(cut('whimper', 3.14, .27, .95), SEE + 22, -9, .1)
-# ---- tiptoe; the eye comes after him; it licks its lips
-for i in range(4): P(cut('thumps', 14.88, .09, 2.2, fo=.04), SNK + 6 + i * 4.6, -11 + i, .1 * (-1) ** i)
-P(cut('creak', .15, .7, .8, fo=.2), SNK + 7, -13, -.3); P(cut('gator_hiss', 1.5, 1.2, .8, hi=6000, fi=.2, fo=.3), T[0] + 3, -9, -.3); P(cut('whimper', 5.33, .53, 1.1), T[0] + 16, -8, .1)
+P(cut('whimper', 3.14, .27, .95), SEE + 14, -11, .1)
+# ---- taps the rock twice; it breathes and lifts him; two big tiptoe steps; it snorts; he waves
+for i in (0, 5): P(cut('sandbag', 12.48, .16, 1.1, hi=3000), TAP + i, -2, .1); P(cut('thumps', 14.88, .09, 1.6, fo=.04), TAP + i, -3, .1)
+P(cut('gator_hiss', 1.5, .8, .6, hi=3000, fi=.12, fo=.3), BRE - 5, -4, -.1); P(cut('bark_whine', 2.89, .30, 1.35, lo=400), BRE, -6, .1); P(cut('padded', 6.83, .2, 1.0), BRE + 7, -7)
+for i in range(2): P(cut('thumps', 14.88, .09, 2.2, fo=.04), SNK + 7 + i * 5, -8, .1 * (-1) ** i); P(cut('creak', .15, .3, 1.3, fo=.1), SNK + 5 + i * 5, -15, .1)
+P(cut('gator_hiss', 1.5, .45, 1.5, lo=300, fi=.01, fo=.2), FRZ - 1, -2, -.3); P(cut('tinybark', 8.38, .15, 1.5), FRZ + 2, -9, .1)
+for i in range(4): P(cut('swish', 5.49, .14, 1.8, lo=600), WAV + i * 3.6, -13, .2)
+P(cut('sweet', .3, .5, 1.0), WAV + 1, -60); P(cut('gator_growl', 1.0, .7, 1.1, fi=.05, fo=.3), WAV + 9, -7, -.3); P(cut('whimper', 5.33, .4, 1.1), WAV + 13, -8, .1)
 # ---- the rock stands up
 P(cut('gator_growl', 4.84, 1.6, .75, fi=.1, fo=.5), UPW - 2, 0, 0); P(cut('barrel', 1.37, .23, .55), UPW + 5, -2)
 for i in range(8): P(cut('sandbag', (6.42, 9.30, 7.73, 12.48)[i % 4], .25, .8 + .07 * i, hi=2500), UPW + 9 + i * 1.7, -6 - .4 * i, .5 * (-1) ** i)
@@ -46,13 +50,16 @@ P(cut('swish', 4.37, .36, .9, lo=150), SNAP - 4, -4, -.2); C_(SNAP, 2, .95, 0); 
 # ---- leap, splat, slides like a sofa
 P(cut('swish', 4.37, .36, 1.1, lo=250), LEAP, -3); P(fall(cut('monkey_scream', 1.1, 1.2, 1.15, lo=500, fi=.02, fo=.05), .95, 1.3)[:int(.36 * SR)], LEAP, -7)
 P(cut('smack', 14.95, .18, .8), SLAP, 3); P(cut('padded', 6.83, .37, .7), SLAP, 2); P(cut('toonpunch', 3.05, .34, .8), SLAP, -3); P(cut('wings', 32.85, .5, 1.0, lo=900), SLAP + 2, -14, .2)
-for i in range(4): P(cut('sandbag', (6.42, 9.30)[i % 2], .22, .62, hi=900), LEAP + 9 + i * 7, -8, .4)
-P(fall(cut('stretch', 8.31, 1.3, .95, fi=.05, fo=.2), 1.15, .70), SL0 + 2, -7)
-for i in range(13): P(cut('slide', 1.68 + .03 * (i % 3), .13, 1.2 + .1 * (i % 2), lo=700), SL0 + i * 3.0, -11, -.1)
-P(cut('whimper', 1.85, .13, .8), SOFA + 8, -9, .1); P(cut('gator_growl', 1.0, 1.4, .8, fi=.25, fo=.3), SOFA + 4, -9, .4)
+for i in range(3): P(cut('sandbag', (6.42, 9.30)[i % 2], .22, .62, hi=900), LEAP + 9 + i * 7, -8, .4)
+for a, b_, g in ((SL0, SL0 + 6, 0), (SOFA - 6, SOFA, 1), (SO2, SO2 + 5, 0)):                      # three slips, each with its squeak and a stop
+    P(fall(cut('stretch', 8.31, .45, 1.0, fi=.02, fo=.08), 1.15, .80), a, -5 + g)
+    for i in range(3): P(cut('slide', 1.68 + .03 * i, .13, 1.2 + .1 * (i % 2), lo=700), a + i * 2.2, -8 + g, -.1)
+    P(cut('padded', 6.83, .2, .9), b_, -5)
+P(cut('gator_growl', 1.0, .7, .8, fi=.15, fo=.1), BITE - 16, -9, .4); P(cut('swish', 4.37, .30, 1.0, lo=150), BITE - 4, -6, .3); C_(BITE, 2, .90, .2); P(cut('tinybark', 2.69, .23, 1.35), BITE + 1, -2, -.1)
 # ---- hooks: one small pop, one big one
 P(cut('pop', .14, .24, 1.25), P1, 0, -.1); P(cut('trap', .56, .20, 1.9, lo=700), P1, -9, -.1); P(cut('pop', .14, .24, .85), P2, 3, -.1); P(cut('trap', .56, .30, 1.5, lo=500), P2, -5, -.1); P(cut('splinter', 8.35, .30, 1.2, lo=300), P2 + 1, -7, -.2); P(cut('tinybark', 15.11, .20, 1.15), P2 + 4, -7, .1)
-for i in range(11): P(cut('splinter', 8.35 + .07 * (i % 3), .09, 1.5, lo=500), NOW + 6 + i * 4.0, -9, -.15); P(cut('thumps', 14.88, .09, 1.9, fo=.04), NOW + 6 + i * 4.0, -11, -.15)
+for t_ in (NOW + 3, NOW + 5.5, NOW + 9, NOW + 11.5): P(cut('splinter', 8.35 + .01 * (t_ % 5), .09, 1.5, lo=500), t_, -7, -.15); P(cut('thumps', 14.88, .09, 1.9, fo=.04), t_, -9, -.15)
+P(cut('swish', 4.37, .30, 1.4, lo=300), SNAP2 - 1, -6, -.1); P(cut('tinybark', 8.38, .2, 1.3), SNAP2 + 1, -5, -.1); P(cut('splinter', 8.35, .25, 1.2, lo=300), SNAP2 + 6, -3, -.2); P(cut('creak', .15, .6, 1.2, fo=.2), HNG + 2, -11, -.2); P(cut('toonpunch', 3.05, .2, 1.4), HNG + 11, -14, -.1)
 P(cut('swish', 4.37, .36, .9, lo=150), SNAP2 - 4, -5, .3); C_(SNAP2, 2, .93, .25); P(cut('gator_growl', 1.6, 1.0, .9, fi=.1, fo=.4), SNAP2 + 10, -8, .3)
 P(np.concatenate([cut('birds', 11.8, 7.2, 1.0, lo=700, fi=.01, fo=.8), cut('birds', 22.0, 6.4, 1.0, lo=700, fi=.6, fo=.05), cut('birds', 11.8, 2.0, 1.0, lo=700, fi=.3, fo=.05)]), 0, -27, 0, AM)
 # ---- a little room, so that all recordings live in the same forest
