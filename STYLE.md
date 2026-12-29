@@ -98,3 +98,13 @@ Agent 2 checks the link table in the script. Agent 3 checks every change in the 
 - Motion blur is on for the whole film.
 - Sounds are real recordings that are free to use (list in SOURCES.md). No computer-made effects. Each hit in the picture has its own sound on that frame.
 - Read a site's robot rules before taking anything from it.
+
+## Rule 19: running and drawing (owner rejected the first run, Dec 29)
+- A run is built from steps, not from a wave: back paw, back paw, long leap, front paw, front paw, gather. Left and right leg never move together.
+- A paw that is down stays on its spot of ground. Step length must fit the speed. No sliding.
+- The back bends: arched when the feet gather, hollow in the leap. The body sinks and rises with weight.
+- Thick legs, big paws, on open ground (no tall grass over the feet). The hunter's legs must be in the picture too.
+- About 10 frames a step cycle for a small animal, 13 for a big one. Little blur on the hero.
+- Colors: deep greens and brown earth, no pale neon. Compare light and dark with a reference picture.
+- Test the run first on an empty striped floor (runtest.py), then in the full forest (never half the plants), and check that nothing blocks the view (block.py).
+- Paw sounds fall on the frame the paw lands.
