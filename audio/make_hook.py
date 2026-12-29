@@ -55,6 +55,7 @@ P(cut('gator_growl', .9, 1.3, 1.0, fi=.15, fo=.4), PL - 8, -10, -.3); P(cut('pop
 # ---- splat, legs spin on bark, slides, peels off
 P(cut('smack', 14.95, .18, .8), SLAP, 3); P(cut('padded', 6.83, .37, .7), SLAP, 2); P(cut('toonpunch', 3.05, .34, .8), SLAP, -2); P(cut('wings', 32.85, .5, 1.0, lo=900), SLAP + 2, -14, .2)
 for i in range(11): P(cut('slide', 1.68 + .03 * (i % 3), .13, 1.25 + .1 * (i % 2), lo=700), PR - 2 + i * 1.8, -10, -.1); P(cut('thumps', 14.88, .09, 2.1, fo=.04), PR - 2 + i * 1.8, -13)
+C_(PR + 9, 1, 1.03, .1); P(cut('tinybark', 8.38, .23, 1.3), PR + 10, -6, 0); P(cut('swish', 4.37, .30, 1.4, lo=400), PR + 9, -9, 0)
 P(fall(cut('stretch', 8.31, 1.3, 1.05, fi=.05, fo=.15), 1.15, .75), HES - 7, -9); P(cut('whimper', 1.85, .13, .8), HES + 3, -10, .1)
 P(cut('stretch', 6.56, .24, 1.2), PEEL - 1, -4); P(cut('pop', .14, .24, .95), PEEL + 2, -2); P(cut('bodydirt', 3.10, .45, 1.1), DOWN, 1); P(cut('boing', 5.52, .8, 1.35, fo=.4), DOWN + 1, -10)
 P(cut('gator_hiss', 1.5, 1.6, .8, hi=6000, fi=.25, fo=.2), DOWN + 6, -9, .3); P(cut('gator_growl', 1.0, 1.6, .75, fi=.3, fo=.15), DOWN + 8, -3, .2); P(cut('whimper', 5.33, .53, 1.1), DOWN + 16, -5, -.1)
