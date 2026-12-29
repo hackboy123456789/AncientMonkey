@@ -10,4 +10,4 @@ def part(a, mk=foxhook.tH):
         return run
     return go
 for k_ in range(NPART): c_ = f'tA{k_:02d}'; a_ = NH * k_ // NPART; globals()[c_] = part(a_); CL.append((c_, 'v', a_, NH * (k_ + 1) // NPART))
-import story3; tB = part(0, story3.tB); CL.append(('tB', 'v', 0, story3.N3)); tA = part(NH); CL.append(('tA', 'v', 0, NH)); ARCS, ZOOMS = {}, {}; PRE = lambda f: None
+import story3; tB = part(0, story3.tB); CL.append(('tB', 'v', 0, story3.NALL)); tA = part(NH); CL.append(('tA', 'v', 0, NH)); ARCS, ZOOMS = {}, {}; PRE = lambda f: None
