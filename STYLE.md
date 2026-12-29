@@ -80,3 +80,14 @@ Agent 2 checks the link table in the script. Agent 3 checks every change in the 
     - The camera changes distance or side at least twice in the first 5 s, inside the same take.
     - The first 3 s are cut out and judged alone, without sound and with sound, by us and by Agent 3, before the rest is rendered in full quality.
     - From the fox Short on, every category of both reviewers must be 9 or more (ledger field min_score = 9; the gate checks it).
+17. **Lessons from the rejected fox Short (owner, 2026-12-28): "terrible": hook, still frames, bad angles, script, voice.** It had passed every automatic check and got 9s from both reviewers, so these come on top, and win where they differ:
+    - **One idea, not a list of body parts.** One sentence says the joke of the whole story (fox: "everybody gets bigger, he gets smaller, and small saves him"). Every change pays off later. Never repeat "But / So / Now" as a drum beat.
+    - **A joke at least every 4 seconds**, best right on the change. A line that only explains is cut or shown instead. The problem is SHOWN first.
+    - **The end animal looks nothing like the start animal** (size, colour, shape). If two small pictures side by side look like the same animal, the change is too small.
+    - **The hook is an event, not a fact.** Something falls, hits, wakes up. A statement with two animals that face the lens is not a hook.
+    - **A new kind of picture every 2-4 seconds**: face close, two-shot, low and wide, side run, from behind. The same distance and side never last longer than 4 s. The hero's face is never cut off or turned away while he feels something.
+    - **Camera drift is not movement.** Judge the character alone: in every second he does something with body or face that tells the story.
+    - **Scared brows go up in the middle** (`ba` = +38 on the fox). Negative values look angry; the old film had this wrong.
+    - **Voice**: the owner asked for the old voice back (own_A: Pigeon, Duck, Goat, Turtle). Sentence melody changes with the joke. Never pick takes by "closest to one pitch".
+    - **The owner sees the moving hook with the real voice before the rest is built.** No long render without that.
+    - Reviewer scores are advice, the owner's eye decides.

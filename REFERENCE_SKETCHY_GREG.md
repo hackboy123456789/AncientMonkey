@@ -39,7 +39,7 @@ detection, brightness per frame; half-second contact sheets checked by eye; audi
 (The capture is over-exposed; treat colours as warm and bright, not blown out.)
 
 ### Camera
-- Essentially ONE continuous take. Only 2 hard cuts: a 0.8 s meme cut-away at 2.5 s and a log-wipe at 58.5 s.
+- Essentially ONE continuous take. Only 2 hard cuts: a 0.8 s meme cut-away at 2.5 s and a log-wipe at 58.5 s. (Doubt, 2026-12-28: the first cut-away may be the owner's screen recording scrolling to another Short and back, not an edit by the creator. Do not copy it.)
 - The camera never stops: slow push-ins and pull-outs alternate every 1-2 s, with gentle pans/tilts and a slow orbit.
   The final act (58-74 s) moves faster, with bigger pans and zooms each second.
 - Height: about the hero's chest or eye level, often slightly low; the hero stays centred and large.
