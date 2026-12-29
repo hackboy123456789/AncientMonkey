@@ -7,7 +7,7 @@ eye_, fifty_, ago_, some_, run_, fif_, mil_, plan_, climb_, small_, prob_, hes_,
 OFF = some_ - 2; TD = OFF + 9; SLAP = small_ + 1
 def scream(d=.5, f0=640, f1=520): n = ns(d); t = np.arange(n) / SR; u = t / d; f = np.interp(u, (0, .25, 1), (f0 * .9, f0, f1)) * (1 + .035 * np.sin(TAU * 11 * t)); p = TAU * np.cumsum(f) / SR; x = np.tanh(1.8 * sum(np.sin(k * p) / k for k in range(1, 9))); return norm_((bp(x, 800, 1500, 2) + .6 * bp(x, 1800, 3400, 2) + .05 * R.standard_normal(n)) * np.clip(t / .012, 0, 1) * np.clip((d - t) / .05, 0, 1))
 A(scream(.48), 0, .55); A(s_fallwhistle(.5), 0, .28); A(s_whoosh(.3), 3, .3); A(s_bonk(430), 12, 1.0); A(s_thud(1.2), 12, .8); A(s_boing(170), 13, .38); A(s_leaves(.7), 6, .12); A(s_thud(.5), 23, .3)
-A(s_snore(.35), 24, .16); A(s_tink(), eye_ - 1, .5); A(s_slab(.7), eye_, .28); A(s_heart(), eye_ + 9, .5); A(s_squeak(900), fifty_ - 6, .2); A(s_growl(1.0), fifty_ - 4, .34); [A(s_foot(2.2), ago_ - 14 + 6 * i, .5) for i in range(3)]; A(s_creak(.7), fifty_ + 6, .2)
+A(s_snore(.35), 24, .16); A(s_tink(), w_('just') - 1, .5); A(s_slab(.7), w_('just'), .28); A(s_heart(), eye_ + 9, .5); A(s_squeak(900), fifty_ - 6, .2); A(s_growl(1.0), fifty_ - 4, .34); [A(s_foot(2.2), ago_ - 14 + 6 * i, .5) for i in range(3)]; A(s_creak(.7), fifty_ + 6, .2)
 A(scream(.42, 720, 600), OFF, .45); A(s_whoosh(.3), OFF, .4); A(s_chomp(1.6), OFF + 7, .75); A(s_foot(1.0), TD, .4)
 for f in np.arange(TD + 3, SLAP - 8, 3.4): A(s_step(.6), f, .18)
 for f in np.arange(TD + 6, foxw, 9.6): A(s_foot(2.6), f, .42)
