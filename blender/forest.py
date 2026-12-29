@@ -77,7 +77,7 @@ def build():
             x, y = rng.uniform(*bx[:2]), rng.uniform(*bx[2:])
             if not ok(x, y) or any((x - a) ** 2 + (y - b) ** 2 < (gap + g) ** 2 * .25 for a, b, g in done): continue
             done.append((x, y, gap)); o = inst(src_[c % len(src_)], f'{kind}{c}_{int(bx[2])}', (x, y, H(x, y) - .03), (rng.uniform(-.04, .04), rng.uniform(-.04, .04), rng.uniform(0, 6.28)), rng.uniform(s0, s1)); o.hide_render = False; o.hide_viewport = False; c += 1
-    k = .5 if QUICK else 1; side = lambda w: (lambda x, y: abs(x - LANE(y)) > w and not (2.5 < y < 27 and 0 < x - LANE(y) < 5.6))
+    k = 1; side = lambda w: (lambda x, y: abs(x - LANE(y)) > w and not (2.5 < y < 27 and 0 < x - LANE(y) < 5.6))
     put('conA', con, int(110 * k), (-13, 17, 3, 72), .55, .9, 2.4, side(4.2)); put('conB', src, int(95 * k), (-10, 14, 3, 72), .8, 1.15, 2.2, side(3.2)); put('conC', con, int(110 * k), (-34, 38, 20, 95), .8, 1.2, 2.6, side(4.5)); put('palA', pal, int(26 * k), (-8, 12, 3, 66), .55, .85, 1.7, side(2.7)); put('conS', src, 7, (-9, -3.2, -9, 3), .8, 1.1, 2.2); put('conT', src, 6, (7.2, 12, -9, 3), .8, 1.1, 2.2)
     put('tfA', tf, int(40 * k), (-7, 11, 2, 48), .6, 1.1, 1.0, side(1.9)); put('frA', fr, int(150 * k), (-6, 10, 1.4, 48), .4, .9, .6, side(1.45)); put('frB', fr, int(40 * k), (-7, 9, -9, 1.5), .4, .8, .7, side(3.0)); put('frC', fr, int(80 * k), (-18, 22, 8, 56), .9, 1.6, 1.1, side(3.0))
     for t in (TA, TC):
