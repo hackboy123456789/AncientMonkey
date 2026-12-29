@@ -108,3 +108,11 @@ Agent 2 checks the link table in the script. Agent 3 checks every change in the 
 - Colors: deep greens and brown earth, no pale neon. Compare light and dark with a reference picture.
 - Test the run first on an empty striped floor (runtest.py), then in the full forest (never half the plants), and check that nothing blocks the view (block.py).
 - Paw sounds fall on the frame the paw lands.
+
+## Rule 20: no move goes on too long (owner, fox preview, Dec 29)
+The owner liked the fox opening, but "they are doing the same thing for too long".
+- One action lasts 10 to 20 frames (under 1 second). Then the hero does something NEW: a look, a tap, a wave, a slip, a bite, a stop.
+- No steady loop (slide, climb, tremble, tiptoe) for more than 1 second. Break it: go, stop, go bigger, get a surprise.
+- The second animal answers him. It never just stands with an open mouth.
+- Two fast moves need a short stop between them (4 to 8 frames; only small things move).
+- Before a good render, write the list of actions with frame numbers. A gap over 20 frames is a fault.
