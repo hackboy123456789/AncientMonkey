@@ -7,6 +7,6 @@ for f in range(N):
     p = f'{fr}/v_{f:04d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS); t = f / 24 + .02
     w = next((w for i, w in enumerate(W) if w[1] <= t < (min(W[i + 1][1], w[2] + .35) if i + 1 < len(W) else w[2] + .3)), None)
     if w:
-        s = w[0]; k = min(1, .8 + (t - w[1]) * 24 * .1); fo = F.font_variant(size=int(104 * k)); ImageDraw.Draw(im).text((540, 1390), s, font=fo, fill='#ffd21f' if s.strip('.,!?').lower() in ('crocodile', 'crocodiles', 'fox', 'run', 'teeth', 'hooks') else 'white', stroke_width=11, stroke_fill='black', anchor='mm')
+        s = w[0]; k = min(1, .8 + (t - w[1]) * 24 * .1); fo = F.font_variant(size=int(104 * k * min(1, 960 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 1390), s, font=fo, fill='#ffd21f' if s.strip('.,!?').lower() in ('crocodile', 'crocodiles', 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs') else 'white', stroke_width=11, stroke_fill='black', anchor='mm')
     P.stdin.write(im.tobytes())
 P.stdin.close(); sys.exit(P.wait())
