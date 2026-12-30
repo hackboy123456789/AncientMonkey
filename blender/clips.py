@@ -1,10 +1,11 @@
+import os
 from foxfilm import *; import foxhook
 NH = foxhook.NH; CL = []; NPART = 4
 def part(a, mk=foxhook.tH):
     def go():
-        st = mk(); last = [-1]
+        st = mk(); last = [int(os.environ.get('FROM', 0)) - 1]
         def run(f):                                                                      # hanging parts swing: always play from the start, in order
-            if f <= last[0] - 12: last[0] = -1
+            if f <= last[0] - 12: last[0] = int(os.environ.get('FROM', 0)) - 1
             for g in range(last[0] + 1, f): st(g)
             st(f); last[0] = f
         return run
