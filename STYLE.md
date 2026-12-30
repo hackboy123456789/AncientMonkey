@@ -116,3 +116,10 @@ The owner liked the fox opening, but "they are doing the same thing for too long
 - The second animal answers him. It never just stands with an open mouth.
 - Two fast moves need a short stop between them (4 to 8 frames; only small things move).
 - Before a good render, write the list of actions with frame numbers. A gap over 20 frames is a fault.
+
+## Rule 21: the pace follows the mood (owner, fox preview 2, Dec 30: "The pacing is terrible, the voice needs to get faster, everything needs to match the mood")
+- Voice: about 220 to 240 words a minute. This replaces the 165-175 of rule 15. A Short of about 195 words lasts about 50 seconds.
+- Speed changes with the mood: panic = fast and louder, a punch line = slower with a short stop before the next line, creeping = quieter. The pitch stays the same (owner: no deeper, no lighter).
+- Pauses between lines: .05 to .20 seconds. Never longer than .25.
+- Moves, camera, sounds and music hang on the voice (tempo.py), so all of them speed up and stop together.
+- Music changes at every mood change: sneaky, chase, funny, win, scary, strange. One bed for the whole film is a fault. It goes silent just before the big hits.
