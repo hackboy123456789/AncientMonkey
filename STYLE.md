@@ -123,3 +123,13 @@ The owner liked the fox opening, but "they are doing the same thing for too long
 - Pauses between lines: .05 to .20 seconds. Never longer than .25.
 - Moves, camera, sounds and music hang on the voice (tempo.py), so all of them speed up and stop together.
 - Music changes at every mood change: sneaky, chase, funny, win, scary, strange. One bed for the whole film is a fault. It goes silent just before the big hits.
+
+## 22. Bodies stay out of each other, and the voice stays human (owner, Dec 30)
+- No animal goes into another animal, the tree, the branch or a prop. Paws may press in 3 cm at most.
+- Test it by machine on EVERY frame before a full render: `blender_t/hits.py` (every 4th frame misses fast moves), then `look_hits.py`.
+- Two bodies side by side: one stands about half a metre behind the other. The camera still sees them close.
+- A long tail feels for the tree and bends away: `tailfix.py`.
+- Something held in the mouth sits on the lips, not in the throat.
+- Voice: shape the pitch INSIDE the voice model (`perform4.py`). Never take the finished voice apart and rebuild it (WORLD): that is the robot buzz.
+- Strong vowels a bit longer, weak ones shorter. The end of a sentence fades out, it is not cut.
+- The mix turns loud spots down for a moment. It never bends the wave.
