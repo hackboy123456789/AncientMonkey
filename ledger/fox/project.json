@@ -165,8 +165,16 @@
    "stage": "script",
    "opened": "2026-12-30T17:42:06+0000",
    "note": "story 3 with S7 and S8 fixed",
-   "status": "PENDING",
-   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5"
+   "status": "APPROVE",
+   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5",
+   "closed": "2026-12-30T17:46:06+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "I scored this fresh from the downloaded file (sha256 matches) and a diff against round 10. Only the two fixes and the timings changed, and the facts table is unchanged. S7: the climax is now two short sentences. The squirrel fact sits up front, inside the step, as the comparison ('like a squirrel's', which is true: reversible hind feet), and the beat now ends on 'steals the crocodile's lunch!' plus the 0.42 s bite-and-CRUNCH, so the laugh is last. Splitting it also fixes the density problem at 239 words a minute. S8: 'landed' now matches the fall in frame 1, the hook still hits 'teeth' inside 2.5 s, and the loop ('grandpa just found a nice rock', then 'This fox just landed on a rock') is cleaner. I checked for new damage and found none. The new 28.3-30.7 s beat (feet turning, tail curling) works as a mini-surprise before the creep, and the reveal at 35.4 s still lists 'backward feet' consistently. The whole chain still runs on crocodile danger, and the facts stay correctly hedged. These are honest 9s on the text and the timings. I can't watch the picture or hear the pace, so the owner's eye on the rendered cut is still the real test.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -316,7 +324,7 @@
    "fix": "Move the fact forward and split the sentence: \"So his back feet turn all the way around, like a squirrel's. He tiptoes down head first... right past the teeth... and steals the crocodile's lunch!\" (crunch). It is about the same word count (~27) and ends on the laugh. The squirrel stays as the fact, now as the comparison inside the step.",
    "stage": "script",
    "round": 10,
-   "status": "done",
+   "status": "verified",
    "resolution": "used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!"
   },
   {
@@ -328,7 +336,7 @@
    "fix": "\"This fox just landed on a rock. The rock has teeth.\" (the same length, it matches the fall, and the loop still works: grandpa leaps down to 'a nice rock', then 'landed on a rock'). If you prefer 'sat', change frame 1 so he walks up and sits.",
    "stage": "script",
    "round": 10,
-   "status": "done",
+   "status": "verified",
    "resolution": "landed on a rock"
   }
  ],

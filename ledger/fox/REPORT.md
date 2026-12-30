@@ -6,17 +6,14 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- script: no APPROVE (latest REJECT)
-- script: scores below 9: ['script', 'humour']
-- rounds still pending: [11]
 - video: no APPROVE (latest FAILED)
 
 ## Scores (latest completed round)
 
 | | score |
 |---|---|
-| Script | 8/10 |
-| Humour | 8/10 |
+| Script | 9/10 |
+| Humour | 9/10 |
 | Engagement | 9/10 |
 | Visual quality | n/a |
 | Audio quality | n/a |
@@ -36,7 +33,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 8 | video | 2026-12-28T07:44:57+0000 | FAILED |  | draft 2 cannot APPROVE with scores below 9: ['audio'] |
 | 9 | video | 2026-12-28T17:36:31+0000 | FAILED |  | final 1, full size cannot APPROVE with scores below 9: ['audio'] |
 | 10 | script | 2026-12-30T17:35:16+0000 | REJECT | script 8, humour 8, engagement 9 | story 3, new story after the owner's no; voice fast (rule 21)  |
-| 11 | script | 2026-12-30T17:42:06+0000 | PENDING |  | story 3 with S7 and S8 fixed  |
+| 11 | script | 2026-12-30T17:42:06+0000 | APPROVE | script 9, humour 9, engagement 9 | story 3 with S7 and S8 fixed  |
 
 ## Problems discovered / changes requested
 
@@ -87,11 +84,11 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - **[script r10 S7] MAJOR** at 28.2-35.7 s 'So his back feet turn all the way around, and he tiptoes down head first, right past the teeth, and steals the crocodile's lunch! Squirrels still climb like that.': This is the climax payoff, but the line ends on a fact rather than the laugh. The squirrel tag comes after the steal and crunch, which deflates it. It is also one 30-word sentence at about 4 words a second, the densest moment in the video.  
   why: The biggest laugh needs to be the last thing the viewer hears in the beat. A long sentence at this speed is where viewers with little English get lost.  
   fix requested: Move the fact forward and split the sentence: "So his back feet turn all the way around, like a squirrel's. He tiptoes down head first... right past the teeth... and steals the crocodile's lunch!" (crunch). It is about the same word count (~27) and ends on the laugh. The squirrel stays as the fact, now as the comparison inside the step.  
-  status: **done**, change made: used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!
+  status: **verified**, change made: used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!
 - **[script r10 S8] MINOR** at 0.1-2.4 s 'This fox just sat on a rock.' vs the picture (he drops out of a tree and lands on the rock): The voice says 'sat' while the picture shows a fall. It's a small mismatch in the most-watched second, and it also makes 'So the only safe place is up!' feel odd, since he just came from up.  
   why: Hook clarity: the words should match the image exactly.  
   fix requested: "This fox just landed on a rock. The rock has teeth." (the same length, it matches the fall, and the loop still works: grandpa leaps down to 'a nice rock', then 'landed on a rock'). If you prefer 'sat', change frame 1 so he walks up and sits.  
-  status: **done**, change made: landed on a rock
+  status: **verified**, change made: landed on a rock
 
 ## Changes completed
 
@@ -106,5 +103,5 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - V3 (done): face looks down, then big beetle in front with him high on the trunk
 - V4 (done): end level now 0.4 dB from the start
 - V5 (done): close faces at look, too heavy, tips over, road
-- S7 (done): used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!
-- S8 (done): landed on a rock
+- S7 (verified): used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!
+- S8 (verified): landed on a rock
