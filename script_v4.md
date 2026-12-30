@@ -14,7 +14,7 @@ Changed from its advice: the tail does not grab the branch (no source for that),
 | 7 | But his long legs wobble, and he slips. Right over the mouth! | Tiny body on stilts, slips. |
 | 8 | So his legs get short, and his tail grows long to keep him steady. Just in time. | Tail grows out of the picture. |
 | 9 | Now he can climb up anything. But all the food is down there. Next to the crocodile. | He looks down. The crocodile waves its tail. |
-| 10 | So his back feet turn all the way around, and he tiptoes down head first, right past the teeth, and steals the crocodile's lunch. Squirrels still climb like that. | The eye follows him. He grabs a fat beetle off its nose. (voice of this line not recorded yet) |
+| 10 | So his back feet turn all the way around, and he tiptoes down head first, right past the teeth, and steals the crocodile's lunch. Squirrels still climb like that. | The eye follows him. He grabs a fat beetle off its nose. |
 | 11 | Small body, long tail, backward feet. That's not a fox anymore. That's a Miacis. | New colors, name sign. |
 | 12 | And here's the weird part. Animals like him later became dogs, bears, and foxes. | Three shadows. |
 | 13 | So this fox is probably his own great-great-grandpa. | White beard. |
