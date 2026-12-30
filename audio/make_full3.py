@@ -40,7 +40,7 @@ for t, p_ in ((small, 1.2), (ltail, 1.0), (back, .85)): POP(t, 1, p_)
 for i in range(7): P(cut('wings', 28.9, .10, 1.2, lo=700), anym - 4 + i * 2.6, -4 + .5 * i, .3 * (-1) ** i)
 POP(SWAP, 5, .62); P(cut('toonpunch', .35, .41, .7), SWAP, 0); BO(SWAP + 1, -5, .9); YP(mia + 6, -4, 1.1)
 SW(mia + 7, -9, 1.4); TH(mia + 16, -4, 1.2); lat = w_('later'); [POP(t, g_, p_) for t, g_, p_ in ((lat - 9, -8, 1.5), (lat, -6, 1.35), (lat + 8, -4, 1.2))]; POP(dogs, 4, .9); P(cut('tinybark', 2.69, .23, .75), dogs + 2, 1); P(cut('tinybark', 2.69, .23, .8), dogs + 8, 0); POP(bears, 5, .5); P(cut('bear', .3, 1.0, .95, fo=.3), bears + 1, 3); CK(bears + 1, -2, .6, .6); POP(foxes, 4, 1.05); P(cut('bark_whine', 2.89, .4, 1.1, lo=400), foxes + 3, -2)
-POP(gpa - 2, 2, .75); P(cut('sweet', .7, .35, 1.0), gpa - 2, -10); P(cut('gator_growl', .32, .8, .7, fi=.1, fo=.3), found + 3, -9, -.3); SW(JUMP, -6, 1.0); SCR(JUMP + 9, -9, .6, .9, 1.25)
+POP(gpa - 2, 2, .75); P(cut('sweet', .7, .35, 1.0), gpa - 2, -10); P(cut('gator_growl', .32, .8, .7, fi=.1, fo=.3), found + 3, -9, -.3); SW(JUMP, -5, 1.0); P(fall(cut('monkey_scream', 1.02, 1.0, 1.05, lo=500, fi=.02, fo=.02), .85, 1.1)[:int(.9 * SR)], JUMP + 8, -5)
 z = [cut('birds', 11.8, 7.2, 1.0, lo=700, fi=.6, fo=.6), cut('birds', 22.0, 6.4, 1.0, lo=700, fi=.6, fo=.6)]; t = 0
 while t < D: P_ = z[int(t) % 2]; i = int(t * SR); m = min(len(P_), AM.shape[1] - i); AM[:, i:i + m] += P_[:m] * 10 ** (-27 / 20); t += 5.9
 exec(room)

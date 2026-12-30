@@ -1,12 +1,16 @@
 """hook_compose.py <frames> <out.mp4> [timeline] [sound] [seconds]: pictures + one-word captions + sound of the opening"""
 import sys, json, subprocess, glob; from PIL import Image, ImageDraw, ImageFont
-fr, out = sys.argv[1:3]; TL, SND, D = (sys.argv[3:6] + ['hook_tl.json', 'audio/hook.wav', 0][len(sys.argv) - 3:]); T = json.load(open(TL)); T['duration'] = float(D) or T['duration']; N = round(T['duration'] * 24); F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', 104)
+fr, out = sys.argv[1:3]; TL, SND, D = (sys.argv[3:6] + ['hook_tl.json', 'audio/hook.wav', 0][len(sys.argv) - 3:]); T = json.load(open(TL)); T['duration'] = float(D) or T['duration']; N = round(T['duration'] * 24); F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', 178); TI = ('THIS ROCK', 'HAS TEETH!'); TEND = 58
 P = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', SND, '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(T['duration']), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 W = T['words']
 for f in range(N):
     p = f'{fr}/v_{f:04d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS); t = f / 24 + .02
     w = next((w for i, w in enumerate(W) if w[1] <= t < (min(W[i + 1][1], w[2] + .35) if i + 1 < len(W) else w[2] + .3)), None)
     if w:
-        s = w[0]; k = min(1, .8 + (t - w[1]) * 24 * .1); fo = F.font_variant(size=int(104 * k * min(1, 960 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 1390), s, font=fo, fill='#ffd21f' if s.strip('.,!?').lower() in ('crocodile', 'crocodiles', 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs') else 'white', stroke_width=11, stroke_fill='black', anchor='mm')
+        s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')
+        fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
+    if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
+        d = ImageDraw.Draw(im); q = 1 if f < 2 else 1 + .10 * max(0, 1 - abs(f - 11) / 4); up = -900 * max(0, (f - TEND + 5) / 5) ** 2
+        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text((540, 268 + 158 * i + up), x, font=F.font_variant(size=int((150, 158)[i] * q)), fill=c, stroke_width=18, stroke_fill='black', anchor='mm')
     P.stdin.write(im.tobytes())
 P.stdin.close(); sys.exit(P.wait())
