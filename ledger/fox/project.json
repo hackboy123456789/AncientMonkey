@@ -149,8 +149,24 @@
    "stage": "script",
    "opened": "2026-12-30T17:35:16+0000",
    "note": "story 3, new story after the owner's no; voice fast (rule 21)",
+   "status": "REJECT",
+   "script_sha": "38966944067a2fb67afad153337900ba032da380368942f8112c2df324d076e9",
+   "closed": "2026-12-30T17:42:05+0000",
+   "scores": {
+    "script": 8,
+    "humour": 8,
+    "engagement": 9
+   },
+   "summary": "Close, and much better than the rejected running-fox story. The crocodile is the danger in every beat, each fix causes the next problem, and it is all one place and one long take. The joke beats are real: climbs like a sofa, cat on a curtain, Fox. Cat. Kitten. plus the branch slap, the bear bending the branch, the beard, and the loop. First 3 s: 'This fox just sat on a rock. The rock has teeth.' with the eye and teeth showing at about 2 s is a strong hook. Facts: all checked against your sources table. 'Squirrels still climb like that' is true (reversible hind feet). 'Animals like him later became dogs, bears, and foxes' is correctly hedged with 'animals like him' (Britannica: miacids as ancestors of caniforms). 'Probably his own great-great-grandpa' is an honest joke with 'probably'. 'Short legs' rests on weak sources but is fine for a cartoon. The loop works: 'grandpa just found a nice rock' leads back to 'This fox just sat on a rock'. Two things hold it under 9. First, the climax line (28.2-35.7 s) is one 30-word sentence that ends on a fact, so 'Squirrels still climb like that' lands after the beetle crunch and kills the biggest laugh. At 241 words a minute that is about 4 words a second, too much to follow in one breath for easy-English viewers. Second, the first line says 'sat' while the picture shows him falling out of a tree. I can't listen to the rough film, so pace is judged from the timings.",
+   "reviewer": "agent2-script"
+  },
+  {
+   "n": 11,
+   "stage": "script",
+   "opened": "2026-12-30T17:42:06+0000",
+   "note": "story 3 with S7 and S8 fixed",
    "status": "PENDING",
-   "script_sha": "38966944067a2fb67afad153337900ba032da380368942f8112c2df324d076e9"
+   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5"
   }
  ],
  "issues": [
@@ -290,6 +306,30 @@
    "round": 7,
    "status": "done",
    "resolution": "close faces at look, too heavy, tips over, road"
+  },
+  {
+   "id": "S7",
+   "severity": "major",
+   "where": "28.2-35.7 s 'So his back feet turn all the way around, and he tiptoes down head first, right past the teeth, and steals the crocodile's lunch! Squirrels still climb like that.'",
+   "problem": "This is the climax payoff, but the line ends on a fact rather than the laugh. The squirrel tag comes after the steal and crunch, which deflates it. It is also one 30-word sentence at about 4 words a second, the densest moment in the video.",
+   "why": "The biggest laugh needs to be the last thing the viewer hears in the beat. A long sentence at this speed is where viewers with little English get lost.",
+   "fix": "Move the fact forward and split the sentence: \"So his back feet turn all the way around, like a squirrel's. He tiptoes down head first... right past the teeth... and steals the crocodile's lunch!\" (crunch). It is about the same word count (~27) and ends on the laugh. The squirrel stays as the fact, now as the comparison inside the step.",
+   "stage": "script",
+   "round": 10,
+   "status": "done",
+   "resolution": "used your wording: fact moved forward as 'like a squirrel's', two sentences, slower and quieter, crunch right after lunch!"
+  },
+  {
+   "id": "S8",
+   "severity": "minor",
+   "where": "0.1-2.4 s 'This fox just sat on a rock.' vs the picture (he drops out of a tree and lands on the rock)",
+   "problem": "The voice says 'sat' while the picture shows a fall. It's a small mismatch in the most-watched second, and it also makes 'So the only safe place is up!' feel odd, since he just came from up.",
+   "why": "Hook clarity: the words should match the image exactly.",
+   "fix": "\"This fox just landed on a rock. The rock has teeth.\" (the same length, it matches the fall, and the loop still works: grandpa leaps down to 'a nice rock', then 'landed on a rock'). If you prefer 'sat', change frame 1 so he walks up and sits.",
+   "stage": "script",
+   "round": 10,
+   "status": "done",
+   "resolution": "landed on a rock"
   }
  ],
  "min_score": 9
