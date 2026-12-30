@@ -2,7 +2,7 @@
 import os, json, numpy as np
 s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_audio.py')).read(); __file__ = os.path.abspath(__file__); exec(s[:s.index('# ---- key frames')])
 import soundfile as sf; from scipy import signal
-HW = json.load(open(os.path.join(HERE, '../story3_tl.json'))); D = 15.0; NN = round(D * SR); w_ = lambda x, k=0: round([w for w in HW['words'] if w[0].lower().strip(".,!?':") == x][k][1] * 24)
+HW = json.load(open(os.path.join(HERE, '../story3_tl.json'))); D = 15.0; NN = round(D * SR); w_ = lambda x, k=0, end=0: round([w for w in HW['words'] if w[0].lower().strip(".,!?':") == x][k][1 + end] * 24)
 RAW = {}
 def cut(n, a, d, pitch=1.0, lo=None, hi=None, fi=.004, fo=.06, rev=False):
     """One event: file, start, length in seconds (of the recording), pitch factor (2 = octave up and twice as fast)."""
@@ -22,7 +22,7 @@ def fall(y, a, b):
     n = len(y); r = np.interp(np.arange(n), (0, n), (a, b)); p = np.cumsum(r); return np.interp(p[p < n - 1], np.arange(n), y)
 chomp = lambda p=1.0: [(cut('woodfall', .015, .16, .80 * p), 0, 1), (cut('trap', .56, .30, .72 * p, hi=3500), 0, -3), (cut('padded', 3.03, .25, .7 * p, hi=900), 0, -1)]
 def C_(f, db, p=1.0, pan=-.15): [P(y, f + o, db + d, pan) for y, o, d in chomp(p)]
-T = w_("that's"), w_("that's", 1); HIT = 9; B2 = w_('sat') + 1; SIT = B2 + 20; EYE = w_('the'); GRIN = w_('teeth') - 1; SEE = GRIN + 8; SNK = w_('ago') - 7; UPW = w_('crocodile') - 2; SNAP = w_('safe') + 4; LEAP = w_('up') - 5; SLAP = LEAP + 10; SL0 = w_('climb') - 8; SOFA = w_('sofa'); CLW = w_('claws'); P1, P2 = w_('turn') + 1, w_('hooks'); NOW = w_('now'); SNAP2 = w_('sticks') + 7; TAP = w_('fifty') + 2; BRE = w_('million') + 2; FRZ = w_("that's") - 5; WAV = w_('rock', 2) - 2; BITE = SOFA + 10; HNG = SNAP2 + 9; SO2 = w_('so', 1)
+T = w_("that's"), w_("that's", 1); HIT = 9; B2 = w_('landed') + 1; SIT = B2 + 20; EYE = w_('the'); GRIN = w_('teeth') - 1; SEE = GRIN + 8; SNK = w_('ago') - 7; UPW = w_('crocodile') - 2; SNAP = w_('safe') + 4; LEAP = w_('up') - 5; SLAP = LEAP + 10; SL0 = w_('climb') - 8; SOFA = w_('sofa'); CLW = w_('claws'); P1, P2 = w_('turn') + 1, w_('hooks'); NOW = w_('now'); SNAP2 = w_('sticks') + 7; TAP = w_('fifty') + 2; BRE = w_('million') + 2; FRZ = w_("that's") - 5; WAV = w_('rock', 2) - 2; BITE = SOFA + 10; HNG = SNAP2 + 9; SO2 = w_('so', 1)
 # ---- drops on the rock, bounces, settles
 P(cut('swish', 11.0, 1.2, .9, lo=250, fi=.02, fo=.08)[:int(.40 * SR)], 0, -11); P(fall(cut('monkey_scream', .78, 1.0, 1.05, lo=500, fi=.01, fo=.05), 1.15, .90)[:int(.38 * SR)], 0, -5, .1)
 P(cut('padded', 3.03, .38, .75), HIT, 2); P(cut('bodydirt', 5.08, .47, .85), HIT, 0); P(cut('toonpunch', .35, .41, .9), HIT, -6); P(cut('boing', 2.83, 1.0, .95, fo=.4), HIT + 1, -6); P(cut('wings', 28.9, .30, 1.2, lo=900), HIT + 1, -15, -.3)

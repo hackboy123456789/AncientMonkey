@@ -4,7 +4,7 @@ import sys, os, json, types, glob, subprocess, numpy as np, soundfile as sf
 SR, FPS, LEAD = 24000, 24, .10
 # shot: (sentence, speed, semitones, swing, pause after)
 S = {'open': [  # text, speed, pitch step (always the same: the voice never goes up or down), swing, pause after, loudness step in dB
-    ('This fox just sat on a rock.', 1.14, .3, 1.6, 0.1, 0),
+    ('This fox just landed on a rock.', 1.2, .3, 1.6, 0.1, 0),
     ('The rock has teeth.', 1.0, .3, 1.9, 0.14, 0),
     ("Fifty million years ago, that's not a rock.", 1.26, .3, 1.5, 0.08, 0),
     ("That's a crocodile!", 1.16, .3, 2.0, 0.1, 2),
@@ -25,8 +25,8 @@ S = {'open': [  # text, speed, pitch step (always the same: the voice never goes
     ('Now he can climb up anything!', 1.28, .3, 1.8, 0.07, 1),
     ('But all the food is down there.', 1.22, .3, 1.5, 0.06, 0),
     ('Next to the crocodile.', 1.0, .3, 1.3, 0.16, -1.5),
-    ("So his back feet turn all the way around, and he tiptoes down head first, right past the teeth, and steals the crocodile's lunch!", 1.26, .3, 1.6, 0.1, 0),
-    ('Squirrels still climb like that.', 1.22, .3, 1.4, 0.14, 0),
+    ("So his back feet turn all the way around, like a squirrel's.", 1.24, .3, 1.6, 0.1, 0),
+    ("He tiptoes down head first, right past the teeth, and steals the crocodile's lunch!", 1.16, .3, 1.7, 0.42, 0),
     ('Small body, long tail, backward feet.', 1.24, .3, 1.6, 0.08, 0),
     ("That's not a fox anymore.", 1.12, .3, 1.5, 0.1, 0),
     ("That's a Miacis!", 1.02, .3, 1.9, 0.22, 1.5),
