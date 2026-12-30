@@ -181,11 +181,19 @@
    "stage": "video",
    "opened": "2026-12-30T22:35:19+0000",
    "note": "story 3, draft 2 (review quality, not the final render)",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/9ac37c4a5e8e0869062338d24f5df010e3076c9f/upload/fox_story3_draft2.mp4": "595d31832a7038cdd610a6d3cab32847db67360a597e4067b6b6e6f4303c0593"
    },
-   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5"
+   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5",
+   "closed": "2026-12-30T22:38:14+0000",
+   "scores": {
+    "visual": 7,
+    "audio": 7,
+    "editing": 7
+   },
+   "summary": "Technically clean. The hash matches. The file is 1080x1920 at 24 fps with 1151 frames (47.96 s), decodes with 0 errors, and has no black, freezes or silences. Loudness is -14.4 LUFS, peak -1.6 dBFS, LRA 1.6. The loop picture is good: the last frame (fox falling from the tree) matches frame 0. The story is tighter than the round-7 film. The middle (claws, Miacis, beard grandpa) works, and I saw no bodies passing through each other. Three things keep it under 9. (1) The hook: frame 0 has no title, and for the first 1.3 s the 'rock' is a green mossy blob with nothing threatening, so the danger only appears at 1.4 s. (2) The captions are small mixed-case words, about a third the size of the channel's earlier captions, which is weak for muted viewers (rule 4). (3) Two key beats (the bite and theft at 33-35.5, and the branch section 12-24) have the fox small or split across cuts.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -349,6 +357,84 @@
    "round": 10,
    "status": "verified",
    "resolution": "landed on a rock"
+  },
+  {
+   "id": "V1",
+   "severity": "major",
+   "fix_type": "staging + caption",
+   "where": "0.0-1.4",
+   "problem": "No hook text at frame 0, and the danger is shown only at 1.4 s.",
+   "why": "STYLE rule 1; the owner judges the hook first.",
+   "fix": "Frame 0: the fox lands on the rock and the rock's eye opens immediately (0.0-0.4), with a big two-line title 'THE ROCK / HAS TEETH?' (or 'FOX TO MIACIS?') in the top band until about 2.5 s. Reveal the teeth by 0.8 s at the latest. Cut 0.5-1.3.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V2",
+   "severity": "major",
+   "fix_type": "captions",
+   "where": "whole film",
+   "problem": "Captions are small (about 3% of frame height) in mixed case, much smaller than the approved channel style.",
+   "why": "Rule 4: big, high-contrast captions for muted viewers; at 239 wpm small words are hard to read.",
+   "fix": "Return to the channel caption style: one word, uppercase, bold with an outline, about 2.5-3x the current size, at about 66-72% height.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V3",
+   "severity": "major",
+   "fix_type": "camera / edit",
+   "where": "33.0-35.5",
+   "problem": "The steal and the snap are in different shots; the near miss isn't seen.",
+   "why": "It's the payoff of the whole plan.",
+   "fix": "One shot: low, side-on, the fox head-down on the trunk, snatching the beetle while the jaws snap shut a hand's width behind him, both in the same frame. Then hold 0.5 s on his grin.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V4",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "12.0-24.6",
+   "problem": "The fox is mostly small in mid-wide shots; the legs and tail changes don't read on a phone.",
+   "why": "Rule 12; the same problem as the round-7 film.",
+   "fix": "Push in for each change (legs at 21.5, tail at 22.6) so the fox is at least 35% of frame, and trim about 1 s of the bending.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V5",
+   "severity": "minor",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The end is 3.8 dB quieter than the start.",
+   "why": "A level jump on replay.",
+   "fix": "Raise the last 0.5 s of ambience and music by about 3 dB.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V6",
+   "severity": "minor",
+   "fix_type": "voice (owner decision)",
+   "where": "whole film",
+   "problem": "239 words a minute, against rule 15's 165-175 and rule 14's easy listening.",
+   "why": "The owner asked for faster speech, so I'm not blocking on it; but with small captions it may hurt comprehension. 'Miacis' is also misheard by STT.",
+   "fix": "Keep it if the owner wants, but then V2 matters more. Consider slowing 'Miacis' slightly.",
+   "stage": "video",
+   "round": 12,
+   "status": "open",
+   "resolution": ""
   }
  ],
  "min_score": 9

@@ -6,8 +6,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
-- rounds still pending: [12]
-- video: no APPROVE (latest FAILED)
+- video: scores below 9: ['visual', 'audio', 'editing']
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -16,9 +16,9 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 7/10 |
+| Audio quality | 7/10 |
+| Editing | 7/10 |
 
 ## Rounds
 
@@ -35,7 +35,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 9 | video | 2026-12-28T17:36:31+0000 | FAILED |  | final 1, full size cannot APPROVE with scores below 9: ['audio'] |
 | 10 | script | 2026-12-30T17:35:16+0000 | REJECT | script 8, humour 8, engagement 9 | story 3, new story after the owner's no; voice fast (rule 21)  |
 | 11 | script | 2026-12-30T17:42:06+0000 | APPROVE | script 9, humour 9, engagement 9 | story 3 with S7 and S8 fixed  |
-| 12 | video | 2026-12-30T22:35:19+0000 | PENDING |  | story 3, draft 2 (review quality, not the final render)  |
+| 12 | video | 2026-12-30T22:35:19+0000 | REJECT | visual 7, audio 7, editing 7 | story 3, draft 2 (review quality, not the final render)  |
 
 ## Problems discovered / changes requested
 
@@ -91,6 +91,30 @@ Project `fox` · created 2026-12-27T22:32:36+0000
   why: Hook clarity: the words should match the image exactly.  
   fix requested: "This fox just landed on a rock. The rock has teeth." (the same length, it matches the fall, and the loop still works: grandpa leaps down to 'a nice rock', then 'landed on a rock'). If you prefer 'sat', change frame 1 so he walks up and sits.  
   status: **verified**, change made: landed on a rock
+- **[video r12 V1] MAJOR** at 0.0-1.4: No hook text at frame 0, and the danger is shown only at 1.4 s.  
+  why: STYLE rule 1; the owner judges the hook first.  
+  fix requested: Frame 0: the fox lands on the rock and the rock's eye opens immediately (0.0-0.4), with a big two-line title 'THE ROCK / HAS TEETH?' (or 'FOX TO MIACIS?') in the top band until about 2.5 s. Reveal the teeth by 0.8 s at the latest. Cut 0.5-1.3.  
+  status: **open**
+- **[video r12 V2] MAJOR** at whole film: Captions are small (about 3% of frame height) in mixed case, much smaller than the approved channel style.  
+  why: Rule 4: big, high-contrast captions for muted viewers; at 239 wpm small words are hard to read.  
+  fix requested: Return to the channel caption style: one word, uppercase, bold with an outline, about 2.5-3x the current size, at about 66-72% height.  
+  status: **open**
+- **[video r12 V3] MAJOR** at 33.0-35.5: The steal and the snap are in different shots; the near miss isn't seen.  
+  why: It's the payoff of the whole plan.  
+  fix requested: One shot: low, side-on, the fox head-down on the trunk, snatching the beetle while the jaws snap shut a hand's width behind him, both in the same frame. Then hold 0.5 s on his grin.  
+  status: **open**
+- **[video r12 V4] MINOR** at 12.0-24.6: The fox is mostly small in mid-wide shots; the legs and tail changes don't read on a phone.  
+  why: Rule 12; the same problem as the round-7 film.  
+  fix requested: Push in for each change (legs at 21.5, tail at 22.6) so the fox is at least 35% of frame, and trim about 1 s of the bending.  
+  status: **open**
+- **[video r12 V5] MINOR** at loop seam: The end is 3.8 dB quieter than the start.  
+  why: A level jump on replay.  
+  fix requested: Raise the last 0.5 s of ambience and music by about 3 dB.  
+  status: **open**
+- **[video r12 V6] MINOR** at whole film: 239 words a minute, against rule 15's 165-175 and rule 14's easy listening.  
+  why: The owner asked for faster speech, so I'm not blocking on it; but with small captions it may hurt comprehension. 'Miacis' is also misheard by STT.  
+  fix requested: Keep it if the owner wants, but then V2 matters more. Consider slowing 'Miacis' slightly.  
+  status: **open**
 
 ## Changes completed
 
