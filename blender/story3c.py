@@ -15,6 +15,12 @@ LG = lambda f: swell(f, .55, (dogs, .95), (bears, .80), (foxes, 1.15)); TLN = la
 EARS = lambda f: tk(f, (SWAP, 1), (SWAP + 1, .72), (dogs, .72), (dogs + 3, 1.0), (bears, 1.0), (bears + 3, .50), (foxes, .5), (foxes + 4, 1))
 def ont(a, z, sp=0.0, off=.02):
     p, n = trunk(a, z, off); w = UP.cross(n); return place(p, UP * math.cos(R(sp)) + w * math.sin(R(sp)), n)
+def outside(M, gap):
+    """Push him out of the trunk when a jump would cut through it."""
+    p = M.translation; q = math.hypot(p.x, p.y)
+    if gap <= 0 or q < 1e-3: return M
+    need = forest.rad(p.z) + forest.bark(math.atan2(p.y, p.x), p.z) + gap
+    return Matrix.Translation(Vector((p.x, p.y, 0)) * (need / q - 1)) @ M if q < need else M
 def mk(g):
     d, k, v, G_, RK, sw, CP, sk, H = (g[n] for n in ('d', 'k', 'v', 'G_', 'RK', 'sw', 'CP', 'sk', 'H')); CS = 1.25
     keep = dict(beast.FC); beast.FC.update(or_='#a8713c', back='#3f2616', white='#f0d9a8', sock='#35241b', earin='#c89a80', iris=('#c9d84a', '#4a6a10'), lid='#8a6a48'); m = Fox('mi'); beast.FC.update(keep); hd_, hm_ = hid(d.root), hid(m.root); bug = forest.beetle('mv_lunch'); hb = hid(bug.root)
@@ -29,7 +35,7 @@ def mk(g):
         if cover:
             KM = place(G_(S.X0c, S.Y0c), (-1, 0, 0)); Cr(k, f, KM, s=CS, up=-.66, hp=10, np_=8, jaw=2, lid=tk(f, (nice - 4, 1), (nice, .45), (rock14 + 2, .45), (rock14 + 6, 1)), gy=20, wag=3)
         else:
-            go = tk(f, (C0, 0), (food, 1)); awy = tk(f, (small - 12, 0), (small + 10, 1)); KM = blend(place(G_(4.99, B.SIDE), (-1, 0, 0)), place(G_(3.44, -.30), (-1, .02, 0)), go); KM = blend(KM, place(G_(5.2, .80), (-1, 0, 0)), awy); lk = tk(f, (nxt - 4, 0), (nxt + 4, 1), (so10, .6)); fol = tk(f, (tip10, 0), (past, 1), (GRAB, 1), (GRAB + 4, 0)); sad = tk(f, (GRAB + 3, 0), (GRAB + 7, 1), (BITE3 - 7, 1), (BITE3 - 4, 0)); up_ = tk(f, (BITE3 - 6, 0), (BITE3, 1), (BITE3 + 14, 0)); brr = tk(f, (bears - 2, 0), (bears + 4, 1), (foxes, .6))
+            go = tk(f, (C0, 0), (food, 1)); awy = tk(f, (small - 12, 0), (small + 10, 1)); KM = blend(place(G_(4.91, B.SIDE), (-1, 0, 0)), place(G_(3.44, -.30), (-1, .02, 0)), go); KM = blend(KM, place(G_(5.2, .80), (-1, 0, 0)), awy); lk = tk(f, (nxt - 4, 0), (nxt + 4, 1), (so10, .6)); fol = tk(f, (tip10, 0), (past, 1), (GRAB, 1), (GRAB + 4, 0)); sad = tk(f, (GRAB + 3, 0), (GRAB + 7, 1), (BITE3 - 7, 1), (BITE3 - 4, 0)); up_ = tk(f, (BITE3 - 6, 0), (BITE3, 1), (BITE3 + 14, 0)); brr = tk(f, (bears - 2, 0), (bears + 4, 1), (foxes, .6))
             jaw = tk(f, (C0, 6), (food, 4), (nxt + 4, 5), (croc9, 24), (croc9 + 10, 5), (tip10, 4), (past - 4, 30), (teeth10, 44), (teeth10 + 8, 40), (GRAB, 36), (GRAB + 5, 6), (BITE3 - 5, 52), (BITE3, 2, 'in'), (BITE3 + 7, 4), (still, 10), (small, 6), (bears + 3, 40), (foxes + 4, 14))
             Cr(k, f, KM, s=CS, run=2.2 * go if 0 < go < 1 else (-1.6 * awy if 0 < awy < 1 else None), kind='walk', A=.22, lift=.12, up=-.34 * go * (1 - awy) + .45 * up_ - .10 * brr, p=-26 * up_, hp=tk(f, (C0, -6), (food, 4), (nxt, -10), (croc9 + 8, -14), (so10, -4), (past, -6), (GRAB, 0), (GRAB + 5, 6), (BITE3 - 4, -20), (BITE3, -28), (still, -16), (mia, -14), (bears + 4, -26), (foxes + 6, -14)), np_=-6 * up_, hy=-20 * pk(f, sad * 0 + GRAB + 10, 6), ny=tk(f, (nxt, 0), (nxt + 8, -14), (so10, 0)), hr=10 * math.sin(f * .3) * lk * pk(f, croc9 + 6, 12), jaw=jaw, tongue=.7 * pk(f, croc9 + 8, 9) + .25 * fol, ty=16 * math.sin(f * .13), lid=tk(f, (C0, .2), (food, .3), (croc9, .25), (tip10, .4), (past, .12), (GRAB + 2, .02), (BITE3 + 6, .3), (still + 8, .45)), low=None, ew=1 + .16 * sad + .16 * brr, ba=14 - 34 * sad - 30 * brr, brow=.4 + .5 * abs(math.sin(f * .45)) * pk(f, croc9 + 10, 12), gy=30 * fol, gp=-8 * fol, cr=30 * sad, wag=9, sq=.10 * hit(f, BITE3, 1, 8)); 
         upd()
@@ -38,7 +44,7 @@ def mk(g):
         # ------------------------------------------------ the fox / the Miacis
         kw = dict(claw=1.0, idle=1, hs=1.48 - .10 * tk(f, (foxes, 0), (foxes + 5, 1)), ears=EARS(f)); hf = 1 + .55 * tk(f, (feet10 - 2, 0), (way10, 1), (dogs - 1, 1), (dogs + 2, 0))
         if f < but9 + 0:                                                                        # zoom along the branch, up and once round the tree
-            tr = tk(f, (C0 + 9, 0), (C0 + 16, 1, 'l')); z = tk(f, (C0 + 9, 3.50), (anyt + 3, 4.12, 'out'), (but9, 4.12)); a = tk(f, (C0 + 11, -30), (anyt + 2, ANG - 360, 'l'), (but9, ANG - 360)); ta = pk(f, anyt + 11, 8); sp = tk(f, (C0 + 12, 0), (C0 + 16, 62), (anyt - 3, 62), (anyt + 3, 0)); M = blend(on(X9, 0, -1), ont(a, z, sp), tr, .16, (.3, -.8, .5)); mv = f < anyt + 3
+            tr = tk(f, (C0 + 9, 0), (C0 + 16, 1, 'l')); z = tk(f, (C0 + 9, 3.50), (anyt + 3, 4.12, 'out'), (but9, 4.12)); a = tk(f, (C0 + 11, -30), (anyt + 2, ANG - 360, 'l'), (but9, ANG - 360)); ta = pk(f, anyt + 11, 8); sp = tk(f, (C0 + 12, 0), (C0 + 16, 62), (anyt - 3, 62), (anyt + 3, 0)); M = blend(on(X9, 0, -1), ont(a, z, sp), tr, .16, (.3, -.8, .5)); M = outside(M, .02 + .20 * math.sin(math.pi * tr) ** .5 if 0 < tr < 1 else 0); mv = f < anyt + 3
             run = .25 * (f - C0) if mv else None; kw.update(kind='bound', A=.19, lift=.10, jaw=20 + 12 * ta, tongue=.5, ew=1.12, smile=.9, up=-.03, hy=70 * ta, ny=12 * ta); eT = 34 * mv - 8 * ta; tT = 20 - 40 * ta; hrT = 60 * ta
             if ta > .02: feet = {('f', 1): (.26, .03 + .34 * ta, 0, -50 * ta)}
         elif f < tip10:                                                                         # smells lunch, looks down, gulps; then his back feet turn
@@ -62,7 +68,7 @@ def mk(g):
         me = m if SWAP <= f < foxes else d; hd_(me is d); hm_(me is m); Fx(me, f, M, s=s, L=L, tl=TLN(f), tt=TTH(f), turn=TU(f), hf=hf, feet=feet, run=run, **kw); upd(); g['TL'](me, b, s, TTH(f), f < JUMP); upd(); fp = M.translation; fh = me.head.matrix_world @ V(.10, 0, .02); pw = me.leg['f', 1][4].matrix_world.translation.copy(); hw = (me.leg['h', 1][4].matrix_world.translation + me.leg['h', -1][4].matrix_world.translation) / 2
         # ------------------------------------------------ lunch
         have = GRAB <= f < still + 6; hb(f < still + 6)
-        lip = me.head.matrix_world @ V(.365, 0, -.035) - UP * .05; at = nose if f < GRAB else lip.lerp(pw - UP * .05, tk(f, (GRAB, 1), (GRAB + 5, .10), (squir, 0))); bug(f, tuple(at), 180 + 40 * math.sin(f * .21) if not have else 90, .72 * tk(f, (squir + 4, 1), (squir + 6, .62), (squir + 11, .62), (squir + 13, .35), (still + 4, .30), (still + 6, .02)), .10 * abs(math.sin(f * .5)))
+        lip = me.head.matrix_world @ V(.365, 0, -.035) - UP * .05; at = nose if f < GRAB else lip.lerp(CP.setdefault('bg', nose.copy()), tk(f, (GRAB, 1), (GRAB + 4, 0))); bug(f, tuple(at), 180 + 40 * math.sin(f * .21) if not have else 90, .72 * tk(f, (squir + 4, 1), (squir + 6, .62), (squir + 11, .62), (squir + 13, .35), (still + 4, .30), (still + 6, .02)), .10 * abs(math.sin(f * .5)))
         for q in pops: q(f, tuple((hw if q.f0 in (turn10, way10, back11) else pw if q.f0 == GRAB else fp + UP * .22 * s) + V(0, -.06, 0)))
         for q in puff: q(f, tuple(fp + V(0, -.05, .16 * s)))
         crumbs(f, tuple(fh))
