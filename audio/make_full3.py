@@ -19,7 +19,7 @@ YP(W1 + 3, -8, .85); P(cut('whine2', 1.0, .01, 1), W1, -60); YP(W3 + 3, -4, 1.7)
 SW(SLAPC - 5, -1, .8); P(cut('smack', 14.95, .18, .8), SLAPC, 4); P(cut('toonpunch', .35, .41, .8), SLAPC, 1); P(cut('padded', 3.03, .38, .7), SLAPC, 1); BO(SLAPC + 1, -3, .8); P(cut('bear', .3, .8, 1.2, lo=100, fo=.3), SLAPC + 2, -5, .3); SCR(SLAPC + 1, -7, .45, 1.3, .9); TH(FLY1, 0, .95)
 for i in range(6): P(cut('thumps', 14.88, .09, 1.7 + .12 * (i % 3), fo=.04), legs7 + i * 3.6, -5, .3 * (-1) ** i)
 P(cut('creak', .15, .9, 1.3, fo=.2), wob - 3, -9); SCR(slips, -3, .55, 1.35, .85); SW(slips + 3, -3, .9); BO(slips + 9, -8, 1.2); GR(right7, -2, .8, 1.0, 1.2); P(cut('gator_hiss', 1.5, .8, .7, hi=3500, fi=.1, fo=.3), mouth7 - 3, -5); WH(right7 + 12, -5); WH(mouth7 + 6, -6, 1.3)
-POP(short, 3, 1.3); P(cut('slidewhistle', 38.9, .5, 1.1, fo=.05), short - 4, -9); SW(CH - 4, -3, .85); C_(CH, 3, .95, .2); YP(CH + 1, -4, 1.4)
+C_(mouth7 + 14, 1, 1.05, .2); YP(mouth7 + 16, -5, 1.6); SW(mouth7 + 10, -6, .9); SW(ball - 7, -7, 1.1); TH(ball + 1, 1, .7); POP(short, 3, 1.3); P(cut('slidewhistle', 38.9, .5, 1.1, fo=.05), short - 4, -9); SW(CH - 4, -3, .85); C_(CH, 3, .95, .2); YP(CH + 1, -4, 1.4)
 P(fall(cut('stretch', 8.31, .6, .9, fi=.02, fo=.05), .7, 1.4), long8 - 8, -4); POP(long8 + 1, 2, .8); SW(TOPB - 6, -2, .9); TH(TOPB, 0, .95); SW(CH2 - 5, -3, .85); C_(CH2, 3, 1.0, .2); YP(CH2 + 2, -3, 1.5)
 # ================================================ part three: lunch, the reveal, the loop
 C0 = w_('now', 1) - 1; anyt, but9, food, nxt, croc9 = w_('anything'), w_('but', 3), w_('food'), w_('next'), w_('crocodile', 1); so10, feet, turn, way, tip, first, past, t10, steals, lunch, squir, still, that = w_('so', 4), w_('feet'), w_('turn', 1), w_('way'), w_('tiptoes'), w_('first'), w_('past'), w_('teeth', 2), w_('steals'), w_('lunch'), w_('squirrels'), w_('still'), w_('that')
@@ -39,7 +39,7 @@ YP(that - 1, -3, 1.4); TH(small + 1, -2, 1.1)
 for t, p_ in ((small, 1.2), (ltail, 1.0), (back, .85)): POP(t, 1, p_)
 for i in range(7): P(cut('wings', 28.9, .10, 1.2, lo=700), anym - 4 + i * 2.6, -4 + .5 * i, .3 * (-1) ** i)
 POP(SWAP, 5, .62); P(cut('toonpunch', .35, .41, .7), SWAP, 0); BO(SWAP + 1, -5, .9); YP(mia + 6, -4, 1.1)
-POP(dogs, 4, .9); P(cut('tinybark', 2.69, .23, .75), dogs + 2, 1); P(cut('tinybark', 2.69, .23, .8), dogs + 8, 0); POP(bears, 5, .5); P(cut('bear', .3, 1.0, .95, fo=.3), bears + 1, 3); CK(bears + 1, -2, .6, .6); POP(foxes, 4, 1.05); P(cut('bark_whine', 2.89, .4, 1.1, lo=400), foxes + 3, -2)
+SW(mia + 7, -9, 1.4); TH(mia + 16, -4, 1.2); lat = w_('later'); [POP(t, g_, p_) for t, g_, p_ in ((lat - 9, -8, 1.5), (lat, -6, 1.35), (lat + 8, -4, 1.2))]; POP(dogs, 4, .9); P(cut('tinybark', 2.69, .23, .75), dogs + 2, 1); P(cut('tinybark', 2.69, .23, .8), dogs + 8, 0); POP(bears, 5, .5); P(cut('bear', .3, 1.0, .95, fo=.3), bears + 1, 3); CK(bears + 1, -2, .6, .6); POP(foxes, 4, 1.05); P(cut('bark_whine', 2.89, .4, 1.1, lo=400), foxes + 3, -2)
 POP(gpa - 2, 2, .75); P(cut('sweet', .7, .35, 1.0), gpa - 2, -10); P(cut('gator_growl', .32, .8, .7, fi=.1, fo=.3), found + 3, -9, -.3); SW(JUMP, -1, 1.0); SCR(JUMP + 1, -3, .7, .9, 1.25)
 z = [cut('birds', 11.8, 7.2, 1.0, lo=700, fi=.6, fo=.6), cut('birds', 22.0, 6.4, 1.0, lo=700, fi=.6, fo=.6)]; t = 0
 while t < D: P_ = z[int(t) % 2]; i = int(t * SR); m = min(len(P_), AM.shape[1] - i); AM[:, i:i + m] += P_[:m] * 10 ** (-27 / 20); t += 5.9

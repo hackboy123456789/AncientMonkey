@@ -75,6 +75,9 @@ def sneak(f0, f1, g=1.0, k=0):
         t += q8; k += 1
 sneak(B2 + 2, GRIN - 2); sneak(SNK, UPW - 6, .9); sneak(UPW + 14, LEAP - 2, 1.1, 8); sneak(SL0, CLW, .8); sneak(NOW - 2, D * 24, 1.2)
 for i, m_ in enumerate((41, 48, 53)): M(brass(m2f(m_ - 12), .35, .7, r), (P2 + i * 2.2) / 24, .30)
-v, q = sf.read(os.path.join(HERE, '../voice3/voice.wav')); v = signal.resample_poly(v, SR, q); v = np.pad(v, (0, max(0, NN - len(v))))[:NN]; env = signal.sosfiltfilt(signal.butter(2, 5, fs=SR, output='sos'), np.abs(v)); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
+v, q = sf.read(os.path.join(HERE, '../voice4/voice.wav')); v = signal.resample_poly(v, SR, q); v = np.pad(v, (0, max(0, NN - len(v))))[:NN]; env = signal.sosfiltfilt(signal.butter(2, 5, fs=SR, output='sos'), np.abs(v)); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+def softlim(m, top=.80):                                                                    # turns loud spots down for a moment; never bends the wave (bent peaks sound like a robot)
+    g = np.minimum(1, top / np.maximum(1e-9, np.abs(m).max(0))); w = int(.010 * SR); g = minimum_filter1d(g, 2 * w + 1); return m * uniform_filter1d(uniform_filter1d(g, w), w)
 rms = lambda x: np.sqrt((x ** 2).mean()); vr = np.sqrt((v[env > .3] ** 2).mean()); FX, AM, MX = FX[:, :NN] * vr * .92, AM[:, :NN] * vr, MUS[:, :NN]; MX = MX / rms(MX) * vr * 10 ** (-17 / 20); lim = vr * 3.2; FX = np.tanh(FX / lim) * lim
-mix = v * 1.12 + FX * (1 - .42 * env) + AM + MX * (1 - .4 * env); g = 10 ** ((-14.3 - integrated(mix)) / 20); mix = mix * g; mix = np.where(np.abs(mix) > .6, np.sign(mix) * (.6 + .26 * np.tanh((np.abs(mix) - .6) / .26)), mix); sf.write(os.path.join(HERE, 'story3.wav'), mix.T, SR); sf.write(os.path.join(HERE, 'story3_fx.wav'), (FX + AM).T * g, SR); print('LUFS', round(integrated(mix), 2), 'peak', round(float(np.abs(mix).max()), 3))
+mix = v * 1.12 + FX * (1 - .62 * env) + AM + MX * (1 - .5 * env); g = 10 ** ((-14.3 - integrated(mix)) / 20); mix = mix * g; mix = softlim(mix); sf.write(os.path.join(HERE, 'story3.wav'), mix.T, SR); sf.write(os.path.join(HERE, 'story3_fx.wav'), (FX + AM).T * g, SR); print('LUFS', round(integrated(mix), 2), 'peak', round(float(np.abs(mix).max()), 3))
