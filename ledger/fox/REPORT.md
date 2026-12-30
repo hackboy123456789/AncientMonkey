@@ -6,6 +6,8 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 
 **BLOCKED**
 
+- script: changed since approval -> needs re-review
+- rounds still pending: [10]
 - video: no APPROVE (latest FAILED)
 
 ## Scores (latest completed round)
@@ -32,6 +34,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 7 | video | 2026-12-28T05:36:57+0000 | REJECT | visual 8, audio 7, editing 8 | Draft 1 of the whole Short, real look, small pictures  |
 | 8 | video | 2026-12-28T07:44:57+0000 | FAILED |  | draft 2 cannot APPROVE with scores below 9: ['audio'] |
 | 9 | video | 2026-12-28T17:36:31+0000 | FAILED |  | final 1, full size cannot APPROVE with scores below 9: ['audio'] |
+| 10 | script | 2026-12-30T17:35:16+0000 | PENDING |  | story 3, new story after the owner's no; voice fast (rule 21)  |
 
 ## Problems discovered / changes requested
 

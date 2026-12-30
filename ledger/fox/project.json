@@ -143,6 +143,14 @@
    },
    "script_sha": "426de3aa4cf5e983d443ff46982d0fd672b6aed193f5fad8e4d7a9c385ab9d18",
    "error": "cannot APPROVE with scores below 9: ['audio']"
+  },
+  {
+   "n": 10,
+   "stage": "script",
+   "opened": "2026-12-30T17:35:16+0000",
+   "note": "story 3, new story after the owner's no; voice fast (rule 21)",
+   "status": "PENDING",
+   "script_sha": "38966944067a2fb67afad153337900ba032da380368942f8112c2df324d076e9"
   }
  ],
  "issues": [
