@@ -16,6 +16,14 @@
    "note": "same spoken words as fox round 11; new: nine small texts on the picture, new frame 1",
    "status": "PENDING",
    "script_sha": "69c5567afc294a0747c3d11d3c21783a38610856f026a705de3811c9d9a9acfa"
+  },
+  {
+   "n": 2,
+   "stage": "script",
+   "opened": "2026-12-31T04:59:05+0000",
+   "note": "shorter signs",
+   "status": "PENDING",
+   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9"
   }
  ],
  "issues": [],
