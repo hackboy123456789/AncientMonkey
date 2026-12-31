@@ -7,6 +7,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 **BLOCKED**
 
 - video: scores below 9: ['visual', 'audio', 'editing']
+- rounds still pending: [14]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -37,6 +38,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 11 | script | 2026-12-30T17:42:06+0000 | APPROVE | script 9, humour 9, engagement 9 | story 3 with S7 and S8 fixed  |
 | 12 | video | 2026-12-30T22:35:19+0000 | REJECT | visual 7, audio 7, editing 7 | story 3, draft 2 (review quality, not the final render)  |
 | 13 | video | 2026-12-31T00:19:16+0000 | REJECT | visual 8, audio 7, editing 8 | draft 3: all points of round 12 fixed except V6 speed (owner's choice)  |
+| 14 | video | 2026-12-31T01:40:04+0000 | PENDING |  | draft 4: V7-V10 of round 13 fixed; owner said yes to the sound  |
 
 ## Problems discovered / changes requested
 
