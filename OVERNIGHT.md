@@ -43,3 +43,4 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 07:22 film complete. Still check 4.7 % (limit 3.5): fail. Cause: soft background hides camera moves, so standing around shows. Cure: more acting, not more camera.
 - 07:35 before the beard: two happy hops, head tilts left and right into the lens. 3.7 %.
 - 08:10 "shrinks": hard shaking. After "Fox.": he looks at himself. "The weird part": he tilts his head like telling a secret. No bodies crossing.
+- 08:26 film B done: 2.8 % still (draft 4: 3.1), decode, size, -14.4 LUFS, words all fine. Sent to Agent 3 (fox-night).
