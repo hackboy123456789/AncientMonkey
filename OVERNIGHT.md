@@ -37,3 +37,4 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 04:05 render started: 1151 pictures, .45 size, two workers, even pictures first.
 - 04:40 signs: 8 in our own style. Upgrades count 1 to 4, so people wait for the last one. BAD ROCK dropped, it covered his face.
 - NOTE: when all of sB is done, delete sB/v_0000-0014 and v_1118-1150 and run nightB.sh 0 again (new first and last camera, worker one had the old one).
+- 05:10 Agent 2 yes on the night script, round 2, 9/9/9 (record fox-night).

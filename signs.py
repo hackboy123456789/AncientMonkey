@@ -8,7 +8,7 @@ def coin(d, x, y, r, kind):
     if kind == 'hook': pts = [(-.42 + .62 * math.sin(t), -.50 + .98 * (1 - math.cos(t)) * .62) for t in [i / 14 * 2.5 for i in range(15)]]; [dot(a, b, .24 - .20 * i / 14) for i, (a, b) in enumerate(pts)]; [L([p, q], .40 - .34 * i / 14) for i, (p, q) in enumerate(zip(pts, pts[1:]))]
     if kind == 'small': dot(-.34, -.08, .36); dot(.24, .18, .20); dot(.60, .32, .11)
     if kind == 'tail': pts = [(-.55 + 1.05 * t, .42 - .95 * t + .30 * math.sin(t * 5.4)) for t in [i / 16 for i in range(17)]]; [dot(a, b, .08 + .13 * math.sin(math.pi * min(1, i / 13))) for i, (a, b) in enumerate(pts)]
-    if kind == 'feet': d.arc((x - .55 * r, y - .55 * r, x + .55 * r, y + .55 * r), 200, 500, fill=PAPER, width=int(.20 * r)); a = math.radians(500 - 360); px, py = .46 * math.cos(a), .46 * math.sin(a); d.polygon([(x + (px + dx) * r, y + (py + dy) * r) for dx, dy in ((-.32, .10), (.16, .30), (-.02, -.26))], fill=PAPER); dot(0, .02, .17)
+    if kind in ('feet', 'feet0'): d.arc((x - .55 * r, y - .55 * r, x + .55 * r, y + .55 * r), 200, 500, fill=PAPER, width=int(.20 * r)); a = math.radians(500 - 360); px, py = .46 * math.cos(a), .46 * math.sin(a); d.polygon([(x + (px + dx) * r, y + (py + dy) * r) for dx, dy in ((-.32, .10), (.16, .30), (-.02, -.26))], fill=PAPER); dot(0, .02, .17)
     if kind == 'name': dot(0, .22, .30, INK); [dot(a, b, .13, INK) for a, b in ((-.42, -.08), (-.15, -.36), (.15, -.36), (.42, -.08))]
     if kind == 'age': L([(0, -.42), (0, .02), (.30, .22)], .17)
 def tag(big, small='', kind='hook', stars=None, w=None):
@@ -26,7 +26,7 @@ def make(W):
     n = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in W if n(x[0]) == w][k]
     up = lambda k, kind: tag(f'{k}/4', 'UPGRADE', kind)
     return [(tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (up(1, 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (up(2, 'small'), at('kitten')[1] + .05, at('legs')[2]), (up(3, 'tail'), at('steady')[1] - .10, at('time')[2]),
-            (up(4, 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('my-AY-sis', 'MIACIS', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('5/4', 'UPGRADE', 'age'), at('great-great-grandpa')[2] - .25, at('found')[1])]
+            (up(4, 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('my-AY-sis', 'MIACIS', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('4/4', 'UPGRADE', 'feet0'), at('great-great-grandpa')[2] - .45, at('great-great-grandpa')[2] - .12), (tag('5/4', 'UPGRADE', 'age'), at('great-great-grandpa')[2] - .12, at('found')[1])]                  # the 4 gets knocked into a 5
 def draw(im, S, t, y=286):
     for s, a, b in S:
         if a <= t < b:
