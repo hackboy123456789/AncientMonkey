@@ -38,3 +38,5 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 04:40 signs: 8 in our own style. Upgrades count 1 to 4, so people wait for the last one. BAD ROCK dropped, it covered his face.
 - NOTE: when all of sB is done, delete sB/v_0000-0014 and v_1118-1150 and run nightB.sh 0 again (new first and last camera, worker one had the old one).
 - 05:10 Agent 2 yes on the night script, round 2, 9/9/9 (record fox-night).
+- 06:25 all even pictures done. Fault found: at picture 468 the fox was gone (rolled behind the branch). Now he rolls toward the camera. Redo v_0460-0478 at the end too.
+- 06:30 rough cut from even pictures: signs clear of all faces.
