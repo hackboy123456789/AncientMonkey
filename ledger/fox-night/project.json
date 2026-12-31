@@ -1,0 +1,23 @@
+{
+ "slug": "fox-night",
+ "title": "Could a Fox Become His Own Grandpa? night version (Short, 3D)",
+ "kind": "series",
+ "created": "2026-12-31T04:48:16+0000",
+ "script_file": "/home/user/fox1/script_night.md",
+ "files": {},
+ "titles": [
+  "Could a Fox Become His Own Grandpa? 🦊"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "stage": "script",
+   "opened": "2026-12-31T04:48:16+0000",
+   "note": "same spoken words as fox round 11; new: nine small texts on the picture, new frame 1",
+   "status": "PENDING",
+   "script_sha": "69c5567afc294a0747c3d11d3c21783a38610856f026a705de3811c9d9a9acfa"
+  }
+ ],
+ "issues": [],
+ "min_score": 9
+}
