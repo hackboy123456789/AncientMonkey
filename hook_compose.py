@@ -2,13 +2,16 @@
 import sys, json, subprocess, glob; from PIL import Image, ImageDraw, ImageFont
 fr, out = sys.argv[1:3]; TL, SND, D = (sys.argv[3:6] + ['hook_tl.json', 'audio/hook.wav', 0][len(sys.argv) - 3:]); T = json.load(open(TL)); T['duration'] = float(D) or T['duration']; N = round(T['duration'] * 24); F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', 178); TI = ('THIS ROCK', 'HAS TEETH!'); TEND = 38
 P = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', SND, '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(T['duration']), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-W = T['words']
+W = []
+for w in T['words']:                                                                        # a very long word is shown in three big parts
+    if w[0].lower().startswith('great-great-'): a, d = w[1], w[2] - w[1]; W += [['GREAT-', a, a + .24 * d], ['GREAT-', a + .24 * d, a + .48 * d], ['GRANDPA.', a + .48 * d, w[2]]]
+    else: W.append(w)
 for f in range(N):
     p = f'{fr}/v_{f:04d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS); t = f / 24 + .02
     w = next((w for i, w in enumerate(W) if w[1] <= t < (min(W[i + 1][1], w[2] + .35) if i + 1 < len(W) else w[2] + .3)), None)
     if w and not (f < TEND and len(sys.argv) > 4):
         s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')
-        fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in ((20.14, 22.88), (33.49, 34.5))) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
+        fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in ((19.77, 22.88), (33.49, 34.5))) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
     if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
         d = ImageDraw.Draw(im); q = 1 if f < 2 else 1 + .10 * max(0, 1 - abs(f - 11) / 4); up = -900 * max(0, (f - TEND + 5) / 5) ** 2
         for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text((540, 212 + 146 * i + up), x, font=F.font_variant(size=int((138, 146)[i] * q)), fill=c, stroke_width=18, stroke_fill='black', anchor='mm')

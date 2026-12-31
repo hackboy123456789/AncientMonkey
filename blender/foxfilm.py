@@ -30,6 +30,7 @@ def blend(A_, B_, u, hop=0, d=(0, 0, 1)):
     if u <= 0: return A_
     if u >= 1: return B_
     q = A_.to_quaternion().slerp(B_.to_quaternion(), u); p = A_.translation.lerp(B_.translation, u) + Vector(d) * hop * math.sin(math.pi * u); return Matrix.Translation(p) @ q.to_matrix().to_4x4()
+DBG = {}                                                                                 # points the camera test tool reads
 def trip(f, *K):
     """Camera places (start, end, pos, look, lens, float): each takes over smoothly. float 0..1 = how much the camera wanders around the subject while it stays."""
     K = [(*q[:5], min(1.7, .35 + 1.6 * q[5]) if q[5] else 0) for q in K]; p, l, n, w = Vector(K[0][2]), Vector(K[0][3]), K[0][4], K[0][5]
