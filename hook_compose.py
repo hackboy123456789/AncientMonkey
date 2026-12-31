@@ -8,7 +8,7 @@ for f in range(N):
     w = next((w for i, w in enumerate(W) if w[1] <= t < (min(W[i + 1][1], w[2] + .35) if i + 1 < len(W) else w[2] + .3)), None)
     if w and not (f < TEND and len(sys.argv) > 4):
         s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')
-        fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
+        fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in ((20.14, 22.88), (33.49, 34.5))) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
     if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
         d = ImageDraw.Draw(im); q = 1 if f < 2 else 1 + .10 * max(0, 1 - abs(f - 11) / 4); up = -900 * max(0, (f - TEND + 5) / 5) ** 2
         for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text((540, 212 + 146 * i + up), x, font=F.font_variant(size=int((138, 146)[i] * q)), fill=c, stroke_width=18, stroke_fill='black', anchor='mm')
