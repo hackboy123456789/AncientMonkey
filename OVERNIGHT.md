@@ -60,3 +60,4 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
   Fix: our own narrator (own_A) is the only sample, the bigger model reads whole PARTS in one go (say_H.py), natural speed, no stretching, no treble push, real breaths (CC0 reading, justsostories1301), small room, long pauses cut to .31 s (join_H.py). 197 words a minute, 58.2 s, 1397 pictures. Folder voiceH/own, clock FOXTL=voiceH/own/tl.json, sound audio/human.wav.
 - 13:40 UTC: crossing check on the whole new film, then sharp drawing.
 - 14:00 UTC: crossings: tree contacts same as in round 7 (tail base pressed to the trunk, not visible), fox in crocodile now 8 cm at most for 5 pictures (was 16). Sharp drawing of 1397 pictures started (sF/, start ./sharp.sh again after every 2 h stop).
+- 14:55 UTC owner asked for a preview: look/fox_preview.mp4 (first 9 s new crocodile, quick quality; the rest old pictures on the new voice clock). Sharp drawing goes on.
