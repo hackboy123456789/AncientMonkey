@@ -28,7 +28,7 @@ def outside(M, gap):
     return Matrix.Translation(Vector((p.x, p.y, 0)) * (need / q - 1)) @ M if q < need else M
 def mk(g):
     d, k, v, G_, RK, sw, CP, sk, H = (g[n] for n in ('d', 'k', 'v', 'G_', 'RK', 'sw', 'CP', 'sk', 'H')); CS = 1.25
-    keep = dict(beast.FC); beast.FC.update(or_='#a8713c', back='#3f2616', white='#f0d9a8', sock='#35241b', earin='#c89a80', iris=('#c9d84a', '#4a6a10'), lid='#8a6a48'); m = Fox('mi'); beast.FC.update(keep); hd_, hm_ = hid(d.root), hid(m.root); bug = forest.beetle('mv_lunch'); hb = hid(bug.root)
+    keep = dict(beast.FC); beast.FC.update(kind='spots', or_='#ffbd6c', back='#5a3216', white='#fbeccb', sock='#5a3a22', earin='#e2b49a', iris=('#b8e04a', '#3f6a10'), lid='#a8763c'); m = Fox('mi'); beast.FC.clear(); beast.FC.update(keep); hd_, hm_ = hid(d.root), hid(m.root); bug = forest.beetle('mv_lunch'); hb = hid(bug.root)
     pops = [Stars(f'pc{i}', 8, t, r, s, 8, seed=60 + i) for i, (t, r, s) in enumerate(((turn10, .035, .24), (way10, .045, .30), (small, .04, .34), (ltail, .04, .34), (back11, .03, .22), (SWAP, .07, .5), (dogs, .10, .7), (bears, .14, 1.0), (foxes, .13, .9), (GRAB, .035, .25)))]; puff = [dust(f'dc{i}', 12, (0, 0, 0), t, r, s, seed=80 + i) for i, (t, r, s) in enumerate(((SWAP - 2, .045, .34), (dogs - 1, .05, .45), (bears - 1, .08, .75), (foxes - 1, .07, .6)))]
     crumbs = Splash('crm', 12, pbr('bugbit', '#28c0b0', rough=.3), (0, 0, 0), squir + 3, .02, .02, .014, .004, 0, 9, 26)
     def bnd(f): return B.bend(f) + tk(f, (bears, 0), (bears + 4, .80, 'out'), (foxes, .78), (foxes + 5, .34, 'b'), (JUMP - 6, .30), (JUMP - 1, .44), (JUMP + 4, .0, 'b')) + .10 * math.sin((f - bears) * .8) * math.exp(-max(0, f - bears) / 6) * (f > bears)

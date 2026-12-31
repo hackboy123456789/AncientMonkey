@@ -2,7 +2,7 @@
 They meet at the first and the last word of every sentence, with a smooth curve between them, so a faster or slower voice drives the whole film."""
 import json, os, bisect
 D_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); L = lambda n: json.load(open(os.path.join(D_, n)))
-ACT, NEW = L('story3_act.json'), L('story3_tl.json'); W = lambda w: w.lower().strip(".,!?':")
+ACT, NEW = L('story3_act.json'), L(os.environ.get('FOXTL', 'story3_tl.json')); W = lambda w: w.lower().strip(".,!?':")
 NA, NF = round(ACT['duration'] * 24), round(NEW['duration'] * 24)
 def _pairs():
     a = [w for w in ACT['words'] if W(w[0]) != 'because']; b = NEW['words']; assert [W(x[0]) for x in a] == [W(x[0]) for x in b], 'words differ'; P = [(0.0, 0.0)]; first = True

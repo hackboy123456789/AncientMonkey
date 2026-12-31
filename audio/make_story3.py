@@ -75,7 +75,7 @@ def sneak(f0, f1, g=1.0, k=0):
         t += q8; k += 1
 sneak(B2 + 2, GRIN - 2); sneak(SNK, UPW - 6, .9); sneak(UPW + 14, LEAP - 2, 1.1, 8); sneak(SL0, CLW, .8); sneak(NOW - 2, D * 24, 1.2)
 for i, m_ in enumerate((41, 48, 53)): M(brass(m2f(m_ - 12), .35, .7, r), (P2 + i * 2.2) / 24, .30)
-v, q = sf.read(os.path.join(HERE, '../voice4/voice.wav')); v = signal.resample_poly(v, SR, q); v = np.pad(v, (0, max(0, NN - len(v))))[:NN]; env = signal.sosfiltfilt(signal.butter(2, 5, fs=SR, output='sos'), np.abs(v)); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
+v, q = sf.read(os.path.join(HERE, '..', os.environ.get('FOXVOICE', 'voice4/voice.wav'))); v = signal.resample_poly(v, SR, q); v = np.pad(v, (0, max(0, NN - len(v))))[:NN]; env = signal.sosfiltfilt(signal.butter(2, 5, fs=SR, output='sos'), np.abs(v)); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 def softlim(m, top=.80):                                                                    # turns loud spots down for a moment; never bends the wave (bent peaks sound like a robot)
     g = np.minimum(1, top / np.maximum(1e-9, np.abs(m).max(0))); w = int(.010 * SR); g = minimum_filter1d(g, 2 * w + 1); return m * uniform_filter1d(uniform_filter1d(g, w), w)

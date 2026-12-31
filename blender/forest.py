@@ -29,7 +29,7 @@ class Branch:
         """Place on the branch: th = turn around it in degrees (180 = hanging below), sg = 1 looks outwards, -1 looks to the trunk. Returns (point, forward, up)."""
         t = (s.c(x + .05, b) - s.c(x - .05, b)).normalized(); n = t.cross(Vector((0, 1, 0))).normalized() * -1; n = n if n.z > 0 else -n; e = Vector((0, 1, 0)); up = (n * math.cos(R(th)) + e * math.sin(R(th))).normalized(); return s.c(x, b) + up * (s.rb(x) + off), t * sg, up
 def bigtree(name, at, leaf, keyed=True):
-    B1, B2, B3 = C3('#a9754a'), C3('#5a3a24'), C3('#7f9a4a'); na, nz_ = (150, 190) if not QUICK else (80, 90); V_, C_ = [], []
+    B1, B2, B3 = C3('#a8957f'), C3('#5f5046'), C3('#84a05a'); na, nz_ = (150, 190) if not QUICK else (80, 90); V_, C_ = [], []
     zs = [TOP * (j / nz_) ** 1.55 - .15 for j in range(nz_ + 1)]
     for z in zs:
         for i in range(na):
@@ -48,7 +48,7 @@ def bigtree(name, at, leaf, keyed=True):
         c = Branch.c(min(x, XL)) + Vector((max(0, x - XL), dy, dz)); m.tube([Branch.c(min(x, XL) - .35), (Branch.c(min(x, XL) - .1) + c) / 2, c], [.03, .02, .01], [B2] * 3, 7); clump(m, c, r, n, .15)
     for i in range(16):                                                                                  # little leaves along it, never on top where he walks
         x = 1.2 + i * .20; sd = 1 if i % 2 else -.35; c = Branch.c(x); p = c + Vector((0, sd * (Branch.rb(x) + .02), -.03 if sd < 0 else .02)); [m.leaf(p, Vector((rng.uniform(-.4, .8), sd * 1.0, rng.uniform(-.9, .1 if sd > 0 else -.4))), Vector((0, 0, 1)), rng.uniform(.10, .16), .085, mix(g1, g2, rng.random()), droop=.2) for _ in range(3 if sd > 0 else 1)]
-    br = m.obj(name + '_branch', leaf); br.location = at; br['mv'] = 1; sk = None
+    nb = nx * na; br = m.obj(name + '_branch', leaf); br.data.materials.append(vmat('bark6b', rough=.85, spec=.15)); br.data.polygons.foreach_set('material_index', [1 if i < nb else 0 for i in range(len(br.data.polygons))]); br.location = at; br['mv'] = 1; sk = None
     if keyed: br.shape_key_add(name='b'); sk = br.shape_key_add(name='bend'); co = np.empty(len(br.data.vertices) * 3, 'f'); br.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); co[:, 2] -= np.array([Branch.g(x) for x in co[:, 0]]); sk.data.foreach_set('co', co.ravel()); sk.slider_min = -2; sk.slider_max = 3; EXTRA.append((sk, 'value'))
     # crown: big arms and leaf clouds high up
     m = M()

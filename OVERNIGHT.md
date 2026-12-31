@@ -1,0 +1,33 @@
+# Night work on the fox Short (Dec 31)
+
+Owner: "always improve it until I tell you to stop tomorrow", "check it with Greg's work", "the drawing, the style, the voice especially", "don't ask me any question", "focus on engagement, viewer retention, and the swipe ratio".
+
+- **Version A = draft 4** (upload/fox_story3_draft4.mp4). Agent 3 said yes (9/9/9). Never touched.
+- **Version B = night version.** Same story, same words. New voice, new fur, new light.
+- Nothing is booked.
+
+## Gaps against Greg (seen side by side)
+| # | Gap | State |
+|---|---|---|
+| 1 | Our picture is flat: no soft shade under and between bodies | done in look5.py: light bounce, warm sun, cool shade |
+| 2 | Orange fox on an orange tree: he drowns in it | grey-brown bark with real plates and moss |
+| 3 | Fur looks like clay; his animals have thick tufts | second layer of thick tufts on cheeks, chest, hips, tail |
+| 4 | The old animal is just a brown fox | spots, ringed tail, round ears, green eyes |
+| 5 | Far trees are as sharp and strong as the hero | haze and far blur, sharp on the hero's eyes |
+| 6 | Smooth dirt and stones | crumbs and grain |
+| 7 | Voice: every line has the same small melody | our own narrator, read by a bigger voice model |
+| 8 | Greg has a small sign every 3.4 s, we have none | to do: signs in our own style |
+| 9 | Fox is small in the last 10 s | to do: closer cameras |
+
+## Stay or swipe: what the study says
+No official numbers exist. Blogs name 70 to 80 % "stayed" as good (told by creators, not by YouTube). Our pigeon Short had 61.8 %.
+- The first picture is the poster: one face, one danger, few big words.
+- Something new must come before the thumb moves: every 1 to 2 seconds in the first 5.
+- A question that is only answered at the end keeps people. Ours: "his own grandpa?"
+- The end runs into the start, so people watch again.
+Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https://contentstudio.io/blog/youtube-shorts-analytics-guide , https://vidiq.com/blog/post/youtube-shorts-algorithm/
+
+## Log
+- 02:43 stopped the 14 hour render of draft 4. The picture changes, so it was wasted work.
+- 02:45 voice test: our narrator as the only sample, Qwen3-TTS. All words right in the first 24 lines.
+- 02:55 look tests 1 to 3, coat test 1 and 2.

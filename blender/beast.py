@@ -69,7 +69,7 @@ def gait(kind, ph, A, lift, x0, z0=0.0):
     return o
 
 # ================================================================= the fox
-FC = dict(or_='#ee7a24', back='#b64a14', white='#fff4e2', sock='#2b1916', earin='#f3b9a0', iris=('#f0a01c', '#7a3a08'), lid='#d4691f', rim='#24110c')
+FC = dict(or_='#f98d34', back='#c4571c', white='#fff4e2', sock='#2b1916', earin='#f3b9a0', iris=('#f0a01c', '#7a3a08'), lid='#d4691f', rim='#24110c')
 class Fox(Quad):
     U = 1.0; HP = Vector((0, 0, .42)); H = Vector((.385, 0, .680)); NK = Vector((.235, 0, .480))
     LEG = {'f': ((.190, .078, .400), (.165, .084, .225), (.200, .084, .036)), 'h': ((-.215, .080, .400), (-.150, .098, .245), (-.235, .096, .036))}
@@ -90,7 +90,7 @@ class Fox(Quad):
         for q, sd in KEYS: s._paw(f'{name}_p{q}{sd}', s.leg[q, sd][4], q == 'h')
         upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.16, 0, .435), (.045, 0, .435), .125).add(s.half['h'], (-.075, 0, .432), (-.22, 0, .430), .125, lambda q: 1.0 if q[0] > -.34 else .02); s.bones(rg, dict(f=.052, h=.066), dict(f=.040, h=.040), (.05, .055, .07, .08, .075, .055))
         rg.add(s.neck, (.255, 0, .515), (.310, 0, .610), .085).add(s.head, tuple(H + Vector((-.03, 0, 0))), tuple(H + Vector((.16, 0, -.03))), .120, lambda q: 1.0 * (q[2] > .54), 1.3); rg.build()
-        O_, B_, W_, S_ = [np.array(C3(FC[k])) for k in ('or_', 'back', 'white', 'sock')]; Hn = np.array(H)
+        O_, B_, W_, S_ = [np.array(C3(FC[k])) for k in ('or_', 'back', 'white', 'sock')]; Hn = np.array(H); kind = FC.get('kind')
         def cf(P):
             P = np.atleast_2d(P); x, y, z = P.T; ay = np.abs(y); n = np.sin(x * 60 + 3 * np.sin(z * 45)) * .010; c = np.tile(O_, (len(P), 1)); tl = x < -.33; hd = (z > .575) & (x > .24); h = P - Hn
             c = c + (B_ - c) * (SS(.07, .0, ay) * SS(.47, .54, z + n) * ~hd * ~tl * .7)[:, None]
@@ -99,13 +99,23 @@ class Fox(Quad):
             leg = (z < .30) & ~tl & (ay > .012); c = c + (S_ - c) * (SS(.215, .150, z + n) * leg)[:, None]
             t_ = np.clip((-x - .33) / .60, 0, 1); c = c + (W_ - c) * (SS(.74, .82, t_ + n * 2) * tl)[:, None]; c = c + (B_ - c) * (SS(.42, .50, z) * tl * .45 * SS(.74, .6, t_))[:, None]
             m = np.maximum(SS(-.012, -.040, h[:, 2] + n * .6 - .10 * np.maximum(0, .05 - h[:, 0]) + .22 * np.maximum(0, h[:, 0] - .11) * .0), 0) * SS(-.075, -.03, h[:, 0]); c = np.where(hd[:, None], np.tile(O_, (len(P), 1)) * 1.0 + (W_ - O_) * m[:, None], c)
-            tp = SS(.030, .012, ay) * SS(.05, .09, h[:, 2]) * hd * .45; return c + (B_ - c) * tp[:, None]
-        s.cf = cf; setcol(o, cf(co(o)) * .85); rg.bind(o, 4.5)
+            tp = SS(.030, .012, ay) * SS(.05, .09, h[:, 2]) * hd * (.45 if kind != 'spots' else .15); c = c + (B_ - c) * tp[:, None]
+            if kind == 'spots':                                                                                # rows of dark spots, a dark line on the back, rings on the tail, a dark mask
+                body = ~tl & ~hd & (z > .27) & ~((x > .20) & (ay < .07)); rw = np.floor((z - .30) / .052); u = (x + .3) / .078 + .5 * (rw % 2) + .15 * np.sin(rw * 7); du = (u - np.floor(u) - .5) * .078; dz_ = (z - .30) - (rw + .5) * .052; sp = SS(1.25, .85, np.sqrt((du / .021) ** 2 + (dz_ / .0155) ** 2) + n * 8)
+                c = c + (B_ - c) * (sp * body * SS(.27, .31, z) * .95)[:, None]; c = c + (B_ - c) * (SS(.030, .014, ay) * SS(.50, .54, z) * ~hd * ~tl)[:, None]
+                ring = SS(-.15, .25, np.sin((-x - .33) / .62 * math.tau * 5.5)); c = np.where(tl[:, None], O_ * 1.15 + (B_ - O_ * 1.15) * np.maximum(ring, SS(.90, .95, t_))[:, None], c)
+                ey = SS(.040, .024, np.sqrt((h[:, 0] - .085) ** 2 * .55 + (ay - .055) ** 2 * .5 + (h[:, 2] - .028) ** 2)) * hd; ck = SS(.016, .007, np.abs(h[:, 2] + .012 + .35 * (h[:, 0] - .02))) * hd * SS(.03, .05, ay) * SS(.10, .06, h[:, 0]); c = c + (B_ - c) * np.maximum(ey, ck * .8)[:, None]
+            return c
+        s.cf = cf; setcol(o, cf(co(o)) * .60); rg.bind(o, 4.5)
         def fl(P):
             x, y, z = P.T; f = np.stack([-np.ones(len(P)), y * 1.5, -.45 * np.ones(len(P))], 1); hd = (z > .575) & (x > .24); hx = P - Hn; f[hd] = np.stack([-1 * np.ones(hd.sum()), y[hd] * 7, -.25 + 0 * y[hd]], 1); lg = (z < .33) & (x > -.33); f[lg] = (-.15, 0, -1); return f
         def ln(P): x, y, z = P.T; h = P - Hn; hd = (z > .575) & (x > .24); L_ = np.where(hd, .026 - .017 * SS(.03, .10, h[:, 0]) + .026 * SS(.07, .10, np.abs(y)) * SS(.02, -.02, h[:, 2]), .034); L_ = np.where((z < .30) & (x > -.33), .016, L_); return np.where(x < -.36, .062, L_) + .020 * SS(.20, .27, x) * (~hd) * SS(.10, .05, np.abs(y))
         kp = lambda P: ~((np.abs(P[:, 1]) < .030) & (P[:, 0] > H.x + .185)) & (P[:, 2] > .030)
-        n = int((120000 if not FAST[0] else 22000) * furn); f_, rp = fur(name + '_fur', o, cf, fl, n, ln, .0019 if not FAST[0] else .0042, .46, kp, clump=.016); rg.bind(f_, 4.5, P=rp); s.fur = f_; s._face(); s._beard()
+        n = int((120000 if not FAST[0] else 22000) * furn); f_, rp = fur(name + '_fur', o, cf, fl, n, ln, .0019 if not FAST[0] else .0042, .56, kp, clump=.016); rg.bind(f_, 4.5, P=rp); s.fur = f_
+        # thick tufts that break the outline: cheeks, chest, back of the neck, hips, tail
+        def l2(P): x, y, z = P.T; h = P - Hn; hd = (z > .575) & (x > .24); ay = np.abs(y); a = np.where(x < -.36, .105, .046); a = np.where(hd, .012 + .075 * SS(.075, .115, ay) * SS(.03, -.03, h[:, 2]) * SS(.07, .02, h[:, 0]) + .035 * SS(-.03, -.09, h[:, 0]), a); return np.where((x > .20) & ~hd & (ay < .09), .085, a)
+        def k2(P): x, y, z = P.T; h = P - Hn; hd = (z > .575) & (x > .24); return np.where(hd, (h[:, 0] < .06) & ((np.abs(y) > .075) & (h[:, 2] < .03) | (h[:, 0] < -.04)), (z > .33) | (x < -.36))
+        n2 = int((15000 if not FAST[0] else 5000) * furn); f2, r2 = fur(name + '_tuft', o, lambda P: cf(P) * (.86 + .22 * np.random.RandomState(4).rand(len(P), 1)), fl, n2, l2, .0046 if not FAST[0] else .008, .80, k2, seed=7, clump=.030, curl=.35, tip=.5); rg.bind(f2, 4.5, P=r2); s._face(); s._beard()
     def _paw(s, nm, par, back):
         """Dark soft paw with long claws that can come out (s.claws: empties, scale 0..1)."""
         L = .062 if back else .054; ps = [sphere('t', (.010, 0, -.010), (.036, .031, .024), None, None, 22)]; tp = []
@@ -123,7 +133,7 @@ class Fox(Quad):
             for i in range(m + 1):                                                                          # tall pointed ear, a deep cup, dark at the tip and the back
                 t = i / m
                 for j in range(n):
-                    a = j / n * math.tau; c, z_ = math.cos(a), math.sin(a); wd = .050 * (1 - .80 * max(0, z_) ** 1.4); x = .004 - .034 * (1 - t * t) + .010 * t ** 3; V_.append((x, c * wd * t, .052 + (z_ * .098 if z_ > 0 else z_ * .058) * t)); up = ss(.085, .115, V_[-1][2]); C_.append(mix(mix(C3(FC['earin']), C3(FC['white']), ss(.45, .7, t) * .7), mix(C3(FC['or_']), C3(FC['sock']), up), ss(.78, .90, t)))
+                    a = j / n * math.tau; c, z_ = math.cos(a), math.sin(a); wd = .050 * (1 - (.80 * max(0, z_) ** 1.4 if FC.get('kind') != 'spots' else 0)); x = .004 - .034 * (1 - t * t) + .010 * t ** 3; V_.append((x, c * wd * t, .052 + (z_ * (.098 if FC.get('kind') != 'spots' else .050) if z_ > 0 else z_ * .058) * t)); up = ss(.085, .115, V_[-1][2]); C_.append(mix(mix(C3(FC['earin']), C3(FC['white']), ss(.45, .7, t) * .7), mix(C3(FC['or_']), C3(FC['sock']), up), ss(.78, .90, t)))
             F_ = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m) for j in range(n)]; ob = raw(ea.name + '_m', V_, F_, C_, vmat('ear4', rough=.6, spec=.2, trans=.25, sheen=.2), ea); sm = ob.modifiers.new('t', 'SOLIDIFY'); sm.thickness = .008; sm.offset = -1; o['ears'].append(ea)
             V2 = [Vector(q) + Vector((-.010, 0, 0)) for q in V_]; k_ = raw(ea.name + '_b', V2, [q[::-1] for q in F_], [mix(C3(FC['or_']), C3(FC['sock']), ss(.055, .105, q.z)) for q in V2], furm(), ea)
         sphere(nm + '_nose', (.216, 0, -.030), (.017, .020, .015), pbr('nose5', '#1c1214', rough=.22, spec=.7), e_, 26); MO = pbr('mouth4', '#8a2236', rough=.35, spec=.5); sphere(nm + '_mth', (.120, 0, -.066), (.070, .030, .012), MO, e_, 28)
