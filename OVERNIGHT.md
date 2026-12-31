@@ -40,3 +40,6 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 05:10 Agent 2 yes on the night script, round 2, 9/9/9 (record fox-night).
 - 06:25 all even pictures done. Fault found: at picture 468 the fox was gone (rolled behind the branch). Now he rolls toward the camera. Redo v_0460-0478 at the end too.
 - 06:30 rough cut from even pictures: signs clear of all faces.
+- 07:22 film complete. Still check 4.7 % (limit 3.5): fail. Cause: soft background hides camera moves, so standing around shows. Cure: more acting, not more camera.
+- 07:35 before the beard: two happy hops, head tilts left and right into the lens. 3.7 %.
+- 08:10 "shrinks": hard shaking. After "Fox.": he looks at himself. "The weird part": he tilts his head like telling a secret. No bodies crossing.
