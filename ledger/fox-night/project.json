@@ -30,8 +30,16 @@
    "stage": "script",
    "opened": "2026-12-31T04:59:05+0000",
    "note": "shorter signs",
-   "status": "PENDING",
-   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9"
+   "status": "APPROVE",
+   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9",
+   "closed": "2026-12-31T05:09:33+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "I verified the file (sha256 matches) and diffed it against round 1. Only the signs changed, and the spoken words are identical. S1: the upgrades are now 'UPGRADE 1/4' to '4/4' with a small drawing, and 'TOO HEAVY' is cut. That's 8 signs, all short enough to read at a glance beside the captions. S2: 'NICE ROCK?' sets up the teeth instead of repeating them, and it echoes the last spoken words, 'a nice rock', so the loop now closes in text as well as voice. That's a nice touch. S3: 'MIACIS my-AY-sis' fixes the age slip and helps viewers say the hard name. S4: 'UPGRADE 5/4' with the clock is clear and funny. After four promised upgrades, the counter breaks on the beard, so old age is the bonus upgrade nobody asked for. That pays off the counter itself and keeps the game theme. 'CLIMBING 1 OF 10' stays as a good joke. The signs now help: one promise device (the counter), one setup ('NICE ROCK?') and two jokes, without clutter.",
+   "reviewer": "agent2-script"
   }
  ],
  "issues": [
@@ -44,7 +52,7 @@
    "fix": "Shorten the upgrades to the count alone: 'UPGRADE 1/4', 'UPGRADE 2/4', 'UPGRADE 3/4', 'UPGRADE 4/4' (the picture already shows hooks, tiny, tail, feet). Cut 'TOO HEAVY' completely. That leaves 8 signs, all 1-3 words except the two below.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "upgrades show only the count; TOO HEAVY cut"
   },
   {
@@ -56,7 +64,7 @@
    "fix": "'NICE ROCK?' (an ironic question; the teeth in frame 1 answer it). It is 2 words and reads in under 0.5 s.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "NICE ROCK?"
   },
   {
@@ -68,7 +76,7 @@
    "fix": "'MIACIS (my-AY-sis)'. The spelling helps with the hard name and the sound helps with saying it, which is your stated purpose for this sign. Or 'MIACIS · 50 MILLION YEARS AGO'.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "MIACIS my-AY-sis"
   },
   {
@@ -80,8 +88,20 @@
    "fix": "'GRANDPA. NOT A DINOSAUR.' (true, since dinosaurs were gone ~16 million years earlier, and it pre-empts the 'is that a dinosaur?' comments). Or 'GREAT-GREAT-GRANDPA: UNLOCKED' if the owner likes the game theme of the upgrade counter.",
    "stage": "script",
    "round": 1,
-   "status": "done",
+   "status": "verified",
    "resolution": "UPGRADE 5/4 on the beard"
+  },
+  {
+   "id": "S5",
+   "severity": "minor",
+   "where": "'UPGRADE 5/4' (your question)",
+   "problem": "It is clear to most viewers. A few younger viewers might read 5/4 as a typo for a moment.",
+   "why": "This is optional polish on the final button.",
+   "fix": "none required. Optional: 'UPGRADE 5/4?!' (the punctuation signals the counter broke on purpose), or animate the '4' being knocked out by the '5'.",
+   "stage": "script",
+   "round": 2,
+   "status": "open",
+   "resolution": ""
   }
  ],
  "min_score": 9
