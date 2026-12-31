@@ -7,7 +7,6 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 **BLOCKED**
 
 - video: scores below 9: ['audio']
-- rounds still pending: [7]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -31,7 +30,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | 4 | script | 2026-12-31T09:05:54+0000 | APPROVE | script 9, humour 9, engagement 9 | one sign less  |
 | 5 | video | 2026-12-31T09:05:54+0000 | FAILED |  | V12-V15 done cannot APPROVE with scores below 9: ['audio'] |
 | 6 | video | 2026-12-31T10:46:11+0000 | REJECT | visual 9, audio 7, editing 9 | V16 and your three wishes  |
-| 7 | video | 2026-12-31T11:23:49+0000 | PENDING |  | V17 V18  |
+| 7 | video | 2026-12-31T11:23:49+0000 | REJECT | visual 9, audio 7, editing 9 | V17 V18  |
 
 ## Problems discovered / changes requested
 
@@ -74,11 +73,15 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - **[video r6 V17] MINOR** at 5.6-6.4: The fox is lost in motion blur during the leap.  
   why: It's the weakest moment of the film, right after the hook.  
   fix requested: Reduce the blur on the fox, or follow him closer.  
-  status: **done**, change made: camera flies beside him, sharp in the air
+  status: **verified**, change made: camera flies beside him, sharp in the air
 - **[video r6 V18] MINOR** at 0.35-0.45: The title words are at mixed sizes mid-transition.  
   why: It's a small visual hiccup in the best moment.  
   fix requested: Scale both lines together.  
-  status: **done**, change made: both lines scale together
+  status: **verified**, change made: both lines scale together
+- **[video r7 V19] MINOR** at fox_story3_nightB.mp4 00:25.2-00:25.5: The trunk wipe hides the fox right on the words 'CLIMB UP'. For about 0.3 s the screen is a bare tree trunk with the fox as a thin sliver at the edge, and he only shows again on 'ANYTHING!'.  
+  why: The narration says what the fox does while the viewer can't see him do it (rule 15: every body change SEEN). It is short and is a good in-world transition (rule 9), so it is not a blocker.  
+  fix requested: Optional: start the trunk wipe about 6 frames earlier, on 'CAN', so the fox is already gripping the trunk by 'CLIMB'. Or put the camera a little to the right so his paws and head stay in view while the trunk passes.  
+  status: **done**, change made: he climbs on the front of the trunk
 
 ## Changes completed
 
@@ -90,5 +93,6 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - V13 (done): sign cut
 - V14 (done): one fixed place, solid pop, 2x bigger
 - V15 (done): three closer cameras
-- V17 (done): camera flies beside him, sharp in the air
-- V18 (done): both lines scale together
+- V17 (verified): camera flies beside him, sharp in the air
+- V18 (verified): both lines scale together
+- V19 (done): he climbs on the front of the trunk

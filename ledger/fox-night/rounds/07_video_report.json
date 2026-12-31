@@ -1,0 +1,51 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox-night",
+ "round": 7,
+ "verdict": "REJECT",
+ "reject_reason": "AUDIO ONLY: audio stays 7 because no person has listened to this exact mix (your ledger rule: an APPROVE is not allowed while any score is under 9). Picture and edit pass the 9 floor. Once the owner listens to this mix and says it sounds good, this file is an APPROVE with no other changes.",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "hook_score": 9.5,
+ "summary": "All three claimed fixes are confirmed in the frames. The leap now flies beside the fox, so he is big and sharp in the air. The 26 s pan blurs on only one frame. Both title lines now shrink together towards the top and stay readable. The sound is byte-identical to round 6, nothing regressed, and the file plays clean and loops well.",
+ "files_checked": {
+  "file": "fox_story3_nightB.mp4",
+  "sha256_match": true,
+  "probe": "1080x1920, 24 fps, 1151 frames, 47.96 s",
+  "decode_errors": 0,
+  "loudness": "-14.4 LUFS integrated, sample peak -1.7 dBFS",
+  "black_frames": "none",
+  "freezes": "none",
+  "dead_air_over_0.8s_at_-40dB": 0,
+  "near_still_frames": "0.1% (my YDIF&lt;0.25 measure; your 3.0% uses a different measure, both fine)",
+  "loop_seam": "first 0.4 s -15.8 dB vs last 0.4 s -17.6 dB, a 1.8 dB jump (round 6: 2.0 dB). Good.",
+  "audio_stream_md5": "0576ecccd2c6c5760cd223b3b9d9c3ed, identical to round 6, so 'same mix' is verified"
+ },
+ "issues": [
+  {
+   "id": "V19",
+   "severity": "minor",
+   "where": "fox_story3_nightB.mp4 00:25.2-00:25.5",
+   "problem": "The trunk wipe hides the fox right on the words 'CLIMB UP'. For about 0.3 s the screen is a bare tree trunk with the fox as a thin sliver at the edge, and he only shows again on 'ANYTHING!'.",
+   "why": "The narration says what the fox does while the viewer can't see him do it (rule 15: every body change SEEN). It is short and is a good in-world transition (rule 9), so it is not a blocker.",
+   "fix": "Optional: start the trunk wipe about 6 frames earlier, on 'CAN', so the fox is already gripping the trunk by 'CLIMB'. Or put the camera a little to the right so his paws and head stay in view while the trunk passes."
+  }
+ ],
+ "weakest_moment": "00:25.2-00:25.5, the bare-trunk wipe on 'CLIMB UP' (V19). The runner-up is the single smeared frame at 26.25 s in the whip pan ('FOOD'), which works as a transition.",
+ "verified_fixed": [
+  "V17",
+  "V18"
+ ],
+ "verified_fixed_notes": {
+  "V17": "Frames at 6.29 and 6.42 s: the fox fills about 40% of the width, his face and paws are sharp, and only the wood behind him is blurred. This is now a strong moment, not the weakest.",
+  "V18": "Frames 0-0.71 s at full frame rate: both lines shrink together and move up to the top between about 0.40 and 0.50 s, no mixed sizes at any point, still two lines.",
+  "runner_up_26s_pan": "Blurred for 1 frame (26.25 s), down from about 0.7 s in round 6. Accepted."
+ },
+ "reopened": [],
+ "regressions": "None found. Badges 1/4 to 5/4 are in the same place, captions stay above the bottom 20%, and the hang and beard shots are unchanged from round 6.",
+ "path_to_10": "1) The owner listens to this exact mix (audio md5 0576ecc...) and confirms it, which takes audio from 7 to 9. 2) V19: keep the fox in view on 'CLIMB UP'. 3) The final render at full size (this is the 0.45 draft).",
+ "not_verified": "How it sounds to a person (no ear test). Full-size render quality: this is still the 0.45-size draft."
+}

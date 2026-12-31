@@ -133,3 +133,5 @@ The owner liked the fox opening, but "they are doing the same thing for too long
 - Voice: shape the pitch INSIDE the voice model (`perform4.py`). Never take the finished voice apart and rebuild it (WORLD): that is the robot buzz.
 - Strong vowels a bit longer, weak ones shorter. The end of a sentence fades out, it is not cut.
 - The mix turns loud spots down for a moment. It never bends the wave.
+
+23. **Narrator speed (owner, Dec 31, replaces the speed in rule 21): about 200 words a minute, 57 s for 190 words.** 180 felt boring, 239 was too fast. Voice: the old one (own_A). The film clock follows the voice.
