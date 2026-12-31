@@ -24,8 +24,9 @@ def tag(big, small='', kind='hook', stars=None, w=None):
 def make(W):
     """W = spoken words [word, start, end]. Every sign hangs on a word."""
     n = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in W if n(x[0]) == w][k]
-    return [(tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (tag('HOOKS', 'UPGRADE 1 OF 4', 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (tag('TOO HEAVY', kind='heavy'), at('bowling')[1], at('thin')[1]), (tag('TINY', 'UPGRADE 2 OF 4', 'small'), at('kitten')[1] + .05, at('legs')[2]),
-            (tag('LONG TAIL', 'UPGRADE 3 OF 4', 'tail'), at('steady')[1] - .10, at('time')[2]), (tag('TURNING FEET', 'UPGRADE 4 OF 4', 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('MIACIS', '50 MILLION YEARS OLD', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('REALLY OLD', 'AGE', 'age'), at('great-great-grandpa')[2] - .25, at('found')[1])]
+    up = lambda k, kind: tag(f'{k}/4', 'UPGRADE', kind)
+    return [(tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (up(1, 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (up(2, 'small'), at('kitten')[1] + .05, at('legs')[2]), (up(3, 'tail'), at('steady')[1] - .10, at('time')[2]),
+            (up(4, 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('my-AY-sis', 'MIACIS', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('5/4', 'UPGRADE', 'age'), at('great-great-grandpa')[2] - .25, at('found')[1])]
 def draw(im, S, t, y=286):
     for s, a, b in S:
         if a <= t < b:
@@ -34,4 +35,4 @@ def draw(im, S, t, y=286):
             yy = 1120 if s.kind_ == 'small' else y; im.paste(q, (540 - q.width // 2, int(yy - q.height / 2 - 30 * (1 - al))), q)       # TINY sits lower: the kitten flies through the top of the picture
     return im
 if __name__ == '__main__':
-    import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1500, 1080), '#7a9a5a'); [B.paste(s, (30 + 740 * (i % 2), 20 + 205 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])
+    import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1000, 860), '#7a9a5a'); [B.paste(s, (30 + 480 * (i % 2), 20 + 205 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])

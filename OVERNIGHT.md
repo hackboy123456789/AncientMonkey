@@ -36,3 +36,4 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 03:50 voice: six takes of all 30 lines, best take for each line, fitted to the old film clock. So one film works with both voices. Measured: melody range 7.4 half steps (old 6.5), jumps between lines 2.9 (old 3.1), lines less alike (.01, old .08).
 - 04:05 render started: 1151 pictures, .45 size, two workers, even pictures first.
 - 04:40 signs: 8 in our own style. Upgrades count 1 to 4, so people wait for the last one. BAD ROCK dropped, it covered his face.
+- NOTE: when all of sB is done, delete sB/v_0000-0014 and v_1118-1150 and run nightB.sh 0 again (new first and last camera, worker one had the old one).

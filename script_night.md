@@ -3,7 +3,7 @@
 The first film with the running fox was rejected by the owner (hook, script, run). This is a whole new story: nobody runs, the rock has teeth.
 Topic from the owner: "The fox and miacis". Stand-alone Short, loops. 191 words in 48.0 s = 239 words a minute (STYLE.md rule 21: the owner wants the voice fast, pace follows the mood). Our own voice.
 One place (warm old forest, one big tree), one hero, one crocodile, one beetle. 0 hard cuts: one long take. The danger from the crocodile is in every beat.
-On the picture: the captions (one word at a time) and nine small texts, listed below. Hard name: Miacis only (my-AY-sis), said once.
+On the picture: the captions (one word at a time) and eight very short texts, listed below. Hard name: Miacis only (my-AY-sis), said once.
 
 | Time (s) | Voice | What we see | Mood |
 |---|---|---|---|
@@ -25,19 +25,18 @@ On the picture: the captions (one word at a time) and nine small texts, listed b
 | 46.2-47.9 | And grandpa just found a nice rock. | Below, the crocodile lies there as a rock again. He leaps up = frame 1, falling. | loop |
 
 ## Words on the picture (new)
-The voice does not read them. Each sign stays 0.8 to 1.6 seconds, never two at once, never on a face.
+The voice does not read them. Each sign is one or two short words with a small drawing. It stays 0.8 to 1.6 seconds. Never two at once, never on a face.
 
-| When | Sign | Why |
-|---|---|---|
-| 0.0-1.5 | THIS ROCK HAS TEETH! | hook title, big |
-| "sofa" | CLIMBING: 1 OF 10 | he is graded like at school |
-| "hooks" | UPGRADE 1 OF 4: HOOKS | promise: three more to come, so people wait |
-| "bowling ball" | TOO HEAVY | the next problem |
-| "kitten" | UPGRADE 2 OF 4: TINY | |
-| "steady" | UPGRADE 3 OF 4: LONG TAIL | |
-| "around" | UPGRADE 4 OF 4: TURNING FEET | the count is full, so the reveal comes next |
-| after "Miacis" | MIACIS, 50 MILLION YEARS OLD | the hard name can be read as well as heard |
-| after "great-great-grandpa" | AGE: REALLY OLD | dry joke while he stares at us |
+| When | Sign | Drawing | Why |
+|---|---|---|---|
+| 0.0-1.5 | NICE ROCK? | none, big title | a dry question; the teeth in frame 1 answer it. The last spoken words are "a nice rock", so the loop closes on it |
+| "sofa" | CLIMBING 1 OF 10 | ! | he is graded like at school |
+| "hooks" | UPGRADE 1/4 | claw | promise: three more to come |
+| "kitten" | UPGRADE 2/4 | big, small, tiny ball | |
+| "steady" | UPGRADE 3/4 | tail | |
+| "around" | UPGRADE 4/4 | turning arrow | the count is full, so the reveal comes next |
+| after "Miacis" | MIACIS my-AY-sis | paw | helps to read and say the hard name |
+| after "great-great-grandpa" | UPGRADE 5/4 | clock | the count breaks: he got one upgrade too many, a beard |
 
 ## The chain: every fix makes the next problem
 1. BUT he slides down. SO hooks. NOW he is up.
