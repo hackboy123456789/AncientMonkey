@@ -98,13 +98,21 @@
    "stage": "video",
    "opened": "2026-12-31T10:46:11+0000",
    "note": "V16 and your three wishes",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ae3007c4d4b99b7d44d1d06f8c0fe07821440697/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52"
    },
-   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc",
+   "closed": "2026-12-31T11:03:09+0000",
+   "scores": {
+    "visual": 9,
+    "audio": 7,
+    "editing": 9
+   },
+   "summary": "The hash matches. The file is 1080x1920 with 1151 frames (47.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -1.7 dBFS. Loop seam: first 0.4 s -15.8 dB, last 0.4 s -17.8 dB, so 2.0 dB. All four changes are visible. The two-line title is big again and jumps to one small line as he lands (0.35-0.5 s), frame 0 shows his face and eyes to the lens, the hang shots are closer, and the beard and brows are fine hair.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -219,6 +227,32 @@
    "round": 3,
    "status": "done",
    "resolution": "three closer cameras"
+  },
+  {
+   "id": "V17",
+   "severity": "minor",
+   "fix_type": "camera / render",
+   "where": "5.6-6.4",
+   "problem": "The fox is lost in motion blur during the leap.",
+   "why": "It's the weakest moment of the film, right after the hook.",
+   "fix": "Reduce the blur on the fox, or follow him closer.",
+   "stage": "video",
+   "round": 6,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V18",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0.35-0.45",
+   "problem": "The title words are at mixed sizes mid-transition.",
+   "why": "It's a small visual hiccup in the best moment.",
+   "fix": "Scale both lines together.",
+   "stage": "video",
+   "round": 6,
+   "status": "open",
+   "resolution": ""
   }
  ],
  "min_score": 9

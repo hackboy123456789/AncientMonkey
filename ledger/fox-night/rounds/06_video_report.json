@@ -1,0 +1,49 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox-night",
+ "round": 6,
+ "verdict": "REJECT",
+ "reject_reason": "Audio 7: no human has listened to this mix yet (new narrator reading, bells, and six sentence ends lifted by 1-6 dB). No picture or edit fault blocks.",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "summary": "The hash matches. The file is 1080x1920 with 1151 frames (47.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -1.7 dBFS. Loop seam: first 0.4 s -15.8 dB, last 0.4 s -17.8 dB, so 2.0 dB. All four changes are visible. The two-line title is big again and jumps to one small line as he lands (0.35-0.5 s), frame 0 shows his face and eyes to the lens, the hang shots are closer, and the beard and brows are fine hair.",
+ "files_checked": {
+  "fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52"
+ },
+ "verified_fixed": [
+  "V16 SOLVED: the 'NICE / ROCK?' title is about 1.5x the last file at 0.0-0.3, then shrinks up to one line before his bounce.",
+  "Frame 0: his chin is down and both eyes are on the lens.",
+  "V15 SOLVED: 19.6-23 s, the hanging fox is now about 35-40% of frame height, with the face and the legs and tail changes readable.",
+  "Beard and brows (44 s on): fine strands, reading as soft hair, not spikes. Better.",
+  "36.3-37.3 foot shake: present; it reads as a small gesture on 'backward feet'."
+ ],
+ "first_3_seconds": "9.5/10. 0.0-0.3: big title, fox face to the lens, sleeping crocodile teeth below, all in one frame. 0.4-1.6: he lands, the eye opens and the teeth show. 2.0-2.3: the snap. 2.4-3.4: the crocodile's eye and teeth fill the foreground while he stares. There's no swipe moment. The only nit: during the title shrink at 0.35-0.45 the two words sit at mixed sizes for about 2 frames, so make the transition a clean scale.",
+ "weakest_moment": "About 5.6-6.4 s, the leap from the crocodile to the tree. Heavy full-frame motion blur for about 0.7 s, so the fox is a streak and the viewer loses him right after the hook. Fix: a slightly slower or closer camera on the jump, or less motion blur on the fox, so his body reads for at least 3-4 frames mid-air. Runner-up: the fast blurred pan along the crocodile's back at about 26.3-27.0 s.",
+ "issues": [
+  {
+   "id": "V17",
+   "severity": "minor",
+   "fix_type": "camera / render",
+   "where": "5.6-6.4",
+   "problem": "The fox is lost in motion blur during the leap.",
+   "why": "It's the weakest moment of the film, right after the hook.",
+   "fix": "Reduce the blur on the fox, or follow him closer."
+  },
+  {
+   "id": "V18",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "0.35-0.45",
+   "problem": "The title words are at mixed sizes mid-transition.",
+   "why": "It's a small visual hiccup in the best moment.",
+   "fix": "Scale both lines together."
+  }
+ ],
+ "below_9": {
+  "audio 7": "Needed: the owner listens on a phone to THIS file (sha 404231…ef52) and says the voice, bells and sound are good. Everything measurable is on target."
+ },
+ "not_verified": "The audio by ear; the hang section's body-crossing check (cameras changed only, as you said); final render sharpness."
+}
