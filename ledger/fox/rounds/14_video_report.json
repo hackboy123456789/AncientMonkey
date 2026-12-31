@@ -1,0 +1,45 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox",
+ "round": 14,
+ "verdict": "APPROVE",
+ "scores": {
+  "visual": 9,
+  "audio": 9,
+  "editing": 9
+ },
+ "summary": "The hash matches. The file is 1080x1920 at 24 fps with 1151 frames (47.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -1.4 dBFS. I checked the audio stream myself: its md5 is 65daf763eb8894cb676cd6780073e257, identical to draft 3, so the owner's listen covers this exact sound. The hook now keeps the threat in frame through the whole 3 s window. The 'too heavy' and shrink section has real face close-ups. The captions are big throughout. Nothing got worse.",
+ "files_checked": {
+  "fox_story3_draft4.mp4": "e5199f482a0337c9a1efa646b535df6f6fbb32aa58492f17c9b12be8edba09b4",
+  "audio_stream_md5": "65daf763eb8894cb676cd6780073e257 (same as draft 3, dd193ea4…)"
+ },
+ "answers": {
+  "1_first_3s": "9/10. Frame 0: a big, readable fox mid-fall under 'THIS ROCK / HAS TEETH!'. 0.4-1.6: he lands, and the eye and teeth are in the same picture. 2.0-2.3: the teeth snap. 2.4-3.4: the crocodile's eye and teeth fill the foreground with the fox staring behind. The threat never leaves. Swipe risk: low. If anything it's 0.25-0.4, where the fox is blurred for about 4 frames mid-fall.",
+  "2_V7_to_V10": {
+   "V7": "SOLVED: the crocodile stays in frame from about 0.4 to past 3.4 s.",
+   "V8": "SOLVED: a scared-face close-up at 14.3, the teeth rising at 15, a face close-up at 15.5, and a closer shrink at 16-17.5 with the jaws as a fixed ruler; the fox is about 35-40% of frame.",
+   "V9": "SOLVED: frame 0 shows a big, sharp fox.",
+   "V10": "SOLVED: GREAT- / GREAT- / GRANDPA. are full size, and 'OVER' sits in the sky above the hanging fox (19.9 s)."
+  },
+  "3_too_long": "Nothing clearly too long now. The longest similar stretch is the hanging-under-the-branch shots at 19.5-22.5, about 3 s, but the legs and tail changes happen inside it.",
+  "4_audio_cap": "Lifted. The owner was asked about 'the voice and sound in fox draft 3' and answered 'Ye the voice sound good', and I confirmed the audio stream is bit-identical in draft 4. That is the human listen my cap was waiting for, so audio is 9. Strictly, the answer names the voice; if you want it airtight, ask once 'and the effects and music are fine too?'. I don't need that for a 9.",
+  "5_missing": {
+   "visual 9 to 10": "Livelier mid-distance animation in the hanging and walking shots (19-24 s), and the final sharp render.",
+   "audio 9 to 10": "The owner explicitly OKing the effects and music, and a retention check showing the 239-wpm pace holds viewers.",
+   "editing 9 to 10": "Only real retention data after posting; I see no edit left to make."
+  }
+ },
+ "issues": [
+  {
+   "id": "V11",
+   "severity": "minor",
+   "fix_type": "camera (optional)",
+   "where": "0.25-0.4",
+   "problem": "About 4 frames of motion blur on the falling fox, right after the sharp frame 0.",
+   "why": "It's the busiest moment of the hook.",
+   "fix": "Optional: reduce the motion blur on the fox for those frames in the final render."
+  }
+ ],
+ "swipe_point": "None strong.",
+ "not_verified": "The final render's sharpness; the owner's view of the draft-4 picture."
+}
