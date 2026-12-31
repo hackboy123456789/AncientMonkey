@@ -50,3 +50,5 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 09:07 Agent 3 round 5: YES for picture and edit (visual 9, editing 9, hook 9), audio 7 until a person listens. Agent 2 round 4: yes 9/9/9. Video B is now better than draft 4 "in every part I can judge by eye".
 - 10:10 round 6 work: real soft hairs for the beard and brows (was plastic spikes); picture 1: he looks into the lens; big two-line title that jumps up small when he lands; closer hang; on the branch he marches and shakes the turned foot; six weak sentence ends in the voice lifted ("rock", "anymore").
 - 10:45 round 6 checks: still 3.0 %, loop jump 1.9 dB, no bodies crossing in the new moves (only feet press 4 cm into the bark).
+- 10:48 Agent 3 round 6: no, only because nobody has listened yet (audio 7). Visual 9, editing 9, first 3 seconds 9.5. Weakest moment: the leap at 5.6-6.4 s, he was lost in blur.
+- 11:30 leap: the camera flies beside him, he is sharp and big in the air. Fast pan at 26.5 s: less blur. Title: both lines get small together. Full-size pictures started (sharp.sh, about 7 hours).
