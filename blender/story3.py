@@ -1,5 +1,5 @@
 """Story 3, opening and first change (frames 0-360). Nobody runs: the fox drops on a nice mossy rock, the rock has eyes, teeth and legs. He hugs a tree, slides, and grows hooks."""
-import foxfilm; from foxfilm import *
+import random, numpy as np, sculpt, foxfilm; from foxfilm import *
 from foxhook import spin, kick, Swing
 from look2 import mix, ss
 SW = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../story3_act.json')))['words']; N3 = 360; NALL = round(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../story3_act.json')))['duration'] * 24)
@@ -13,11 +13,21 @@ def drop(r):
     return V(-.40, -.24, 0) * (r / HIT) ** 1.3 + UP * (.10 + .072 * r + .0016 * r * r)
 X0c, Y0c = 4.35, -.35; CAMO = '#8b8f86', '#5d6259', '#5f8f3a', '#86b04a'
 class Rock:
-    """A mossy stone that lies on the crocodile until frame t, then slides off."""
+    """A real boulder (flat broken faces, sharp edges, moss that grows on top). It lies on the crocodile or leans on him until frame t, then slides off."""
     def __init__(s, name, par, at, r, t, out, seed, thin=0):
-        s.par, s.at, s.t, s.out, s.sd, s.c = par, Matrix.Translation(at), t, Vector(out), seed, None; s.e = empty(name); o = sphere(name + '_m', (0, 0, 0), r, vmat('stonev', rough=.85, spec=.2, fine=.5, fscale=24), s.e, 40)
-        for w in o.data.vertices: p = w.co.copy(); n = noise.fractal(Vector((p.x * 4 + seed, p.y * 4, p.z * 4)), 1, 2, 3); w.co = p * (1 + .13 * n) if p.z > -.2 * r[2] else Vector((p.x, p.y, p.z * .7)) * (1 + .13 * n)
-        A, B, G1, G2 = map(C3, CAMO); paint(o, lambda p: mix(mix(B, A, ss(-.5, .5, noise.noise(p * 9 + Vector((seed, 0, 0))))), mix(G1, G2, ss(-.4, .5, noise.noise(p * 22))), ss(.15, .55, p.z / r[2] + .45 * noise.noise(p * 7)))); s.e['mv'] = 1; o['mv'] = 1; s.r = r[2]
+        s.par, s.at, s.t, s.out, s.sd, s.c = par, Matrix.Translation(at), t, Vector(out), seed, None; s.e = empty(name); rs = random.Random(seed * 7 + 1); o = sphere(name + '_m', (0, 0, 0), r, vmat('stonev', rough=.88, spec=.2, fine=.5, fscale=24), s.e, 72)
+        PL = [(Vector((0, 0, 1)), .97), (Vector((.22, .10, .97)).normalized(), .975)]
+        while len(PL) < 26:
+            n = Vector((rs.gauss(0, 1), rs.gauss(0, 1), rs.gauss(0, .9))).normalized()
+            if n.z < .86: PL.append((n, rs.uniform(.80, .97)))
+        old = 1 + .13 * noise.fractal(Vector((seed, 0, r[2] * 4)), 1, 2, 3)
+        for w in o.data.vertices:
+            d = Vector((w.co.x / r[0], w.co.y / r[1], w.co.z / r[2])).normalized(); q = sorted(k / max(1e-3, n.dot(d)) if n.dot(d) > .05 else 9 for n, k in PL)[:2]; e = q[1] - q[0]; k = q[0] - .018 * max(0, 1 - e / .05); g = Vector((d.x * r[0], d.y * r[1], d.z * r[2]))    # flat faces, worn edges
+            k += .030 * noise.fractal(g * 9 + Vector((seed, 0, 0)), 1, 2, 4) - .040 * max(0, 1 - abs(noise.noise(g * 5 + Vector((0, seed, 3)))) / .05) * (d.z < .8); w.co = g * k * (old if d.z > 0 else .80)
+        upd(); A, B, G1, G2 = C3('#a39f93'), C3('#5f5c56'), C3('#4b7a2a'), C3('#7fa63c'); nr = [v.normal.copy() for v in o.data.vertices]; ms = [ss(.40, .78, n.z + .55 * noise.noise(v.co * 5 + Vector((0, 0, seed))) + .25 * noise.noise(v.co * 16)) for v, n in zip(o.data.vertices, nr)]; it = iter(ms)
+        paint(o, lambda p: mix(mix(B, A, ss(-.45, .5, noise.fractal(p * 7 + Vector((seed, 0, 0)), 1, 2, 4))), mix(G1, G2, ss(-.4, .5, noise.noise(p * 20))), next(it)))
+        from mathutils import kdtree; kd = kdtree.KDTree(len(ms)); [kd.insert(v.co, i_) for i_, v in enumerate(o.data.vertices)]; kd.balance(); big = max(r) > .4
+        mk = lambda P: np.array([ms[kd.find(Vector(p))[1]] > .55 for p in P]); f_, _ = sculpt.fur(name + '_ms', o, lambda P: np.array([mix(G1, G2, .5 + .9 * noise.noise(Vector(p) * 18))[:3] for p in P]) * 1.05, lambda P: np.stack([np.sin(P[:, 1] * 40), np.cos(P[:, 0] * 40), 0 * P[:, 0] + .4], 1), 9000 if big else 2600, .020, .0032, .95, mk, seed=seed, clump=.02); f_.parent = s.e; f_['mv'] = 1; s.e['mv'] = 1; o['mv'] = 1; s.r = r[2]
     def __call__(s, f, H):
         if f < s.t or s.c is None: s.c = s.par.matrix_world @ s.at
         if f < s.t: s.e.matrix_world = s.c; return
@@ -27,9 +37,9 @@ class Rock:
 def tB():
     import look5; os.environ.get('OLDLOOK') or look5.mood()
     H, (br, sk), _ = forest.build(); d = Fox('fx'); k = Croc('cr'); v = View(30, 5.0); G_ = lambda x, y: V(x, y, H(x, y)); CS = 1.25; Fd, Sd = V(-1, 0, 0), V(0, -1, 0); X0, Y0_ = 4.35, -.35; O = G_(X0, Y0_); rel = lambda a, b, h: O + Fd * a + Sd * b + UP * h
-    b = k.body; hb = k.head; MAIN = Rock('mv_rk0', b, (-.02, 0, .15), (.50, .40, .24), LEAP + 4, (.030, .03, 0), 1)
-    L_ = [(b, (.42, .04, .17), (.34, .32, .23), UPW + 5, (-.02, .05, 0)), (b, (-.52, -.05, .13), (.40, .32, .22), UPW + 8, (.04, .03, 0)), (b, (.10, .32, -.06), (.44, .19, .34), UPW + 3, (0, .055, 0)), (b, (.08, -.32, -.06), (.44, .19, .34), UPW + 4, (0, -.055, 0))]
-    L_ += [(b, (a, .36 * sd, -.10), (.28, .20, .30), UPW + 2 + i, (.02 * (1 if a < 0 else -1), .05 * sd, 0)) for i, (a, sd) in enumerate(((.58, 1), (.58, -1), (-.56, 1), (-.56, -1)))] + [(b, (-.95, 0, .02), (.34, .26, .24), UPW + 7, (.05, .02, 0)), (b, (.80, 0, .10), (.24, .30, .22), GRIN, (-.02, -.05, 0)), (hb, (.50, .0, .055), (.36, .19, .085), HIT + 2, (-.02, .05, 0)), (hb, (.02, 0, .10), (.22, .24, .15), HIT + 1, (-.01, .055, 0))]
+    b = k.body; hb = k.head; MAIN = Rock('mv_rk0', b, (-.04, 0, .15), (.56, .42, .24), LEAP + 4, (.030, .03, 0), 1)
+    gz = -.30                                                                                   # height of the ground under him while he lies
+    L_ = [(b, (-.98, .04, .03), (.27, .20, .15), UPW + 7, (.05, .02, 0)), (b, (-.10, .66, gz + .10), (.26, .20, .17), UPW + 3, (0, .055, 0)), (b, (.20, .80, gz + .05), (.13, .12, .10), UPW + 5, (-.01, .050, 0)), (b, (-1.05, .50, gz + .10), (.24, .22, .18), UPW + 6, (.03, .045, 0)), (b, (.05, -.66, gz + .13), (.30, .22, .24), UPW + 4, (0, -.055, 0)), (b, (.78, -.62, gz + .12), (.24, .20, .20), UPW + 5, (-.01, -.05, 0)), (b, (-.75, -.64, gz + .12), (.28, .22, .22), UPW + 6, (.02, -.05, 0))]
     RK = [MAIN] + [Rock(f'mv_rk{i + 1}', *q, i + 2) for i, q in enumerate(L_)]
     s1 = Stars('s1', 9, HIT, .11, .8, 9); dz = Stars('dz', 5, B2 + 2, .05, .30, 22, seed=8); s2 = Stars('s2', 8, SLAP, .10, .7, 10, seed=4); s3 = [Stars(f'cp{i}', 6, t, .05, .40, 8, seed=30 + i) for i, t in enumerate((P1, P2))]; tm = Stars('tm', 7, 0, .10, 1.5, 12, seed=11)
     du = [dust(f'd{i}', n, (0, 0, 0), t, r, s, seed=3 + i) for i, (t, r, s, n) in enumerate(((HIT, .12, .9, 10), (UPW + 4, .20, 1.5, 16), (UPW + 9, .16, 1.2, 12), (SLAP, .12, .5, 10), (LEAP, .10, .5, 8)))]; bk = [Splash(f'bk{i}', 14, pbr('chip', '#c98a52'), (0, 0, 0), t, .035, .030, .018, .0045, 0, 6 + i, 22) for i, t in enumerate((SLAP + 1, SL0 + 8, SL0 + 20, SL0 + 32, P2))]
@@ -77,7 +87,7 @@ def tB():
             a = feet['f', 1]; paw = max(paw, .9 * hng); lf = paw * (.55 + .45 * tk(f, (P2 + 4, 1), (P2 + 8, 0), (now_, 0), (HNG, .6))); feet['f', 1] = (a[0] + .12 * paw, a[1] + .30 * lf, a[2] * (1 - paw) - 30 * paw + 20 * math.sin((f - P2) * 1.3) * hit(f, P2, 1, 10) + 24 * swg, -70 * lf)
             kw.update(claw=swell(f, .12, (P1, .62), (P2, 1.30), ov=.35), jaw=tk(f, (SLAP, 4), (SLAP + 6, 8), (SL0 + 4, 26), (sofa_ - 3, 10), (sofa_ + 2, 4), (BITE - 2, 4), (BITE + 1, 44), (BITE + 9, 12), (so2_, 16), (so2_ + 4, 34), (P1, 30), (P2, 38), (P2 + 9, 16), (now_, 12), (SNAP2 + 3, 20), (N3, 14)), ew=1.10 + .16 * lens + .14 * bt(P1 + 2) + .16 * bt(P2 + 2) + .22 * bt(BITE + 1), ba=36 * max(sl, lens) * (1 - smug), brow=.4 + .7 * lens + .3 * paw, lid=tk(f, (SLAP - 1, 0), (SLAP + 1, .9), (SL0 - 2, .6), (SL0 + 2, 0), (sofa_ - 2, .20), (sofa_ + 3, .42), (BITE - 2, .42), (BITE, 0), (P2 + 4, 0), (P2 + 10, .30), (now_ + 2, .05), (SNAP2 + 5, .30)), sq=.55 * hit(f, SLAP, 1, 9, .6) + .10 * hit(f, P2, 1, 8, .7), st=.10 * sl + .14 * hop2 - .10 * bt(BITE + 2) + .05 * math.sin(cl / STEP * math.tau) * (cl > 0), up=-.11 * (1 - .4 * paw), hy=76 * max(lens, paw, lkd), ny=14 * max(lens, paw, lkd), gp=-10 * paw * (f < P2), hp=-6 * lens, smile=.9 * smug, tongue=.4 * sl * (1 - lens) + .95 * tk(f, (HNG + 10, 0), (HNG + 13, 1, 'out'), (HNG + 16, .7), (HNG + 19, 1), (N3, 1))); eT = tk(f, (SLAP, -30), (SLAP + 6, 20), (SL0 + 4, 40), (sofa_, 30), (P1, -20), (P2 + 8, -6)); tT = tk(f, (SLAP, 60), (SLAP + 6, -40), (sofa_, -30), (BITE - 1, -30), (BITE + 3, 62), (so2_, 20), (P1, 40), (P2, 50), (now_, -20), (SNAP2 - 2, -10), (SNAP2 + 3, 62), (HNG + 4, 0)) + 20 * swg + 22 * math.sin(f * .6) * max(sl, .6 * (cl > 0)); fc_ = max(lens, paw, lkd); hrT = 10 * math.sin(f * .8) * sl + 72 * fc_
         ear, tz, hp, hr = sw['ear'](f, eT), sw['tail'](f, tT), sw['hp'](f, hpT), sw['hr'](f, hrT); kw['ear'] = ear; kw['tz'] = tz; kw['hp'] = kw.get('hp', 0) + hp; kw['hr'] = kw.get('hr', 0) + hr; kw['curl'] = -.9 * (tT - tz) - 26; kw['wag'] = 12; kw['wsp'] = .5
-        Fx(d, f, M, feet=feet, L=1.15, tt=1.22, **kw); upd(); TL(d, 0, 1, 1.22, f >= LEAP); upd(); fh = d.head.matrix_world @ V(.10, 0, .02); pw = d.leg['f', 1][4].matrix_world.translation.copy(); fp = M.translation; E = hb.matrix_world @ V(.12, -.11, .15)
+        Fx(d, f, M, feet=feet, L=1.15, tt=1.22, **kw); upd(); TL(d, 0, 1, 1.22, f >= LEAP, body=[bpy.data.objects[n] for n in ('cr_skin', 'cr_sc', 'mv_rk0_m')] if f < LEAP else None); upd(); fh = d.head.matrix_world @ V(.10, 0, .02); pw = d.leg['f', 1][4].matrix_world.translation.copy(); fp = M.translation; E = hb.matrix_world @ V(.12, -.11, .15)
         s1(f, tuple(N0)); dz(f, tuple(fh + V(0, 0, .18))); s2(f, tuple(fh)); tm(f, tuple(N0 + UP * 1.4)); ms(f, tuple(N0)); [q(f, tuple(CP.setdefault(('p', i), pw) if f >= t else pw)) for i, (q, t) in enumerate(zip(s3, (P1, P2)))]
         for q, at in zip(du, (N0 - UP * .1, rel(.2, .3, .05), rel(-.3, .2, .05), fh, N)): q(f, tuple(at))
         for i, q in enumerate(bk): q(f, tuple(pw))

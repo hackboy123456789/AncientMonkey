@@ -12,6 +12,7 @@ FAST = [False]
 KEYS = [('f', 1), ('f', -1), ('h', 1), ('h', -1)]
 
 class Quad:
+    TH = 1.0                                                                                    # thickness of the legs
     """LEG[q] = (hip, knee, foot) in root space for the left side (+y)."""
     def pivots(s):
         s.leg = {}; s.half = dict(f=empty(s.name + '_fore', (0, 0, 0), s.body), h=empty(s.name + '_rear', (0, 0, 0), s.body)); s.arch = dict(f=0.0, h=0.0)
@@ -35,7 +36,7 @@ class Quad:
             v1, v2 = kn - hp, ft - kn; L1, L2 = v1.length * L, v2.length * L; g = Vector(tgt[q, sd][:2]) - h; D_ = max(abs(L1 - L2) + .02 * s.U, min((L1 + L2) * .998, g.length)); c1 = math.acos(max(-1, min(1, (L1 * L1 + D_ * D_ - L2 * L2) / (2 * L1 * D_)))); sg = 1 if (q == 'h') else -1
             th = math.atan2(g.y, g.x) + c1 * sg; kx, kz = L1 * math.cos(th), L1 * math.sin(th); e = g.normalized() * D_; s2 = math.atan2(e.y - kz, e.x - kx); w = lambda z: (z + math.pi) % math.tau - math.pi; P_ = R(p + ar); ra = w(-(th - math.atan2(v1.y, v1.x))) - P_; rk = w(-(s2 - math.atan2(v2.y, v2.x)) - ra - P_)
             a.rotation_euler = (0, ra, 0); k.rotation_euler = (0, rk, 0); a1.scale = k1.scale = (1, 1, 1)
-            for leaf, v in ((a1, v1), (k1, v2)): leaf.scale = (1 + (1 - L) * .10, 1 + (1 - L) * .10, L)
+            for leaf, v in ((a1, v1), (k1, v2)): leaf.scale = ((1 + (1 - L) * .10) * s.TH, (1 + (1 - L) * .10) * s.TH, L)
             k.location = Vector((v1.x, s.LEG[q][1][1] * sd - s.LEG[q][0][1] * sd, v1.y)) * L; k.location.y = (s.LEG[q][1][1] - s.LEG[q][0][1]) * sd; t.location = Vector((v2.x * L, (s.LEG[q][2][1] - s.LEG[q][1][1]) * sd, v2.y * L))
             t.rotation_euler = (Matrix.Rotation(-(ra + rk) - P_ + R(tgt[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(tgt[q, sd][2]) * sd, 3, 'Z')).to_euler()
     def tailpose(s, f, ln=1.0, th=1.0, tz=0, ty=0, curl=0, wag=0, wsp=.3, stiff=0, seed=3):
@@ -196,8 +197,8 @@ def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, 
 # ================================================================= the crocodile
 CC = dict(back='#2f7d5a', back2='#174a3c', side='#5fae6a', belly='#f6e6ae', horn='#d8b04a', mouth='#d8405a', hoof='#33241f', iris=('#ffe03a', '#e07a10'))
 class Croc(Quad):
-    U = 1.9; HP = Vector((0, 0, .80)); NK = Vector((.72, 0, .88)); H = Vector((.98, 0, .98))
-    LEG = {'f': ((.52, .20, .72), (.44, .25, .40), (.54, .25, .085)), 'h': ((-.55, .21, .74), (-.42, .27, .44), (-.60, .27, .085))}
+    TH = 1.22; U = 1.9; HP = Vector((0, 0, .80)); NK = Vector((.72, 0, .88)); H = Vector((.98, 0, .98))
+    LEG = {'f': ((.53, .20, .74), (.35, .29, .45), (.55, .285, .085)), 'h': ((-.55, .21, .76), (-.33, .31, .49), (-.62, .295, .085))}
     TP = [(-.80, 0, .80), (-1.18, 0, .78), (-1.56, 0, .76), (-1.94, 0, .76), (-2.32, 0, .80), (-2.66, 0, .88)]
     def __init__(s, name='cr'):
         s.name = name; s.root = empty(name); s.body = empty(name + '_body', tuple(s.HP), s.root); H = s.H; SK = scales('crocskin', big=26, small=70, rough=.42, spec=.40, bump=.45, coat=.12, trans=.03, dark=.78); v = lambda *a: tuple(H + Vector(a))
@@ -205,8 +206,12 @@ class Croc(Quad):
         P.append(limb('q', [v(-.16, 0, .0), v(.02, 0, .035), v(.24, 0, .025), v(.50, 0, .005), v(.74, 0, .000), v(.90, 0, .005), v(.965, 0, .0)], [(.13, .10), (.205, .125), (.170, .100), (.125, .075), (.115, .068), (.105, .064), (.03, .02)], None, None, seg=40, n_per=7)); P.append(sphere('q', v(.86, 0, .050), (.085, .085, .040), None, None, 24))
         for sd in (1, -1):
             P += [sphere('q', v(.08, .115 * sd, .105), (.105, .080, .085), None, None, 26), sphere('q', v(-.03, .165 * sd, -.045), (.12, .075, .085), None, None, 24)]
-            P.append(limb('q', [(.52, .15 * sd, .76), (.49, .225 * sd, .60), (.44, .25 * sd, .40), (.50, .25 * sd, .22), (.54, .25 * sd, .07)], [(.150, .120), (.120, .100), (.078, .074), (.064, .062), (.078, .076)], None, None, seg=24, n_per=6, up=(1, 0, 0)))
-            P.append(limb('q', [(-.55, .15 * sd, .79), (-.52, .235 * sd, .62), (-.42, .27 * sd, .44), (-.55, .27 * sd, .25), (-.60, .27 * sd, .07)], [(.200, .140), (.160, .125), (.095, .085), (.064, .062), (.080, .078)], None, None, seg=24, n_per=6, up=(1, 0, 0)))
+            # front leg: round shoulder, elbow that points back, thick forearm, thin wrist
+            P.append(limb('q', [(.56, .13 * sd, .82), (.50, .225 * sd, .66), (.385, .280 * sd, .50), (.375, .290 * sd, .42), (.455, .288 * sd, .29), (.535, .285 * sd, .16), (.550, .285 * sd, .07)], [(.185, .135), (.160, .118), (.104, .092), (.098, .088), (.090, .080), (.056, .055), (.066, .066)], None, None, seg=26, n_per=6, up=(1, 0, 0)))
+            P.append(sphere('q', (.325, .292 * sd, .465), (.050, .046, .052), None, None, 18))
+            # back leg: big thigh, knee in front, calf, thin ankle
+            P.append(limb('q', [(-.55, .12 * sd, .80), (-.50, .230 * sd, .68), (-.375, .298 * sd, .54), (-.355, .310 * sd, .46), (-.46, .305 * sd, .33), (-.59, .297 * sd, .17), (-.62, .295 * sd, .07)], [(.205, .140), (.215, .140), (.142, .110), (.112, .100), (.100, .086), (.056, .056), (.068, .068)], None, None, seg=26, n_per=6, up=(1, 0, 0)))
+            P.append(sphere('q', (-.300, .312 * sd, .500), (.056, .056, .060), None, None, 18))
         for q in P: q.data.materials.clear()
         upd(); o = s.skin = melt(name + '_skin', P, .0165, 6, SK, s.root); lip = lambda x: H.z - .050 + .016 * math.sin((x - H.x) * 13 + .6) * ss(.12, .3, x - H.x)
         for w in o.data.vertices:
@@ -216,18 +221,21 @@ class Croc(Quad):
             n = noise.fractal(p * 2.6, 1, 2, 3); h = p - H
             if h.x > .09 and p.z < lip(p.x) + .010 and abs(p.y) < .19 and p.z > .85: return C3(CC['mouth']) * (1.0 + .10 * math.sin(p.x * 30))
             hd = p.x > H.x - .12 and p.z > .80; cz = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.87, .76, .80, .80, .85, .92))); rr = float(np.interp(p.x, (-2.6, -1.5, -.8, 0, .6, .9), (.03, .12, .19, .26, .25, .19))); u = (p.z - cz) / rr if not hd else (h.z - .005) / .09
-            if p.z < .62 and abs(p.y) > .12 and not hd: u = .25 + .5 * ss(.45, .2, p.z)
+            lx = float(np.interp(p.z, (.07, .16, .29, .45, .66), (.550, .535, .455, .35, .50))) if p.x > 0 else float(np.interp(p.z, (.07, .17, .33, .48, .69), (-.62, -.59, -.46, -.33, -.50)))
+            lg = max(ss(.55, .48, p.z), ss(.185, .235, abs(p.y)) * ss(.30, .20, abs(p.x - lx)) * ss(.74, .66, p.z)) if not hd else 0; u = u * (1 - lg) + lg * (.30 + .55 * ss(.50, .15, p.z) - .95 * ss(.262, .215, abs(p.y)) * ss(.60, .45, p.z))   # legs: green outside, light inside
             st = ss(.35, .75, math.sin(p.x * 9.5 + 2.0 * n)) * ss(-.1, .4, u); c = mix(C3(CC['side']), C3(CC['back']), ss(.0, .6, u + .3 * n)); c = mix(c, C3(CC['back2']), st * .75); return mix(c, C3(CC['belly']), ss(-.18, -.48, u + .15 * n)) * (1 + .10 * noise.noise(p * 9))
         paint(o, col); s.pivots(); s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.half['f']); s.head = empty(name + '_head', tuple(H - s.NK), s.neck); s.hc = s.head
         for q, sd in KEYS: s._foot(f'{name}_p{q}{sd}', s.leg[q, sd][4])
-        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.48, 0, .84), (.10, 0, .82), .29).add(s.half['h'], (-.20, 0, .81), (-.62, 0, .80), .29); s.bones(rg, dict(f=.115, h=.150), dict(f=.080, h=.085), (.19, .14, .10, .075, .05)); rg.add(s.neck, (.76, 0, .90), (.90, 0, .95), .19).add(s.head, tuple(H + Vector((.02, 0, .02))), tuple(H + Vector((.9, 0, 0))), .22, lambda q: 1.0 * (q[2] > .78), 1.3); rg.build(); rg.bind(o, 5); s._scutes(rg); s._face(SK)
+        upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.48, 0, .84), (.10, 0, .82), .29).add(s.half['h'], (-.20, 0, .81), (-.62, 0, .80), .29); s.bones(rg, dict(f=.140, h=.180), dict(f=.088, h=.095), (.19, .14, .10, .075, .05)); rg.add(s.neck, (.76, 0, .90), (.90, 0, .95), .19).add(s.head, tuple(H + Vector((.02, 0, .02))), tuple(H + Vector((.9, 0, 0))), .22, lambda q: 1.0 * (q[2] > .78), 1.3); rg.build(); rg.bind(o, 5); s._scutes(rg); s._face(SK)
     def _foot(s, nm, par):
-        """Thick foot that ends in little hoofs."""
-        ps = [sphere('t', (.0, 0, -.015), (.085, .080, .070), None, None, 22)]
-        for a in (-34, 0, 34): d = Vector((math.cos(R(a)), math.sin(R(a)), 0)); ps.append(limb('t', [(0, 0, -.02), tuple(d * .07 + Vector((0, 0, -.030))), tuple(d * .115 + Vector((0, 0, -.044)))], [(.048, .046), (.044, .042), (.038, .034)], None, None, seg=14))
-        for p in ps: p.data.materials.clear()
-        upd(); o = melt(nm + '_m', ps, .011, 4, scales('crocskin'), par); paint(o, lambda p: C3(CC['back']) * (.85 + .3 * noise.noise(p * 14)))
-        for a in (-34, 0, 34): d = Vector((math.cos(R(a)), math.sin(R(a)), 0)); q = limb(f'{nm}_h{a}', [tuple(d * .098 + Vector((0, 0, -.020))), tuple(d * .125 + Vector((0, 0, -.048))), tuple(d * .142 + Vector((0, 0, -.084)))], [(.036, .034), (.044, .042), (.050, .046)], pbr('hoof', CC['hoof'], rough=.28, spec=.55), par, seg=18)
+        """Wide foot: round heel, four toes with knuckles, each ends in a small dark hoof nail."""
+        h = '_ph' in nm; A = (-46, -16, 14, 44) if not h else (-36, -8, 20, 46); D_ = [Vector((math.cos(R(a)), math.sin(R(a)), 0)) for a in A]; LN = (.86, 1.0, .98, .82)
+        ps = [sphere('t', (-.012, 0, -.022), (.078, .078, .060), None, None, 24)]
+        for d, l in zip(D_, LN): ps += [limb('t', [(0, 0, -.018), tuple(d * .070 * l + Vector((0, 0, -.026))), tuple(d * .125 * l + Vector((0, 0, -.034))), tuple(d * .165 * l + Vector((0, 0, -.054)))], [(.042, .040), (.032, .032), (.034, .032), (.024, .024)], None, None, seg=16, n_per=5)]
+        for q in ps: q.data.materials.clear()
+        upd(); o = melt(nm + '_m', ps, .0085, 3, scales('crocskin'), par); paint(o, lambda p: mix(C3(CC['back']), C3(CC['back2']), ss(-.02, -.07, p.z) * .8) * (.92 + .22 * noise.noise(p * 16)))
+        for a, d, l in zip(A, D_, LN):
+            q = limb(f'{nm}_h{a}', [tuple(d * .148 * l + Vector((0, 0, -.036))), tuple(d * .178 * l + Vector((0, 0, -.050))), tuple(d * .212 * l + Vector((0, 0, -.080)))], [(.019, .021), (.022, .022), (.006, .006)], pbr('hoof', CC['hoof'], rough=.38, spec=.45), par, seg=16, n_per=5)
     def _scutes(s, rg):
         """Two rows of bony bumps along the back, one row on the tail."""
         V_, F_, C_ = [], [], []; top = lambda x: float(np.interp(x, (-2.6, -2.3, -1.9, -1.5, -1.18, -.8, -.48, .05, .52, .80, .95), (.89, .845, .845, .875, .930, .985, 1.045, 1.055, 1.085, 1.085, 1.10))); A, B = C3(CC['horn']), C3(CC['back2'])
@@ -238,12 +246,25 @@ class Croc(Quad):
                 for m, (r, z) in enumerate(((1.15, -.03), (.92, .25), (.50, .72), (.0, 1.0))):
                     for j in range(n): a = j / n * math.tau; V_.append((x + math.cos(a) * w * 1.25 * r - .35 * h * max(0, z), y + math.sin(a) * w * .72 * r, top(x) - abs(y) * .16 + h * z)); C_.append(mix(B, A, ss(.1, .8, z)))
                 F_ += [(b + m * n + j, b + m * n + (j + 1) % n, b + (m + 1) * n + (j + 1) % n, b + (m + 1) * n + j) for m in range(3) for j in range(n)]
+        from mathutils.bvhtree import BVHTree; tree = BVHTree.FromPolygons([v.co.copy() for v in s.skin.data.vertices], [tuple(q.vertices) for q in s.skin.data.polygons])
+        for sd in (1, -1):                                                                                  # keeled scales down the back edge and the outside of each leg
+            for pts, bx in ((((.355, .285, .60), (.285, .292, .50), (.300, .292, .40), (.375, .290, .29), (.470, .288, .19)), -1), (((-.680, .260, .62), (-.600, .300, .48), (-.560, .303, .38), (-.590, .300, .29), (-.650, .297, .20)), -1), (((.470, .345, .62), (.400, .380, .50), (.410, .378, .40), (.480, .368, .29)), 0), (((-.480, .375, .66), (-.380, .410, .54), (-.400, .405, .43), (-.500, .392, .31)), 0)):
+                for m_, (px, py, pz) in enumerate(pts):
+                    b = len(V_); n = 10; hh = (.046, .050, .044, .036, .028)[m_]; N_ = Vector((-1, 0, .25)).normalized() if bx else Vector((0, sd, .15)).normalized(); q0 = Vector((px, py * sd, pz)); hit_ = tree.ray_cast(q0 + N_ * .35, -N_, .9); c, N_ = (hit_[0], (hit_[1] * .7 + N_ * .3).normalized()) if hit_[0] else (q0, N_); U_ = Vector((0, 0, 1)); W_ = N_.cross(U_).normalized(); U_ = W_.cross(N_); c = c - N_ * .010
+                    for (r, z) in ((1.1, -.2), (.8, .35), (.4, .75), (0, 1)):
+                        for q_ in range(n): t = q_ / n * math.tau; w_ = c + (U_ * math.cos(t) * .042 + W_ * math.sin(t) * .024) * r * hh / .046 + N_ * hh * z * (1 if bx else .62) - U_ * .018 * max(0, z); V_.append(tuple(w_)); C_.append(mix(B, mix(C3(CC['back']), A, .45), ss(.2, .9, z)))
+                    F_ += [(b + m * n + q_, b + m * n + (q_ + 1) % n, b + (m + 1) * n + (q_ + 1) % n, b + (m + 1) * n + q_) for m in range(3) for q_ in range(n)]
         o = raw(s.name + '_sc', V_, F_, C_, vmat('hornv', rough=.4, spec=.45, fine=.5, fscale=60), None); rg.bind(o, 5)
     def _face(s, SK):
         h = s.head; nm = s.name; s.hd = hd = dict(eyes=[], brows=[]); TM = vmat('tooth4', rough=.22, spec=.55, trans=.10); T_ = C3('#fff6dc'); HM = vmat('hornv')
         for sd in (1, -1):
-            e = eye(f'{nm}_eye{sd}', h, .078, sd, CC['iris'], '#3f8f5f', '#10261c', turn=40, pup=19, slit=.45, iang=46); e['root'].location = (.120, .112 * sd, .150); hd['eyes'].append(e)
-            b = empty(f'{nm}_brow{sd}', (.135, .108 * sd, .235), h); q = limb(b.name + '_m', [(-.10, .035 * sd, -.030), (-.03, .026 * sd, .028), (.04, .0, .018), (.105, -.040 * sd, -.030)], [(.012, .010), (.032, .036), (.028, .026), (.010, .008)], HM, b, seg=20, n_per=8); paint(q, lambda p: mix(C3(CC['back2']), C3(CC['horn']), ss(-.02, .05, p.z))); hd['brows'].append(b); sphere(f'{nm}_nos{sd}', (.905, .040 * sd, .086), (.020, .013, .012), pbr('nostril', '#140a18', rough=.45), h, 16)
+            e = eye(f'{nm}_eye{sd}', h, .078, sd, CC['iris'], '#2f7a52', '#10261c', turn=40, pup=19, slit=.45, iang=46); e['root'].location = (.120, .112 * sd, .150); hd['eyes'].append(e)
+            SO = scales('croclid', big=62, small=150, rough=.5, spec=.35, bump=.5, coat=.06, trans=.02, dark=.72); so_ = cap(f'{nm}_eye{sd}_sock', .078 * 1.045, (-math.cos(R(40)), -math.sin(R(40)) * sd, .10), 82, SO, e['root'], 40, 14); paint(so_, lambda p: mix(C3(CC['side']), C3(CC['back']), .75))
+            for u_ in ('up', 'lo'):                                                                          # scaly lids with skin folds
+                l_ = bpy.data.objects[f'{nm}_eye{sd}_{u_}m']; l_.data.materials.clear(); l_.data.materials.append(scales('croclid', big=62, small=150, rough=.5, spec=.35, bump=.5, coat=.06, trans=.02, dark=.72))
+                for k_, w in enumerate(l_.data.vertices): t_ = (k_ // 44) / 16; w.co *= 1 + (.030 * math.sin(t_ * 30) ** 3 + .012 * noise.noise(w.co * 45)) * ss(.05, .3, t_) * ss(.86, .74, t_)
+                paint(l_, lambda p: mix(mix(C3(CC['side']), C3(CC['back']), .55 + .5 * noise.noise(p * 22)), C3('#10261c'), ss(.030, .012, abs(p.z))) * (1 - .30 * max(0, -math.sin(math.degrees(math.acos(max(-1, min(1, abs(p.z) / max(1e-4, p.length))))) / 86 * 30))))
+            b = empty(f'{nm}_brow{sd}', (.135, .108 * sd, .235), h); q = limb(b.name + '_m', [(-.105, .020 * sd, -.052), (-.055, .020 * sd, -.004), (.020, .010 * sd, .004), (.092, -.014 * sd, -.040)], [(.012, .014), (.024, .034), (.024, .036), (.010, .012)], SK, b, seg=22, n_per=8); paint(q, lambda p: mix(C3(CC['back']), C3(CC['back2']), ss(-.03, .015, p.z)) * (1 + .12 * noise.noise(p * 40))); hd['brows'].append(b); sphere(f'{nm}_nos{sd}', (.905, .040 * sd, .086), (.020, .013, .012), pbr('nostril', '#140a18', rough=.45), h, 16)
         j = s.jaw = hd['jaw'] = empty(nm + '_jaw', (.00, 0, -.055), h); P = [limb('q', [(-.10, 0, -.01), (.10, 0, -.040), (.36, 0, -.042), (.62, 0, -.040), (.82, 0, -.036), (.93, 0, -.020)], [(.135, .055), (.172, .058), (.132, .048), (.108, .044), (.098, .042), (.03, .02)], None, None, seg=34, n_per=8)]
         for q in P: q.data.materials.clear()
         upd(); o = melt(nm + '_jawm', P, .0125, 5, SK, j)
@@ -252,11 +273,11 @@ class Croc(Quad):
         s.tongue = hd['tongue'] = empty(nm + '_tgp', (.08, 0, -.004), j); limb(nm + '_tg', [(0, 0, 0), (.22, 0, .014), (.46, 0, .012), (.60, 0, .002)], [(.095, .020), (.085, .022), (.064, .018), (.012, .008)], pbr('tongue4b', '#f28a98', rough=.28, spec=.6), s.tongue, seg=24); sphere(nm + '_thr', (.02, 0, -.045), (.13, .14, .060), pbr('throat', '#2c0610', rough=.6), h, 24)
         up = lambda x: float(np.interp(x, (.1, .24, .5, .74, .9), (.175, .158, .115, .106, .092)))
         for par, sg, zz, xx in ((h, -1, -.040, .945), (j, 1, -.012, .905)):                               # front teeth: seen when he comes at us
-            for i in range(6): u = (i - 2.5) / 2.5; l = (.075 if abs(u) > .5 else .055) * (1 if sg < 0 else .85); y = u * .078; x = xx - .045 * u * u; q = limb(f'{nm}_ft{sg}{i}', [(x, y, zz - .012 * sg), (x + .004, y, zz + l * .45 * sg), (x - l * .08, y, zz + l * sg)], [(l * .23, l * .23), (l * .18, l * .18), (.0014, .0014)], TM, par, seg=10, n_per=5); paint(q, lambda p: T_)
+            for i in range(6): u = (i - 2.5) / 2.5; l = (.075 if abs(u) > .5 else .055) * (1 if sg < 0 else .85); y = u * .078; x = xx - .045 * u * u; q = limb(f'{nm}_ft{sg}{i}', [(x, y, zz - .012 * sg), (x + .004, y, zz + l * .45 * sg), (x - l * .08, y, zz + l * sg)], [(l * .27, l * .27), (l * .17, l * .17), (.0014, .0014)], TM, par, seg=10, n_per=5); paint(q, lambda p: T_)
         for par, sg, n, x0, x1, w, zz, Z_ in ((h, -1, 13, .16, .90, up, lambda x: -.046 + .016 * math.sin(x * 13 + .6), .075), (j, 1, 12, .15, .86, jw, lambda x: -.010, .062)):
             for sd in (1, -1):
                 for i in range(n):
-                    x = x0 + (x1 - x0) * i / (n - 1); l = Z_ * (.62 + .55 * abs(math.sin(i * 1.9 + (sg > 0)))); y = w(x) * sd * (.93 if sg < 0 else .86); z = zz(x); r = l * .21; q = limb(f'{nm}_t{sg}{sd}{i}', [(x, y, z - .010 * sg), (x, y + .004 * sd, z + l * .45 * sg), (x - l * .10, y, z + l * sg)], [(r, r), (r * .8, r * .8), (.0014, .0014)], TM, par, seg=10, n_per=5); paint(q, lambda p: T_)
+                    x = x0 + (x1 - x0) * i / (n - 1) + .006 * math.sin(i * 5.1 + sg); l = Z_ * (.42 + .62 * abs(math.sin(i * 2.3 + (sg > 0) * 1.1)) ** 1.5); y = w(x) * sd * (.90 if sg < 0 else .84); z = zz(x); r = l * .20 + .0045; q = limb(f'{nm}_t{sg}{sd}{i}', [(x, y, z - .020 * sg), (x + .002, y + .005 * sd, z + l * .40 * sg), (x - l * .16, y + .002 * sd, z + l * sg)], [(r * 1.15, r * 1.05), (r * .72, r * .68), (.0012, .0012)], TM, par, seg=12, n_per=6); paint(q, lambda p, z=z, l=l: mix(C3('#d9b27a'), T_, ss(.0, .38, abs(p.z - z) / l)))
 from pact import pface
 def Cr(d, f, M=None, s=1.2, L=1.22, run=None, kind='gallop', A=.42, lift=.26, feet=None, up=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=0, wag=0, wsp=.25, hs=1.0, idle=1.0, seed=5, arch=0.0, paw=1.15, **fc):
     i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] for q in 'fh'}; bob = i * .008 * math.sin(f * .16)
