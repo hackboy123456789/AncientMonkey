@@ -1,0 +1,74 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox-night",
+ "round": 3,
+ "verdict": "REJECT",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 8
+ },
+ "summary": "The hash matches. The file is 1080x1920 with 1151 frames (47.96 s), decodes with 0 errors, and has no black, freezes or silences. Loudness is -14.4 LUFS, peak -1.8 dBFS, LRA 1.9. The new frame 0 (sleeping crocodile with teeth showing, the upside-down fox falling, 'NICE ROCK?') shows the danger and the joke at once, which is a clear upgrade. The longer fur, softer light, closer middle cameras (14.5 and 15.5 face close-ups), the shake on 'shrinks', the spotted Miacis and the head tilts all read better than draft 4. Regressions: the loop seam is now 6.3 dB, and some signs confuse or flicker.",
+ "files_checked": {
+  "fox_story3_nightB.mp4": "f2906957006090965925d7f2df14b709c7feb0af50a29e2bcb0c795d09933c79",
+  "script_night.md": "not re-downloaded; Agent 2's 9/9/9 taken as given"
+ },
+ "answers": {
+  "better_or_worse_by_part": {
+   "hook 0-3 s": "BETTER (9 to 9.5). The danger is in frame 0, and the title is ironic and short.",
+   "rock and climb 3-12 s": "Slightly better; the fur and light are nicer.",
+   "heavy and shrink 12-18 s": "BETTER: closer faces and the shake.",
+   "hang, legs and tail 18-25 s": "Same; still mid-size in the hanging shots.",
+   "feet and theft 25-35.5 s": "Same, good.",
+   "Miacis 38-43 s": "BETTER: the spotted coat and ringed tail read as a different animal, and the head tilt is cute.",
+   "grandpa and ending 43-48 s": "BETTER: closer, and the 4-to-5 counter knock is a nice gag.",
+   "loop sound": "WORSE (see V12)."
+  },
+  "hook": "9.5. Swipe risk is minimal. The only nit: frame 0's fox is upside down and partly blurred, but the teeth and title carry it.",
+  "signs": "Mixed. They help: 'my-AY-sis' (fixes the pronunciation question for viewers) and the 1/4 to 4/4 to 5/4 upgrade counter (it gives a sense of progress, and the 5/4 is a joke). They hurt: 'CLIMBING 1 OF 10' at 8.0-8.6, which is unclear (10 what?) and clutters a busy shot. The counter jumps around the frame (top centre at 9.5, mid-left beside the fox at 17.5-18.3, top-centre again), and at about 23.0 and 24.0 a faded '3/4' badge appears half-transparent, which reads as a flicker. Most badge text ('UPGRADE') is about 1.5% of the frame height, which is unreadable on a phone; only the number reads."
+ },
+ "issues": [
+  {
+   "id": "V12",
+   "severity": "major",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The first 0.4 s is -15.8 dB and the last 0.4 s is -22.1 dB, a 6.3 dB jump on replay (draft 4 was about 2 dB).",
+   "why": "Rule 5: a clean loop; the jump is audible on every replay.",
+   "fix": "Raise the last 0.5 s of ambience and music, or let the last bell ring into the cut, to within about 1-2 dB of the start."
+  },
+  {
+   "id": "V13",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "8.0-8.6",
+   "problem": "'CLIMBING 1 OF 10' isn't explained anywhere.",
+   "why": "It confuses the viewer at the start of the first fix.",
+   "fix": "Cut it, or change it to a plain warning ('SLIDES DOWN')."
+  },
+  {
+   "id": "V14",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "the counter at 9.5-30.5 and 45-47",
+   "problem": "It moves between three positions; one sits mid-frame near the fox (17.5-18.3); ghost fades at about 23.0 and 24.0.",
+   "why": "Rule 12; the flicker looks like an error.",
+   "fix": "One fixed spot (top right, clear of the title band), a clean pop in and out, and the number at least 2x bigger."
+  },
+  {
+   "id": "V15",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "19.5-22.5",
+   "problem": "The hanging fox is still mid-size, as in draft 4.",
+   "why": "It's the only part not lifted by the new cameras.",
+   "fix": "Optional: one closer angle on the roll and hang."
+  }
+ ],
+ "below_9": {
+  "audio 7": "The new voice mix has no human listen yet (per your request, the rule stands), plus V12. For 9: fix V12, and the owner's OK on this exact mix.",
+  "editing 8": "V12, V13 and V14. Fixing them gives 9."
+ },
+ "recommendation": "Fix V12 to V14 in B (sound and badges only), get the owner's listen, and B should beat draft 4 at 9/9/9. If time is short, draft 4 stays the safe, approved version.",
+ "not_verified": "The new narrator reading and bells by ear; the full-film body-crossing check (you ran it on the changed parts only); final render sharpness."
+}

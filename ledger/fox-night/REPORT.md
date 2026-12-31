@@ -6,8 +6,10 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 
 **BLOCKED**
 
-- rounds still pending: [3]
-- video: no APPROVE
+- script: changed since approval -> needs re-review
+- video: scores below 9: ['audio', 'editing']
+- rounds still pending: [4, 5]
+- video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
 
@@ -16,9 +18,9 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | n/a |
-| Audio quality | n/a |
-| Editing | n/a |
+| Visual quality | 9/10 |
+| Audio quality | 7/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -26,7 +28,9 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-31T04:48:16+0000 | REJECT | script 9, humour 8, engagement 8 | same spoken words as fox round 11; new: nine small texts on the picture, new frame 1  |
 | 2 | script | 2026-12-31T04:59:05+0000 | APPROVE | script 9, humour 9, engagement 9 | shorter signs  |
-| 3 | video | 2026-12-31T08:27:28+0000 | PENDING |  | night version B: new picture look, new voice, signs  |
+| 3 | video | 2026-12-31T08:27:28+0000 | REJECT | visual 9, audio 7, editing 8 | night version B: new picture look, new voice, signs  |
+| 4 | script | 2026-12-31T09:05:54+0000 | PENDING |  | one sign less  |
+| 5 | video | 2026-12-31T09:05:54+0000 | PENDING |  | V12-V15 done  |
 
 ## Problems discovered / changes requested
 
@@ -50,6 +54,22 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
   why: This is optional polish on the final button.  
   fix requested: none required. Optional: 'UPGRADE 5/4?!' (the punctuation signals the counter broke on purpose), or animate the '4' being knocked out by the '5'.  
   status: **open**
+- **[video r3 V12] MAJOR** at loop seam: The first 0.4 s is -15.8 dB and the last 0.4 s is -22.1 dB, a 6.3 dB jump on replay (draft 4 was about 2 dB).  
+  why: Rule 5: a clean loop; the jump is audible on every replay.  
+  fix requested: Raise the last 0.5 s of ambience and music, or let the last bell ring into the cut, to within about 1-2 dB of the start.  
+  status: **done**, change made: last words lifted, wind and scream lead into frame 0, 1.9 dB
+- **[video r3 V13] MINOR** at 8.0-8.6: 'CLIMBING 1 OF 10' isn't explained anywhere.  
+  why: It confuses the viewer at the start of the first fix.  
+  fix requested: Cut it, or change it to a plain warning ('SLIDES DOWN').  
+  status: **done**, change made: sign cut
+- **[video r3 V14] MINOR** at the counter at 9.5-30.5 and 45-47: It moves between three positions; one sits mid-frame near the fox (17.5-18.3); ghost fades at about 23.0 and 24.0.  
+  why: Rule 12; the flicker looks like an error.  
+  fix requested: One fixed spot (top right, clear of the title band), a clean pop in and out, and the number at least 2x bigger.  
+  status: **done**, change made: one fixed place, solid pop, 2x bigger
+- **[video r3 V15] MINOR** at 19.5-22.5: The hanging fox is still mid-size, as in draft 4.  
+  why: It's the only part not lifted by the new cameras.  
+  fix requested: Optional: one closer angle on the roll and hang.  
+  status: **done**, change made: three closer cameras
 
 ## Changes completed
 
@@ -57,3 +77,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - S2 (verified): NICE ROCK?
 - S3 (verified): MIACIS my-AY-sis
 - S4 (verified): UPGRADE 5/4 on the beard
+- V12 (done): last words lifted, wind and scream lead into frame 0, 1.9 dB
+- V13 (done): sign cut
+- V14 (done): one fixed place, solid pop, 2x bigger
+- V15 (done): three closer cameras

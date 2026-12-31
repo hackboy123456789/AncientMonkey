@@ -5,7 +5,8 @@
  "created": "2026-12-31T04:48:16+0000",
  "script_file": "/home/user/fox1/script_night.md",
  "files": {
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4"
  },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
@@ -48,11 +49,39 @@
    "stage": "video",
    "opened": "2026-12-31T08:27:28+0000",
    "note": "night version B: new picture look, new voice, signs",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "f2906957006090965925d7f2df14b709c7feb0af50a29e2bcb0c795d09933c79"
    },
-   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9"
+   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9",
+   "closed": "2026-12-31T08:35:38+0000",
+   "scores": {
+    "visual": 9,
+    "audio": 7,
+    "editing": 8
+   },
+   "summary": "The hash matches. The file is 1080x1920 with 1151 frames (47.96 s), decodes with 0 errors, and has no black, freezes or silences. Loudness is -14.4 LUFS, peak -1.8 dBFS, LRA 1.9. The new frame 0 (sleeping crocodile with teeth showing, the upside-down fox falling, 'NICE ROCK?') shows the danger and the joke at once, which is a clear upgrade. The longer fur, softer light, closer middle cameras (14.5 and 15.5 face close-ups), the shake on 'shrinks', the spotted Miacis and the head tilts all read better than draft 4. Regressions: the loop seam is now 6.3 dB, and some signs confuse or flicker.",
+   "reviewer": "agent3-video"
+  },
+  {
+   "n": 4,
+   "stage": "script",
+   "opened": "2026-12-31T09:05:54+0000",
+   "note": "one sign less",
+   "status": "PENDING",
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
+  },
+  {
+   "n": 5,
+   "stage": "video",
+   "opened": "2026-12-31T09:05:54+0000",
+   "note": "V12-V15 done",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "5b8533e543037108b195794c66a6b6c841c3c42c731e62a77cf06cb63d186734",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "5b8533e543037108b195794c66a6b6c841c3c42c731e62a77cf06cb63d186734"
+   },
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
   }
  ],
  "issues": [
@@ -115,6 +144,58 @@
    "round": 2,
    "status": "open",
    "resolution": ""
+  },
+  {
+   "id": "V12",
+   "severity": "major",
+   "fix_type": "sound",
+   "where": "loop seam",
+   "problem": "The first 0.4 s is -15.8 dB and the last 0.4 s is -22.1 dB, a 6.3 dB jump on replay (draft 4 was about 2 dB).",
+   "why": "Rule 5: a clean loop; the jump is audible on every replay.",
+   "fix": "Raise the last 0.5 s of ambience and music, or let the last bell ring into the cut, to within about 1-2 dB of the start.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "last words lifted, wind and scream lead into frame 0, 1.9 dB"
+  },
+  {
+   "id": "V13",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "8.0-8.6",
+   "problem": "'CLIMBING 1 OF 10' isn't explained anywhere.",
+   "why": "It confuses the viewer at the start of the first fix.",
+   "fix": "Cut it, or change it to a plain warning ('SLIDES DOWN').",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "sign cut"
+  },
+  {
+   "id": "V14",
+   "severity": "minor",
+   "fix_type": "badge",
+   "where": "the counter at 9.5-30.5 and 45-47",
+   "problem": "It moves between three positions; one sits mid-frame near the fox (17.5-18.3); ghost fades at about 23.0 and 24.0.",
+   "why": "Rule 12; the flicker looks like an error.",
+   "fix": "One fixed spot (top right, clear of the title band), a clean pop in and out, and the number at least 2x bigger.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "one fixed place, solid pop, 2x bigger"
+  },
+  {
+   "id": "V15",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "19.5-22.5",
+   "problem": "The hanging fox is still mid-size, as in draft 4.",
+   "why": "It's the only part not lifted by the new cameras.",
+   "fix": "Optional: one closer angle on the roll and hang.",
+   "stage": "video",
+   "round": 3,
+   "status": "done",
+   "resolution": "three closer cameras"
   }
  ],
  "min_score": 9
