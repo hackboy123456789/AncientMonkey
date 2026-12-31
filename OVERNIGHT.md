@@ -52,3 +52,6 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 10:45 round 6 checks: still 3.0 %, loop jump 1.9 dB, no bodies crossing in the new moves (only feet press 4 cm into the bark).
 - 10:48 Agent 3 round 6: no, only because nobody has listened yet (audio 7). Visual 9, editing 9, first 3 seconds 9.5. Weakest moment: the leap at 5.6-6.4 s, he was lost in blur.
 - 11:30 leap: the camera flies beside him, he is sharp and big in the air. Fast pan at 26.5 s: less blur. Title: both lines get small together. Full-size pictures started (sharp.sh, about 7 hours).
+- 11:26 Agent 3 round 7: no, only audio 7 (nobody had listened). V19: he hides behind the trunk on "climb up".
+- 11:33 OWNER: "The seceond one is better but the narrator talks to fast". So: the OLD voice, slower. New reading of the same voice: 202 words a minute (was 239), film 56.8 s, 1364 pictures. Folder voiceB/slow, sound audio/slow.wav, clock FOXTL=voiceB/slow/tl.json.
+- 12:05 V19 fixed: he climbs on the front of the trunk, always in view. Full-size pictures started on the new clock.

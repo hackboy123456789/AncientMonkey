@@ -11,6 +11,6 @@ for im_, a_4, b_4 in signs.make(W4):
     elif im_.kind_ in ('bad', 'heavy'): [M(brass(m2f(m_), .14, .5, r), a_4 + j * .11, .16) for j, m_ in enumerate((44, 41))]
     elif im_.kind_ != 'feet0': [M(glock(m2f(65 + q), .6, r, .4), a_4 + j * .05, .16) for j, q in enumerate((0, 4, 7, 12))]
 WD = float(os.environ.get('WIND', '-8'))                                                    # he falls at the end: rising wind that runs into the first hit of the film, so the loop has no hole
-P(cut('swish', 4.37, .34, .62, lo=700, fi=.22, fo=.004), tempo.warp(1139.5), WD); P(cut('swish', 4.37, .34, .80, lo=900, fi=.10, fo=.004), tempo.warp(1141.6), WD + 1); P(fall(cut('monkey_scream', .80, .8, 1.05, lo=600, fi=.10, fo=.004), 1.0, 1.10)[:int(.29 * SR)], tempo.warp(1144.05), float(os.environ.get('SCRM', '-12')), .1)
+P(cut('swish', 4.37, .34, .62, lo=700, fi=.22, fo=.004), tempo.warp(tempo.NF - 11.5), WD); P(cut('swish', 4.37, .34, .80, lo=900, fi=.10, fo=.004), tempo.warp(tempo.NF - 9.4), WD + 1); P(fall(cut('monkey_scream', .80, .8, 1.05, lo=600, fi=.10, fo=.004), 1.0, 1.10)[:int(.29 * SR)], tempo.warp(tempo.NF - 6.95), float(os.environ.get('SCRM', '-12')), .1)
 '''
 s = s[:i] + bell + s[i:]; s = s.replace("'full3.wav'", f"'{OUT}.wav'").replace("'full3_fx.wav'", f"'{OUT}_fx.wav'"); s = s.replace('exec(tail.', "exec(tail.replace('v * 1.12', 'v * 1.24')."); g = dict(globals()); g['__file__'] = os.path.join(H4, 'make_full3.py'); exec(compile(s, 'full4', 'exec'), g)

@@ -1,8 +1,8 @@
 """Our own narrator, natural version. Same voice mix ('A') and same reading list as perform3.py, but the pitch is shaped INSIDE the voice model,
 before it makes sound. No take-apart-and-rebuild step afterwards (that step, WORLD, gave the robot buzz).
-usage: perform4.py say <k> <n>   (sentences k mod n -> voice4/seg)   |   perform4.py join [out folder]      env SWING (default 1.0 = as in table)"""
+usage: perform4.py say <k> <n>   (sentences k mod n -> voice4/seg)   |   perform4.py join [out folder]      env SWING (default .45), VDIR (folder), SPD (speed, .86 = slower), AIR (pauses)"""
 import sys, os, json, types, subprocess, numpy as np, soundfile as sf
-SR, FPS, LEAD, D = 24000, 24, .10, 'voice4'; TAIL = int(.16 * SR); FORM = 1.03                 # FORM: voice size, as in the old voice
+SR, FPS, LEAD, D = 24000, 24, .10, os.environ.get('VDIR', 'voice4'); TAIL = int(.16 * SR); FORM = 1.03                 # FORM: voice size, as in the old voice
 src = open('perform3.py').read(); exec(src[src.index("S = {"):src.index("A = [(sid")])          # one reading list for both
 A = list(enumerate(S['open'])); SEG = lambda k: f'{D}/seg/{k}'
 VOW = set('AIOQWYaeiouæɑɒɔəɛɜɪʊʌᵊᵻ'); WEAK = set('əᵊᵻɪ')
@@ -27,7 +27,7 @@ if sys.argv[1] == 'say':
     KModel.forward_with_tokens = fw; P = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'); inv.update({v: k for k, v in P.model.vocab.items()}); V = torch.load('voicetest/own_A.pt', weights_only=True); os.makedirs(f'{D}/seg', exist_ok=True)
     for k, (t, sp, sh, sw, p, gn) in A[int(sys.argv[2])::int(sys.argv[3])]:
         C['sw'] = 1 + (sw - 1) * float(os.environ.get('SWING', .45)); C['mul'] = 2 ** ((sh * .8 + .8) / 12) / FORM; au, ws, off = [], [], 0.
-        for r in P(t.replace('Miacis', '[Miacis](/mˈIəsɪs/)'), voice=V, speed=sp / FORM):
+        for r in P(t.replace('Miacis', '[Miacis](/mˈIəsɪs/)'), voice=V, speed=sp * float(os.environ.get('SPD', 1)) / FORM):
             a = np.asarray(r.audio)
             for q in r.tokens or []:
                 if q.start_ts is not None and any(c.isalnum() for c in q.text): ws.append([q.text, off + q.start_ts, off + (q.end_ts or q.start_ts + .2)])
@@ -40,6 +40,6 @@ else:
     t = LEAD; out = np.zeros(int(80 * SR)); W = []
     for k, r in A:
         y, _ = sf.read(SEG(k) + '.wav'); j = json.load(open(SEG(k) + '.json')); w = j['words']; q = r[0].split(); assert len(q) == len(w), (q, w)
-        W += [[a, round(t + b[1], 3), round(t + b[2], 3)] for a, b in zip(q, w)]; i = int(t * SR); out[i:i + len(y)] += y; t += j['len'] + r[4]     # the end of a word may ring into the next pause
+        W += [[a, round(t + b[1], 3), round(t + b[2], 3)] for a, b in zip(q, w)]; i = int(t * SR); out[i:i + len(y)] += y; t += j['len'] + r[4] * float(os.environ.get('AIR', 1))     # the end of a word may ring into the next pause
     d = round(t * FPS) / FPS; y = out[:int(d * SR)]; sf.write(f'{D}/raw.wav', y / np.abs(y).max() * .85, SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/raw.wav', '-af', 'highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,treble=g=5:f=2700,acompressor=threshold=-20dB:ratio=2:attack=12:release=160,alimiter=limit=0.89:level=false', '-ar', str(SR), '-c:a', 'pcm_s16le', f'{D}/voice.wav'], check=True); json.dump(dict(duration=d, words=W), open(f'{D}/tl.json', 'w'), indent=1); print(d, len(W))
