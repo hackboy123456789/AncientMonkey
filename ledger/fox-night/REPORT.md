@@ -6,10 +6,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 
 **BLOCKED**
 
-- script: changed since approval -> needs re-review
-- video: scores below 9: ['audio', 'editing']
-- rounds still pending: [4, 5]
-- video: no APPROVE (latest REJECT)
+- video: no APPROVE (latest FAILED)
 
 ## Scores (latest completed round)
 
@@ -18,9 +15,9 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 9/10 |
-| Audio quality | 7/10 |
-| Editing | 8/10 |
+| Visual quality | n/a |
+| Audio quality | n/a |
+| Editing | n/a |
 
 ## Rounds
 
@@ -29,8 +26,8 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | 1 | script | 2026-12-31T04:48:16+0000 | REJECT | script 9, humour 8, engagement 8 | same spoken words as fox round 11; new: nine small texts on the picture, new frame 1  |
 | 2 | script | 2026-12-31T04:59:05+0000 | APPROVE | script 9, humour 9, engagement 9 | shorter signs  |
 | 3 | video | 2026-12-31T08:27:28+0000 | REJECT | visual 9, audio 7, editing 8 | night version B: new picture look, new voice, signs  |
-| 4 | script | 2026-12-31T09:05:54+0000 | PENDING |  | one sign less  |
-| 5 | video | 2026-12-31T09:05:54+0000 | PENDING |  | V12-V15 done  |
+| 4 | script | 2026-12-31T09:05:54+0000 | APPROVE | script 9, humour 9, engagement 9 | one sign less  |
+| 5 | video | 2026-12-31T09:05:54+0000 | FAILED |  | V12-V15 done cannot APPROVE with scores below 9: ['audio'] |
 
 ## Problems discovered / changes requested
 

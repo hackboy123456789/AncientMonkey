@@ -68,20 +68,29 @@
    "stage": "script",
    "opened": "2026-12-31T09:05:54+0000",
    "note": "one sign less",
-   "status": "PENDING",
-   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
+   "status": "APPROVE",
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc",
+   "closed": "2026-12-31T09:21:31+0000",
+   "scores": {
+    "script": 9,
+    "humour": 9,
+    "engagement": 9
+   },
+   "summary": "I verified the file (sha256 matches) and diffed it against round 2. The only change is that the 'CLIMBING 1 OF 10' sign is removed, and the spoken words and the other seven signs are identical. The cut is fine. Agent 3's point stands (an unclear sign is worse than none). 'But foxes climb like a sofa' plus the slide-down visual carries the laugh by itself, so humour holds at 9. Fewer texts also lowers the reading load next to the captions. The remaining set (NICE ROCK?, UPGRADE 1/4 to 4/4, MIACIS my-AY-sis, UPGRADE 5/4) is clear and purposeful. S5 (the optional '?!' on 5/4) is still open as optional polish only.",
+   "reviewer": "agent2-script"
   },
   {
    "n": 5,
    "stage": "video",
    "opened": "2026-12-31T09:05:54+0000",
    "note": "V12-V15 done",
-   "status": "PENDING",
+   "status": "FAILED",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "5b8533e543037108b195794c66a6b6c841c3c42c731e62a77cf06cb63d186734",
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "5b8533e543037108b195794c66a6b6c841c3c42c731e62a77cf06cb63d186734"
    },
-   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc",
+   "error": "cannot APPROVE with scores below 9: ['audio']"
   }
  ],
  "issues": [
