@@ -1,0 +1,48 @@
+{
+ "reviewer": "agent2-script",
+ "project": "fox-night",
+ "round": 1,
+ "verdict": "REJECT",
+ "scores": {
+  "script": 9,
+  "humour": 8,
+  "engagement": 8
+ },
+ "summary": "The spoken words are identical to the approved fox round 11 (file sha256 verified), so the script stays at 9. The signs are a mix. The UPGRADE 1-4 counter is a genuinely good retention device, because it promises a payoff, and 'CLIMBING: 1 OF 10' is a real joke. But the set has three problems. First, clutter: with word-by-word captions running at ~4 words a second, every sign is a second text stream competing for the same eyes. Nine signs in 48 s is one every ~5 s, and the long ones ('UPGRADE 1 OF 4: HOOKS', 5 words) can't be read in 0.8-1.6 s while also reading captions. Second, repetition: 'THIS ROCK HAS TEETH!' repeats the voice word for word and the frame-1 picture (which now shows the teeth), so the hook is told three times, and 'TOO HEAVY' repeats 'as heavy as a bowling ball'. Third, wording: 'MIACIS, 50 MILLION YEARS OLD' says he is 50 million years old (wrong; he lived 50 million years ago), and 'AGE: REALLY OLD' is a weak button on a strong beard gag.",
+ "issues": [
+  {
+   "id": "S1",
+   "severity": "major",
+   "where": "Signs, overall load (owner question: help or clutter?)",
+   "problem": "Nine signs on top of word-by-word captions at 239 words a minute. The upgrade signs at 4-5 words each can't be read in their time window while the captions run.",
+   "why": "Viewers who try to read both get neither, and that turns into a swipe. The upgrade counter only works if it can be taken in at a glance.",
+   "fix": "Shorten the upgrades to the count alone: 'UPGRADE 1/4', 'UPGRADE 2/4', 'UPGRADE 3/4', 'UPGRADE 4/4' (the picture already shows hooks, tiny, tail, feet). Cut 'TOO HEAVY' completely. That leaves 8 signs, all 1-3 words except the two below."
+  },
+  {
+   "id": "S2",
+   "severity": "minor",
+   "where": "0.0-1.5 'THIS ROCK HAS TEETH!'",
+   "problem": "Picture, sign and voice all tell the same joke within 2.5 s, so the voice line 'The rock has teeth.' lands as a repeat instead of a reveal.",
+   "why": "The hook works better when the text sets up and the picture or voice pays off.",
+   "fix": "'NICE ROCK?' (an ironic question; the teeth in frame 1 answer it). It is 2 words and reads in under 0.5 s."
+  },
+  {
+   "id": "S3",
+   "severity": "minor",
+   "where": "after 'Miacis': 'MIACIS, 50 MILLION YEARS OLD'",
+   "problem": "This says the animal is 50 million years old. He lived 50 million years ago.",
+   "why": "A small fact slip in a fact badge.",
+   "fix": "'MIACIS (my-AY-sis)'. The spelling helps with the hard name and the sound helps with saying it, which is your stated purpose for this sign. Or 'MIACIS · 50 MILLION YEARS AGO'."
+  },
+  {
+   "id": "S4",
+   "severity": "minor",
+   "where": "after 'great-great-grandpa': 'AGE: REALLY OLD'",
+   "problem": "This is the weakest joke of the set, a flat label on the beard gag.",
+   "why": "It is the last sign before the loop, so it should get a laugh.",
+   "fix": "'GRANDPA. NOT A DINOSAUR.' (true, since dinosaurs were gone ~16 million years earlier, and it pre-empts the 'is that a dinosaur?' comments). Or 'GREAT-GREAT-GRANDPA: UNLOCKED' if the owner likes the game theme of the upgrade counter."
+  }
+ ],
+ "verified_fixed": [],
+ "reopened": []
+}
