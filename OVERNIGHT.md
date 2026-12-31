@@ -31,3 +31,8 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 02:43 stopped the 14 hour render of draft 4. The picture changes, so it was wasted work.
 - 02:45 voice test: our narrator as the only sample, Qwen3-TTS. All words right in the first 24 lines.
 - 02:55 look tests 1 to 3, coat test 1 and 2.
+- 03:20 first picture changed: rock, teeth and falling fox all in frame 1; the last picture flows into it (loop).
+- 03:35 cameras closer while he hangs, and in the last 10 seconds.
+- 03:50 voice: six takes of all 30 lines, best take for each line, fitted to the old film clock. So one film works with both voices. Measured: melody range 7.4 half steps (old 6.5), jumps between lines 2.9 (old 3.1), lines less alike (.01, old .08).
+- 04:05 render started: 1151 pictures, .45 size, two workers, even pictures first.
+- 04:40 signs: 8 in our own style. Upgrades count 1 to 4, so people wait for the last one. BAD ROCK dropped, it covered his face.

@@ -9,7 +9,7 @@ def ao(d=.6, ts=.1):
     """Light bounces a little and corners get dark."""
     e = bpy.context.scene.eevee; e.use_raytracing = True; e.ray_tracing_method = 'SCREEN'; o = e.ray_tracing_options; o.resolution_scale = '2'; o.trace_max_roughness = 0.0; o.use_denoise = True
     e.fast_gi_method = 'GLOBAL_ILLUMINATION'; e.fast_gi_resolution = '2'; e.fast_gi_ray_count = 2; e.fast_gi_step_count = 6; e.fast_gi_distance = d; e.fast_gi_thickness_near = .12; e.fast_gi_bias = .05
-def lights(k=1.24, f=.60, col='#ffe6b6', fc='#bcd4ff'):
+def lights(k=1.24, f=1.05, col='#ffe6b6', fc='#dfe8ff'):
     K, F = bpy.data.objects['keysun'].data, bpy.data.objects['fillsun'].data; K.energy *= k; K.color = lin(col)[:3]; K.angle = math.radians(2.0); F.energy *= f; F.color = lin(fc)[:3]
 def rim(names=(('furv4', .30), ('pskin', .9), ('crocskin', .55), ('ear4', .5)), col='#ffe7a8', d=(-.35, .75, .55)):
     """Warm light edge from behind: only where the surface turns away from the lens and looks up or back."""

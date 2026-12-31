@@ -20,18 +20,18 @@ def tag(big, small='', kind='hook', stars=None, w=None):
         for i in range(5): sx, sy, q = tx + (i - 2) * 50 * K, y0 + H * .72, 23 * K; d.polygon([(sx + (q if j % 2 == 0 else q * .45) * math.sin(j * math.pi / 5), sy - (q if j % 2 == 0 else q * .45) * math.cos(j * math.pi / 5)) for j in range(10)], fill=SUN if i < stars else '#d8c9a8', outline=INK, width=3 * K)
     elif small: d.text((tx, y0 + H * .27), small, font=g, fill=LEAF if kind not in ('bad', 'heavy') else RED, anchor='mm'); d.text((tx, y0 + H * .66), big, font=f, fill=INK, anchor='mm')
     else: d.text((tx, y0 + H * .5), big, font=f, fill=INK, anchor='mm')
-    return im.resize((im.width // K, im.height // K), Image.LANCZOS)
+    im = im.resize((im.width // K, im.height // K), Image.LANCZOS); im.kind_ = kind; return im
 def make(W):
     """W = spoken words [word, start, end]. Every sign hangs on a word."""
     n = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in W if n(x[0]) == w][k]
-    return [(tag('BAD ROCK', kind='bad', stars=1), at('fifty')[1], at('not')[1] - .05), (tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (tag('HOOKS', 'UPGRADE 1 OF 4', 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (tag('TOO HEAVY', kind='heavy'), at('bowling')[1], at('thin')[1]), (tag('TINY', 'UPGRADE 2 OF 4', 'small'), at('kitten')[1] + .05, at('legs')[2]),
+    return [(tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (tag('HOOKS', 'UPGRADE 1 OF 4', 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (tag('TOO HEAVY', kind='heavy'), at('bowling')[1], at('thin')[1]), (tag('TINY', 'UPGRADE 2 OF 4', 'small'), at('kitten')[1] + .05, at('legs')[2]),
             (tag('LONG TAIL', 'UPGRADE 3 OF 4', 'tail'), at('steady')[1] - .10, at('time')[2]), (tag('TURNING FEET', 'UPGRADE 4 OF 4', 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('MIACIS', '50 MILLION YEARS OLD', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('REALLY OLD', 'AGE', 'age'), at('great-great-grandpa')[2] - .25, at('found')[1])]
 def draw(im, S, t, y=286):
     for s, a, b in S:
         if a <= t < b:
             u, v = (t - a) * 24, (b - t) * 24; z = [.45, .86, 1.12, 1.05, .98][int(u)] if u < 5 else 1.0; al = min(1, .5 + u * .5, v / 3); r = 7 * math.exp(-u / 3) * math.cos(u * 1.1) + .8 * math.sin(t * 3.0); q = s.resize((int(s.width * z), int(s.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True)
             if al < 1: q.putalpha(q.getchannel('A').point(lambda p: int(p * al)))
-            im.paste(q, (540 - q.width // 2, int(y - q.height / 2 - 30 * (1 - al))), q)
+            yy = 1120 if s.kind_ == 'small' else y; im.paste(q, (540 - q.width // 2, int(yy - q.height / 2 - 30 * (1 - al))), q)       # TINY sits lower: the kitten flies through the top of the picture
     return im
 if __name__ == '__main__':
     import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1500, 1080), '#7a9a5a'); [B.paste(s, (30 + 740 * (i % 2), 20 + 205 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])
