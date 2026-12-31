@@ -142,14 +142,24 @@ class Fox(Quad):
         for sd in (1, -1):
             for x, l in ((.165, .022), (.125, .010), (.100, .010)): z = limb(f'{nm}_to{sd}{x}', [(x, (.052 - .20 * (x - .06)) * sd * .72, -.058), (x - .001, (.052 - .20 * (x - .06)) * sd * .72, -.060 - l * .6), (x - .004, (.052 - .20 * (x - .06)) * sd * .70, -.060 - l)], [(.0048, .0045), (.0036, .0034), (.0004, .0004)], TM, e_, seg=10); paint(z, lambda p: C3('#fff6df'))
     def _beard(s):
-        """Old man's beard and brows for the grandpa line."""
-        b = s.beard = empty('mv_' + s.name + '_beard', (.095, 0, -.075), s.hc); rs = random.Random(3); V_ = []; m = vmat('beardm', rough=.8, spec=.1, sheen=.3)
-        for i in range(46):
-            a = rs.uniform(-1, 1); x = rs.uniform(-.055, .050); y = a * .036 * (1 - .3 * (x > .02)); l = .15 * (1 - .55 * abs(a)) * rs.uniform(.8, 1.1); c = C3('#e9e9ee') * rs.uniform(.82, 1.05); q = limb(f'mv_{s.name}_bd{i}', [(x, y, .004), (x + .010, y * 1.15, -l * .4), (x + .004 + rs.uniform(-.01, .01), y * .8, -l * .8), (x + .018, y * .45, -l)], [(.0085, .0075), (.0100, .0085), (.0060, .0055), (.0005, .0005)], m, b, seg=8, n_per=4); paint(q, lambda p, c=c: c)
+        """Old man's beard and brows for the grandpa line: thousands of thin soft hairs that end in points."""
+        b = s.beard = empty('mv_' + s.name + '_beard', (.095, 0, -.075), s.hc); m = vmat('beardm', rough=.85, spec=.06, sheen=.4); k_ = .35 if FAST[0] else 1
+        def hairs(name, roots, dirs, ln, par, w, bend, tint, seed):
+            """Each hair = 4 rows of 2 points and a tip; it starts along dirs and hangs down by bend."""
+            rs = np.random.RandomState(seed); n = len(roots); out = roots * np.array([1.0, 2.2, 0]) + np.array([.02, 0, .01]) + rs.normal(0, .012, (n, 3)); side = np.cross(dirs, out); side /= np.linalg.norm(side, axis=1, keepdims=True) + 1e-9; V_ = []; C_ = []; c0 = np.array([.80, .80, .84]) * rs.uniform(.80, 1.12, (n, 1)) * tint
+            for t, wd in ((0, .8), (.3, 1.0), (.6, .8), (.85, .45), (1, .05)):
+                q = roots + dirs * ln[:, None] * t + bend(t, ln, roots); V_ += [q - side * w * wd, q + side * w * wd]; C_ += [c0 * (.62 + .38 * min(1, t * 2.2))] * 2
+            V_ = np.stack(V_, 1).reshape(-1, 3); C_ = np.stack(C_, 1).reshape(-1, 3); F_ = [(h * 10 + 2 * r, h * 10 + 2 * r + 1, h * 10 + 2 * r + 3, h * 10 + 2 * r + 2) for h in range(n) for r in range(4)]
+            return raw(name, V_.tolist(), F_, C_, m, par)
+        rs = np.random.RandomState(3); n = int(3400 * k_); a = rs.uniform(-1, 1, n) * rs.uniform(.3, 1, n) ** .5; x = rs.uniform(-.060, .052, n); y = a * .040 * (1 - .35 * (x > .02)); lk = np.floor((a + 1) * 4.5) + 9 * np.floor((x + .06) / .038); wv = np.sin(lk * 12.9) * 1.7                          # hairs gather in locks
+        ro = np.stack([x, y, .006 - .10 * np.abs(a) * .12 + rs.uniform(-.004, .004, n)], 1); d = np.stack([.10 + rs.normal(0, .07, n), a * .28 + rs.normal(0, .06, n), -np.ones(n)], 1); d /= np.linalg.norm(d, axis=1, keepdims=True); ln = .165 * (1 - .55 * np.abs(a) ** 1.4) * rs.uniform(.70, 1.08, n)
+        hairs('mv_' + s.name + '_bd0', ro, d, ln, b, .0016 if not FAST[0] else .0030, lambda t, l, r: np.stack([.020 * t * t + .006 * np.sin(t * 5 + wv), -r[:, 1] * 1.05 * t ** 1.6 + .006 * np.sin(t * 4.2 + wv * 2), 0 * l], 1), 1.0, 4)
+        c = limb('mv_' + s.name + '_bdc', [(-.004, 0, -.022), (.004, 0, -.055), (.014, 0, -.092), (.022, 0, -.125)], [(.012, .010), (.030, .022), (.017, .013), (.001, .001)], m, b, seg=16, n_per=5); paint(c, lambda p: C3('#b9bac4'))
         s.obrow = []
         for sd in (1, -1):
-            e = empty(f'mv_{s.name}_ob{sd}', (.106, .054 * sd, .076), s.hc); s.obrow.append(e)
-            for i in range(9): u = i / 8 - .5; q = limb(f'mv_{s.name}_obm{sd}{i}', [(0, u * .050, 0), (.018, u * .062 + .006 * sd, .008), (.030, u * .070 + .016 * sd, -.010)], [(.006, .006), (.0055, .0055), (.0005, .0005)], m, e, seg=8, n_per=4); paint(q, lambda p: C3('#e4e4ea'))
+            e = empty(f'mv_{s.name}_ob{sd}', (.106, .054 * sd, .076), s.hc); s.obrow.append(e); n = int(620 * k_); r2 = np.random.RandomState(8 + sd); u = r2.uniform(-.5, .5, n); th = 1 - (2 * u) ** 4 * .6
+            ro = np.stack([r2.uniform(-.004, .006, n), u * .060, .004 * r2.normal(0, 1, n) * th + .010 * (.25 - u * u) * 2], 1); d = np.stack([.75 + r2.normal(0, .12, n), u * 1.1 + .55 * sd + r2.normal(0, .15, n), .55 + r2.normal(0, .18, n)], 1); d /= np.linalg.norm(d, axis=1, keepdims=True); ln = .040 * th * r2.uniform(.6, 1.15, n) * (1 + .45 * (u * sd > .2))
+            hairs(f'mv_{s.name}_obm{sd}', ro, d, ln, e, .0011 if not FAST[0] else .0022, lambda t, l, r: np.stack([0 * l, 0 * l, -l * .95 * t * t], 1), 1.0, 5)
 
 def fface(q, f, jaw=2, lid=.10, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0, tongue=0, smile=0, ear=0, ears=1.0, seed=1):
     """ear: + laid back / down (scared), - pricked up. ears: size."""

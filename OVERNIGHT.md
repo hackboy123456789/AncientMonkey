@@ -47,3 +47,5 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 08:29 Agent 3 on B: hook 9.5, visual 9, editing 8, audio 7. No. Reasons: loop sound jump, CLIMBING sign unclear, counter jumps around and flickers.
 - My seam check had read the old sound file. Fixed: it takes the file as argument now and has a limit (2 dB).
 - 09:15 fixed: last words lifted, rising wind and a scream lead into picture 1 (jump 1.9 dB, was 6.3); CLIMBING cut; one fixed place top right for all signs, 2x bigger, no see-through; closer cameras while he hangs; title on one line, it covered his face in picture 1.
+- 09:07 Agent 3 round 5: YES for picture and edit (visual 9, editing 9, hook 9), audio 7 until a person listens. Agent 2 round 4: yes 9/9/9. Video B is now better than draft 4 "in every part I can judge by eye".
+- 10:10 round 6 work: real soft hairs for the beard and brows (was plastic spikes); picture 1: he looks into the lens; big two-line title that jumps up small when he lands; closer hang; on the branch he marches and shakes the turned foot; six weak sentence ends in the voice lifted ("rock", "anymore").

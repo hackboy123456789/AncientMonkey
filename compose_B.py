@@ -1,5 +1,5 @@
 """compose_B.py <frames> <out.mp4> <timeline> <sound> [seconds]: night version. Pictures + captions + our own signs (signs.py) + sound"""
-import sys, json, subprocess, glob; from PIL import Image, ImageDraw, ImageFont
+import sys, json, math, subprocess, glob; from PIL import Image, ImageDraw, ImageFont
 fr, out = sys.argv[1:3]; TL, SND, D = (sys.argv[3:6] + ['hook_tl.json', 'audio/hook.wav', 0][len(sys.argv) - 3:]); T = json.load(open(TL)); T['duration'] = float(D) or T['duration']; N = round(T['duration'] * 24); F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', 178); TI = ('NICE', 'ROCK?'); TEND = 38
 P = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', SND, '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(T['duration']), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 import signs; SG = signs.make(T['words']); n_ = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in T['words'] if n_(x[0]) == w][k]; UPZ = ((at('right', 1)[1] - .02, at('keep')[1] - .12), (at('steals')[1] - .05, at('lunch')[1] - .05)); UPY = 420
@@ -14,8 +14,8 @@ for f in range(N):
         s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')
         fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in UPZ) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
     if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
-        d = ImageDraw.Draw(im); q = 1 if f < 2 else 1 + .10 * max(0, 1 - abs(f - 11) / 4); up = -900 * max(0, (f - TEND + 5) / 5) ** 2
-        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text(((443, 471)[i], 190 + up), x, font=F.font_variant(size=int(146 * q)), fill=c, stroke_width=18, stroke_fill='black', anchor=('rs', 'ls')[i])
+        d = ImageDraw.Draw(im); up = -900 * max(0, (f - TEND + 5) / 5) ** 2; k = min(1, max(0, (f - 9) / 3)); k = k + .12 * math.sin(math.pi * min(1, max(0, (f - 11) / 5)))   # when he lands the big title jumps up into one small line
+        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): a, b = ((540, 158, 214), (540, 350, 214))[i], ((258, 172, 146), (690, 172, 146))[i]; X, Y, Z = (a[n] + (b[n] - a[n]) * k for n in range(3)); d.text((X, Y + up), x, font=F.font_variant(size=int(Z)), fill=c, stroke_width=round(Z / 9.7), stroke_fill='black', anchor='mm')
     signs.draw(im, SG, t)
     P.stdin.write(im.tobytes())
 P.stdin.close(); sys.exit(P.wait())

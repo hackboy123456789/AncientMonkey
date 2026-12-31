@@ -49,7 +49,7 @@ def tB():
         kw = dict(claw=.12, idle=1, hs=1.38); eT = tT = hpT = hrT = 0.0; feet = None
         fear = tk(f, (0, 1), (HIT, .9), (B2 + 6, .15), (years_ - 3, 0), (SEE - 2, 0), (SEE + 8, 1), (LEAP, 1.2))
         if f < HIT:                                                                             # out of nowhere, upside down
-            M = spin(place(N0 + drop(HIT - f), Fd), 1, tk(f, (0, -58), (HIT - 3, -34), (HIT, 0, 'in'))); M = spin(M, 0, 14 * math.sin(f * .7)); feet = kick(f, 1.35, 1.6, .20); kw.update(jaw=50, tongue=.8, ew=1.32, ba=38, brow=1.5, hp=44 + 8 * math.sin(f), hy=20); eT, tT = 50, 52
+            M = spin(place(N0 + drop(HIT - f), Fd), 1, tk(f, (0, -58), (HIT - 3, -34), (HIT, 0, 'in'))); M = spin(M, 0, 14 * math.sin(f * .7)); feet = kick(f + float(os.environ.get('KPH', 2)), 1.35, 1.6, .20); kw.update(jaw=50, tongue=.8, ew=1.32, ba=38, brow=1.5, hp=float(os.environ.get('FHP', 90)) + 8 * math.sin(f), hy=float(os.environ.get('FHY', 20)), ny=float(os.environ.get('FNY', 0))); eT, tT = 50, 52
         elif f < B2:                                                                            # bounces on his bum
             u = (f - HIT) / (B2 - HIT); M = place(N + UP * .32 * 4 * u * (1 - u), Fd, bu); M = spin(M, 2, 34 * math.sin(math.tau * u), 0); M = spin(M, 0, 16 * math.sin(math.pi * 3 * u) * (1 - u)); feet = mx(seat, kick(f, 1.2, 1.5, .16), math.sin(math.pi * u) ** .6); kw.update(p=-30, jaw=44, tongue=.7, ew=1.26, ba=34, brow=1.2, sq=.55 * hit(f, HIT, 1, 6, .8) - .14 * math.sin(math.pi * u)); eT, tT = -30 + 80 * (u > .5), 40
         elif f < LEAP:
