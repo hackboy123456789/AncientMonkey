@@ -7,6 +7,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 **BLOCKED**
 
 - video: scores below 9: ['audio']
+- rounds still pending: [7]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -30,6 +31,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | 4 | script | 2026-12-31T09:05:54+0000 | APPROVE | script 9, humour 9, engagement 9 | one sign less  |
 | 5 | video | 2026-12-31T09:05:54+0000 | FAILED |  | V12-V15 done cannot APPROVE with scores below 9: ['audio'] |
 | 6 | video | 2026-12-31T10:46:11+0000 | REJECT | visual 9, audio 7, editing 9 | V16 and your three wishes  |
+| 7 | video | 2026-12-31T11:23:49+0000 | PENDING |  | V17 V18  |
 
 ## Problems discovered / changes requested
 
@@ -72,11 +74,11 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - **[video r6 V17] MINOR** at 5.6-6.4: The fox is lost in motion blur during the leap.  
   why: It's the weakest moment of the film, right after the hook.  
   fix requested: Reduce the blur on the fox, or follow him closer.  
-  status: **open**
+  status: **done**, change made: camera flies beside him, sharp in the air
 - **[video r6 V18] MINOR** at 0.35-0.45: The title words are at mixed sizes mid-transition.  
   why: It's a small visual hiccup in the best moment.  
   fix requested: Scale both lines together.  
-  status: **open**
+  status: **done**, change made: both lines scale together
 
 ## Changes completed
 
@@ -88,3 +90,5 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - V13 (done): sign cut
 - V14 (done): one fixed place, solid pop, 2x bigger
 - V15 (done): three closer cameras
+- V17 (done): camera flies beside him, sharp in the air
+- V18 (done): both lines scale together
