@@ -35,7 +35,7 @@ class Rock:
         if u > T: k = u - T; p = s.c.translation + s.out * (T + 5 * (1 - math.exp(-k / 5))); z = fl + .10 * abs(math.sin(k * .5)) * math.exp(-k / 4)
         a = min(u, T + 4); s.e.matrix_world = Matrix.Translation((p.x, p.y, z)) @ Matrix.Rotation(.13 * a * (1 if s.sd % 2 else -1), 4, 'X') @ Matrix.Rotation(.09 * a, 4, 'Y') @ s.c.to_quaternion().to_matrix().to_4x4()
 def tB():
-    import look5; os.environ.get('OLDLOOK') or look5.mood()
+    import look5, anim; anim.SWAY[:] = [(43, 2.6), (120, 2.6), (149, -2.6), (283, 2.6), (441, -3.4), (911, -3), (940, 3), (972, -3), (1057, -3), (1148, -3.4), (1184, 3.4), (1218, -3.2), (1415, 3)]; anim.PUNCH[:] = [(222, .10), (293, .10), (429, .13), (517, .10), (535, .10), (552, .10), (759, .08), (829, .08), (905, .12), (965, .10), (1058, .08), (1135, .14), (1151, .14), (1172, -.12), (1320, .08), (1435, .10)]; os.environ.get('OLDLOOK') or look5.mood()
     H, (br, sk), _ = forest.build(); d = Fox('fx'); k = Croc('cr'); v = View(30, 5.0); G_ = lambda x, y: V(x, y, H(x, y)); CS = 1.25; Fd, Sd = V(-1, 0, 0), V(0, -1, 0); X0, Y0_ = 4.35, -.35; O = G_(X0, Y0_); rel = lambda a, b, h: O + Fd * a + Sd * b + UP * h
     b = k.body; hb = k.head; MAIN = Rock('mv_rk0', b, (-.04, 0, .15), (.56, .42, .24), LEAP + 4, (.030, .03, 0), 1)
     gz = -.30                                                                                   # height of the ground under him while he lies

@@ -105,12 +105,17 @@ def fish(k, f, x=0, y=0, z=0, hd=0, p=0, sw=1.0, s=None, wave=0):
 PASS = [None]; CAMNOW = []
 ARC = [0.0, 0.0]                                                                                          # degrees per frame, middle frame: steady swing around the subject, so the picture never stands still
 ZOOM = [1.0, 1.0, 0.0, 0.0, 0, 1]                                                                       # closer: at start, at end, aim right, aim up, first and last frame
+SWAY = []                                                                                    # (frame, degrees): a short swing around the hero, fastest on that frame, nothing 40 frames away
+PUNCH = []                                                                                   # (frame, size): quick push-in on a word, 5 pictures in, 26 out
+punch = lambda f: 1 + sum(A * (1 - (1 - min(1, (f - c) / 5)) ** 2 if f - c < 5 else .5 + .5 * math.cos(math.pi * (f - c - 5) / 26)) for c, A in PUNCH if 0 < f - c < 31)
 class View:
     """Camera with a little hand shake, pushes and hits."""
     def __init__(s, lens=30, fstop=4.5, focus=None): s.c = Cam(lens, fstop, focus); EXTRA.append((s.c.cam.data, 'lens'))
     def __call__(s, f, pos, look, lens=30, roll=0, shake=0, hand=1.0):
         j = Vector((nz(f, .06, 21), nz(f, .07, 22), nz(f, .06, 23))) * .010 * hand * (Vector(pos) - Vector(look)).length; k = Vector((math.sin(f * 2.9), 0, math.cos(f * 3.7))) * shake
         if ZOOM[:4] != [1.0, 1.0, 0.0, 0.0]: u = (f - ZOOM[4]) / max(1, ZOOM[5] - ZOOM[4]); a = Vector((ZOOM[2], 0, ZOOM[3])); d = Vector(pos) - Vector(look); look = Vector(look) + a; pos = look + d / (ZOOM[0] + (ZOOM[1] - ZOOM[0]) * u)
+        lens = lens * punch(f)
+        if SWAY: an = sum(A * math.sin((f - c) * math.tau / 60) * math.exp(-((f - c) / 17) ** 2 / 1.4) for c, A in SWAY); d = Vector(pos) - Vector(look); d.rotate(__import__('mathutils').Euler((0, 0, R(an)))); pos = Vector(look) + d
         if ARC[0]: d = Vector(pos) - Vector(look); d.rotate(__import__('mathutils').Euler((0, 0, R(ARC[0] * (f - ARC[1]))))); pos = Vector(look) + d
         if PASS[0]: pos, look = PASS[0].cam(f, pos, look, lens)
         CAMNOW[:] = [Vector(pos), Vector(look)]

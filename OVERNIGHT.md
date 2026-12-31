@@ -61,3 +61,5 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 13:40 UTC: crossing check on the whole new film, then sharp drawing.
 - 14:00 UTC: crossings: tree contacts same as in round 7 (tail base pressed to the trunk, not visible), fox in crocodile now 8 cm at most for 5 pictures (was 16). Sharp drawing of 1397 pictures started (sF/, start ./sharp.sh again after every 2 h stop).
 - 14:55 UTC owner asked for a preview: look/fox_preview.mp4 (first 9 s new crocodile, quick quality; the rest old pictures on the new voice clock). Sharp drawing goes on.
+- 16:05 UTC the preview showed a fault: the slower voice clock made the calm spots too still. Measured on a sketch of the whole film (every 2nd picture, no blur, no grass): 8.7 % still, limit 3.5. Fix: 13 short camera swings (SWAY) and 16 small push-ins on words (PUNCH) in anim.py / story3.py. New sketch: 2.4 %. Words on screen a little lower in the first 8.6 s. Nose no longer cut at "feet".
+- Sharp drawing started again from picture 0 with this camera. The still check must be run again on the real film.
