@@ -200,11 +200,19 @@
    "stage": "video",
    "opened": "2026-12-31T00:19:16+0000",
    "note": "draft 3: all points of round 12 fixed except V6 speed (owner's choice)",
-   "status": "PENDING",
+   "status": "REJECT",
    "file_sha": {
     "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/61582d333b4bf57867ab259b0ad677dedf3cfbfc/upload/fox_story3_draft3.mp4": "dd193ea4a5a85f3d540e512d1440499537444b6544d2e79bcf83458c60aa4b02"
    },
-   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5"
+   "script_sha": "92b12452e63d3c401f7123d95989da48537ab1e85a3f15a52c56bce769ddccc5",
+   "closed": "2026-12-31T00:21:59+0000",
+   "scores": {
+    "visual": 8,
+    "audio": 7,
+    "editing": 8
+   },
+   "summary": "The hash matches. The file is 1080x1920 at 24 fps with 1151 frames (47.96 s), decodes with 0 errors, and has no black or freezes. Loudness is -14.4 LUFS, peak -1.4 dBFS, LRA 1.6. The hook now has a title from frame 0 and the rock's eye and teeth from about 0.5 s. Captions are big and readable. The theft and snap are one shot. The loop is level. What holds it at 8: the hook loses the crocodile from about 2.4 to 3.1 s, the branch section from 12 to 19 s still has a mid-size fox, and the legs and tail changes are mid-size.",
+   "reviewer": "agent3-video"
   }
  ],
  "issues": [
@@ -444,6 +452,58 @@
    "fix": "Keep it if the owner wants, but then V2 matters more. Consider slowing 'Miacis' slightly.",
    "stage": "video",
    "round": 12,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V7",
+   "severity": "major",
+   "fix_type": "camera",
+   "where": "2.4-3.1",
+   "problem": "The threat leaves the frame inside the 3 s hook window.",
+   "why": "Rule 1 and the owner's hook focus.",
+   "fix": "Keep the crocodile's eye or teeth visible in frame through 3.1, or show the fox close-up from below with the jaws behind him.",
+   "stage": "video",
+   "round": 13,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V8",
+   "severity": "major",
+   "fix_type": "camera",
+   "where": "12.0-19.0",
+   "problem": "The fox is mostly 20-25% of frame height in the 'too heavy' and shrink section.",
+   "why": "Rule 12. It's the main reason visual is 8; the face reactions are small.",
+   "fix": "Two punch-ins: his scared face at about 14.5 ('bends, right to the teeth') and a closer framing for the shrink at 16.5-18 (the fox at least 40% of frame at the start).",
+   "stage": "video",
+   "round": 13,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V9",
+   "severity": "minor",
+   "fix_type": "camera",
+   "where": "0.0-0.4",
+   "problem": "Frame 0 shows a small, blurred fox among stars.",
+   "why": "The very first frame is the thumbnail in the feed.",
+   "fix": "Start a beat later in the fall, with the fox larger and sharp, and land on the rock by about 0.4.",
+   "stage": "video",
+   "round": 13,
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "V10",
+   "severity": "minor",
+   "fix_type": "caption",
+   "where": "45.0-45.5 and 20.0",
+   "problem": "GREAT-GREAT-GRANDPA shrinks to about half size; 'OVER' touches the fox for about 4 frames.",
+   "why": "Rules 4 and 12.",
+   "fix": "Split it into 'GREAT-GREAT' and 'GRANDPA', and nudge 'OVER' up about 60 px.",
+   "stage": "video",
+   "round": 13,
    "status": "open",
    "resolution": ""
   }

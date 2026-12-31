@@ -7,7 +7,6 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 **BLOCKED**
 
 - video: scores below 9: ['visual', 'audio', 'editing']
-- rounds still pending: [13]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -17,9 +16,9 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | Script | 9/10 |
 | Humour | 9/10 |
 | Engagement | 9/10 |
-| Visual quality | 7/10 |
+| Visual quality | 8/10 |
 | Audio quality | 7/10 |
-| Editing | 7/10 |
+| Editing | 8/10 |
 
 ## Rounds
 
@@ -37,7 +36,7 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 | 10 | script | 2026-12-30T17:35:16+0000 | REJECT | script 8, humour 8, engagement 9 | story 3, new story after the owner's no; voice fast (rule 21)  |
 | 11 | script | 2026-12-30T17:42:06+0000 | APPROVE | script 9, humour 9, engagement 9 | story 3 with S7 and S8 fixed  |
 | 12 | video | 2026-12-30T22:35:19+0000 | REJECT | visual 7, audio 7, editing 7 | story 3, draft 2 (review quality, not the final render)  |
-| 13 | video | 2026-12-31T00:19:16+0000 | PENDING |  | draft 3: all points of round 12 fixed except V6 speed (owner's choice)  |
+| 13 | video | 2026-12-31T00:19:16+0000 | REJECT | visual 8, audio 7, editing 8 | draft 3: all points of round 12 fixed except V6 speed (owner's choice)  |
 
 ## Problems discovered / changes requested
 
@@ -116,6 +115,22 @@ Project `fox` · created 2026-12-27T22:32:36+0000
 - **[video r12 V6] MINOR** at whole film: 239 words a minute, against rule 15's 165-175 and rule 14's easy listening.  
   why: The owner asked for faster speech, so I'm not blocking on it; but with small captions it may hurt comprehension. 'Miacis' is also misheard by STT.  
   fix requested: Keep it if the owner wants, but then V2 matters more. Consider slowing 'Miacis' slightly.  
+  status: **open**
+- **[video r13 V7] MAJOR** at 2.4-3.1: The threat leaves the frame inside the 3 s hook window.  
+  why: Rule 1 and the owner's hook focus.  
+  fix requested: Keep the crocodile's eye or teeth visible in frame through 3.1, or show the fox close-up from below with the jaws behind him.  
+  status: **open**
+- **[video r13 V8] MAJOR** at 12.0-19.0: The fox is mostly 20-25% of frame height in the 'too heavy' and shrink section.  
+  why: Rule 12. It's the main reason visual is 8; the face reactions are small.  
+  fix requested: Two punch-ins: his scared face at about 14.5 ('bends, right to the teeth') and a closer framing for the shrink at 16.5-18 (the fox at least 40% of frame at the start).  
+  status: **open**
+- **[video r13 V9] MINOR** at 0.0-0.4: Frame 0 shows a small, blurred fox among stars.  
+  why: The very first frame is the thumbnail in the feed.  
+  fix requested: Start a beat later in the fall, with the fox larger and sharp, and land on the rock by about 0.4.  
+  status: **open**
+- **[video r13 V10] MINOR** at 45.0-45.5 and 20.0: GREAT-GREAT-GRANDPA shrinks to about half size; 'OVER' touches the fox for about 4 frames.  
+  why: Rules 4 and 12.  
+  fix requested: Split it into 'GREAT-GREAT' and 'GRANDPA', and nudge 'OVER' up about 60 px.  
   status: **open**
 
 ## Changes completed
