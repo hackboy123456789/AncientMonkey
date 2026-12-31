@@ -6,7 +6,8 @@
  "script_file": "/home/user/fox1/script_night.md",
  "files": {
   "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4",
-  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4"
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4",
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ae3007c4d4b99b7d44d1d06f8c0fe07821440697/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4"
  },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
@@ -91,6 +92,19 @@
    },
    "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc",
    "error": "cannot APPROVE with scores below 9: ['audio']"
+  },
+  {
+   "n": 6,
+   "stage": "video",
+   "opened": "2026-12-31T10:46:11+0000",
+   "note": "V16 and your three wishes",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/22b8271b38858f744c3f5f2b6461dd35bbfbc7f3/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52",
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/ae3007c4d4b99b7d44d1d06f8c0fe07821440697/upload/fox_story3_nightB.mp4": "404231154fd76769828da0a3ee126e4d9259f693577dce44830d510acae4ef52"
+   },
+   "script_sha": "d270ee82b44fb5420ae1df70dc129b5256e2f6a302b676fbf6436ecd1c4592bc"
   }
  ],
  "issues": [
