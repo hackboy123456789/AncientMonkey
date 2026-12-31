@@ -102,7 +102,7 @@ class Fox(Quad):
             tp = SS(.030, .012, ay) * SS(.05, .09, h[:, 2]) * hd * (.45 if kind != 'spots' else .15); c = c + (B_ - c) * tp[:, None]
             if kind == 'spots':                                                                                # rows of dark spots, a dark line on the back, rings on the tail, a dark mask
                 body = ~tl & ~hd & (z > .27) & ~((x > .20) & (ay < .07)); rw = np.floor((z - .30) / .052); u = (x + .3) / .078 + .5 * (rw % 2) + .15 * np.sin(rw * 7); du = (u - np.floor(u) - .5) * .078; dz_ = (z - .30) - (rw + .5) * .052; sp = SS(1.25, .85, np.sqrt((du / .021) ** 2 + (dz_ / .0155) ** 2) + n * 8)
-                c = c + (B_ - c) * (sp * body * SS(.27, .31, z) * .95)[:, None]; c = c + (B_ - c) * (SS(.030, .014, ay) * SS(.50, .54, z) * ~hd * ~tl)[:, None]
+                c = c + (B_ - c) * (sp * body * SS(.27, .31, z) * .95)[:, None]; c = c + (B_ - c) * (SS(.030, .014, ay) * SS(.50, .54, z) * SS(.24, .18, x) * ~hd * ~tl)[:, None]
                 ring = SS(-.15, .25, np.sin((-x - .33) / .62 * math.tau * 5.5)); c = np.where(tl[:, None], O_ * 1.15 + (B_ - O_ * 1.15) * np.maximum(ring, SS(.90, .95, t_))[:, None], c)
                 ey = SS(.040, .024, np.sqrt((h[:, 0] - .085) ** 2 * .55 + (ay - .055) ** 2 * .5 + (h[:, 2] - .028) ** 2)) * hd; ck = SS(.016, .007, np.abs(h[:, 2] + .012 + .35 * (h[:, 0] - .02))) * hd * SS(.03, .05, ay) * SS(.10, .06, h[:, 0]); c = c + (B_ - c) * np.maximum(ey, ck * .8)[:, None]
             return c

@@ -55,6 +55,7 @@ def bake(N, step, handles=True):
     for (d, p), v in zip(EXTRA, X):
         if np.ptp(v) > 1e-6:
             if isinstance(d, bpy.types.ShapeKey): curve(d.id_data, d.path_from_id('value'), -1, v)
+            elif isinstance(p, str) and not isinstance(d, bpy.types.ID): curve(d.id_data, d.path_from_id(p), -1, v)
             elif isinstance(p, str): curve(d, p, -1, v)
             else: nt = d.id_data; curve(nt, d.path_from_id('default_value'), -1, v)
 

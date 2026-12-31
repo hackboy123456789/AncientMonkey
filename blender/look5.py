@@ -45,7 +45,8 @@ def ground(nm='ground_v'):
     mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; L(at.outputs['Color'], mx.inputs[6]); L(mu.outputs[0], mx.inputs[7]); L(mx.outputs[2], b.inputs['Base Color']); L(mu.outputs[0], bp.inputs['Height']); bp.inputs['Strength'].default_value = .7; bp.inputs['Distance'].default_value = .03; L(bp.outputs[0], b.inputs['Normal'])
 def blur(stop=1.6):
     c = bpy.data.objects['cam'].data; c.dof.use_dof = True; c.dof.aperture_fstop = stop; bpy.context.scene.eevee.bokeh_max_size = 60; return c
-def focus(d): bpy.data.objects['cam'].data.dof.focus_distance = max(.3, d)
+def focus(d):
+    q = bpy.data.objects['cam'].data.dof; q.focus_distance = max(.3, d); q.aperture_fstop = 1.6 * max(1, (2.0 / max(.3, d)) ** 1.6)          # very close pictures stay sharp from nose to tail
 def colour(sat=1.12, expo=0.0, look='AgX - Medium High Contrast'):
     sc = bpy.context.scene; hs = next(n for n in sc.node_tree.nodes if n.type == 'HUE_SAT'); hs.inputs['Saturation'].default_value = sat; sc.view_settings.look = look; sc.view_settings.exposure += expo
 def haze(a=5.0, b=34.0, amt=.66):
@@ -68,3 +69,10 @@ def auto():
         q = o.matrix_world.translation - P
         if q.length < 12 and q.normalized().dot(ax) > .86: best = q.dot(ax)
     focus(best)
+
+def mood():
+    """Sunny air: warm light mist low, clear blue high. Before the set is built."""
+    import river; river.MOOD['forest'].update(sky=[(-.10, '#cfd98e'), (.03, '#fff4c6'), (.18, '#e2f2c6'), (.45, '#8fd2e8'), (.85, '#3c9be0')])
+def before(): rim(); bark(); branch(); ground(); haze(); stone()
+def after():
+    ao(); lights(); blur(); colour()

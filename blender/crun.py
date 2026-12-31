@@ -8,8 +8,15 @@ anim.ARC[:] = [clips.ARCS.get(cid, 0.0), (f0 + f1) / 2]; anim.ZOOM[:] = list(cli
 if ps.on:
     bpy.data.objects['cam'].data.clip_start = .02; anim.PASS[0] = ps
     step(f1 - 1 if ps.out else f0); ps.place(f1 - 1 if ps.out else f0, anim.CAMNOW)                        # fixes the covering spot
-def full(f): step(f); ps.place(f, anim.CAMNOW)
-anim.bake(N, lambda f: full(f + f0)); jungle2.fogify(); EX = sc.view_settings.exposure
+import look5; LK = cid == 'tB' and not os.environ.get('OLDLOOK')
+if LK: look5.blur(); anim.EXTRA.extend((bpy.data.objects['cam'].data.dof, q) for q in ('focus_distance', 'aperture_fstop'))
+def full(f):
+    step(f); ps.place(f, anim.CAMNOW)
+    if LK: bpy.context.view_layer.update(); look5.auto()
+anim.bake(N, lambda f: full(f + f0)); 
+if LK: look5.before()
+jungle2.fogify(); EX = sc.view_settings.exposure
+if LK: look5.after()
 for o in bpy.data.objects:                                                                              # grass and far trees throw no shadow: same look, a third faster
     if o.name.startswith(('ground_', 'terrain')) or (o.name.startswith(('pal', 'con', 'far', 'tf', 'fr')) and ('--draft' in a or o.location.y > 14)): o.visible_shadow = False
 if '--draft' in a:
@@ -23,6 +30,7 @@ if os.environ.get('QUICK'):                                                     
         for o in bpy.data.objects:
             if o.name.startswith('ground_') : o.hide_render = True
     sc.eevee.use_raytracing = False
+    bpy.data.objects['cam'].data.dof.use_dof = False
     if '--nocomp' in a: sc.use_nodes = False
     if '--wb' in a: sc.use_nodes = False; sc.render.engine = 'BLENDER_WORKBENCH'; sc.display.shading.light = 'STUDIO'; sc.display.shading.color_type = 'VERTEX' if '--vc' in a else 'MATERIAL'
 sc.frame_start, sc.frame_end = 0, N - 1
