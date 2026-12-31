@@ -4,7 +4,9 @@
  "kind": "series",
  "created": "2026-12-31T04:48:16+0000",
  "script_file": "/home/user/fox1/script_night.md",
- "files": {},
+ "files": {
+  "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "/home/user/fox1/upload/fox_story3_nightB.mp4"
+ },
  "titles": [
   "Could a Fox Become His Own Grandpa? 🦊"
  ],
@@ -40,6 +42,17 @@
    },
    "summary": "I verified the file (sha256 matches) and diffed it against round 1. Only the signs changed, and the spoken words are identical. S1: the upgrades are now 'UPGRADE 1/4' to '4/4' with a small drawing, and 'TOO HEAVY' is cut. That's 8 signs, all short enough to read at a glance beside the captions. S2: 'NICE ROCK?' sets up the teeth instead of repeating them, and it echoes the last spoken words, 'a nice rock', so the loop now closes in text as well as voice. That's a nice touch. S3: 'MIACIS my-AY-sis' fixes the age slip and helps viewers say the hard name. S4: 'UPGRADE 5/4' with the clock is clear and funny. After four promised upgrades, the counter breaks on the beard, so old age is the bonus upgrade nobody asked for. That pays off the counter itself and keeps the game theme. 'CLIMBING 1 OF 10' stays as a good joke. The signs now help: one promise device (the counter), one setup ('NICE ROCK?') and two jokes, without clutter.",
    "reviewer": "agent2-script"
+  },
+  {
+   "n": 3,
+   "stage": "video",
+   "opened": "2026-12-31T08:27:28+0000",
+   "note": "night version B: new picture look, new voice, signs",
+   "status": "PENDING",
+   "file_sha": {
+    "https://raw.githubusercontent.com/hackboy123456789/AncientMonkey/2a69526b652fe13e1af1eb05bcf0ee541c8b4538/upload/fox_story3_nightB.mp4": "f2906957006090965925d7f2df14b709c7feb0af50a29e2bcb0c795d09933c79"
+   },
+   "script_sha": "c44549adb3d2b9a82f9d1bfe6e60c2b052bf4b9a42bb27ec97363c005e5aa5f9"
   }
  ],
  "issues": [

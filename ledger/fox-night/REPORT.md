@@ -6,6 +6,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 
 **BLOCKED**
 
+- rounds still pending: [3]
 - video: no APPROVE
 
 ## Scores (latest completed round)
@@ -25,6 +26,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 |---|---|---|---|---|---|
 | 1 | script | 2026-12-31T04:48:16+0000 | REJECT | script 9, humour 8, engagement 8 | same spoken words as fox round 11; new: nine small texts on the picture, new frame 1  |
 | 2 | script | 2026-12-31T04:59:05+0000 | APPROVE | script 9, humour 9, engagement 9 | shorter signs  |
+| 3 | video | 2026-12-31T08:27:28+0000 | PENDING |  | night version B: new picture look, new voice, signs  |
 
 ## Problems discovered / changes requested
 
