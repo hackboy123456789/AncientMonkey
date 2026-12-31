@@ -65,3 +65,8 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - Sharp drawing started again from picture 0 with this camera. The still check must be run again on the real film.
 
 **20:10 UTC.** Sharp drawing goes on (451 of 1397 at the second 2 h stop; ~56 s a picture per process). Looked at 42 pictures from 0-240 and 699-930. One fault: pictures 846-868 cut the fox's face on the right (camera too close after the new push-in at "feet"). Camera moved right and back in story3c.py. The changed pictures get drawn again after the next 2 h stop, then looked at.
+
+**22:35 UTC.** Third 2 h stop. Looked at 26 more finished pictures and at the rough sketch of the rest. Faults found and fixed:
+- "His claws turn into hooks" (pictures 246-290): the paw that changes was hidden behind his face. Now it goes up on the bark beside his face, big, small claws first, then hooks. Camera closer to it. Tested at low quality: clear.
+- "short" (616-620) eye out of the picture at the bottom, "tail" (640-660) face stuck to the right edge: camera back a little (not drawn yet, will be checked).
+Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
