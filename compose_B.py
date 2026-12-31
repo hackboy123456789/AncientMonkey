@@ -15,7 +15,7 @@ for f in range(N):
         fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in UPZ) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
     if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
         d = ImageDraw.Draw(im); q = 1 if f < 2 else 1 + .10 * max(0, 1 - abs(f - 11) / 4); up = -900 * max(0, (f - TEND + 5) / 5) ** 2
-        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text((540, 225 + 178 * i + up), x, font=F.font_variant(size=int((190, 190)[i] * q)), fill=c, stroke_width=18, stroke_fill='black', anchor='mm')
+        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): d.text(((443, 471)[i], 190 + up), x, font=F.font_variant(size=int(146 * q)), fill=c, stroke_width=18, stroke_fill='black', anchor=('rs', 'ls')[i])
     signs.draw(im, SG, t)
     P.stdin.write(im.tobytes())
 P.stdin.close(); sys.exit(P.wait())

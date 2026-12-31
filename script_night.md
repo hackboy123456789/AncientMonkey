@@ -3,7 +3,7 @@
 The first film with the running fox was rejected by the owner (hook, script, run). This is a whole new story: nobody runs, the rock has teeth.
 Topic from the owner: "The fox and miacis". Stand-alone Short, loops. 191 words in 48.0 s = 239 words a minute (STYLE.md rule 21: the owner wants the voice fast, pace follows the mood). Our own voice.
 One place (warm old forest, one big tree), one hero, one crocodile, one beetle. 0 hard cuts: one long take. The danger from the crocodile is in every beat.
-On the picture: the captions (one word at a time) and eight very short texts, listed below. Hard name: Miacis only (my-AY-sis), said once.
+On the picture: the captions (one word at a time) and seven very short texts, listed below. Hard name: Miacis only (my-AY-sis), said once.
 
 | Time (s) | Voice | What we see | Mood |
 |---|---|---|---|
@@ -30,7 +30,6 @@ The voice does not read them. Each sign is one or two short words with a small d
 | When | Sign | Drawing | Why |
 |---|---|---|---|
 | 0.0-1.5 | NICE ROCK? | none, big title | a dry question; the teeth in frame 1 answer it. The last spoken words are "a nice rock", so the loop closes on it |
-| "sofa" | CLIMBING 1 OF 10 | ! | he is graded like at school |
 | "hooks" | UPGRADE 1/4 | claw | promise: three more to come |
 | "kitten" | UPGRADE 2/4 | big, small, tiny ball | |
 | "steady" | UPGRADE 3/4 | tail | |

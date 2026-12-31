@@ -12,27 +12,28 @@ def coin(d, x, y, r, kind):
     if kind == 'name': dot(0, .22, .30, INK); [dot(a, b, .13, INK) for a, b in ((-.42, -.08), (-.15, -.36), (.15, -.36), (.42, -.08))]
     if kind == 'age': L([(0, -.42), (0, .02), (.30, .22)], .17)
 def tag(big, small='', kind='hook', stars=None, w=None):
-    f, g = FT(86 * K), FT(50 * K); tw = max(f.getlength(big), g.getlength(small) if small else 0); H = (150 if small or stars is not None else 118) * K; W = int(tw + (H * .92) + 62 * K); im = Image.new('RGBA', (W + 40 * K, H + 60 * K), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x0, y0 = 20 * K, 20 * K
+    f, g = FT((150 if len(big) < 5 else 108) * K), FT(62 * K); tw = max(f.getlength(big), g.getlength(small) if small else 0); H = (212 if small or stars is not None else 118) * K; W = int(tw + (H * .92) + 62 * K); im = Image.new('RGBA', (W + 40 * K, H + 60 * K), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x0, y0 = 20 * K, 20 * K
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 10 * K, x0 + W, y0 + H + 10 * K), H * .36, fill=(20, 10, 0, 120)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 * K)))
     d.rounded_rectangle((x0, y0, x0 + W, y0 + H), H * .36, fill=PAPER, outline=INK, width=8 * K); r = H * .40; cx = x0 + H * .56; coin(d, cx, y0 + H / 2, r, kind); tx = (cx + r + x0 + W - 22 * K) / 2
     if stars is not None:
         d.text((tx, y0 + H * .33), big, font=FT(70 * K), fill=INK, anchor='mm')
         for i in range(5): sx, sy, q = tx + (i - 2) * 50 * K, y0 + H * .72, 23 * K; d.polygon([(sx + (q if j % 2 == 0 else q * .45) * math.sin(j * math.pi / 5), sy - (q if j % 2 == 0 else q * .45) * math.cos(j * math.pi / 5)) for j in range(10)], fill=SUN if i < stars else '#d8c9a8', outline=INK, width=3 * K)
-    elif small: d.text((tx, y0 + H * .27), small, font=g, fill=LEAF if kind not in ('bad', 'heavy') else RED, anchor='mm'); d.text((tx, y0 + H * .66), big, font=f, fill=INK, anchor='mm')
+    elif small: d.text((tx, y0 + H * .25), small, font=g, fill=LEAF if kind not in ('bad', 'heavy') else RED, anchor='mm'); d.text((tx, y0 + H * .64), big, font=f, fill=INK, anchor='mm')
     else: d.text((tx, y0 + H * .5), big, font=f, fill=INK, anchor='mm')
     im = im.resize((im.width // K, im.height // K), Image.LANCZOS); im.kind_ = kind; return im
 def make(W):
     """W = spoken words [word, start, end]. Every sign hangs on a word."""
     n = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in W if n(x[0]) == w][k]
     up = lambda k, kind: tag(f'{k}/4', 'UPGRADE', kind)
-    return [(tag('1 OF 10', 'CLIMBING', 'bad'), at('sofa')[1] - .05, at('claws')[1]), (up(1, 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (up(2, 'small'), at('kitten')[1] + .05, at('legs')[2]), (up(3, 'tail'), at('steady')[1] - .10, at('time')[2]),
-            (up(4, 'feet'), at('around')[1] - .05, at("squirrel's")[2] + .1), (tag('my-AY-sis', 'MIACIS', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('4/4', 'UPGRADE', 'feet0'), at('great-great-grandpa')[2] - .45, at('great-great-grandpa')[2] - .12), (tag('5/4', 'UPGRADE', 'age'), at('great-great-grandpa')[2] - .12, at('found')[1])]                  # the 4 gets knocked into a 5
-def draw(im, S, t, y=286):
+    return [(up(1, 'hook'), at('hooks')[1] - .05, at('curtain')[1]), (up(2, 'small'), at('kitten')[1] + .05, at('legs')[2]), (up(3, 'tail'), at('steady')[1] - .10, at('time')[2]),
+            (up(4, 'feet'), at('around')[1] + .32, at("squirrel's")[2] + .1), (tag('my-AY-sis', 'MIACIS', 'name'), at('miacis')[1] + .45, at('weird')[1]), (tag('4/4', 'UPGRADE', 'feet0'), at('great-great-grandpa')[2] - .45, at('great-great-grandpa')[2] - .12), (tag('5/4', 'UPGRADE', 'age'), at('great-great-grandpa')[2] - .12, at('found')[1])]                  # the 4 gets knocked into a 5
+def draw(im, S, t, right=1046, y=262):
+    """One fixed place: top right. Pops in and out, never see-through."""
     for s, a, b in S:
         if a <= t < b:
-            u, v = (t - a) * 24, (b - t) * 24; z = [.45, .86, 1.12, 1.05, .98][int(u)] if u < 5 else 1.0; al = min(1, .5 + u * .5, v / 3); r = 7 * math.exp(-u / 3) * math.cos(u * 1.1) + .8 * math.sin(t * 3.0); q = s.resize((int(s.width * z), int(s.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True)
-            if al < 1: q.putalpha(q.getchannel('A').point(lambda p: int(p * al)))
-            yy = 1120 if s.kind_ == 'small' else y; im.paste(q, (540 - q.width // 2, int(yy - q.height / 2 - 30 * (1 - al))), q)       # TINY sits lower: the kitten flies through the top of the picture
+            u, v = (t - a) * 24, (b - t) * 24; knock = s.kind_ == 'age'; z = ([1.30, 1.18, 1.0, .96, 1.0] if knock else [.55, .90, 1.10, 1.04, .98])[int(u)] if u < 5 else 1.0
+            if v < 3 and s.kind_ != 'feet0': z = (.45, .80, 1.06)[max(0, int(v))]
+            r = 6 * math.exp(-u / 3) * math.cos(u * 1.1) + .8 * math.sin(t * 3.0); q = s.resize((int(s.width * z), int(s.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True); im.paste(q, (right - s.width // 2 - q.width // 2, y - q.height // 2), q)
     return im
 if __name__ == '__main__':
-    import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1000, 860), '#7a9a5a'); [B.paste(s, (30 + 480 * (i % 2), 20 + 205 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])
+    import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1500, 1160), '#7a9a5a'); [B.paste(s, (30 + 740 * (i % 2), 20 + 280 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])

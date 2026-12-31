@@ -44,3 +44,6 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - 07:35 before the beard: two happy hops, head tilts left and right into the lens. 3.7 %.
 - 08:10 "shrinks": hard shaking. After "Fox.": he looks at himself. "The weird part": he tilts his head like telling a secret. No bodies crossing.
 - 08:26 film B done: 2.8 % still (draft 4: 3.1), decode, size, -14.4 LUFS, words all fine. Sent to Agent 3 (fox-night).
+- 08:29 Agent 3 on B: hook 9.5, visual 9, editing 8, audio 7. No. Reasons: loop sound jump, CLIMBING sign unclear, counter jumps around and flickers.
+- My seam check had read the old sound file. Fixed: it takes the file as argument now and has a limit (2 dB).
+- 09:15 fixed: last words lifted, rising wind and a scream lead into picture 1 (jump 1.9 dB, was 6.3); CLIMBING cut; one fixed place top right for all signs, 2x bigger, no see-through; closer cameras while he hangs; title on one line, it covered his face in picture 1.
