@@ -14,8 +14,8 @@ for f in range(N):
         s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')
         fo = F.font_variant(size=int(178 * k * min(1, 940 / F.getlength(s)))); ImageDraw.Draw(im).text((540, 420 if len(sys.argv) > 4 and any(a <= w[1] < b for a, b in UPZ) else 1370), s, font=fo, fill='#ffd21f' if Y else 'white', stroke_width=16, stroke_fill='black', anchor='mm')
     if f < TEND and len(sys.argv) > 4:                                                      # the title of the hook, on screen from the first picture
-        d = ImageDraw.Draw(im); up = -900 * max(0, (f - TEND + 5) / 5) ** 2; k = min(1, max(0, (f - 9) / 3)); k = k + .12 * math.sin(math.pi * min(1, max(0, (f - 11) / 5)))   # when he lands the big title jumps up into one small line
-        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): a, b = ((540, 158, 214), (540, 350, 214))[i], ((258, 172, 146), (690, 172, 146))[i]; X, Y, Z = (a[n] + (b[n] - a[n]) * k for n in range(3)); d.text((X, Y + up), x, font=F.font_variant(size=int(Z)), fill=c, stroke_width=round(Z / 9.7), stroke_fill='black', anchor='mm')
+        d = ImageDraw.Draw(im); up = -900 * max(0, (f - TEND + 5) / 5) ** 2; K = lambda f0: min(1, max(0, (f - f0) / 2)) + .10 * math.sin(math.pi * min(1, max(0, (f - f0 - 2) / 5)))   # when he lands the big title jumps up into one small line
+        for i, (x, c) in enumerate(zip(TI, ('white', '#ffd21f'))): a, b = ((540, 158, 214), (540, 350, 214))[i], ((232, 172, 134), (706, 172, 134))[i]; k = K((8, 9.5)[i]); X, Y, Z = (a[n] + (b[n] - a[n]) * k for n in range(3)); d.text((X, Y + up), x, font=F.font_variant(size=int(Z)), fill=c, stroke_width=round(Z / 9.7), stroke_fill='black', anchor='mm')
     signs.draw(im, SG, t)
     P.stdin.write(im.tobytes())
 P.stdin.close(); sys.exit(P.wait())
