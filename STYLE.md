@@ -137,3 +137,10 @@ The owner liked the fox opening, but "they are doing the same thing for too long
 23. **Narrator speed (owner, Dec 31, replaces the speed in rule 21): about 200 words a minute, 57 s for 190 words.** 180 felt boring, 239 was too fast. Voice: the old one (own_A). The film clock follows the voice.
 24. A voice must breathe and flow (owner: "it doesn't sound human"). Read whole parts of the story in one go, never line by line. No treble push. No dead silence: a quiet room and real free breaths. No stretching of finished speech. Compare with real human readings before sending (voicediag.py, score_H.py in the fox project).
 25. Characters need joints. Legs have shoulder, elbow or knee, thin ankle, toes. No tubes, no balloons, no parts that float beside the body. Look at each hero alone on an empty stage from all sides (croclab.py) before the film is drawn.
+
+26. Look at every picture around a change, a fast turn and a first close-up, not only at every fifth one.
+   - Say it, show it: if the voice says "dogs, bears", a real dog and a real bear stand there, not the same animal at another size.
+   - Fast head turns get a short blur (.07), or the eyes double.
+   - A hidden animal waits in the same pose at the same spot, or it looks like a ghost in the picture where it appears.
+   - The key action and its prop are fully inside the picture when it happens.
+   - A scary face close to the lens is sharp: teeth, eye, skin.
