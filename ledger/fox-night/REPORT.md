@@ -7,6 +7,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 **BLOCKED**
 
 - video: scores below 9: ['audio']
+- rounds still pending: [8]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -31,6 +32,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | 5 | video | 2026-12-31T09:05:54+0000 | FAILED |  | V12-V15 done cannot APPROVE with scores below 9: ['audio'] |
 | 6 | video | 2026-12-31T10:46:11+0000 | REJECT | visual 9, audio 7, editing 9 | V16 and your three wishes  |
 | 7 | video | 2026-12-31T11:23:49+0000 | REJECT | visual 9, audio 7, editing 9 | V17 V18  |
+| 8 | video | 2027-01-01T05:01:21+0000 | PENDING |  | full sharp film: slower human reading, new crocodile, bodies with joints, camera fixes, 58 s  |
 
 ## Problems discovered / changes requested
 
