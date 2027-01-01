@@ -79,3 +79,5 @@ Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 - "4/4" sign sat on the fox's eye: moved up.
 - Crossing check on the new paw pose: one paw up to 11 cm in the bark at 288-294, not visible in the sharp pictures (behind his fur); croc mouth 4 cm at 246.
 - Sound -14.4 LUFS, peak -1.8 dB, loop seam 1.1 dB. All words heard right. Decode clean.
+- 05:03 UTC Agent 3 round 8: picture 9, editing 9, hook 9.5, sound 7 (no person has listened yet; wants 175 words a minute, but the owner's rule 23 says about 200). V21: smeared face at 36.0-36.3 s.
+- V21 fixed: 868-873 redrawn with shutter .07. Searched the whole film for the same fault; 33 more pictures with fast face turns being redrawn (list in crun.py). Lesson: short blur on fast face turns, or the eyes double.
