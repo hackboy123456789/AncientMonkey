@@ -95,3 +95,4 @@ Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 - 13:50 UTC: new pictures looked at one by one. Head jerk at 287 (two turns did not overlap) and a smeared face at 318-320 (fast turn): fixed, 19 pictures being redrawn.
 - 14:30 UTC: film rebuilt: sha256 60db6ffe..., sound same (d38caf27...). Still 2.9 % PASS, decode clean, -14.4 LUFS, peak -1.8 dB. Old half-size night pictures (sB) cleared to free the disk. Sent to the owner. Waits for the owner's ear, then Agent 3 round 9 on this exact file.
 - 14:45 UTC: snap-back (21.5-22.5 s): the fox was only ~15 % of the picture and looked away. Now the camera flies up with him (closer) and he stares at us, tongue out. Crossing check 514-542: 0 crocodile/fox hits. Pictures 513-542 being redrawn sharp.
+- 15:12 UTC: face smeared at 513 and 522-526 (fast flight): shutter .07, seven pictures being redrawn (run sharp.sh only as a background job: loading alone can take 10 minutes).
