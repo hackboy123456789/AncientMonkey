@@ -105,3 +105,5 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - Branch: paws follow the round branch; when he hangs they go round its sides and hook on top. If a paw cannot reach, the body comes closer (beast.py: twig).
 - Beetle: his back feet hold the tree, the whole body swings out and bites it; he carries it between his teeth, it turns with his head.
 - Next: crossing check, list of changed pictures, sharp drawing, new full film.
+- Crossing check after the change: no crocodile parts in the fox; paws at most 3 cm in the wood (4.6 cm by numbers at 1240, a hidden fox, not in the picture); only soft tail hair touches the trunk, as before.
+- Sharp drawing of film 194-1391 started (sharp.sh 194 790 and 791 1391, can be started again any time).

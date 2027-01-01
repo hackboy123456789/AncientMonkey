@@ -209,19 +209,22 @@ def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, 
     if tree > .01:
         import forest; W_ = d.root.matrix_world.copy(); Wi = W_.inverted(); W3 = Wi.to_3x3()
         for (q, sd), v in T.items():
-            x_, z_, yw_, pt_ = v[:4]; y_ = d.LEG[q][2][1] * sd; P = W_ @ Vector((x_, y_ + sd * spr[q == 'h'], 0)); pt, n_ = forest.trunk(math.degrees(math.atan2(P.y, P.x)), P.z); l_ = Wi @ (pt + n_ * z_ * s); w_ = tree; T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_, pt_, y_ + (l_.y - y_) * w_); nl[q, sd] = (W3 @ n_).normalized()
+            x_, z_, yw_, pt_ = v[:4]; y_ = d.LEG[q][2][1] * sd; P = W_ @ Vector((x_, y_ + sd * spr[q == 'h'], 0)); a_ = math.degrees(math.atan2(P.y, P.x)); k_ = ss(.36, .27, abs(P.z - 3.30)) * (abs(a_) < 30); a_ += (-30 - a_) * k_; pt, n_ = forest.trunk(a_, P.z); l_ = Wi @ (pt + n_ * z_ * s); w_ = tree; T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_, pt_, y_ + (l_.y - y_) * w_); nl[q, sd] = (W3 @ n_).normalized()
     tw = twig[0] if twig else 0
     if tw > .01:
         import forest; BR = forest.Branch; W_ = d.root.matrix_world.copy(); Wi = W_.inverted(); W3 = Wi.to_3x3(); hg = twig[2]; T = dict(T); u0 = (W_.to_3x3() @ Vector((0, 0, 1))).normalized()
         for (q, sd), v in T.items():
             x_, z_, yw_, pt_ = v[:4]; y_ = d.LEG[q][2][1] * sd; P = W_ @ Vector((x_, 0, 0)); bx_ = max(.5, min(forest.XL - .1, P.x)); ct = BR.c(bx_, twig[1]); rb_ = BR.rb(bx_); tg = (BR.c(bx_ + .05, twig[1]) - BR.c(bx_ - .05, twig[1])).normalized(); u1 = Matrix.Rotation(R(twig[3] * hg * (1 if tg.dot(W_.to_3x3() @ Vector((1, 0, 0))) > 0 else -1)), 3, tg) @ u0; u1 = (u1 - tg * u1.dot(tg)).normalized(); sdw = (W_.to_3x3() @ Vector((0, 1, 0))); sdw = (sdw - tg * sdw.dot(tg) - u1 * sdw.dot(u1)).normalized()
-            th = math.asin(min(.62, abs(y_) * s * .8 / rb_)); th = (th + (R(74) - th) * hg) * sd; n_ = u1 * math.cos(th) + sdw * math.sin(th); t_ = tch[q, sd]; lo = min(z_, .036); l_ = Wi @ (ct + n_ * (rb_ + lo * s) + u1 * (z_ - lo) * s); w_ = tw; yy = l_.y + (y_ - l_.y) * (1 - t_); T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_ + 62 * hg * t_ * w_, pt_, y_ + (yy - y_) * w_); nl[q, sd] = Vector((0, 0, 1)).lerp((W3 @ n_).normalized(), t_ * tw).normalized()
+            th = math.asin(min(.62, abs(y_) * s * .8 / rb_)); th = (th + (R(40 + 34 * ss(.5, 1.0, L)) - th) * hg) * sd; n_ = u1 * math.cos(th) + sdw * math.sin(th); t_ = tch[q, sd]; z_ = max(z_, .040); pt_ = min(pt_, math.degrees(math.asin(max(.02, min(1, (z_ - .034) / .078))))); lo = min(z_, .040); l_ = Wi @ (ct + n_ * (rb_ + lo * s) + u1 * (z_ - lo) * s); w_ = tw; yy = l_.y + (y_ - l_.y) * (1 - t_); T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_ + 62 * hg * t_ * w_, pt_, y_ + (yy - y_) * w_); nl[q, sd] = Vector((0, 0, 1)).lerp((W3 @ n_).normalized(), t_ * tw).normalized()
     if nl:                                                                                      # every paw that holds must reach: if not, the body comes closer
         ex = 0.0
         for (q, sd), v in T.items():
             if tch[q, sd] < .5: continue
             hp_, kn_, ft_ = [Vector((c[0], c[2])) for c in d.LEG[q]]; o_ = hp_ - Vector((d.HP.x, d.HP.z)); aa = R(d.arch[q]); o_ = Vector((o_.x * math.cos(aa) + o_.y * math.sin(aa), -o_.x * math.sin(aa) + o_.y * math.cos(aa))); o_ = Vector((o_.x * d.body.scale[0], o_.y * d.body.scale[2])); h_ = Vector((d.body.location.x + o_.x * math.cos(R(p)) + o_.y * math.sin(R(p)), d.body.location.z - o_.x * math.sin(R(p)) + o_.y * math.cos(R(p)))); mx_ = ((kn_ - hp_).length + (ft_ - kn_).length) * L * .97; dy_ = abs(v[4] - d.LEG[q][0][1] * sd) if len(v) > 4 else 0; rz = math.sqrt(max(1e-4, mx_ * mx_ - min(mx_ * .9, abs(v[0] - h_.x)) ** 2 - min(mx_ * .4, dy_) ** 2)); ex = max(ex, (h_.y - v[1] - rz) * ss(.5, .9, tch[q, sd]))
-        d.body.location.z -= ex * max(tree, tw)
+        d.body.location.z -= min(ex, max(0, d.body.location.z - .215)) * max(tree, tw)
+    if nl and (abs(r) > .1 or abs(yaw) > .1):                                                   # a body that rolls must not drag the holding paws along
+        B_ = d.body.location.copy(); ry, rx, rz = Matrix.Rotation(R(p), 3, 'Y'), Matrix.Rotation(R(r), 3, 'X'), Matrix.Rotation(R(yaw), 3, 'Z'); K_ = ry @ rx.inverted() @ ry.inverted() @ rz.inverted()
+        for (q, sd), v in T.items(): w = B_ + K_ @ (Vector((v[0], v[4] if len(v) > 4 else d.LEG[q][2][1] * sd, v[1])) - B_); T[q, sd] = (w.x, w.z, v[2], v[3], w.y)
     d.legs(T, p, L)
     for (q, sd), n_ in nl.items():                                                              # the sole lies flat on the bark, wherever the leg comes from
         a_, _, k_, _, t_ = d.leg[q, sd]; ro = lambda e: e.rotation_euler.to_matrix(); up_ = Vector((0, 0, 1)).lerp(n_, tree if tw <= .01 else 1).normalized(); t_.rotation_euler = ((ro(d.body) @ ro(d.half[q]) @ ro(a_) @ ro(k_)).inverted() @ Vector((0, 0, 1)).rotation_difference(up_).to_matrix() @ Matrix.Rotation(R(T[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(T[q, sd][2]) * sd, 3, 'Z')).to_euler()

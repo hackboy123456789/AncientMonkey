@@ -48,7 +48,7 @@ OUT = {}; import forest; SKB = bpy.data.objects['oakA_branch'].data.shape_keys.k
 print('KEYS', [k.name for k in bpy.data.objects['oakA_branch'].data.shape_keys.key_blocks])
 for f in range(A0, A1):
     step(f)
-    if f % EV: continue
+    if f % EV or (os.environ.get('ONLY') and str(f) not in os.environ['ONLY'].split(',')): continue
     if TIME: t_ = time.time()
     upd(); dg = bpy.context.evaluated_depsgraph_get(); me = 'mi' if bpy.data.objects['mi'].matrix_world.translation.z > -5 and not bpy.data.objects['mi_skin'].hide_render else 'fx'; row = {}
     F, _ = grab(FX[me], dg); fs, TF = grab([bpy.data.objects[me + '_skin']], dg); K, _ = grab(CB, dg); js, TJ = grab([bpy.data.objects['cr_jawm']], dg); ks, TK = grab([bpy.data.objects['cr_skin']], dg); E_, _ = grab(TEE, dg); BU, _ = grab(BUG, dg)
@@ -57,5 +57,9 @@ for f in range(A0, A1):
         d, at, n = r
         if d > .008: row[nm] = [round(float(d), 3), n, [round(float(x), 2) for x in at]]
     OUT[f] = row
+    if os.environ.get('DETAIL'):
+        for o in FX[me]:
+            P1, _ = grab([o], dg); r1 = tree(P1, b); r2 = deep(P1, bk, box(ks)); r3 = deep(P1, bj, box(js))
+            if max(r1[0], r2[0], r3[0]) > .02: print('DET', f, o.name, 'tree', round(float(r1[0]), 3), r1[2], r1[1], 'croc', round(float(max(r2[0], r3[0])), 3), flush=True)
 json.dump(OUT, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'../look/hits_{os.environ.get("TAG", "")}{A0}.json'), 'w'))
 print('DONE', A0, A1)
