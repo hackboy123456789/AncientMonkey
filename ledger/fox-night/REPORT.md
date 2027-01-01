@@ -7,7 +7,6 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 **BLOCKED**
 
 - video: scores below 9: ['audio']
-- rounds still pending: [8]
 - video: no APPROVE (latest REJECT)
 
 ## Scores (latest completed round)
@@ -32,7 +31,7 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 | 5 | video | 2026-12-31T09:05:54+0000 | FAILED |  | V12-V15 done cannot APPROVE with scores below 9: ['audio'] |
 | 6 | video | 2026-12-31T10:46:11+0000 | REJECT | visual 9, audio 7, editing 9 | V16 and your three wishes  |
 | 7 | video | 2026-12-31T11:23:49+0000 | REJECT | visual 9, audio 7, editing 9 | V17 V18  |
-| 8 | video | 2027-01-01T05:01:21+0000 | PENDING |  | full sharp film: slower human reading, new crocodile, bodies with joints, camera fixes, 58 s  |
+| 8 | video | 2027-01-01T05:01:21+0000 | REJECT | visual 9, audio 7, editing 9 | full sharp film: slower human reading, new crocodile, bodies with joints, camera fixes, 58 s  |
 
 ## Problems discovered / changes requested
 
@@ -83,7 +82,15 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - **[video r7 V19] MINOR** at fox_story3_nightB.mp4 00:25.2-00:25.5: The trunk wipe hides the fox right on the words 'CLIMB UP'. For about 0.3 s the screen is a bare tree trunk with the fox as a thin sliver at the edge, and he only shows again on 'ANYTHING!'.  
   why: The narration says what the fox does while the viewer can't see him do it (rule 15: every body change SEEN). It is short and is a good in-world transition (rule 9), so it is not a blocker.  
   fix requested: Optional: start the trunk wipe about 6 frames earlier, on 'CAN', so the fox is already gripping the trunk by 'CLIMB'. Or put the camera a little to the right so his paws and head stay in view while the trunk passes.  
-  status: **done**, change made: he climbs on the front of the trunk
+  status: **verified**, change made: he climbs on the front of the trunk
+- **[video r8 V20] MAJOR** at whole film (audio pace): The new reading runs at about 197 words a minute (your figure; same words, 58.2 s). That is above the STYLE rule 15 target of 165-175, and the film is under the 62-70 s target. The owner's note was 'talks too fast'. It is better than round 7 (about 240 words a minute by the same words over 48 s) but still faster than the rule.  
+  why: Dense science words ('Miacis', 'my-AY-sis', the upgrade list) go by before a kid can read the caption. The hamster film was held back at 192 words a minute for the same reason.  
+  fix requested: Aim for about 175 words a minute, which makes the film about 65 s and hits both rule-15 targets. Keep the one-take reading and add breaths of about 0.25-0.35 s after each upgrade line ('HOOKS!', 'SHRINKS!', 'SLIPS!', 'AROUND,', 'MIACIS!'), or slow the reading by about 11%. Then stretch the shots to match: do not cut them. Or the owner listens to this file and says the pace is fine, and then V20 closes as their call.  
+  status: **open**
+- **[video r8 V21] MINOR** at 00:36.0-00:36.3 ('AROUND,'): During the fast head turn, the face smears into a double image for about 3 frames at full size.  
+  why: This is the moment the back feet turn (rule 15) and you have just framed the whole face for it, so a smeared face on the key word is a small waste.  
+  fix requested: Optional: ease the head turn over 2 more frames, or lower the motion blur on the head bone only for 36.0-36.3.  
+  status: **open**
 
 ## Changes completed
 
@@ -97,4 +104,4 @@ Project `fox-night` · created 2026-12-31T04:48:16+0000
 - V15 (done): three closer cameras
 - V17 (verified): camera flies beside him, sharp in the air
 - V18 (verified): both lines scale together
-- V19 (done): he climbs on the front of the trunk
+- V19 (verified): he climbs on the front of the trunk

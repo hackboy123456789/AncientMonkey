@@ -1,0 +1,66 @@
+{
+ "reviewer": "agent3-video",
+ "project": "fox-night",
+ "round": 8,
+ "verdict": "REJECT",
+ "reject_reason": "Audio is the only score under 9. It stays at 7 for two reasons: (1) no person has listened to this exact mix yet, and (2) the new issue V20, a reading pace of about 197 words a minute, which is above the channel's 165-175 rule. Picture (9) and editing (9) pass the floor. If the owner listens and is happy with the pace as it is, V20 becomes their call and this file is an APPROVE.",
+ "scores": {
+  "visual": 9,
+  "audio": 7,
+  "editing": 9
+ },
+ "hook_score": 9.5,
+ "summary": "The full-size film is sharp and clean. The new crocodile reads well: legs visible at 6 s, good eye close-ups at 0.9 and 5.6 s. The claw-to-hook change at 11-12 s is now seen right beside his face, which is the best body-change shot in the film. The first 3 seconds work alone: the fox lands on 'NICE ROCK?', the rock opens an eye, and there are teeth by 2.7 s. The only thing I'd still change is the pace. At about 197 words a minute it is slower than round 7 but still above the 165-175 rule, and the film is 58 s instead of 62-70 s.",
+ "files_checked": {
+  "sha256_match": true,
+  "size_bytes": 69230064,
+  "probe": "h264 1080x1920, 24 fps, 1397 frames, 58.21 s, aac",
+  "decode_errors": 0,
+  "loudness": "-14.4 LUFS integrated, LRA 2.0 LU, sample peak -1.8 dBFS",
+  "audio_stream_md5": "d38caf27db858b04d629e916a9eb6dea (matches what you sent)",
+  "black_frames": "none",
+  "freezes": "none",
+  "dead_air_over_0.8s_at_-40dB": 0,
+  "near_still": "0.1% on my YDIF&lt;0.25 measure (your 2.7% on yours). Fine.",
+  "loop_seam": "-16.7 dB first 0.4 s vs -17.7 dB last 0.4 s, a 1.0 dB jump. The picture loops too: the fox flies off the branch at 57.9 s and lands on the rock at 0.0 s. Good."
+ },
+ "issues": [
+  {
+   "id": "V20",
+   "severity": "major",
+   "where": "whole film (audio pace)",
+   "problem": "The new reading runs at about 197 words a minute (your figure; same words, 58.2 s). That is above the STYLE rule 15 target of 165-175, and the film is under the 62-70 s target. The owner's note was 'talks too fast'. It is better than round 7 (about 240 words a minute by the same words over 48 s) but still faster than the rule.",
+   "why": "Dense science words ('Miacis', 'my-AY-sis', the upgrade list) go by before a kid can read the caption. The hamster film was held back at 192 words a minute for the same reason.",
+   "fix": "Aim for about 175 words a minute, which makes the film about 65 s and hits both rule-15 targets. Keep the one-take reading and add breaths of about 0.25-0.35 s after each upgrade line ('HOOKS!', 'SHRINKS!', 'SLIPS!', 'AROUND,', 'MIACIS!'), or slow the reading by about 11%. Then stretch the shots to match: do not cut them. Or the owner listens to this file and says the pace is fine, and then V20 closes as their call."
+  },
+  {
+   "id": "V21",
+   "severity": "minor",
+   "where": "00:36.0-00:36.3 ('AROUND,')",
+   "problem": "During the fast head turn, the face smears into a double image for about 3 frames at full size.",
+   "why": "This is the moment the back feet turn (rule 15) and you have just framed the whole face for it, so a smeared face on the key word is a small waste.",
+   "fix": "Optional: ease the head turn over 2 more frames, or lower the motion blur on the head bone only for 36.0-36.3."
+  }
+ ],
+ "verified_fixed": [
+  "V19"
+ ],
+ "verified_fixed_notes": {
+  "V19": "30.4-30.9 s: the fox stays in view on 'CLIMB UP'. The camera slides so his back and tail stay clear of the trunk. He is small there (about 15% of frame height) and faces away. Acceptable, not reopened.",
+  "claws_10.5-12": "The claws are seen growing into hooks beside his face at 10.6-11.9 s. Very good.",
+  "eye_on_short_tail_26-27.5": "The eye is in frame on 'SHORT,' (26.2 s) and 'GROWS' (27.2 s) while he hangs upside down.",
+  "face_on_turn_35-37": "His whole face is in frame from 35.3 to 36.9 s (apart from V21).",
+  "badge_4_4": "Raised to the top right at 36.9 s, clear of his eye.",
+  "croc_rebuild": "The crocodile's legs and body read properly at 6.2 s, with no broken joints that I could see.",
+  "joints": "The fox's legs bend correctly on the branch walks (14-16 s, 43-45 s)."
+ },
+ "known_items_you_asked_about": {
+  "paw_in_bark_12.0-12.3": "Not visible. At 12.1 and 12.3 s the fox is seen from behind and his paw contact reads as gripping. Nothing to fix.",
+  "croc_mouth_touch_10.3": "Not visible. At 10.3 s the snout is at the right edge, well away from him on screen. Nothing to fix."
+ },
+ "reopened": [],
+ "regressions": "None found in the picture. The caption and badge positions are the same as round 7, and no caption is in the bottom 20%.",
+ "weakest_moment": "00:36.0-00:36.3, the smeared face on 'AROUND,' (V21). In sound terms the weakest part is the fast run of science words from 'MIACIS!' to 'DOGS,' (48-51 s), which V20 covers.",
+ "path_to_10": "1) The owner listens to this exact file (md5 d38caf27…). 2) V20: slow the reading to about 175 words a minute, giving a film of about 65 s, unless the owner says the pace is fine. 3) V21: ease the head turn at 36 s.",
+ "not_verified": "How it sounds to a person (no ear test; I cannot install a speech checker). The voice-to-music level gap, because I have no stems: overall loudness and peak are fine. The exact word-by-word caption sync: it looked right at every frame I checked."
+}
