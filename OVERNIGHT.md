@@ -72,3 +72,10 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 
 **01:17 UTC.** 945 of 1397. All four fixed spots looked at in the final sharp pictures: claws to hooks in the open, face whole at "feet", eye in picture at "short", face clear of the edge at "tail". New pictures up to 372 and 1184 looked at: no faults. Next: rest of the drawing, then put together, all checks, Agent 3 round 8.
+
+## Jan 1, 05:02 UTC - the full sharp film is done
+- All 1397 pictures drawn at 1080x1920, every one opens. File: upload/fox_story3_human.mp4 (58.2 s), sha256 24f0eb6d...
+- First build: still 3.7 % (limit 3.5) = FAIL. Added four small camera pushes on punch words (hooks, shrinks, steady, Miacis). Now 2.7 % PASS.
+- "4/4" sign sat on the fox's eye: moved up.
+- Crossing check on the new paw pose: one paw up to 11 cm in the bark at 288-294, not visible in the sharp pictures (behind his fur); croc mouth 4 cm at 246.
+- Sound -14.4 LUFS, peak -1.8 dB, loop seam 1.1 dB. All words heard right. Decode clean.

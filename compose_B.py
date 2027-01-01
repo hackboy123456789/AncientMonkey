@@ -7,8 +7,17 @@ W = []
 for w in T['words']:                                                                        # a very long word is shown in three big parts
     if w[0].lower().startswith('great-great-'): a, d = w[1], w[2] - w[1]; W += [['GREAT-', a, a + .24 * d], ['GREAT-', a + .24 * d, a + .48 * d], ['GRANDPA.', a + .48 * d, w[2]]]
     else: W.append(w)
+ZP = [(278, .05), (472, .05), (676, .05), (1146, .05)] if len(sys.argv) > 4 and N > 1300 else []          # small camera push on a punch word: (picture, size); in over 6 pictures, back over 16
+def push(im, f):
+    z = 0
+    for a, k in ZP:
+        x = (f - a) / 6 if f < a + 6 else 1 - (f - a - 6) / 16
+        if 0 < x and f >= a: x = min(1, x); z = max(z, k * x * x * (3 - 2 * x))
+    if not z: return im
+    w, h = 1080 / (1 + z), 1920 / (1 + z); l, t = (1080 - w) / 2, (1920 - h) * .42
+    return im.resize((1080, 1920), Image.BICUBIC, box=(l, t, l + w, t + h))
 for f in range(N):
-    p = f'{fr}/v_{f:04d}.png'; p = p if os.path.exists(p) else p[:-3] + 'jpg'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS); t = f / 24 + .02
+    p = f'{fr}/v_{f:04d}.png'; p = p if os.path.exists(p) else p[:-3] + 'jpg'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS); im = push(im, f); t = f / 24 + .02
     w = next((w for i, w in enumerate(W) if w[1] <= t < (min(W[i + 1][1], w[2] + .35) if i + 1 < len(W) else w[2] + .3)), None)
     if w and not (f < TEND and len(sys.argv) > 4):
         s = w[0].upper(); k = min(1, .8 + (t - w[1]) * 24 * .1); Y = s.strip('.,!?').lower() in ('crocodile', 'crocodiles', "crocodile's", 'fox', 'run', 'teeth', 'hooks', 'miacis', 'kitten', 'cat', 'lunch', 'grandpa', 'great-great-grandpa', 'bears', 'dogs')

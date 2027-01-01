@@ -33,7 +33,7 @@ def draw(im, S, t, right=1046, y=262):
         if a <= t < b:
             u, v = (t - a) * 24, (b - t) * 24; knock = s.kind_ == 'age'; z = ([1.30, 1.18, 1.0, .96, 1.0] if knock else [.55, .90, 1.10, 1.04, .98])[int(u)] if u < 5 else 1.0
             if v < 3 and s.kind_ != 'feet0': z = (.45, .80, 1.06)[max(0, int(v))]
-            r = 6 * math.exp(-u / 3) * math.cos(u * 1.1) + .8 * math.sin(t * 3.0); q = s.resize((int(s.width * z), int(s.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True); im.paste(q, (right - s.width // 2 - q.width // 2, y - q.height // 2), q)
+            r = 6 * math.exp(-u / 3) * math.cos(u * 1.1) + .8 * math.sin(t * 3.0); q = s.resize((int(s.width * z), int(s.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True); im.paste(q, (right - s.width // 2 - q.width // 2, (172 if s.kind_ == 'feet' else y) - q.height // 2), q)
     return im
 if __name__ == '__main__':
     import json; W = json.load(open('voiceB/mix1/tl.json'))['words']; S = make(W); B = Image.new('RGB', (1500, 1160), '#7a9a5a'); [B.paste(s, (30 + 740 * (i % 2), 20 + 280 * (i // 2)), s) for i, (s, a, b) in enumerate(S)]; B.save('/tmp/claude-0/s/066324154002/scratchpad/signs.png'); print([(round(a, 2), round(b - a, 2)) for s, a, b in S])
