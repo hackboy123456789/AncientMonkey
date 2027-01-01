@@ -86,3 +86,4 @@ Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 - 07:30 UTC: theft redrawn and looked at (972-1028): good. Climb camera (726-749) closer, being redrawn.
 - 07:55 UTC: film rebuilt: upload/fox_story3_human.mp4 sha256 135ff714..., sound the same (md5 d38caf27...). Still 2.9 % PASS, 1397 pictures all open, decode clean, -14.4 LUFS, peak -1.8 dB. Sent to the owner. Waits for the owner's ear, then Agent 3 round 9 on this exact file.
 - 08:50 UTC: opening (pictures 63-151): the crocodile's snout was far out of focus, teeth looked milky. Focus made deeper (crun.py). 89 pictures being redrawn.
+- 09:20 UTC: film rebuilt: upload/fox_story3_human.mp4 sha256 f2b838cd..., sound the same (md5 d38caf27...). Still 2.9 % PASS, decode clean, -14.4 LUFS, peak -1.8 dB. Opening looked at: crocodile sharp 63-151. Sent to the owner. Waits for the owner's ear, then Agent 3 round 9 on this exact file.
