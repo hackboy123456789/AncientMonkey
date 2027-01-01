@@ -85,3 +85,4 @@ Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 - 06:45 UTC: theft ("steals the crocodile's lunch", pictures 985-1028): the fox was small at the left edge, beetle cut off. Camera moved left and closer, follows the leap earlier, less blur. 44 pictures being redrawn.
 - 07:30 UTC: theft redrawn and looked at (972-1028): good. Climb camera (726-749) closer, being redrawn.
 - 07:55 UTC: film rebuilt: upload/fox_story3_human.mp4 sha256 135ff714..., sound the same (md5 d38caf27...). Still 2.9 % PASS, 1397 pictures all open, decode clean, -14.4 LUFS, peak -1.8 dB. Sent to the owner. Waits for the owner's ear, then Agent 3 round 9 on this exact file.
+- 08:50 UTC: opening (pictures 63-151): the crocodile's snout was far out of focus, teeth looked milky. Focus made deeper (crun.py). 89 pictures being redrawn.

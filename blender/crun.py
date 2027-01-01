@@ -13,6 +13,8 @@ if LK: look5.blur(); anim.EXTRA.extend((bpy.data.objects['cam'].data.dof, q) for
 def full(f):
     step(f); ps.place(f, anim.CAMNOW)
     if LK: bpy.context.view_layer.update(); look5.auto()
+    if LK and 62 < f < 152:                                                                     # opening: the crocodile's teeth in front stay sharp too
+        k = max(0, min(1, (f - 62) / 8, (152 - f) / 7)); q = bpy.data.objects['cam'].data.dof; q.aperture_fstop *= 1 + 4.0 * k; q.focus_distance *= 1 - .18 * k
 anim.bake(N, lambda f: full(f + f0)); 
 if LK: look5.before()
 jungle2.fogify(); EX = sc.view_settings.exposure
