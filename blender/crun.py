@@ -41,6 +41,6 @@ if '--onlyblur' in a: fr = [f for f in fr if ps.on and abs(f + f0 - ps.fc) < ps.
 for f in fr:
     p = os.path.join(out, f'{shot}_{f + f0:04d}.png')
     if os.path.exists(p) and os.path.getsize(p) > 0: continue
-    mb = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n; sc.render.use_motion_blur = mb or ('--mb' in a and f + f0 > 0); sc.render.motion_blur_shutter = (.07 if any(a <= f + f0 <= b for a, b in ((218, 219), (230, 231), (318, 321), (445, 449), (518, 521), (700, 703), (769, 774), (867, 873), (1061, 1063), (1108, 1111), (1173, 1177), (1234, 1236), (1249, 1251), (1259, 1261), (1280, 1281))) else .15 if 1003 <= f + f0 <= 1028 else 0) or (.12 if __import__('tempo').warp(f + f0) < 11.5 or 841 <= __import__('tempo').warp(f + f0) <= 858 else .30); sc.eevee.motion_blur_steps = 8 if mb else 1
+    mb = '--blur' in a and ps.on and abs(f + f0 - ps.fc) < ps.n; sc.render.use_motion_blur = mb or ('--mb' in a and f + f0 > 0); sc.render.motion_blur_shutter = (.07 if any(a <= f + f0 <= b for a, b in ((218, 219), (230, 231), (318, 325), (445, 449), (518, 521), (700, 703), (769, 774), (867, 873), (1061, 1063), (1108, 1111), (1173, 1177), (1234, 1236), (1249, 1251), (1259, 1261), (1280, 1281))) else .15 if 1003 <= f + f0 <= 1028 else 0) or (.12 if __import__('tempo').warp(f + f0) < 11.5 or 841 <= __import__('tempo').warp(f + f0) <= 858 else .30); sc.eevee.motion_blur_steps = 8 if mb else 1
     sc.frame_set(f); clips.PRE(f + f0); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
 print('DONE', cid)
