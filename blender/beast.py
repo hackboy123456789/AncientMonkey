@@ -33,9 +33,11 @@ class Quad:
         """tgt[key] = (x, z, yaw of the foot, pitch of the foot) in root space, side by side with the hip. L leg length."""
         for q, sd in KEYS:
             hp, kn, ft = [Vector((v[0], v[2])) for v in s.LEG[q]]; a, a1, k, k1, t = s.leg[q, sd]; b = s.body.location; o = hp - Vector((s.HP.x, s.HP.z)); ar = s.arch[q]; c_, s_ = math.cos(R(ar)), math.sin(R(ar)); o = Vector((o.x * c_ + o.y * s_, -o.x * s_ + o.y * c_)); c_, s_ = math.cos(R(p)), math.sin(R(p)); sx, sz = s.body.scale[0], s.body.scale[2]; o = Vector((o.x * sx, o.y * sz)); h = Vector((b.x + o.x * c_ + o.y * s_, b.z - o.x * s_ + o.y * c_))
-            v1, v2 = kn - hp, ft - kn; L1, L2 = v1.length * L, v2.length * L; g = Vector(tgt[q, sd][:2]) - h; D_ = max(abs(L1 - L2) + .02 * s.U, min((L1 + L2) * .998, g.length)); c1 = math.acos(max(-1, min(1, (L1 * L1 + D_ * D_ - L2 * L2) / (2 * L1 * D_)))); sg = 1 if (q == 'h') else -1
+            v1, v2 = kn - hp, ft - kn; L1, L2 = v1.length * L, v2.length * L; g = Vector(tgt[q, sd][:2]) - h; yo = (s.LEG[q][2][1] - s.LEG[q][0][1]) * sd; rl = 0.0
+            if len(tgt[q, sd]) > 4: dy, dz = tgt[q, sd][4] - s.LEG[q][0][1] * sd, min(-.02, g.y); dp = math.sqrt(max(1e-4, dy * dy + dz * dz - yo * yo)); rl = (math.atan2(dz, dy) - math.atan2(-dp, yo) + math.pi) % math.tau - math.pi; g.y = -dp      # the leg swings out to the side from the hip
+            D_ = max(abs(L1 - L2) + .02 * s.U, min((L1 + L2) * .998, g.length)); c1 = math.acos(max(-1, min(1, (L1 * L1 + D_ * D_ - L2 * L2) / (2 * L1 * D_)))); sg = 1 if (q == 'h') else -1
             th = math.atan2(g.y, g.x) + c1 * sg; kx, kz = L1 * math.cos(th), L1 * math.sin(th); e = g.normalized() * D_; s2 = math.atan2(e.y - kz, e.x - kx); w = lambda z: (z + math.pi) % math.tau - math.pi; P_ = R(p + ar); ra = w(-(th - math.atan2(v1.y, v1.x))) - P_; rk = w(-(s2 - math.atan2(v2.y, v2.x)) - ra - P_)
-            a.rotation_euler = (0, ra, 0); k.rotation_euler = (0, rk, 0); a1.scale = k1.scale = (1, 1, 1)
+            a.rotation_mode = 'ZYX'; a.rotation_euler = (rl, ra, 0); k.rotation_euler = (0, rk, 0); a1.scale = k1.scale = (1, 1, 1)
             for leaf, v in ((a1, v1), (k1, v2)): leaf.scale = ((1 + (1 - L) * .10) * s.TH, (1 + (1 - L) * .10) * s.TH, L)
             k.location = Vector((v1.x, s.LEG[q][1][1] * sd - s.LEG[q][0][1] * sd, v1.y)) * L; k.location.y = (s.LEG[q][1][1] - s.LEG[q][0][1]) * sd; t.location = Vector((v2.x * L, (s.LEG[q][2][1] - s.LEG[q][1][1]) * sd, v2.y * L))
             t.rotation_euler = (Matrix.Rotation(-(ra + rk) - P_ + R(tgt[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(tgt[q, sd][2]) * sd, 3, 'Z')).to_euler()
@@ -91,7 +93,7 @@ class Fox(Quad):
         for q in p: q.data.materials.clear()
         upd(); o = s.skin = melt(name + '_skin', p, .0072, 6, SK, s.root); s.pivots()
         s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.half['f']); s.head = empty(name + '_head', tuple(H + Vector((-.05, 0, -.03)) - s.NK), s.neck); s.hc = empty(name + '_h', (.05, 0, .03), s.head)
-        s.claws = []
+        s.claws = []; s.cdir = []
         for q, sd in KEYS: s._paw(f'{name}_p{q}{sd}', s.leg[q, sd][4], q == 'h')
         upd(); rg = s.rig = Rig(name, s.root); rg.add(s.half['f'], (.16, 0, .435), (.045, 0, .435), .125).add(s.half['h'], (-.075, 0, .432), (-.22, 0, .430), .125, lambda q: 1.0 if q[0] > -.34 else .02); s.bones(rg, dict(f=.052, h=.066), dict(f=.040, h=.040), (.05, .055, .07, .08, .075, .055))
         rg.add(s.neck, (.255, 0, .515), (.310, 0, .610), .085).add(s.head, tuple(H + Vector((-.03, 0, 0))), tuple(H + Vector((.16, 0, -.03))), .120, lambda q: 1.0 * (q[2] > .54), 1.3); rg.build()
@@ -133,7 +135,7 @@ class Fox(Quad):
         for p in ps: p.data.materials.clear()
         upd(); o = melt(nm + '_m', ps, .0040, 4, vmat('pskin', rough=.85, spec=.08), par); S_ = C3(FC['sock']); paint(o, lambda p: S_ * (1.05 + .4 * noise.noise(p * 70)))
         for i, (q, d) in enumerate(tp):
-            e = empty(f'{nm}_ce{i}', tuple(q - d * .004), par); limb(f'{nm}_c{i}', [(0, 0, 0), tuple(d * .020 + Vector((0, 0, .006))), tuple(d * .040 + Vector((0, 0, .001))), tuple(d * .052 - Vector((0, 0, .012)))], [(.0072, .0072), (.0062, .0062), (.0038, .0038), (.0004, .0004)], pbr('claw7', '#fff0cf', rough=.2, spec=.7), e, seg=10); s.claws.append(e)
+            e = empty(f'{nm}_ce{i}', tuple(q - d * .004), par); limb(f'{nm}_c{i}', [(0, 0, 0), tuple(d * .020 + Vector((0, 0, .006))), tuple(d * .040 + Vector((0, 0, .001))), tuple(d * .052 - Vector((0, 0, .012)))], [(.0072, .0072), (.0062, .0062), (.0038, .0038), (.0004, .0004)], pbr('claw7', '#fff0cf', rough=.2, spec=.7), e, seg=10); s.claws.append(e); s.cdir.append(d.copy())
     def _face(s):
         e_ = s.hc; nm = s.name; o = s.hd = dict(eyes=[], brows=[], ears=[])
         for sd in (1, -1):
@@ -186,8 +188,10 @@ def fface(q, f, jaw=2, lid=.10, low=None, gy=0, gp=0, cr=0, ew=1.0, brow=0, ba=0
         q['ears'][i].rotation_euler = (R((-20 - er[i] * .55) * sd), R(-8 - er[i] + 3 * nz(f, .16, seed + i)), R((22 + er[i] * .5) * sd)); q['ears'][i].scale = (ears,) * 3
     q['tongue'].scale = (1 + tongue, 1 + tongue * .15, 1)
 
-def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, st=0.0, gal=1.0, arch=0.0, paw=1.30, **fc):
-    """st = body longer (+) or shorter (-). gal = how wild the gallop is. M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
+def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, run=None, kind='gallop', A=.20, lift=.13, up=0.0, bx=0, p=0, r=0, yaw=0, sq=0, np_=0, ny=0, hp=0, hy=0, hr=0, tz=0, ty=0, curl=-30, wag=0, wsp=.3, hs=1.32, beard=0, hf=1.0, idle=1.0, seed=1, st=0.0, gal=1.0, arch=0.0, paw=1.30, tree=0.0, dig=52, spr=(.085, .060), twig=None, **fc):
+    """tree 0..1 = he holds on to the big trunk: every paw reaches out and lies flat on the round bark (spr = how far to the side, front and back). dig = claws of a paw that touches bend down into the wood.
+    twig = (weight, bend of the branch, hang 0..1, swing in degrees): the paws follow the round branch; when he hangs they go round its sides and hook on.
+    st = body longer (+) or shorter (-). gal = how wild the gallop is. M = 4x4 place (x forward, z away from the ground). L leg length, tl/tt tail length and thickness, claw 0..1, turn 0..180 back feet. up = body higher (+) or lower (-).
     run = cycles of the gait, else feet = {key: (x, z, yaw, pitch)} or None = standing."""
     i = idle; d.root.matrix_world = (M or Matrix()) @ Matrix.Scale(s, 4); x0 = {q: d.LEG[q][2][0] * (1 - .10 * (1 - L)) for q in 'fh'}; dz = -.364 * (1 - L); bob = i * .0028 * math.sin(f * .19); A = A * (.45 + .55 * L); zf = .036
     ar = arch
@@ -201,11 +205,30 @@ def Fx(d, f, M=None, s=1.0, L=1.0, tl=1.0, tt=1.0, claw=.15, turn=0, feet=None, 
     if feet:
         for k, v in feet.items(): T[k] = v
     if turn: T = {k: (v[0] + (-.02 * turn / 180 if k[0] == 'h' else 0), v[1], v[2] + (turn if k[0] == 'h' else 0), v[3]) for k, v in T.items()}
-    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = ((1 + .35 * sq) * (1 + st), (1 + .35 * sq) * (1 - .4 * st), (1 - .7 * sq) * (1 - .4 * st)); d.spine(ar); d.legs(T, p, L)
+    d.body.location = (bx, 0, d.HP.z + dz + up + bob - .10 * sq); d.body.rotation_euler = (R(r), R(p), R(yaw)); d.body.scale = ((1 + .35 * sq) * (1 + st), (1 + .35 * sq) * (1 - .4 * st), (1 - .7 * sq) * (1 - .4 * st)); d.spine(ar); nl = {}; tch = {k: 1 - ss(.05, .11, v[1]) for k, v in T.items()}
+    if tree > .01:
+        import forest; W_ = d.root.matrix_world.copy(); Wi = W_.inverted(); W3 = Wi.to_3x3()
+        for (q, sd), v in T.items():
+            x_, z_, yw_, pt_ = v[:4]; y_ = d.LEG[q][2][1] * sd; P = W_ @ Vector((x_, y_ + sd * spr[q == 'h'], 0)); pt, n_ = forest.trunk(math.degrees(math.atan2(P.y, P.x)), P.z); l_ = Wi @ (pt + n_ * z_ * s); w_ = tree; T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_, pt_, y_ + (l_.y - y_) * w_); nl[q, sd] = (W3 @ n_).normalized()
+    tw = twig[0] if twig else 0
+    if tw > .01:
+        import forest; BR = forest.Branch; W_ = d.root.matrix_world.copy(); Wi = W_.inverted(); W3 = Wi.to_3x3(); hg = twig[2]; T = dict(T); u0 = (W_.to_3x3() @ Vector((0, 0, 1))).normalized()
+        for (q, sd), v in T.items():
+            x_, z_, yw_, pt_ = v[:4]; y_ = d.LEG[q][2][1] * sd; P = W_ @ Vector((x_, 0, 0)); bx_ = max(.5, min(forest.XL - .1, P.x)); ct = BR.c(bx_, twig[1]); rb_ = BR.rb(bx_); tg = (BR.c(bx_ + .05, twig[1]) - BR.c(bx_ - .05, twig[1])).normalized(); u1 = Matrix.Rotation(R(twig[3] * hg * (1 if tg.dot(W_.to_3x3() @ Vector((1, 0, 0))) > 0 else -1)), 3, tg) @ u0; u1 = (u1 - tg * u1.dot(tg)).normalized(); sdw = (W_.to_3x3() @ Vector((0, 1, 0))); sdw = (sdw - tg * sdw.dot(tg) - u1 * sdw.dot(u1)).normalized()
+            th = math.asin(min(.62, abs(y_) * s * .8 / rb_)); th = (th + (R(74) - th) * hg) * sd; n_ = u1 * math.cos(th) + sdw * math.sin(th); t_ = tch[q, sd]; lo = min(z_, .036); l_ = Wi @ (ct + n_ * (rb_ + lo * s) + u1 * (z_ - lo) * s); w_ = tw; yy = l_.y + (y_ - l_.y) * (1 - t_); T[q, sd] = (x_ + (l_.x - x_) * w_, z_ + (l_.z - z_) * w_, yw_ + 62 * hg * t_ * w_, pt_, y_ + (yy - y_) * w_); nl[q, sd] = Vector((0, 0, 1)).lerp((W3 @ n_).normalized(), t_ * tw).normalized()
+    if nl:                                                                                      # every paw that holds must reach: if not, the body comes closer
+        ex = 0.0
+        for (q, sd), v in T.items():
+            if tch[q, sd] < .5: continue
+            hp_, kn_, ft_ = [Vector((c[0], c[2])) for c in d.LEG[q]]; o_ = hp_ - Vector((d.HP.x, d.HP.z)); aa = R(d.arch[q]); o_ = Vector((o_.x * math.cos(aa) + o_.y * math.sin(aa), -o_.x * math.sin(aa) + o_.y * math.cos(aa))); o_ = Vector((o_.x * d.body.scale[0], o_.y * d.body.scale[2])); h_ = Vector((d.body.location.x + o_.x * math.cos(R(p)) + o_.y * math.sin(R(p)), d.body.location.z - o_.x * math.sin(R(p)) + o_.y * math.cos(R(p)))); mx_ = ((kn_ - hp_).length + (ft_ - kn_).length) * L * .97; dy_ = abs(v[4] - d.LEG[q][0][1] * sd) if len(v) > 4 else 0; rz = math.sqrt(max(1e-4, mx_ * mx_ - min(mx_ * .9, abs(v[0] - h_.x)) ** 2 - min(mx_ * .4, dy_) ** 2)); ex = max(ex, (h_.y - v[1] - rz) * ss(.5, .9, tch[q, sd]))
+        d.body.location.z -= ex * max(tree, tw)
+    d.legs(T, p, L)
+    for (q, sd), n_ in nl.items():                                                              # the sole lies flat on the bark, wherever the leg comes from
+        a_, _, k_, _, t_ = d.leg[q, sd]; ro = lambda e: e.rotation_euler.to_matrix(); up_ = Vector((0, 0, 1)).lerp(n_, tree if tw <= .01 else 1).normalized(); t_.rotation_euler = ((ro(d.body) @ ro(d.half[q]) @ ro(a_) @ ro(k_)).inverted() @ Vector((0, 0, 1)).rotation_difference(up_).to_matrix() @ Matrix.Rotation(R(T[q, sd][3]), 3, 'Y') @ Matrix.Rotation(R(T[q, sd][2]) * sd, 3, 'Z')).to_euler()
     for q, sd in KEYS: d.leg[q, sd][4].scale = (paw * (hf if q == 'h' else 1),) * 3
     d.neck.rotation_euler = (0, R(np_ + i * 1.2 * nz(f, .05, seed)), R(ny + i * 1.6 * nz(f, .045, seed + 1))); d.head.scale = (hs,) * 3; d.head.rotation_euler = (R(hr + i * 2.2 * nz(f, .045, seed + 5)), R(hp + i * 1.8 * nz(f, .055, seed + 3)), R(hy + i * 2.4 * nz(f, .05, seed))); fc['gy'] = fc.get('gy', 0) + i * 3 * nz(f, .07, seed + 8)
     d.tailpose(f, tl, tt, tz, ty, curl, wag, wsp)
-    for e in d.claws: e.scale = (max(.02, claw),) * 3
+    for j, e in enumerate(d.claws): c_ = d.cdir[j]; e.scale = (max(.02, claw),) * 3; e.rotation_euler = Matrix.Rotation(R(dig * tch[KEYS[j // 4]]), 3, Vector((0, 0, 1)).cross(c_)).to_euler()
     b = max(1e-4, beard); w_ = min(1.55, b * 2.2) if b > .01 else 1e-4; d.beard.scale = (w_, w_, b)
     for e in d.obrow: e.scale = (b,) * 3
     fface(d.hd, f, seed=seed, **fc)

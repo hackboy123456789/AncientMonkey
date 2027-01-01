@@ -97,3 +97,11 @@ Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
 - 14:45 UTC: snap-back (21.5-22.5 s): the fox was only ~15 % of the picture and looked away. Now the camera flies up with him (closer) and he stares at us, tongue out. Crossing check 514-542: 0 crocodile/fox hits. Pictures 513-542 being redrawn sharp.
 - 15:12 UTC: face smeared at 513 and 522-526 (fast flight): shutter .07, seven pictures being redrawn (run sharp.sh only as a background job: loading alone can take 10 minutes).
 - 15:35 UTC: film rebuilt: sha256 ea55851d..., sound same (d38caf27...). The sign "Upgrade 2/4" covered his face in the flight: now smaller and higher (signs.py). Still 2.7 % PASS, decode clean, -14.4 LUFS, peak -1.8 dB. Sent to the owner. Waits for the owner's ear, then Agent 3 round 9 on this exact file.
+- 17:10 UTC: OWNER: 'There is a problem when the fox grabs onto stuff' -> first job now: paws on trunk, branch, beetle. (Backward-feet acting 1056-1116 is tested, not yet drawn sharp.)
+
+## 1 Jan, evening: the grabs (owner: "There is a problem when the fox grabs onto stuff")
+Four faults found: claws flat in the air, paws only touched with the tips, paws under the branch did not touch it at all, the beetle flew to his nose by itself.
+- Trunk: every paw now looks for the real bark, lies flat on it, claws bend 52 degrees down into the wood (beast.py: tree, dig).
+- Branch: paws follow the round branch; when he hangs they go round its sides and hook on top. If a paw cannot reach, the body comes closer (beast.py: twig).
+- Beetle: his back feet hold the tree, the whole body swings out and bites it; he carries it between his teeth, it turns with his head.
+- Next: crossing check, list of changed pictures, sharp drawing, new full film.
