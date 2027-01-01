@@ -84,6 +84,10 @@ class Fox(Quad):
             p.append(limb('q', [(.185, .060 * sd, .430), (.172, .084 * sd, .330), (.165, .084 * sd, .225), (.190, .084 * sd, .110), (.200, .084 * sd, .030)], [(.084, .064), (.070, .056), (.052, .046), (.043, .040), (.044, .042)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
             p.append(limb('q', [(-.215, .058 * sd, .430), (-.200, .092 * sd, .330), (-.150, .098 * sd, .245), (-.215, .097 * sd, .150), (-.235, .096 * sd, .030)], [(.112, .076), (.096, .066), (.062, .052), (.043, .040), (.045, .042)], None, None, seg=20, n_per=6, up=(1, 0, 0)))
         p.append(limb('q', [(-.255, 0, .455), *s.TP[1:]], [(.036, .036), (.046, .046), (.066, .066), (.078, .078), (.074, .074), (.050, .050), (.010, .010)], None, None, seg=26, n_per=6))
+        KD = FC.get('kind')
+        if KD == 'bear':                                                                                    # short broad snout, heavy body, hump, thick legs
+            p += [sphere('q', v(.085, 0, -.030), (.095, .066, .056), None, None, 30), sphere('q', (.05, 0, .415), (.25, .150, .150), None, None, 34), sphere('q', (.17, 0, .50), (.13, .105, .095), None, None, 28)]
+            for sd in (1, -1): p += [limb('q', [(.178, .082 * sd, .36), (.168, .088 * sd, .20), (.198, .088 * sd, .035)], [(.080, .070), (.068, .062), (.058, .056)], None, None, seg=20, n_per=6, up=(1, 0, 0)), limb('q', [(-.205, .090 * sd, .36), (-.175, .100 * sd, .22), (-.235, .098 * sd, .035)], [(.098, .078), (.078, .068), (.060, .058)], None, None, seg=20, n_per=6, up=(1, 0, 0))]
         for q in p: q.data.materials.clear()
         upd(); o = s.skin = melt(name + '_skin', p, .0072, 6, SK, s.root); s.pivots()
         s.neck = empty(name + '_neck', tuple(s.NK - s.HP), s.half['f']); s.head = empty(name + '_head', tuple(H + Vector((-.05, 0, -.03)) - s.NK), s.neck); s.hc = empty(name + '_h', (.05, 0, .03), s.head)
@@ -106,6 +110,11 @@ class Fox(Quad):
                 c = c + (B_ - c) * (sp * body * SS(.27, .31, z) * .95)[:, None]; c = c + (B_ - c) * (SS(.030, .014, ay) * SS(.50, .54, z) * SS(.24, .18, x) * ~hd * ~tl)[:, None]
                 ring = SS(-.15, .25, np.sin((-x - .33) / .62 * math.tau * 5.5)); c = np.where(tl[:, None], O_ * 1.15 + (B_ - O_ * 1.15) * np.maximum(ring, SS(.90, .95, t_))[:, None], c)
                 ey = SS(.040, .024, np.sqrt((h[:, 0] - .085) ** 2 * .55 + (ay - .055) ** 2 * .5 + (h[:, 2] - .028) ** 2)) * hd; ck = SS(.016, .007, np.abs(h[:, 2] + .012 + .35 * (h[:, 0] - .02))) * hd * SS(.03, .05, ay) * SS(.10, .06, h[:, 0]); c = c + (B_ - c) * np.maximum(ey, ck * .8)[:, None]
+            if kind == 'dog':                                                                                  # brown head, dark saddle, white legs and tail tip, white line down the face
+                c = c + (B_ - c) * (SS(.395, .440, z + n * 1.6) * SS(.215, .165, x + n) * ~hd * ~tl)[:, None]; c = c + (B_ - c) * (tl * SS(.74, .66, t_) * SS(.395, .43, z) * .9)[:, None]
+                c = c + (W_ - c) * (SS(.022, .010, ay) * hd * SS(.0, .03, h[:, 0]))[:, None]
+            if kind == 'bear':                                                                                 # all brown, only the snout is light
+                mz = SS(.085, .115, h[:, 0]) * hd; c = np.tile(O_, (len(P), 1)) * (1 + 6 * n)[:, None]; c = c + (B_ - c) * (SS(.33, .20, z) * ~hd)[:, None]; c = c + (W_ - c) * mz[:, None]
             return c
         s.cf = cf; setcol(o, cf(co(o)) * .60); rg.bind(o, 4.5)
         def fl(P):
@@ -134,10 +143,17 @@ class Fox(Quad):
             for i in range(m + 1):                                                                          # tall pointed ear, a deep cup, dark at the tip and the back
                 t = i / m
                 for j in range(n):
-                    a = j / n * math.tau; c, z_ = math.cos(a), math.sin(a); wd = .050 * (1 - (.80 * max(0, z_) ** 1.4 if FC.get('kind') != 'spots' else 0)); x = .004 - .034 * (1 - t * t) + .010 * t ** 3; V_.append((x, c * wd * t, .052 + (z_ * (.098 if FC.get('kind') != 'spots' else .050) if z_ > 0 else z_ * .058) * t)); up = ss(.085, .115, V_[-1][2]); C_.append(mix(mix(C3(FC['earin']), C3(FC['white']), ss(.45, .7, t) * .7), mix(C3(FC['or_']), C3(FC['sock']), up), ss(.78, .90, t)))
+                    a = j / n * math.tau; c, z_ = math.cos(a), math.sin(a); wd = .050 * (1 - (.80 * max(0, z_) ** 1.4 if FC.get('kind') not in ('spots', 'bear') else 0)); x = .004 - .034 * (1 - t * t) + .010 * t ** 3; V_.append((x, c * wd * t, .052 + (z_ * (.098 if FC.get('kind') not in ('spots', 'bear') else .050) if z_ > 0 else z_ * .058) * t)); up = ss(.085, .115, V_[-1][2]) * (FC.get('kind') != 'dog'); C_.append(mix(mix(C3(FC['earin']), C3(FC['white']), ss(.45, .7, t) * .7), mix(C3(FC['or_']), C3(FC['sock']), up), ss(.78, .90, t)))
+            if FC.get('kind') == 'dog':                                                                         # soft ears that fold over and hang
+                r_ = .020; z0 = .050
+                def fo(q):
+                    x, y, z = q; u = z - z0; r2 = r_ - x
+                    if u <= 0: return (x, y * 1.10, z)
+                    w_ = y * 1.25; a_ = min(u / r_, math.pi); rest = max(0, u - math.pi * r_) * 1.5; return (r_ - r2 * math.cos(a_) + rest * .10, w_ + sd * (.012 * a_ + rest * .25), z0 + r2 * math.sin(a_) - rest)
+                VR, V_ = V_, [fo(q) for q in V_]
             F_ = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m) for j in range(n)]; ob = raw(ea.name + '_m', V_, F_, C_, vmat('ear4', rough=.6, spec=.2, trans=.25, sheen=.2), ea); sm = ob.modifiers.new('t', 'SOLIDIFY'); sm.thickness = .008; sm.offset = -1; o['ears'].append(ea)
-            V2 = [Vector(q) + Vector((-.010, 0, 0)) for q in V_]; k_ = raw(ea.name + '_b', V2, [q[::-1] for q in F_], [mix(C3(FC['or_']), C3(FC['sock']), ss(.055, .105, q.z)) for q in V2], furm(), ea)
-        sphere(nm + '_nose', (.216, 0, -.030), (.017, .020, .015), pbr('nose5', '#1c1214', rough=.22, spec=.7), e_, 26); MO = pbr('mouth4', '#8a2236', rough=.35, spec=.5); sphere(nm + '_mth', (.120, 0, -.066), (.070, .030, .012), MO, e_, 28)
+            V2 = [Vector(q) + Vector((-.010, 0, 0)) for q in V_] if FC.get('kind') != 'dog' else [Vector(fo((q[0] - .010, q[1] * 1.06, q[2]))) for q in VR]; k_ = raw(ea.name + '_b', V2, [q[::-1] for q in F_], [mix(C3(FC['or_']), C3(FC['sock']), ss(.055, .105, q.z)) if FC.get('kind') != 'dog' else C3(FC['back']) * 1.25 for q in V2], furm(), ea)
+        BE = FC.get('kind') == 'bear'; sphere(nm + '_nose', (.216, 0, -.030) if not BE else (.222, 0, -.022), (.017, .020, .015) if not BE else (.021, .030, .019), pbr('nose5', '#1c1214', rough=.22, spec=.7), e_, 26); MO = pbr('mouth4', '#8a2236', rough=.35, spec=.5); sphere(nm + '_mth', (.120, 0, -.066), (.070, .030, .012), MO, e_, 28)
         j = o['jaw'] = empty(nm + '_jaw', (.030, 0, -.062), e_); q = limb(nm + '_chin', [(-.02, 0, -.010), (.05, 0, -.014), (.115, 0, -.012), (.152, 0, -.006)], [(.052, .014), (.040, .014), (.026, .012), (.010, .006)], vmat('pskin', rough=.85, spec=.08), j, seg=26); paint(q, lambda p: C3(FC['white']) * .97 if p.z < -.004 else C3('#8a2236'))
         t = o['tongue'] = empty(nm + '_tg', (.045, 0, -.001), j); limb(nm + '_tgm', [(0, 0, 0), (.045, 0, .004), (.085, 0, .002), (.100, 0, -.002)], [(.022, .005), (.021, .006), (.016, .005), (.004, .003)], pbr('tongue4', '#f28a98', rough=.3, spec=.55), t, seg=18); TM = vmat('tooth4', rough=.22, spec=.55, trans=.10)
         for sd in (1, -1):
@@ -298,3 +314,7 @@ def Cr(d, f, M=None, s=1.2, L=1.22, run=None, kind='gallop', A=.42, lift=.26, fe
 def place(at, fwd=(1, 0, 0), up=(0, 0, 1)):
     """Matrix with x = fwd, z = up."""
     z = Vector(up).normalized(); x = Vector(fwd); x = (x - z * x.dot(z)).normalized(); y = z.cross(x); return Matrix(((x.x, y.x, z.x, at[0]), (x.y, y.y, z.y, at[1]), (x.z, y.z, z.z, at[2]), (0, 0, 0, 1)))
+KIN = dict(dog=dict(or_='#c98344', back='#33231b', white='#fff4e2', sock='#fff0dc', earin='#e9b49c', iris=('#8a5a2a', '#3a1f0c'), lid='#a8642e', rim='#1c100a'), bear=dict(or_='#70452a', back='#452717', white='#dcb49a', sock='#3a2014', earin='#a87a58', iris=('#7a4a22', '#2e180a'), lid='#5d3721', rim='#1c100a'))
+def kin(kind, name):
+    """A relative of the fox: the same bones, another coat and shape."""
+    keep = dict(FC); FC.update(kind=kind, **KIN[kind]); q = Fox(name); FC.clear(); FC.update(keep); return q

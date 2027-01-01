@@ -63,7 +63,7 @@ def stone():
 def auto():
     """Sharp on the hero's eyes when they are in the picture, else on the spot the camera looks at."""
     P, L = Vector(anim.CAMNOW[0]), Vector(anim.CAMNOW[1]); d = (L - P).length; ax = (L - P).normalized(); best = d
-    for n in ('fx_h', 'mi_h'):
+    for n in ('fx_h', 'mi_h', 'dg_h', 'br_h'):
         o = bpy.data.objects.get(n)
         if not o: continue
         q = o.matrix_world.translation - P
