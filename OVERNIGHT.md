@@ -109,3 +109,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - Sharp drawing of film 194-1391 started (sharp.sh 194 790 and 791 1391, can be started again any time).
 - 20:20 UTC: 450/1397 sharp. New pictures 194-321, 791-911 looked at: grabs right. Redraw at the end with short blur: 831-834, 907-911.
 - 22:35 UTC: 727/1397. One drawing job ran out of memory (~7 GB after 260 pictures). Restarted in batches with chain.sh (max ~170 pictures each); 831-834 and 907-911 go last.
+- Also redraw 455-459 at the end (sharp eyes in the turn; blur list done).
