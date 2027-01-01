@@ -70,3 +70,5 @@ Sources: https://www.shortimize.com/blog/youtube-shorts-retention-rate , https:/
 - "His claws turn into hooks" (pictures 246-290): the paw that changes was hidden behind his face. Now it goes up on the bark beside his face, big, small claws first, then hooks. Camera closer to it. Tested at low quality: clear.
 - "short" (616-620) eye out of the picture at the bottom, "tail" (640-660) face stuck to the right edge: camera back a little (not drawn yet, will be checked).
 Old pictures of 240-312 and 829-872 set aside (sF_old), being drawn again.
+
+**01:17 UTC.** 945 of 1397. All four fixed spots looked at in the final sharp pictures: claws to hooks in the open, face whole at "feet", eye in picture at "short", face clear of the edge at "tail". New pictures up to 372 and 1184 looked at: no faults. Next: rest of the drawing, then put together, all checks, Agent 3 round 8.
