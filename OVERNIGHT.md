@@ -107,3 +107,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - Next: crossing check, list of changed pictures, sharp drawing, new full film.
 - Crossing check after the change: no crocodile parts in the fox; paws at most 3 cm in the wood (4.6 cm by numbers at 1240, a hidden fox, not in the picture); only soft tail hair touches the trunk, as before.
 - Sharp drawing of film 194-1391 started (sharp.sh 194 790 and 791 1391, can be started again any time).
+- 20:20 UTC: 450/1397 sharp. New pictures 194-321, 791-911 looked at: grabs right. Redraw at the end with short blur: 831-834, 907-911.
