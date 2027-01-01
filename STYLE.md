@@ -144,3 +144,4 @@ The owner liked the fox opening, but "they are doing the same thing for too long
    - A hidden animal waits in the same pose at the same spot, or it looks like a ghost in the picture where it appears.
    - The key action and its prop are fully inside the picture when it happens.
    - A scary face close to the lens is sharp: teeth, eye, skin.
+27. A grab must look like a grab: every paw lies ON the thing, claws go INTO it, a hanging animal hooks round the branch, and the mouth goes to the food (food never flies to the mouth). Food sits between the teeth and turns with the head. Zoom in on every paw before a full drawing.
