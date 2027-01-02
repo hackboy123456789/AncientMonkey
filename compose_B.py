@@ -2,7 +2,7 @@
 import sys, os, json, math, subprocess, glob; from PIL import Image, ImageDraw, ImageFont
 fr, out = sys.argv[1:3]; TL, SND, D = (sys.argv[3:6] + ['hook_tl.json', 'audio/hook.wav', 0][len(sys.argv) - 3:]); T = json.load(open(TL)); T['duration'] = float(D) or T['duration']; N = round(T['duration'] * 24); F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', 178); TI = ('NICE', 'ROCK?'); TEND = round([w for w in T['words'] if w[0].lower() == 'the'][0][1] * 24); LAND = {38: 9}.get(TEND, round(TEND * 9 / 38))
 P = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', SND, '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(T['duration']), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-import signs; SG = signs.make(T['words']); n_ = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in T['words'] if n_(x[0]) == w][k]; UPZ = ((at('right', 1)[1] - .02, at('keep')[1] - .12), (at('steals')[1] - .05, at('lunch')[1] - .05)); UPY = 420
+import signs; SG = signs.make(T['words']); n_ = lambda s: s.lower().strip('.,!?'); at = lambda w, k=0: [x for x in T['words'] if n_(x[0]) == w][k]; UPZ = ((32.55, 34.0), (at('right', 1)[1] - .02, at('keep')[1] - .12), (at('steals')[1] - .05, at('lunch')[1] - .05)); UPY = 420
 W = []
 for w in T['words']:                                                                        # a very long word is shown in three big parts
     if w[0].lower().startswith('great-great-'): a, d = w[1], w[2] - w[1]; W += [['GREAT-', a, a + .24 * d], ['GREAT-', a + .24 * d, a + .48 * d], ['GRANDPA.', a + .48 * d, w[2]]]
