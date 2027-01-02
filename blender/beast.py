@@ -135,7 +135,7 @@ class Fox(Quad):
         for p in ps: p.data.materials.clear()
         upd(); o = melt(nm + '_m', ps, .0040, 4, vmat('pskin', rough=.85, spec=.08), par); S_ = C3(FC['sock']); paint(o, lambda p: S_ * (1.05 + .4 * noise.noise(p * 70)))
         pm = pbr('pad8', FC.get('pad', '#e59a92'), rough=.6, spec=.3, emit='#e59a92', emit_s=.10)                                          # soft pads: seen from below a paw must not look like a black hole
-        sphere(f'{nm}_pd', (.001, 0, -.0285), (.0215, .0225, .0100), pm, par, 20)
+        sphere(f'{nm}_pd', (.0125, 0, -.0335), (.0180, .0230, .0145), pm, par, 20)
         for i, (q, d) in enumerate(tp): sphere(f'{nm}_pt{i}', tuple(d * L * .86 + Vector((0, 0, -.0262))), (.0102, .0082, .0080), pm, par, 14)
         for i, (q, d) in enumerate(tp):
             e = empty(f'{nm}_ce{i}', tuple(q - d * .004), par); limb(f'{nm}_c{i}', [(0, 0, 0), tuple(d * .020 + Vector((0, 0, .006))), tuple(d * .040 + Vector((0, 0, .001))), tuple(d * .052 - Vector((0, 0, .012)))], [(.0072, .0072), (.0062, .0062), (.0038, .0038), (.0004, .0004)], pbr('claw7', '#fff0cf', rough=.2, spec=.7), e, seg=10); s.claws.append(e); s.cdir.append(d.copy())
