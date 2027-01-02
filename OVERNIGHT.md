@@ -144,3 +144,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 18:24 UTC: 'heavy as a bowling ball' (344-414): small, same side, crocodile cut. Test pv/hv: he stomps toward the camera, then wide with the whole crocodile.
 - 18:35 UTC: pv/hv: bigger and prouder, but chin seen from below. Camera higher, face to the camera, test pv/hv2.
 - 18:45 UTC: pv/hv2 very good (looks at you, proud). Sharp drawing 348-423 (old ones scratchpad/prehv).
+- disk: deleted ham1/old/head (replaced pictures of hamster v1) and own scratch tests
