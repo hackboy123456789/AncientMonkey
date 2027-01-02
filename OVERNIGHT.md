@@ -130,3 +130,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 10:24 UTC: film afd4460b sent. Next: 'Just in time' (697-720): crocodile snaps out of the picture; test copy blender_q/story3b.py shows the snap (pv/jit).
 - 10:33 UTC: last snap test good; sharp drawing 694-719 + hits.py on 702-706 running; old pictures scratchpad/prejit.
 - 10:55 UTC: last snap 694-719 sharp and good (719 = copy of 718; not in a sent film yet). Testing 'small body' (stretch and drop) and 'backward feet' (foot big in front): pv/sm, blender_q/story3c.py.
+- 11:06 UTC: 'backward feet' camera good; dark end of the leg looked like a hole -> grey heel in beast.py (blender_q). 'Small body' stretch was invisible -> he stands up tall, then a tiny crouch; test pv/sm2.
