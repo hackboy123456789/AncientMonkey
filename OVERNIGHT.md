@@ -132,3 +132,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 10:55 UTC: last snap 694-719 sharp and good (719 = copy of 718; not in a sent film yet). Testing 'small body' (stretch and drop) and 'backward feet' (foot big in front): pv/sm, blender_q/story3c.py.
 - 11:06 UTC: 'backward feet' camera good; dark end of the leg looked like a hole -> grey heel in beast.py (blender_q). 'Small body' stretch was invisible -> he stands up tall, then a tiny crouch; test pv/sm2.
 - 11:22 UTC: head lean: +34 was the wrong way, now -30. Sharp drawing 1030-1115 running (2 chains, logs/c1.out c2.out; old pictures scratchpad/presm). Then build the film with 694-719 and 1030-1115, check, send.
+- 12:18 UTC: film with 694-719 and 1030-1115 built, all checks pass (still 2.6 %), not sent: face cut at the edge 1108-1110 -> camera further back (story3c key notf-6..notf-2), redrawing 1104-1115. The test build was not kept; build again with compose_B.py, check, send.
