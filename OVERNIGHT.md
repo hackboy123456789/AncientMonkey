@@ -136,3 +136,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 12:35 UTC Jan 2: NEW FULL FILM sha 49d6f928...: last snap seen (694-719), small-body joke + backward feet from behind + grey heel (1030-1115), camera swing clean. 1397 pictures, still 2.6 %, -14.4 LUFS, peak -1.9, seam 1.1, same sound (0020f173). Sent.
 - 14:25 UTC: film 49d6f928 sent. Next: 'Animals like him later became' (1204-1236): from the front, shakes and swells, pops into the dog (blender_q/story3c.py, pv/puf).
 - 14:35 UTC: swelling test good; sharp drawing 1198-1242 (logs/c1 c2; old pictures scratchpad/prepuf). New sound human_c.wav (SWELL=1: stretch for 'small' and for the swelling, plop). Then compose_B.py with audio/human_c.wav, check, send.
+- 15:02 UTC: swelling flickered (size up and down every picture) -> slower pulse, redrawing 1217-1233.
