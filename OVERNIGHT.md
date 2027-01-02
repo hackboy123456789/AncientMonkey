@@ -128,3 +128,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 09:24 UTC: grandpa front view good; sharp drawing 1311-1375 + 1282-1285 (less blur) running; old pictures scratchpad/pregp. Then look, compose, checks, send (with the wobble).
 - 10:04 UTC Jan 2: NEW FULL FILM sha afd4460b...: wobble from low in front (534-566), grandpa from the front (1316-1366); 1397 pictures, still 2.7 %, -14.4 LUFS, peak -1.9, seam 1.1 dB, same sound. Sent to the owner.
 - 10:24 UTC: film afd4460b sent. Next: 'Just in time' (697-720): crocodile snaps out of the picture; test copy blender_q/story3b.py shows the snap (pv/jit).
+- 10:33 UTC: last snap test good; sharp drawing 694-719 + hits.py on 702-706 running; old pictures scratchpad/prejit.
