@@ -10,6 +10,7 @@ for im_, a_4, b_4 in signs.make(W4):
     if good: base = (65, 67, 69, 72)[up_]; up_ += 1; [M(glock(m2f(base + q), .5, r, .4), a_4 + j * .06, .20) for j, q in enumerate((0, 7, 12))]
     elif im_.kind_ in ('bad', 'heavy'): [M(brass(m2f(m_), .14, .5, r), a_4 + j * .11, .16) for j, m_ in enumerate((44, 41))]
     elif im_.kind_ != 'feet0': [M(glock(m2f(65 + q), .6, r, .4), a_4 + j * .05, .16) for j, q in enumerate((0, 4, 7, 12))]
+[P(cut('sandbag', 12.48, .05, 2.9, lo=1400), food + 9 + i * 3.7, -13, .1) for i in range(5)]; C_(croc9 + 15, -3, 1.0, .2); BO(croc9 + 16, -11, 1.9)          # the beetle dances on his nose; he snaps, it hops
 WD = float(os.environ.get('WIND', '-8'))                                                    # he falls at the end: rising wind that runs into the first hit of the film, so the loop has no hole
 P(cut('swish', 4.37, .34, .62, lo=700, fi=.22, fo=.004), tempo.warp(tempo.NF - 11.5), WD); P(cut('swish', 4.37, .34, .80, lo=900, fi=.10, fo=.004), tempo.warp(tempo.NF - 9.4), WD + 1); P(fall(cut('monkey_scream', .80, .8, 1.05, lo=600, fi=.10, fo=.004), 1.0, 1.10)[:int(.29 * SR)], tempo.warp(tempo.NF - 6.95), float(os.environ.get('SCRM', '-12')), .1)
 '''
