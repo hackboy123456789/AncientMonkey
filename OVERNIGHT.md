@@ -110,3 +110,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 20:20 UTC: 450/1397 sharp. New pictures 194-321, 791-911 looked at: grabs right. Redraw at the end with short blur: 831-834, 907-911.
 - 22:35 UTC: 727/1397. One drawing job ran out of memory (~7 GB after 260 pictures). Restarted in batches with chain.sh (max ~170 pictures each); 831-834 and 907-911 go last.
 - Also redraw 455-459 at the end (sharp eyes in the turn; blur list done).
+- 00:30 UTC: ~1000/1397. Memory grows ~25 MB a picture, so batches are now 80-85 pictures. Redraw with short blur: 455-459, 566-569, 831-834, 907-911, 1114-1130, 1147-1149, 1178-1182. Hanging paws, branch walk, backward feet, miacis change looked at: good.
