@@ -142,3 +142,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 16:35 UTC: tail test great (whole crocodile seen). Sharp drawing 633-694 (old pictures scratchpad/pretl) + hits.py on 641-661.
 - 17:22 UTC Jan 2: NEW FULL FILM sha 75295a09...: 'his tail grows long' from behind (633-694), whole crocodile seen, no touching (hits 0), words off the face. still 2.6 %, same sound as the last film (60b92045). Sent. Lesson: show the danger AND the changing part in one picture. Calm spots left: 54.2 s, 44.2 s, 16.6 s, 40.3 s.
 - 18:24 UTC: 'heavy as a bowling ball' (344-414): small, same side, crocodile cut. Test pv/hv: he stomps toward the camera, then wide with the whole crocodile.
+- 18:35 UTC: pv/hv: bigger and prouder, but chin seen from below. Camera higher, face to the camera, test pv/hv2.
