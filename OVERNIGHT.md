@@ -119,3 +119,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 04:51 UTC: sharp drawing of 769-836 (joke), 0-26 + 1378-1396 (paws). Then compose with audio/human_b.wav, all checks, send. Old pictures: scratchpad/prejoke.
 - 05:51 UTC Jan 2: NEW FULL FILM sha e4ec88cd97b69521... : beetle joke, paw pads, words moved up at 32.6-34 s; sound human_b.wav (md5 0020f173...); 1397 pictures, still 2.6 %, -14.4 LUFS, peak -1.9, seam 1.1 dB, word check right. Sent to the owner.
 - 05:52 UTC: calmest part is 43-56 s (same side, dog and bear small). Test copy blender_q/story3c.py: front camera for 'not a fox anymore' (1112-1135), dog and bear (1230-1258). Test pictures in pv/front. If good: copy to blender_t, redraw sharp ~1108-1142 and 1228-1275.
+- 06:11 UTC: front test good (pv/front2). Sharp drawing 1107-1182, 1227-1285 running; old pictures in scratchpad/prefront. Then compose (human_b.wav), checks, send.
