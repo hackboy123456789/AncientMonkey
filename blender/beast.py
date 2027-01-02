@@ -118,7 +118,9 @@ class Fox(Quad):
             if kind == 'bear':                                                                                 # all brown, only the snout is light
                 mz = SS(.085, .115, h[:, 0]) * hd; c = np.tile(O_, (len(P), 1)) * (1 + 6 * n)[:, None]; c = c + (B_ - c) * (SS(.33, .20, z) * ~hd)[:, None]; c = c + (W_ - c) * mz[:, None]
             return c
-        s.cf = cf; setcol(o, cf(co(o)) * .60); rg.bind(o, 4.5)
+        s.cf = cf; P0 = co(o); C0_ = cf(P0) * .60
+        if kind is None: hl = SS(.075, .040, P0[:, 2]) * (P0[:, 0] > -.33); C0_ = C0_ + (np.array((.060, .055, .052))[None] * (.82 + .36 * np.random.RandomState(3).rand(len(P0)))[:, None] - C0_) * hl[:, None]      # the bare end of the leg is grey like the fur: from behind it must look like a heel, not like a hole
+        setcol(o, C0_); rg.bind(o, 4.5)
         def fl(P):
             x, y, z = P.T; f = np.stack([-np.ones(len(P)), y * 1.5, -.45 * np.ones(len(P))], 1); hd = (z > .575) & (x > .24); hx = P - Hn; f[hd] = np.stack([-1 * np.ones(hd.sum()), y[hd] * 7, -.25 + 0 * y[hd]], 1); lg = (z < .33) & (x > -.33); f[lg] = (-.15, 0, -1); return f
         def ln(P): x, y, z = P.T; h = P - Hn; hd = (z > .575) & (x > .24); L_ = np.where(hd, .026 - .017 * SS(.03, .10, h[:, 0]) + .026 * SS(.07, .10, np.abs(y)) * SS(.02, -.02, h[:, 2]), .034); L_ = np.where((z < .30) & (x > -.33), .016, L_); return np.where(x < -.36, .062, L_) + .020 * SS(.20, .27, x) * (~hd) * SS(.10, .05, np.abs(y))
