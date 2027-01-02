@@ -129,3 +129,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 10:04 UTC Jan 2: NEW FULL FILM sha afd4460b...: wobble from low in front (534-566), grandpa from the front (1316-1366); 1397 pictures, still 2.7 %, -14.4 LUFS, peak -1.9, seam 1.1 dB, same sound. Sent to the owner.
 - 10:24 UTC: film afd4460b sent. Next: 'Just in time' (697-720): crocodile snaps out of the picture; test copy blender_q/story3b.py shows the snap (pv/jit).
 - 10:33 UTC: last snap test good; sharp drawing 694-719 + hits.py on 702-706 running; old pictures scratchpad/prejit.
+- 10:55 UTC: last snap 694-719 sharp and good (719 = copy of 718; not in a sent film yet). Testing 'small body' (stretch and drop) and 'backward feet' (foot big in front): pv/sm, blender_q/story3c.py.
