@@ -113,3 +113,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 00:30 UTC: ~1000/1397. Memory grows ~25 MB a picture, so batches are now 80-85 pictures. Redraw with short blur: 455-459, 566-569, 831-834, 907-911, 1114-1130, 1147-1149, 1178-1182. Hanging paws, branch walk, backward feet, miacis change looked at: good.
 - 02:25 UTC Jan 2: 1248/1397 sharp. Looked at 602-741, 1193-1334: grabs fine; face smear on 622, 660-661, 709, 719 -> blur .07, queued (chain 622-719).
 - 03:43 UTC Jan 2: NEW FULL FILM with fixed grabs + backward feet, sha 1c64f2c4861440b5..., 1397 pictures, still 2.7 %, -14.4 LUFS, peak -1.8, audio md5 same. 719 = copy of 718 (one picture). NEXT: open paws seen from below look like black holes at pictures 0-9 (hook) -> paw pads.
+- 03:54 UTC: paw pads added (beast.py _paw, pawlab.py bench); redrawing 0-26, 596-623, 1378-1396 (old ones in scratchpad/prepad).

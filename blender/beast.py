@@ -134,6 +134,9 @@ class Fox(Quad):
         for i in range(4): a = R((i - 1.5) * 21); d = Vector((math.cos(a), math.sin(a), 0)); ps.append(limb('t', [(.006, 0, -.012), tuple(d * L * .7 + Vector((0, 0, -.014))), tuple(d * L + Vector((0, 0, -.021)))], [(.017, .016), (.0145, .0135), (.010, .009)], None, None, seg=12)); tp.append((d * L + Vector((0, 0, -.017)), d))
         for p in ps: p.data.materials.clear()
         upd(); o = melt(nm + '_m', ps, .0040, 4, vmat('pskin', rough=.85, spec=.08), par); S_ = C3(FC['sock']); paint(o, lambda p: S_ * (1.05 + .4 * noise.noise(p * 70)))
+        pm = pbr('pad8', FC.get('pad', '#e59a92'), rough=.6, spec=.3, emit='#e59a92', emit_s=.10)                                          # soft pads: seen from below a paw must not look like a black hole
+        sphere(f'{nm}_pd', (.001, 0, -.0285), (.0215, .0225, .0100), pm, par, 20)
+        for i, (q, d) in enumerate(tp): sphere(f'{nm}_pt{i}', tuple(d * L * .86 + Vector((0, 0, -.0262))), (.0102, .0082, .0080), pm, par, 14)
         for i, (q, d) in enumerate(tp):
             e = empty(f'{nm}_ce{i}', tuple(q - d * .004), par); limb(f'{nm}_c{i}', [(0, 0, 0), tuple(d * .020 + Vector((0, 0, .006))), tuple(d * .040 + Vector((0, 0, .001))), tuple(d * .052 - Vector((0, 0, .012)))], [(.0072, .0072), (.0062, .0062), (.0038, .0038), (.0004, .0004)], pbr('claw7', '#fff0cf', rough=.2, spec=.7), e, seg=10); s.claws.append(e); s.cdir.append(d.copy())
     def _face(s):
