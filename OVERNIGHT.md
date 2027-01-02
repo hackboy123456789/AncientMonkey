@@ -139,3 +139,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 15:02 UTC: swelling flickered (size up and down every picture) -> slower pulse, redrawing 1217-1233.
 - 15:21 UTC Jan 2: NEW FULL FILM sha 70e7bf81...: he swells from the front and pops into the dog (1204-1240), stretch sounds (human_c.wav). still 2.6 %, -14.4 LUFS, peak -1.9, seam 1.1, words right. Sent. Lesson: a shake needs at least 4 FILM pictures per cycle (acting frames run faster), else it flickers. Calm spots left: 44.2 s, 54.2 s, 26.8 s, 16.6 s. Disk: about 150 MB free; the uv cache is in use by a running tool, leave it.
 - 16:24 UTC: 'his tail grows long' (637-668): tail grew out of the picture, 'TO' lay on his face. Camera behind him, he stares at his tail; words down again from 27.46 s (compose_B.py). Test pv/tl.
+- 16:35 UTC: tail test great (whole crocodile seen). Sharp drawing 633-694 (old pictures scratchpad/pretl) + hits.py on 641-661.
