@@ -145,3 +145,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 18:35 UTC: pv/hv: bigger and prouder, but chin seen from below. Camera higher, face to the camera, test pv/hv2.
 - 18:45 UTC: pv/hv2 very good (looks at you, proud). Sharp drawing 348-423 (old ones scratchpad/prehv).
 - disk: deleted ham1/old/head (replaced pictures of hamster v1) and own scratch tests
+- 19:30 UTC Jan 2: NEW FULL FILM sha 4ef1bda0...: 'heavy as a bowling ball' from the front (348-423), wide with the crocodile's whole head, 'THIN.' up in the sky. still 2.6 %, same sound (60b92045). Sent. Calm spots left: 54.2 s, 44.2 s, 40.3 s.
