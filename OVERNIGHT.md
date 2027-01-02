@@ -124,3 +124,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 07:48 UTC Jan 2: NEW FULL FILM sha 52355d41...: front camera for 'not a fox anymore', Miacis reveal, dog, bear; 1397 pictures, still 2.9 %, -14.4 LUFS, peak -1.9, seam 1.1 dB, sound same as before. Sent to the owner. Lesson: turn the camera only AFTER a body change, never before (long animals get cut off in the side view).
 - 08:24 UTC: next weak spot 20-23 s (wobble: small, same side). Test copy blender_q/story3b.py: low front camera. Test pictures in pv/wob.
 - 08:50 UTC: wobble test good (pv/wob3: head tilt is hpT, ny/hy turn sideways). Sharp drawing 532-572 running; old pictures in scratchpad/prewob. Then look, compose, checks, send.
+- 09:16 UTC: wobble sharp 532-572 good (not yet in a sent film). Testing front view for grandpa (pv/gp, blender_q/story3c.py); then both in one film.
