@@ -125,3 +125,4 @@ Four faults found: claws flat in the air, paws only touched with the tips, paws 
 - 08:24 UTC: next weak spot 20-23 s (wobble: small, same side). Test copy blender_q/story3b.py: low front camera. Test pictures in pv/wob.
 - 08:50 UTC: wobble test good (pv/wob3: head tilt is hpT, ny/hy turn sideways). Sharp drawing 532-572 running; old pictures in scratchpad/prewob. Then look, compose, checks, send.
 - 09:16 UTC: wobble sharp 532-572 good (not yet in a sent film). Testing front view for grandpa (pv/gp, blender_q/story3c.py); then both in one film.
+- 09:24 UTC: grandpa front view good; sharp drawing 1311-1375 + 1282-1285 (less blur) running; old pictures scratchpad/pregp. Then look, compose, checks, send (with the wobble).
