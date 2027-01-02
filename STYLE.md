@@ -145,3 +145,4 @@ The owner liked the fox opening, but "they are doing the same thing for too long
    - The key action and its prop are fully inside the picture when it happens.
    - A scary face close to the lens is sharp: teeth, eye, skin.
 27. A grab must look like a grab: every paw lies ON the thing, claws go INTO it, a hanging animal hooks round the branch, and the mouth goes to the food (food never flies to the mouth). Food sits between the teeth and turns with the head. Zoom in on every paw before a full drawing.
+28. Every shot without the hero needs its own small joke: something in it must act (look, dance, snap) and the eyes of the one who acts stay in the picture. Words never lie on the mouth or the eyes that do the joke. Paws seen from below need pads, or they look like black holes.
